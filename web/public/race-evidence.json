@@ -1,0 +1,107 @@
+{
+  "scenarios": [
+    {
+      "label": "Baseline",
+      "conditions": {
+        "rain": 15,
+        "wind": 3,
+        "damage": 0,
+        "thrustError": 8,
+        "turnError": 10,
+        "correctionError": 8
+      },
+      "route": "000",
+      "line": "Quay Straight \u00b7 Crane Span \u00b7 Spillway Dash",
+      "medianTimeS": 11.86368413599289,
+      "local": {
+        "finished": 32768,
+        "trials": 32768
+      },
+      "antioch": {
+        "finished": 32768,
+        "trials": 32768,
+        "medianTimeS": 11.866721451488363,
+        "selectedId": "000"
+      }
+    },
+    {
+      "label": "High wind",
+      "conditions": {
+        "rain": 15,
+        "wind": 15,
+        "damage": 0,
+        "thrustError": 8,
+        "turnError": 10,
+        "correctionError": 8
+      },
+      "route": "111",
+      "line": "Pillar Weave \u00b7 Underpass \u00b7 Service Chicane",
+      "medianTimeS": 19.818214594997364,
+      "local": {
+        "finished": 32645,
+        "trials": 32768
+      },
+      "antioch": {
+        "finished": 32640,
+        "trials": 32768,
+        "medianTimeS": 19.82618521825924,
+        "selectedId": "111"
+      }
+    },
+    {
+      "label": "Rain and motor damage",
+      "conditions": {
+        "rain": 65,
+        "wind": 7,
+        "damage": 35,
+        "thrustError": 8,
+        "turnError": 10,
+        "correctionError": 8
+      },
+      "route": "000",
+      "line": "Quay Straight \u00b7 Crane Span \u00b7 Spillway Dash",
+      "medianTimeS": 17.448654328106606,
+      "local": {
+        "finished": 5555,
+        "trials": 32768
+      },
+      "antioch": {
+        "finished": 5632,
+        "trials": 32768,
+        "medianTimeS": 17.45518616673713,
+        "selectedId": "000"
+      }
+    },
+    {
+      "label": "High control error",
+      "conditions": {
+        "rain": 15,
+        "wind": 3,
+        "damage": 0,
+        "thrustError": 30,
+        "turnError": 45,
+        "correctionError": 35
+      },
+      "route": "000",
+      "line": "Quay Straight \u00b7 Crane Span \u00b7 Spillway Dash",
+      "medianTimeS": 11.877287390808423,
+      "local": {
+        "finished": 32763,
+        "trials": 32768
+      },
+      "antioch": {
+        "finished": 32759,
+        "trials": 32768,
+        "medianTimeS": 11.880735944648658,
+        "selectedId": "000"
+      }
+    }
+  ],
+  "method": "These are seeded simulations of a simplified gate-crossing model. Each route faces the same weather and control-error draws within a batch. Finish percentages apply to this model and these settings. Local and Antioch route-model batches use disjoint seed ranges.",
+  "checks": [
+    "The factorial sweep compares 180 treatments and 1,474,560 local route outcomes. At 10 m/s wind, 4 different lines ranked first as rain, damage and control errors changed. An independent Antioch sweep chose the same line in 167 of 180 treatments. The other 13 treatments received 8,192 additional local trials per route. All were at 10 m/s. In 7 of them the fastest line finished fewer than 2% of trials.",
+    "In rain with motor damage, Antioch measured 17.46 s among finishes, with 17.2% finishing on the all-exposed line and 21.74 s among finishes, with 96.6% finishing on the all-sheltered line.",
+    "Separate rotor-resolved MuJoCo checks used the same gate geometry and a slower 1.55 m/s reference controller. Local medians and finish counts for the exposed and sheltered routes were calm: 110.0 s (16/16) versus 115.0 s (16/16), shower: 168.6 s (16/16) versus 124.2 s (16/16), squall: 0/16 finishes versus 0/16 finishes. Antioch recorded 48 rotor-resolved Breakwater flights. In the Antioch shower trials, the exposed median was 168.4 s and the sheltered median was 124.2 s."
+  ],
+  "runUrl": "https://console.antioch.com/scenarios/9f8d256a7f154b93a1f92577d99f852a?org_id=org_HnzN6KJUhcYpReO2"
+}

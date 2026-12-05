@@ -8,6 +8,7 @@
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#111a24;color:#edf3fa}
 body{margin:0 auto;padding:25px;max-width:1420px}h1{margin:0 0 8px;font-size:clamp(25px,4vw,40px)}
 header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+header a{color:#a8e7da}header nav{font-size:14px}header nav small{display:block;color:#b9c9d9;margin-top:5px}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:16px}
 section,aside{background:#172432;border:1px solid #324456;border-radius:12px;overflow:hidden}
 .scene-view{position:relative}.risk-popup{position:absolute;padding:7px 10px;border:1px solid #647e94;border-radius:6px;
@@ -25,6 +26,8 @@ details{margin-top:18px}ol{padding-left:20px;max-height:320px;overflow:auto}li{m
 </head>
 <body>
 <header><div><h1 id="title">Pathproof route risks</h1><p id="status">Open a route-risk JSON export.</p></div>
+<nav aria-label="Viewers"><a id="race-planner" href="../../web/race.html">Race planner</a>
+<small id="offline-hint" hidden>Build the offline copy with <code>node web/build-race-offline.mjs</code> from the repository root.</small></nav>
 <label>Route-risk JSON<input id="file" type="file" accept=".json,application/json"></label></header>
 <main>
 <section aria-label="3D course routes">
@@ -42,6 +45,12 @@ details{margin-top:18px}ol{padding-left:20px;max-height:320px;overflow:auto}li{m
 </main>
 <script type="module">
 const el = (id) => document.getElementById(id);
+// A file opened directly cannot import the web app's module worker. The
+// standalone build sits beside this viewer and also serves from a course-only root.
+if (location.protocol === 'file:' || !location.pathname.includes('/robotics_course/viewer/')) {
+  el('race-planner').href = './race-planner.html';
+  el('offline-hint').hidden = false;
+}
 const canvas = el('scene');
 const ctx = canvas.getContext('2d');
 const tint = {green:'#6bdb9a', amber:'#f0bf62', red:'#ff8c82', unknown:'#a7b6c7'};
