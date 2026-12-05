@@ -1,0 +1,10 @@
+{
+  "task": "Rust OSS2/RhController adaptation for MuJoCo G1",
+  "owner": "rory-neon",
+  "paths": [
+    "robotics_course/humanoid/oss2_rs/**"
+  ],
+  "note": "Adapting sm64-AI-binds RhController/PinkGen GA in native Rust linked to MuJoCo 4.1.0 + ONNX Runtime",
+  "claimed": "2026-12-05T04:33:29Z",
+  "expires": "2026-12-05T08:33:29Z"
+}
