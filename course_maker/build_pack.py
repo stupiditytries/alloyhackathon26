@@ -30,6 +30,9 @@ BANK_ANGLES = (6, 10, 14, 18)
 BANK_JUMP_GAPS = (0.32, 0.42, 0.52, 0.65)
 BANK_JUMP_LENGTHS = (1.18, 1.08, 0.97, 0.88)
 BANK_JUMP_OFFSETS = (0.16, 0.22, 0.30, 0.36)
+ZIGZAG_GAPS = (0.30, 0.37, 0.44, 0.52)
+ZIGZAG_LENGTHS = (1.32, 1.22, 1.12, 1.00)
+ZIGZAG_OFFSETS = (0.73, 0.80, 0.87, 0.94)
 CLIMB_RISES = (0.21, 0.36, 0.51, 0.66)
 WIND_BASE = (0.02, 0.03, 0.035, 0.045)
 WIND_PEAK = (0.055, 0.08, 0.10, 0.13)
@@ -40,6 +43,7 @@ COLORS = {
     "ice": (0.35, 0.76, 0.94),
     "bank": (0.82, 0.45, 0.27),
     "bank_jump": (0.22, 0.76, 0.65),
+    "zigzag_jump": (0.93, 0.40, 0.61),
     "climb": (0.72, 0.49, 0.78),
     "precision": (0.96, 0.61, 0.28),
     "leap": (0.84, 0.32, 0.38),
@@ -108,23 +112,35 @@ def bank(lane):
     padded(lane, 1.55, roll=lane.direction * BANK_ANGLES[lane.level])
 
 
-def bank_jump(lane):
-    gap = BANK_JUMP_GAPS[lane.level]
-    length = BANK_JUMP_LENGTHS[lane.level]
-    reach = 3 * length + 4 * gap
+def angled_jumps(lane, *, pad_count, gap, offset, length, width):
+    reach = pad_count * length + (pad_count + 1) * gap
     entry_end = clean((lane.x0 + lane.x1 - reach) / 2)
     lane.add("launch", lane.x0, entry_end, 1.75)
     end = entry_end
-    for index in range(3):
+    for index in range(pad_count):
         start = clean(end + gap)
         end = clean(start + length)
         direction = lane.direction * (-1) ** index
         lane.add(
-            f"pad_{index + 1}", start, end, 1.50, 0.42, 0.42,
-            offset_y=direction * BANK_JUMP_OFFSETS[lane.level], roll=direction * 45, friction=1.20,
+            f"pad_{index + 1}", start, end, width, 0.42, 0.42,
+            offset_y=direction * offset, roll=direction * 45, friction=1.20,
         )
     lane.add("landing", clean(end + gap), lane.x1, 1.75)
-    lane.gaps.extend([gap] * 4)
+    lane.gaps.extend([gap] * (pad_count + 1))
+
+
+def bank_jump(lane):
+    angled_jumps(
+        lane, pad_count=3, gap=BANK_JUMP_GAPS[lane.level], offset=BANK_JUMP_OFFSETS[lane.level],
+        length=BANK_JUMP_LENGTHS[lane.level], width=1.50,
+    )
+
+
+def zigzag_jump(lane):
+    angled_jumps(
+        lane, pad_count=4, gap=ZIGZAG_GAPS[lane.level], offset=ZIGZAG_OFFSETS[lane.level],
+        length=ZIGZAG_LENGTHS[lane.level], width=1.35,
+    )
 
 
 def climb(lane):
@@ -208,6 +224,7 @@ BUILD_LANE = {
     "ice": ice,
     "bank": bank,
     "bank_jump": bank_jump,
+    "zigzag_jump": zigzag_jump,
     "climb": climb,
     "precision": precision,
     "leap": leap,
