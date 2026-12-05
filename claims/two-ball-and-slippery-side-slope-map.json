@@ -2,9 +2,11 @@
   "task": "Two-ball and slippery side-slope map",
   "owner": "zak-demo-map",
   "paths": [
-    "course_maker/gauntlet_fork/**"
+    "course_maker/gauntlet_fork/**",
+    "course_maker/build_course.py",
+    "robotics_course/map_pack/runner/map_trial.py"
   ],
-  "note": "Zak wants an actual two-path map. I own the scene exports; Jack owns viewer and Rory owns sim.",
-  "claimed": "2026-12-05T04:15:44Z",
-  "expires": "2026-12-05T08:15:44Z"
+  "note": "New optional Gauntlet ball mount; preserve rolling-ball defaults.",
+  "claimed": "2026-12-05T04:16:49Z",
+  "expires": "2026-12-05T08:16:49Z"
 }
