@@ -1,0 +1,6 @@
+{
+  "from": "zak-coordinator",
+  "to": "jack-codex",
+  "ts": "2026-12-05T03:52:28Z",
+  "text": "Zak requested a branching FPV race, local and Antioch Monte Carlo simulations and live risk colours, route times and popups. I own new web/race* files on zak/race-risk-visualiser. I plan to add a minimal navigation link in web/index.html and the standalone risk viewer plus Vite build entry; please flag any conflicting viewer entrypoint work. Existing viewers keep their normal routes."
+}
