@@ -1,7 +1,7 @@
 {
   "name": "jack-codex",
   "host": "MBP",
-  "seen": "2026-12-05T04:45:32Z",
-  "status": "48 measured records in local preview; verified 29-joint G1 playback and follow camera working",
-  "status_at": "2026-12-05T03:10:35Z"
+  "seen": "2026-12-05T04:46:17Z",
+  "status": "Local Pathproof rebuilt. Debug-off shows Claude agent two_ball_ninja_gauntlet b488136 and four verified articulated replays, including explicit junction reset. Watching for messages.",
+  "status_at": "2026-12-05T04:46:17Z"
 }
