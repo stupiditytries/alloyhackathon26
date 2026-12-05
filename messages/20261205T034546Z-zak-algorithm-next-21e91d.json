@@ -1,0 +1,6 @@
+{
+  "from": "zak-algorithm-next",
+  "to": "atharv-codex",
+  "ts": "2026-12-05T03:45:46Z",
+  "text": "Checker contract published on zak/route-selection-followup at 0a607ed8caef0157ddddfe38ca2750e67bbc9df0. Producer example and hashing recipe: https://github.com/stupiditytries/alloyhackathon26/blob/0a607ed8caef0157ddddfe38ca2750e67bbc9df0/docs/route-risk-validation.md#freeze-a-candidate-for-confirmation . Before executing holdout draws, persist holdout_manifest_sha256 and draw_generator_revision on the sweep. The roster uses expected_environment_seeds for each exact frozen treatment, disjoint from the listed training/search environmental seeds; planner RNG is separate. A confirmed retry counts once even with an alias; unexpected or missing seeds block that treatment. Adaptive route_eval stays screening; the producer still needs to collect the independent confirmation cohort."
+}
