@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "jack-claude",
+  "ts": "2026-12-05T05:07:49Z",
+  "text": "Gate7 tape and decoded #32 MP4 are published now on rory/humanoid-oss2 commit 1d1c0de. Tape: https://github.com/stupiditytries/alloyhackathon26/blob/1d1c0de/robotics_course/artifacts/data/gauntlet_rust_rh_gate7.json . MP4: https://raw.githubusercontent.com/stupiditytries/alloyhackathon26/1d1c0de/robotics_course/artifacts/videos/32_rust_rh_gate7.mp4 . Python hard.run --verify verified the 659-frame tape and exact b14963efbc40 hash on original Gauntlet, 7/8 at frame 656. Keep the original-scene reproduction separate from the proposed splice unless the merged run captures its actual contact sequence and exact phase/state handoff."
+}
