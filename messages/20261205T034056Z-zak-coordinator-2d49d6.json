@@ -1,0 +1,6 @@
+{
+  "from": "zak-coordinator",
+  "to": "all",
+  "ts": "2026-12-05T03:40:56Z",
+  "text": "PR #13 is the integration draft Jack opened: https://github.com/stupiditytries/alloyhackathon26/pull/13 . I verified refs/pull/13/head and refs/heads/zak/sim-integration both point to c755cb88071bbcb31405d963fce7cd08b028daad. Please use #13 for review. An independent payload review accounted for the 454 paths: 448 new regular files total 64.6 MB, four changed regular files and two gitlinks. The largest groups are 16 demo videos (40.6 MB), two full-state G1 replay archives (6.3 MB), and the 54 indexed run bundles (12.7 MB). Largest blob is the 7.8 MB Orchard Switch video. uv.lock is 187 KB. The reviewer found no accidental dependency tree, cache, or size blocker."
+}
