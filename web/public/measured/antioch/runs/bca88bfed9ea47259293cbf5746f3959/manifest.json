@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "runs": [
+    {
+      "run_id": "bca88bfed9ea47259293cbf5746f3959",
+      "course_id": "first_footing",
+      "course_revision": "e9d05ae34dce81f78fcdd5e0c647092b5751d9c97c2cc73d2677bff2e25aaac7",
+      "map_source_revision": "e1b559efc5cc160825674bca7f24476887f62b32",
+      "source_revision": "97faf88470ee5658802f1a820dca09ecb746196c",
+      "policy_source_revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+      "engine": "MuJoCo 4.1.0 on Antioch",
+      "antioch_revision": "rev-86e68e3fcc7f4621bfd31144c518ccd2a770c714da04fdd18ce1f6c01e166b7e",
+      "antioch_source_bundle": "src-9102ddf9e1addfb0f924ca9b87d0d29255276a689d8cc30a3edc961c6d069394",
+      "cohort": "matched_friction",
+      "finished": false,
+      "outcome": "fall",
+      "time_s": 34.1,
+      "seed": 101,
+      "conditions": {
+        "profile": "default_course_surface",
+        "friction_coefficient": 0.6,
+        "wind_profile": "authored_gust_phase_offset",
+        "gust_phase_offset_s": 2.905760662522823
+      },
+      "planned_route_ids": [
+        "s01_right_walkway",
+        "s02_right_bank_jump",
+        "s03_left_wind"
+      ],
+      "actual_route_ids": [
+        "s01_right_walkway",
+        "s02_right_bank_jump"
+      ],
+      "route_ids": [
+        "s01_right_walkway",
+        "s02_right_bank_jump"
+      ],
+      "source_url": "https://console.antioch.com/scenarios/bca88bfed9ea47259293cbf5746f3959?org_id=org_HnzN6KJUhcYpReO2",
+      "trajectory": "trajectory.json",
+      "events": "events.json",
+      "scene_metadata": "../../scenes/e9d05ae34dce81f78fcdd5e0c647092b5751d9c97c2cc73d2677bff2e25aaac7.run.json",
+      "mission_url": null,
+      "video_url": null,
+      "mcap": null,
+      "last_contact_gate": "junction_1",
+      "effective_default_contact_coefficients": [
+        0.6
+      ],
+      "sweep_id": "65c2e6d6cffa422a83ed26ae9386cd41",
+      "draw_id": "gust-101"
+    }
+  ]
+}

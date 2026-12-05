@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "run_id": "g1-balance-f1e9c49b757d7065",
+  "events": [
+    {
+      "type": "checkpoint",
+      "checkpoint": 1,
+      "time_s": 5.56
+    },
+    {
+      "type": "checkpoint",
+      "checkpoint": 2,
+      "time_s": 7.9
+    },
+    {
+      "type": "checkpoint",
+      "checkpoint": 3,
+      "time_s": 19.46
+    },
+    {
+      "type": "checkpoint",
+      "checkpoint": 4,
+      "time_s": 21.82
+    }
+  ]
+}

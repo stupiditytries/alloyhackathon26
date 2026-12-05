@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "run_id": "497ac9db2b1f4a08830d24a19d067e0c",
+  "events": [
+    {
+      "type": "checkpoint",
+      "checkpoint": 1,
+      "gate_id": "junction_1",
+      "time_s": 30.4,
+      "time_basis": "first_10_hz_sample"
+    },
+    {
+      "type": "trial_end",
+      "time_s": 50.82,
+      "finished": false,
+      "outcome": "fall"
+    }
+  ]
+}

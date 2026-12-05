@@ -1,0 +1,74 @@
+{
+ "version": 2,
+ "runs": [
+  {
+   "run_id": "97f3ebbb935a895039c15df0c52a4b1b7f22a0e284643f2eac58aac6d2e46e20",
+   "course_id": "three_ball_ninja_gauntlet",
+   "course_title": "Ninja Gauntlet · three balls",
+   "course_revision": "016b84db258ce8d48207870ec5b9c56ea2713d6607094fa6bf79a7a19dc3c216",
+   "source_revision": "fa28486",
+   "engine": "MuJoCo",
+   "seed": 1,
+   "time_s": 22.620000000000893,
+   "trajectory": "spliced_fast_mu0.60_seed1.json",
+   "events": "spliced_fast_mu0.60_seed1.events.json",
+   "robot_model": "../robot/g1-source.glb",
+   "recorded_body_poses": true,
+   "section": "spliced",
+   "finished": false,
+   "outcome": "incomplete",
+   "display_outcome": "Fast lane → Gauntlet · 7/8 gates",
+   "replay_label": "Fast lane · μ 0.60 → Gauntlet (spliced)",
+   "conditions": {
+    "friction_coefficient": 0.6
+   },
+   "splice_time_s": 9.439999999999822,
+   "source_url": "https://github.com/stupiditytries/alloyhackathon26/blob/jack/three-ball-gauntlet/robotics_course/artifacts/data/three_ball_telemetry/spliced_fast_mu0.60_seed1.json"
+  },
+  {
+   "run_id": "cde6a2d43fec640ca5b6aef510a77055ab6c2680e60483cf1f268227bdab2946",
+   "course_id": "three_ball_ninja_gauntlet",
+   "course_title": "Ninja Gauntlet · three balls",
+   "course_revision": "016b84db258ce8d48207870ec5b9c56ea2713d6607094fa6bf79a7a19dc3c216",
+   "source_revision": "fa28486",
+   "engine": "MuJoCo",
+   "seed": 1,
+   "time_s": 27.740000000002603,
+   "trajectory": "spliced_safe_mu0.35_seed1.json",
+   "events": "spliced_safe_mu0.35_seed1.events.json",
+   "robot_model": "../robot/g1-source.glb",
+   "recorded_body_poses": true,
+   "section": "spliced",
+   "finished": false,
+   "outcome": "incomplete",
+   "display_outcome": "Safe lane → Gauntlet · 7/8 gates",
+   "replay_label": "Safe lane · μ 0.35 → Gauntlet (spliced)",
+   "conditions": {
+    "friction_coefficient": 0.35
+   },
+   "splice_time_s": 14.560000000001532,
+   "source_url": "https://github.com/stupiditytries/alloyhackathon26/blob/jack/three-ball-gauntlet/robotics_course/artifacts/data/three_ball_telemetry/spliced_safe_mu0.35_seed1.json"
+  },
+  {
+   "run_id": "81f7265f53b3a43bdc709cb4cdc4f08bad26417a9188f51efb7146361946f55d",
+   "course_id": "three_ball_ninja_gauntlet",
+   "course_title": "Ninja Gauntlet · three balls",
+   "course_revision": "016b84db258ce8d48207870ec5b9c56ea2713d6607094fa6bf79a7a19dc3c216",
+   "source_revision": "fa28486",
+   "engine": "MuJoCo",
+   "seed": 31,
+   "time_s": 13.18000000000107,
+   "trajectory": "gauntlet_three_ball.json",
+   "events": "gauntlet_three_ball.events.json",
+   "robot_model": "../robot/g1-source.glb",
+   "recorded_body_poses": true,
+   "section": "gauntlet",
+   "finished": false,
+   "outcome": "incomplete",
+   "display_outcome": "7/8 gates",
+   "replay_label": "Gauntlet from junction",
+   "conditions": null,
+   "source_url": "https://github.com/stupiditytries/alloyhackathon26/blob/jack/three-ball-gauntlet/robotics_course/artifacts/data/gauntlet_rust_rh_gate7_telemetry.json"
+  }
+ ]
+}

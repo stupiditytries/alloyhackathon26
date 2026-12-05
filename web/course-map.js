@@ -1,7 +1,5 @@
 import * as THREE from 'three';
-import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
-import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
-import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { courseSilhouette, courseStroke, outlineEdges } from './course-outline.js';
 
 const SOURCE_TO_WORLD = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
 const AXIS_UP = new THREE.Vector3(0, 1, 0);
@@ -11,11 +9,14 @@ const OBSTACLE_COLORS = new Map([
   ['ice', 0xe7f3fb],
   ['bank', 0xf0e8df],
   ['bank_jump', 0xdaf0eb],
+  ['zigzag_jump', 0xeee1ef],
   ['climb', 0xefe7f7],
   ['precision', 0xf8eee0],
   ['leap', 0xf8e5e2],
   ['wind', 0xe5ebf7],
   ['rollers', 0xf4eee4],
+  ['sprung_balls', 0xf3e3d9],
+  ['slippery_slope', 0xddebfa],
 ]);
 const deg = THREE.MathUtils.degToRad;
 
@@ -27,8 +28,13 @@ export function isCourseMap(data) {
   return Boolean(data?.geometry && data?.route_graph && data?.course_id);
 }
 
-function world([x, y, z]) {
+export function world([x, y, z]) {
   return new THREE.Vector3(x, z, -y);
+}
+
+export function sourceRotation({ roll_degrees: roll = 0, pitch_degrees: pitch = 0, yaw_degrees: yaw = 0 } = {}) {
+  const object = new THREE.Quaternion().setFromEuler(new THREE.Euler(deg(roll), deg(pitch), deg(yaw), 'ZYX'));
+  return SOURCE_TO_WORLD.clone().multiply(object);
 }
 
 function shape(platform, previewColor) {
@@ -38,13 +44,10 @@ function shape(platform, previewColor) {
     throw new Error('Invalid platform geometry: ' + platform.id);
   }
   const tint = previewColor ?? new THREE.Color(...color);
-  const material = platform.id === 'catch_floor'
-    ? new THREE.MeshBasicMaterial({ color: tint })
-    : new THREE.MeshStandardMaterial({ color: tint, roughness: 0.82 });
+  const material = new THREE.MeshBasicMaterial({ color: tint });
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
-  const sourceRotation = new THREE.Quaternion().setFromEuler(new THREE.Euler(deg(roll), deg(pitch), deg(yaw), 'ZYX'));
   mesh.position.copy(world(center));
-  mesh.quaternion.copy(SOURCE_TO_WORLD).multiply(sourceRotation);
+  mesh.quaternion.copy(sourceRotation(platform));
   return mesh;
 }
 
@@ -78,8 +81,9 @@ export function buildCourseMap(data) {
   }
 
   const group = new THREE.Group();
-  const outline = new LineMaterial({ color: 0x171717, linewidth: 1.3, alphaToCoverage: true });
-  const sphereOutline = new THREE.MeshBasicMaterial({ color: 0x111111, side: THREE.BackSide });
+  const outline = courseStroke();
+  const floorOutline = courseStroke({ color: 0xe0e6ec, linewidth: 1.25 });
+  const sphereOutline = courseSilhouette();
   const platformMeshes = new Map();
   const bounds = new THREE.Box3();
   for (const platform of geometry.platforms) {
@@ -87,27 +91,24 @@ export function buildCourseMap(data) {
       throw new Error('Missing or duplicate platform ID.');
     }
     const mesh = shape(platform, platformColors.get(platform.id));
-    const edges = new THREE.EdgesGeometry(mesh.geometry);
-    const stroke = new LineSegmentsGeometry().fromEdgesGeometry(edges);
-    edges.dispose();
-    mesh.add(new LineSegments2(stroke, outline));
+    outlineEdges(mesh, platform.id === 'catch_floor' ? floorOutline : outline);
     group.add(mesh);
     platformMeshes.set(platform.id, mesh);
     if (platform.id !== 'catch_floor') bounds.expandByObject(mesh);
   }
   if (bounds.isEmpty()) throw new Error('The course export has no visible platforms.');
 
-  const ballMaterial = new THREE.MeshStandardMaterial({ color: 0xeacabe, roughness: 0.75 });
+  const ballMaterial = new THREE.MeshBasicMaterial({ color: 0xeacabe });
+  const ballMeshes = new Map();
   for (const ball of geometry.balls) {
     if (!isVector(ball?.center) || !Number.isFinite(ball.radius) || ball.radius <= 0) {
       throw new Error('Invalid ball geometry: ' + (ball?.id ?? 'missing ID'));
     }
-    const mesh = new THREE.Mesh(new THREE.SphereGeometry(ball.radius, 16, 10), ballMaterial);
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(ball.radius, 32, 20), ballMaterial);
     mesh.position.copy(world(ball.center));
-    const perimeter = new THREE.Mesh(mesh.geometry.clone(), sphereOutline);
-    perimeter.scale.setScalar(1.055);
-    mesh.add(perimeter);
+    mesh.add(new THREE.Mesh(mesh.geometry, sphereOutline));
     group.add(mesh);
+    ballMeshes.set(ball.id, mesh);
   }
   for (const zone of wind) group.add(windArrow(zone));
 
@@ -131,12 +132,13 @@ export function buildCourseMap(data) {
     routes.set(route.id, {
       name: route.obstacle.replaceAll('_', ' '),
       stage: stages.get(route.from),
-      sections: route.platforms.map((name) => platformMeshes.get(name)),
+      sections: [...route.platforms.map((name) => platformMeshes.get(name)),
+        ...(route.balls ?? []).map((name) => ballMeshes.get(name)).filter(Boolean)],
     });
   }
 
-  const originalMaterials = new Map(Array.from(platformMeshes.values(), (mesh) => [mesh, mesh.material]));
-  const selectedMaterial = new THREE.MeshStandardMaterial({ color: 0xb2d3eb, roughness: 0.75 });
+  const originalMaterials = new Map([...platformMeshes.values(), ...ballMeshes.values()].map((mesh) => [mesh, mesh.material]));
+  const selectedMaterial = new THREE.MeshBasicMaterial({ color: 0xb2d3eb });
   return {
     title: typeof title === 'string' && title.trim() ? title : id,
     group,
@@ -148,7 +150,7 @@ export function buildCourseMap(data) {
       for (const mesh of routes.get(id)?.sections ?? []) mesh.material = selectedMaterial;
     },
     dispose() {
-      const materials = new Set([...originalMaterials.values(), selectedMaterial, ballMaterial, outline, sphereOutline]);
+      const materials = new Set([...originalMaterials.values(), selectedMaterial, ballMaterial, outline, floorOutline, sphereOutline]);
       group.traverse((object) => {
         object.geometry?.dispose();
         if (object.material) materials.add(object.material);

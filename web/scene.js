@@ -1,6 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { buildCourseMap } from './course-map.js';
+import { frameFork } from './course-focus.js';
+import { createRouteOverlay } from './route-overlay.js';
+import { buildAtlasLayers } from './atlas.js';
+import { buildCourseMap, isCourseMap } from './course-map.js';
+import { buildGauntlet } from './gauntlet.js';
 
 const START_X = -5;
 const FINISH_X = 5;
@@ -10,14 +14,14 @@ const CAMERA_TARGET = new THREE.Vector3(0, 0.52, 0);
 const ORBIT_POSITION = new THREE.Vector3(-7.7, 10, 14.2);
 const TOP_POSITION = new THREE.Vector3(0, 18, 0.001);
 
-const material = (color, roughness = 0.76) => new THREE.MeshStandardMaterial({ color, roughness });
+const material = (color) => new THREE.MeshBasicMaterial({ color });
 const deck = material(0xaab4bd);
 const paleMetal = material(0xbec8d2);
 const frame = material(0x626f7c);
 const concrete = material(0x8f9aa5);
 const accent = material(0x6b93b4);
 const dark = material(0x384551);
-const robotBody = material(0x315a78, 0.36);
+const robotBody = material(0x315a78);
 
 export const courseRoutes = [
   { id: 'beam', name: 'Narrow beam', width: '55 cm', widthMetres: 0.55, lane: 2.5, points: [[0, 0], [1, 0]] },
@@ -124,10 +128,9 @@ function buildRobot(scene) {
   return { robot, legs };
 }
 
-export function createCourse(container, onRoute) {
+export function createCourse(container, onRoute, onPathSelection, onRisk) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xffffff);
-  scene.fog = new THREE.Fog(0xffffff, 20, 44);
   const camera = new THREE.OrthographicCamera(-8, 8, 5, -5, 0.03, 90);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -143,10 +146,7 @@ export function createCourse(container, onRoute) {
   controls.target.copy(CAMERA_TARGET);
 
   const grid = new THREE.GridHelper(100, 100, 0xd7dee5, 0xe8edf1);
-  scene.add(grid, new THREE.HemisphereLight(0xf5f9ff, 0xc2cad1, 1.65));
-  const key = new THREE.DirectionalLight(0xffffff, 1.55);
-  key.position.set(-5, 11, 6);
-  scene.add(key, key.target);
+  scene.add(grid);
 
   const demoGroup = new THREE.Group();
   scene.add(demoGroup);
@@ -175,9 +175,16 @@ export function createCourse(container, onRoute) {
   ];
   let labels = [];
   let importedMap = null;
+  let importedAtlas = null;
+  let pathOverlay = null;
   let sceneWidth = 0;
+  let focusedFork = null;
   let target = CAMERA_TARGET.clone();
   let topView = false;
+  let hoveredCheckpoint = null;
+  let calloutPoint = null;
+  let hoveringLane = false;
+  let onCallout = null;
 
   function setLabels(nextLabels) {
     labelLayer.replaceChildren();
@@ -196,19 +203,32 @@ export function createCourse(container, onRoute) {
   function render() {
     renderer.render(scene, camera);
     renderer.getSize(size);
-    for (const { point, element } of labels) {
+    pathOverlay?.project(camera, size.x, size.y);
+    for (const label of labels) {
+      const { point, element } = label;
       projected.copy(point).project(camera);
-      const x = (0.5 + projected.x / 2) * size.x;
-      const y = (0.5 - projected.y / 2) * size.y;
-      element.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-125%)';
-      element.hidden = Math.abs(projected.x) > 1 || Math.abs(projected.y) > 1;
+      label.x = (0.5 + projected.x / 2) * size.x;
+      label.y = (0.5 - projected.y / 2) * size.y;
+      element.style.transform = 'translate(' + label.x + 'px,' + label.y + 'px) translate(-50%,-125%)';
+      label.inFrame = Math.abs(projected.x) <= 1 && Math.abs(projected.y) <= 1;
+      element.hidden = !label.inFrame || (pathOverlay?.group.visible && !focusedFork
+        && label.text.startsWith('Checkpoint') && label !== hoveredCheckpoint);
+    }
+    if (onCallout) {
+      if (calloutPoint) projected.copy(calloutPoint).project(camera);
+      onCallout(calloutPoint && {
+        x: (0.5 + projected.x / 2) * size.x,
+        y: (0.5 - projected.y / 2) * size.y,
+        inFrame: Math.abs(projected.x) <= 1 && Math.abs(projected.y) <= 1,
+        active: hoveringLane,
+      });
     }
     container.parentElement.style.setProperty('--meter-size', size.x * camera.zoom / (camera.right - camera.left) + 'px');
   }
   function resize() {
     const { clientWidth: width, clientHeight: height } = container;
     if (!width || !height) return;
-    const halfWidth = Math.max(8.4, 4.45 * width / height, sceneWidth * 0.58);
+    const halfWidth = focusedFork?.halfWidth ?? Math.max(8.4, 4.45 * width / height, sceneWidth * 0.58);
     const halfHeight = halfWidth * height / width;
     Object.assign(camera, { left: -halfWidth, right: halfWidth, top: halfHeight, bottom: -halfHeight });
     camera.updateProjectionMatrix();
@@ -227,19 +247,39 @@ export function createCourse(container, onRoute) {
     resize();
   }
 
-  function showMap(data) {
-    const preview = data ? buildCourseMap(data) : null;
+  function showMap(data, focus) {
+    const authored = isCourseMap(data);
+    const preview = authored ? buildCourseMap(data) : data ? buildGauntlet(data) : null;
+    focusedFork = authored ? frameFork(data, focus) : null;
+    if (pathOverlay) {
+      scene.remove(pathOverlay.group);
+      pathOverlay.dispose();
+      pathOverlay = null;
+    }
+    if (importedAtlas) {
+      scene.remove(importedAtlas.group);
+      importedAtlas.dispose();
+      importedAtlas = null;
+    }
     if (importedMap) {
       scene.remove(importedMap.group);
       importedMap.dispose();
     }
     importedMap = preview;
+    calloutPoint = preview?.bankLane?.point ?? null;
+    hoveringLane = false;
     demoGroup.visible = !preview;
     const cutoff = Number.isFinite(data?.fall_below_z) ? data.fall_below_z : -0.85;
-    grid.position.y = preview ? Math.min(0, cutoff - 2) : 0;
+    grid.position.y = authored ? Math.min(0, cutoff - 2) : preview?.floorHeight ?? 0;
     if (preview) {
       scene.add(preview.group);
-      preview.bounds.getCenter(target);
+      if (authored) {
+        pathOverlay = createRouteOverlay(data, container, onRoute, onPathSelection, onRisk, focusedFork);
+        pathOverlay.focusFork(focusedFork);
+        scene.add(pathOverlay.group);
+      }
+      if (focusedFork) target.copy(focusedFork.target);
+      else preview.bounds.getCenter(target);
       const extent = preview.bounds.getSize(new THREE.Vector3());
       sceneWidth = Math.hypot(extent.x, extent.z);
       setLabels(preview.labels);
@@ -250,11 +290,7 @@ export function createCourse(container, onRoute) {
     }
     grid.position.x = target.x;
     grid.position.z = target.z;
-    key.position.set(-5, 11, 6).add(target);
-    key.target.position.copy(target);
     camera.far = Math.max(90, sceneWidth * 3);
-    scene.fog.near = Math.max(20, sceneWidth * 1.22);
-    scene.fog.far = Math.max(44, sceneWidth * 2.8);
     view(topView);
     return preview;
   }
@@ -279,8 +315,45 @@ export function createCourse(container, onRoute) {
     }
   });
 
+  container.addEventListener('pointermove', (event) => {
+    if (!pathOverlay?.group.visible || focusedFork) return;
+    const bounds = container.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    hoveredCheckpoint = labels.find((label) => label.inFrame && label.text.startsWith('Checkpoint')
+      && Math.hypot(x - label.x, y - label.y) < 26);
+    for (const label of labels) {
+      if (label.text.startsWith('Checkpoint')) label.element.hidden = label !== hoveredCheckpoint;
+    }
+  });
+  container.addEventListener('pointerleave', () => {
+    hoveredCheckpoint = null;
+    if (pathOverlay?.group.visible && !focusedFork) for (const label of labels) {
+      if (label.text.startsWith('Checkpoint')) label.element.hidden = true;
+    }
+  });
+
+  // The banked-lane magnifier only shows while the pointer is over the fast lane.
+  const laneTester = new THREE.Raycaster();
+  const lanePointer = new THREE.Vector2();
+  function setLaneHover(next) {
+    if (next === hoveringLane) return;
+    hoveringLane = next;
+    render();
+  }
+  renderer.domElement.addEventListener('pointermove', (event) => {
+    const lane = importedMap?.bankLane?.mesh;
+    if (!lane || event.buttons) return setLaneHover(false);
+    const bounds = renderer.domElement.getBoundingClientRect();
+    lanePointer.set(2 * (event.clientX - bounds.left) / bounds.width - 1, 1 - 2 * (event.clientY - bounds.top) / bounds.height);
+    laneTester.setFromCamera(lanePointer, camera);
+    setLaneHover(laneTester.intersectObject(lane, false).length > 0);
+  });
+  renderer.domElement.addEventListener('pointerleave', () => setLaneHover(false));
+
   const hitTester = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
+  hitTester.params.Line2 = { threshold: 5 };
   let down;
   renderer.domElement.addEventListener('pointerdown', (event) => {
     down = { x: event.clientX, y: event.clientY };
@@ -290,6 +363,13 @@ export function createCourse(container, onRoute) {
     const bounds = renderer.domElement.getBoundingClientRect();
     pointer.set(2 * (event.clientX - bounds.left) / bounds.width - 1, 1 - 2 * (event.clientY - bounds.top) / bounds.height);
     hitTester.setFromCamera(pointer, camera);
+    if (pathOverlay?.group.visible) {
+      const path = hitTester.intersectObjects(pathOverlay.routeObjects)[0]?.object;
+      if (path) {
+        onRoute(path.userData.routeId);
+        return;
+      }
+    }
     const routes = importedMap?.routes ?? crossings;
     const sections = Array.from(routes.values()).flatMap(({ sections }) => sections);
     const hit = hitTester.intersectObjects(sections)[0]?.object;
@@ -305,8 +385,36 @@ export function createCourse(container, onRoute) {
   return {
     view,
     showMap,
+    setCalloutListener(listener) {
+      onCallout = listener;
+      render();
+    },
+    selectWholePath(index) {
+      importedMap?.highlight(null);
+      pathOverlay?.selectPath(index);
+      render();
+    },
+    togglePaths(visible) {
+      pathOverlay?.setVisible(visible);
+      render();
+    },
+    showAtlas(data, geometry) {
+      const layers = buildAtlasLayers(data, geometry);
+      if (importedAtlas) {
+        scene.remove(importedAtlas.group);
+        importedAtlas.dispose();
+      }
+      importedAtlas = layers;
+      scene.add(layers.group);
+      render();
+    },
+    toggleAtlasLayer(layer, visible) {
+      importedAtlas?.setLayerVisible(layer, visible);
+      render();
+    },
     highlightMapRoute(id) {
       importedMap?.highlight(id);
+      pathOverlay?.select(id);
       render();
     },
     update({ route, surface, wind, run, elapsed }) {
