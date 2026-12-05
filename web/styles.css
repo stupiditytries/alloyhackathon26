@@ -476,3 +476,5 @@ body:not([data-debug]):has(#ghost-panel:not([hidden])) .viewport { height:clamp(
 
 #integrations .guide-steps { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .partner-logo { display:block; height:26px; width:auto; max-width:180px; margin:18px 0 14px; }
+
+@media(min-width:561px) { #advantages .guide-steps { grid-template-columns:repeat(5,minmax(0,1fr)); } }

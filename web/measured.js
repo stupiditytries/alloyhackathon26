@@ -1,3 +1,4 @@
+import { demoTrials, forkVariant } from './demo-variables.js';
 import { artifactLink, readJSON } from './measured-index.js';
 
 const time = (value) => value.toFixed(2) + ' s';
@@ -72,6 +73,7 @@ function clearRun() {
   stopReplay = null;
   get('measured-run-panel').hidden = true;
   get('trajectory-controls').hidden = true;
+  get('demo-variables').hidden = true;
   get('trajectory-provenance').textContent = '';
   get('measured-replay-error').textContent = '';
   get('measured-details').open = false;
@@ -176,9 +178,72 @@ async function showRun({ run, manifestURL }) {
     showRecordedView(true);
     get('trajectory-controls').hidden = false;
     try {
-      stopReplay = viewer.openTrajectory(recording, run, workspace, {
-        packMap, checkpoints: events, articulation, focus: runScope.focus, startTime: runScope.startTime,
+      const configurable = Number.isFinite(recording.buzzer_time_s) && recording.section === 'spliced' && articulation;
+      const follow = workspace.querySelector('.trajectory-follow');
+      const settings = { packMap, articulation, focus:runScope.focus, startTime:runScope.startTime };
+      let closeView = viewer.openTrajectory(recording, run, workspace, {
+        ...settings, checkpoints:events, keepModel:Boolean(configurable),
+        followInitially:Boolean(configurable) && follow.getAttribute('aria-pressed') === 'true',
       });
+      if (!configurable) stopReplay = closeView;
+      else {
+        const listeners = new AbortController();
+        stopReplay = () => {
+          listeners.abort();
+          closeView();
+          viewer.disposeArticulation(articulation);
+        };
+        let trials;
+        try {
+          trials = await demoTrials(recording.route);
+        } catch (error) {
+          if (request === requestId) get('measured-replay-error').textContent = 'The original replay is ready. Extra fork trials could not be loaded.';
+          return;
+        }
+        const { runs, archive } = trials;
+        if (request !== requestId) return;
+        const grip = get('demo-grip'), seed = get('demo-seed');
+        const levels = [...new Set(runs.map(r => r.friction))].sort((a,b) => a-b);
+        grip.max = levels.length-1;
+        grip.value = levels.indexOf(recording.lane_friction);
+        function updateSeeds(preferred) {
+          const mu = levels[Number(grip.value)];
+          const seeds = runs.filter(r => r.friction === mu).map(r => r.seed);
+          if (mu === recording.lane_friction) seeds.unshift(recording.seed);
+          seed.replaceChildren(...seeds.map(n => new Option(String(n),String(n))));
+          seed.value = String(seeds.includes(preferred) ? preferred : seeds[0]);
+          get('demo-grip-value').textContent = mu.toFixed(2);
+          grip.setAttribute('aria-valuetext',mu.toFixed(2));
+        }
+        function replay() {
+          const mu = levels[Number(grip.value)];
+          const trial = runs.find(r => r.friction === mu && r.seed === Number(seed.value));
+          const variant = trial ? forkVariant(recording, trial, archive, events) : { data:recording, events };
+          const data = variant.data;
+          const status = { ...run, time_s:data.elapsed_s, splice_time_s:data.splice?.elapsed_s,
+            finished:Boolean(data.splice), conditions:{friction_coefficient:mu},
+            display_outcome:data.splice ? run.display_outcome : 'Fork trial · ' + trial.outcome };
+          const tracking = follow.getAttribute('aria-pressed') === 'true';
+          closeView();
+          articulation.frames = data.frames;
+          closeView = viewer.openTrajectory(data, status, workspace, {
+            ...settings, checkpoints:variant.events, keepModel:true, followInitially:tracking,
+          });
+          showDetails(status, manifestURL);
+          showCheckpointDetails(variant.events);
+          if (!data.splice) get('replay-segment').textContent = 'The recorded trial ended before the junction.';
+        }
+        updateSeeds(recording.seed);
+        grip.addEventListener('input', () => {
+          get('demo-grip-value').textContent = levels[Number(grip.value)].toFixed(2);
+        }, { signal:listeners.signal });
+        grip.addEventListener('change', () => {
+          updateSeeds(Number(seed.value));
+          replay();
+        }, { signal:listeners.signal });
+        seed.addEventListener('change', replay, { signal:listeners.signal });
+        get('demo-variables').hidden = false;
+      }
     } catch (error) {
       viewer.disposeArticulation(articulation);
       throw error;

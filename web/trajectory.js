@@ -235,8 +235,8 @@ function sourceQuaternion([w, x, y, z]) {
 function interpolateBodies(articulation, left, right, fraction) {
   const begin = articulation.frames[left];
   const end = articulation.frames[right];
-  const first = begin.robot_body_poses[articulation.pelvisIndex];
-  const last = end.robot_body_poses[articulation.pelvisIndex];
+  const first = begin.robot_body_poses?.[articulation.pelvisIndex] ?? [...begin.pelvis_xyz_m, ...begin.pelvis_quat_wxyz];
+  const last = end.robot_body_poses?.[articulation.pelvisIndex] ?? [...end.pelvis_xyz_m, ...end.pelvis_quat_wxyz];
   articulation.pelvis.position.copy(world(first).lerp(world(last), fraction));
   articulation.pelvis.quaternion.copy(sourceQuaternion(first.slice(3)).slerp(sourceQuaternion(last.slice(3)), fraction)).premultiply(worldBasis);
 
@@ -289,14 +289,17 @@ function flattenRobot(model) {
 }
 
 export function openTrajectory(data, run, container, {
-  packMap = null, checkpoints = [], articulation = null, focus = null, startTime = 0,
+  packMap = null, checkpoints = [], articulation = null, focus = null, startTime = 0, keepModel = false, followInitially = false,
 } = {}) {
   align(data, run, packMap);
   const { scene, body, balls, poles, target, halfWidth, distanceScale, map, overviewOffset, bankLane } = packMap
     ? authoredScene(packMap, focus)
     : gauntletScene(data);
   if (articulation) {
-    flattenRobot(articulation.model);
+    if (!articulation.flattened) {
+      flattenRobot(articulation.model);
+      articulation.flattened = true;
+    }
     scene.add(articulation.model);
     body.visible = false;
   }
@@ -487,6 +490,7 @@ export function openTrajectory(data, run, container, {
   scrub.addEventListener('input', seek);
   draw(THREE.MathUtils.clamp(startTime, 0, duration));
   size();
+  if (followInitially) toggleFollow();
 
   return () => {
     window.dispatchEvent(new CustomEvent('bank-callout', { detail: { active: false, replay: true } }));
@@ -498,7 +502,7 @@ export function openTrajectory(data, run, container, {
     scrub.removeEventListener('input', seek);
     if (articulation) {
       scene.remove(articulation.model);
-      disposeArticulation(articulation);
+      if (!keepModel) disposeArticulation(articulation);
     }
     if (map) {
       scene.remove(map.group);
@@ -513,6 +517,7 @@ export function openTrajectory(data, run, container, {
     });
     for (const material of materials) { material.map?.dispose(); material.dispose(); }
     renderer.dispose();
+    renderer.forceContextLoss();
     renderer.domElement.remove();
     markers.replaceChildren();
     delete container.dataset.humanoid;
