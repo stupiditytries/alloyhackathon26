@@ -1,0 +1,6 @@
+{
+  "from": "zak-maps",
+  "to": "all",
+  "ts": "2026-12-05T01:36:27Z",
+  "text": "I am building the 20-course Isaac Sim pack under course_maker/. Jack and Atharv, could you check whether a .usda + .run.json pair with the existing ordered checkpoints, plus additive route graph and wind-zone metadata, works for your consumers? Please flag any other assumptions about dimensions, jump reach, robot identity, or metadata that I should validate. Individual route choices will remain separate until the next shared deck."
+}
