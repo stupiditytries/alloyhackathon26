@@ -13,19 +13,22 @@ let stopReplay = null;
 let openGhosts;
 export function setGhostViewer(open) { openGhosts = open; }
 const ghostOption = 'ghost-batch';
-const customOption = 'custom-replay';
-const previewOption = 'proof-off', onOption = 'proof-on';
+let activeMode = null;
 const modeButtons = document.querySelectorAll('[data-mode]');
 function syncModes() {
   for (const button of modeButtons) {
     button.disabled = !hasGhosts();
-    button.setAttribute('aria-pressed', String(button.dataset.mode === selector.value || (button.dataset.mode === ghostOption && selector.value === customOption)));
+    button.setAttribute('aria-pressed', String(button.dataset.mode === activeMode));
   }
 }
-for (const button of modeButtons) button.addEventListener('click', () => {
-  selector.value = button.dataset.mode;
-  selector.dispatchEvent(new Event('change'));
-});
+function openMode(mode) {
+  clearRun();
+  selector.value = '';
+  activeMode = mode;
+  syncModes();
+  stopReplay = openGhosts(false, mode !== ghostOption, mode === 'proof-on');
+}
+for (const button of modeButtons) button.addEventListener('click', () => openMode(button.dataset.mode));
 function hasGhosts() { return openGhosts && activeCourse === 'three_ball_ninja_gauntlet' && !standalone; }
 
 export function courseLabel(run) {
@@ -196,10 +199,11 @@ async function showRun({ run, manifestURL }) {
 function updateRunPicker() {
   const selectedRun = selector.value;
   const entries = Array.from(options.values()).filter(({ run }) => run.course_id === activeCourse
+    && (!hasGhosts() || document.body.hasAttribute('data-debug') || run.section !== 'gauntlet')
     && (!runScope.courseRevision || run.course_revision === runScope.courseRevision)
     && (!runScope.runIds || runScope.runIds.includes(run.run_id)));
   if (runScope.runIds) entries.sort((a, b) => runScope.runIds.indexOf(a.run.run_id) - runScope.runIds.indexOf(b.run.run_id));
-  const placeholder = entries.length ? (standalone ? 'Choose a measured run' : 'Measured runs') : 'No measured runs';
+  const placeholder = entries.length ? (standalone ? 'Choose a measured run' : 'Watch a recorded demo…') : 'No measured runs';
   const planned = runScope.focus?.plannedPaths;
   const forkIndex = planned?.[0]?.findIndex((lane, index) => planned.some((path) => path[index] !== lane)) ?? -1;
   selector.replaceChildren(new Option(placeholder, ''), ...entries.map(({ run }) => {
@@ -209,19 +213,16 @@ function updateRunPicker() {
     const labels = lane ? [lane[0].toUpperCase() + lane.slice(1)] : Number.isFinite(friction) ? ['μ ' + friction.toFixed(2)] : [];
     labels.push(run.finished ? 'Finished' : ({ fall: 'Fall', timeout: 'Timeout', off_route: 'Off route' }[run.outcome] ?? 'Incomplete'));
     if (!lane) labels.push(shortId);
-    const option = new Option(run.replay_label ?? labels.join(' · '), run.run_id);
+    const replayLabel = hasGhosts() && run.section === 'spliced' && run.trajectory?.includes('spliced_fast_')
+      ? 'Fast lane demo' : run.replay_label;
+    const option = new Option(replayLabel ?? labels.join(' · '), run.run_id);
     option.title = run.run_id;
     return option;
   }));
-  if (hasGhosts()) {
-    selector.add(new Option('Ghost runs · friction sweep', ghostOption));
-    selector.add(new Option('Pathproof On', onOption));
-    selector.add(new Option('Pathproof Off', previewOption));
-    selector.add(new Option('Custom replay', customOption));
-  }
+  selector.options[0].disabled = true;
   selector.hidden = !activeCourse || (runScope.hideEmptyPicker && !entries.length && !hasGhosts());
   selector.disabled = !entries.length && !hasGhosts();
-  if ((hasGhosts() && [ghostOption, customOption, previewOption, onOption].includes(selectedRun)) || entries.some(({ run }) => run.run_id === selectedRun)) {
+  if (entries.some(({ run }) => run.run_id === selectedRun)) {
     selector.value = selectedRun;
     return;
   }
@@ -239,10 +240,8 @@ export function setRunCourse(courseId, { standaloneCourse = false, runIds, focus
   selector.value = '';
   clearRun();
   updateRunPicker();
-  if (hasGhosts()) {
-    selector.value = ghostOption;
-    selector.dispatchEvent(new Event('change'));
-  }
+  activeMode = null;
+  if (hasGhosts()) openMode(ghostOption);
   syncModes();
 }
 
@@ -255,12 +254,8 @@ get('replay-junction').addEventListener('click', (event) => {
 });
 
 selector.addEventListener('change', () => {
+  activeMode = null;
   syncModes();
-  if ([ghostOption, customOption, previewOption, onOption].includes(selector.value) && hasGhosts()) {
-    clearRun();
-    stopReplay = openGhosts(selector.value === customOption, [onOption, previewOption].includes(selector.value), selector.value === onOption);
-    return;
-  }
   const entry = options.get(selector.value);
   if (entry) void showRun(entry);
   else clearRun();

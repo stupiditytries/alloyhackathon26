@@ -475,3 +475,4 @@ body:not([data-debug]):has(#ghost-panel:not([hidden])) .viewport { height:clamp(
 .course-demo-label { position:absolute; left:12px; bottom:36px; z-index:1; pointer-events:none; background:#fff; padding:3px 7px; border:1px solid var(--line); border-radius:4px; }
 
 #integrations .guide-steps { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.partner-logo { display:block; height:26px; width:auto; max-width:180px; margin:18px 0 14px; }

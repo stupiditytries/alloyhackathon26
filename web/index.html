@@ -67,18 +67,21 @@
       <button type="button" data-guide-step="3" aria-controls="integration-slide-3" aria-pressed="false"><b>3</b> Pathproof</button>
     </div>
     <section class="guide-panel" id="integration-slide-1">
-      <h3>Antioch runs repeatable tests</h3>
-    <p>The team saves a simulation scenario so it can run the same course and starting conditions with a different controller. In a separate G1 test on Kite Yard, the original steering fell on the bank. The revised steering finished the same route from the same 0.72 m/s approach.</p>
-    <p><a href="https://github.com/stupiditytries/alloyhackathon26/blob/955538c/robotics_course/humanoid/bank.md">See the two saved Antioch scenarios</a></p>
+      <img class="partner-logo" src="./partners/antioch.svg" alt="Antioch">
+      <h3>Repeat a run under the same conditions</h3>
+      <p>Antioch lets us save a simulation scenario and rerun it from the same starting state. We used it to compare two steering controllers on the same banked route at the same approach speed. One fell. The revised controller finished.</p>
+      <p>Keeping the setup fixed makes the result easier to interpret. An engineer can rerun that case after the next software change to see whether the fall returns.</p>
     </section>
     <section class="guide-panel" id="integration-slide-2" hidden>
-      <h3>Alloy keeps the trial evidence</h3>
-    <p>The team’s exporter turns each trial result into a recording file (MCAP) and a small metadata file. Together they preserve the outcome and any recorded details such as grip, random seed and controller revision. An engineer can open the pair in Alloy Missions to inspect the result.</p>
-    <p><a href="https://github.com/stupiditytries/alloyhackathon26/tree/75b4f5c/integrations/alloy">See the Alloy exporter and example recordings</a></p>
+      <img class="partner-logo" src="./partners/alloy.svg" alt="Alloy">
+      <h3>Inspect the evidence behind a route choice</h3>
+      <p>Our Alloy integration packages each trial’s outcome with its recorded conditions. A run ID links the result to its checkpoint times and, when available, its motion recording. In Alloy Missions, an engineer can inspect where the run stopped and compare it with one that finished.</p>
+      <p>The exporter writes an MCAP recording and matching metadata. The uploader can resume an interrupted transfer, so repeated trials keep their evidence together.</p>
     </section>
     <section class="guide-panel" id="integration-slide-3" hidden>
-      <h3>Where Pathproof fits</h3>
-    <p>Pathproof compares repeated trials to decide which routes qualify at a given grip. The viewer loads saved results, so you can explore the decision without running a cloud simulation or signing in to Alloy.</p>
+      <h3>Use the evidence at the fork</h3>
+      <p>Pathproof groups trials by route and grip. At μ = 0.60, the fast lane reached the junction in 9 of 20 matched trials. The safe arc reached it in all 20, so the demo selects the arc.</p>
+      <p>The viewer reads the saved trial data. You can change the grip and see the decision immediately, without starting another simulation.</p>
     </section>
     <button type="button" class="adv-next">Next →</button>
   </dialog>
@@ -88,7 +91,7 @@
       <select id="course-picker" data-debug-only aria-label="Choose a course" hidden>
         <option value="">Demo course</option>
       </select>
-      <select id="measured-run" aria-label="Choose a measured run" disabled hidden></select>
+      <select id="measured-run" aria-label="Watch a recorded demo" disabled hidden></select>
       <button id="import-button" data-debug-only type="button"><span aria-hidden="true">↑</span> Import JSON</button>
       <input id="import-file" type="file" accept=".json,application/json" hidden>
       <label class="debug-toggle"><input id="debug-mode" type="checkbox" autocomplete="off"> Debug</label>
