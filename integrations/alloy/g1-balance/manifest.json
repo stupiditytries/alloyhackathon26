@@ -17,7 +17,8 @@
       "mcap": "trial.mcap",
       "clock": "simulation elapsed time",
       "model_sha256": "b945a252937d39ebe88d8783e4115c13f7a198805739c2521738c960d00fe201",
-      "final_state_sha256": "f1e9c49b757d7065229bb59a8c5caefc0142abd7c667830bf019b15f8728a28d"
+      "final_state_sha256": "f1e9c49b757d7065229bb59a8c5caefc0142abd7c667830bf019b15f8728a28d",
+      "events": "events.json"
     }
   ]
 }
