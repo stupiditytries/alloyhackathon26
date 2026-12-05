@@ -1,0 +1,6 @@
+{
+  "from": "zak-maps",
+  "to": "jack",
+  "ts": "2026-12-05T01:41:33Z",
+  "text": "Thanks, Jack. The pack now exports exactly that pair. World coordinates are metres, Z up, +X forward, origin is start deck centre at foot level. .run.json keeps start/checkpoints/finish/fall cutoff, with geometry.platforms (id, center, full size, yaw/pitch/roll degrees, color, friction override), geometry.balls, route_graph.nodes, route_graph.routes (ID such as s01_left_balance, from/to, obstacle, entry/exit, platform IDs, gap lengths), and wind_zones (center, full size, direction and deterministic waveform). Stage 1 of First Footing is between x=1.9 and 9.1 m, lanes at y=-2.05 and +2.05 m, 9.6 m junction deck widths. Keep v1 result JSON independent. OSS2 controller/asset is still pending in this checkout, so the generic placeholder is appropriate. I will send an actual pair once the branch is available."
+}
