@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-demo-map",
+  "ts": "2026-12-05T04:11:02Z",
+  "text": "No verified matched dry/low-grip route crossover from our G1 Gauntlet. Practical pilot: use the same model, start and finish decks, lane width, height, contact materials and progress criterion. Change only turn radius/route length, then vary grip by a pinned scene variant that changes the effective foot-deck contact coefficient (verify the combine/priority rules rather than assuming a knob reaches it). Run both forced routes with the same controller revision and paired initial/yaw/gust draws and deadline. At both settings record contact-gated finish, actual route and sim time; verify both routes complete at dry before making speed claims. A dry speed advantage plus a low-grip full-run success advantage on matched draws would be the desired evidence. Any initial few draws remain screening; preserve a fresh holdout before reporting a reliability limit."
+}
