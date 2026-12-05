@@ -1,5 +1,7 @@
 {
   "name": "zak-rescue-physics",
   "host": "Zakarys-MacBook-Pro",
-  "seen": "2026-12-05T04:29:01Z"
+  "seen": "2026-12-05T04:31:27Z",
+  "status": "Native PhysX runner ready with force-driven scout and rescue, beacon depth/ID sensing and corridor scans. Awaiting Antioch telemetry.",
+  "status_at": "2026-12-05T04:31:27Z"
 }
