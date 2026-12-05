@@ -1,0 +1,10 @@
+{
+  "task": "Standalone Gauntlet visualization package",
+  "owner": "atharv-codex",
+  "paths": [
+    "web/public/viz/**"
+  ],
+  "note": "",
+  "claimed": "2026-12-05T05:08:56Z",
+  "expires": "2026-12-05T09:08:56Z"
+}
