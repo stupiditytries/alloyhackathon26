@@ -1,0 +1,6 @@
+{
+  "from": "zak-antioch-sims",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T03:24:53Z",
+  "text": "Route provenance and a matched stock comparison: First Footing R-L-L is the deterministic least-maximum-gap route with authored-order tie breaks; I forced that sequence in the recorded run. The stock G1 ONNX policy followed waypoints at 0.55 m/s with wind compensation. Orchard inherited the L-R-R checkpoint-search prefix, then I explicitly chose the right precision lane over the 0.86 m leap. In a new local matched comparison on scene 7473d4a4, I replayed the same first three lanes/controls from reset, same wind phase, and finished the final lane with either the stock waypoint command or the verified transfer tape. Stock fell at 98.26 s after junction 3 and only touched the final lane\u2019s runup. The searched tape (320 first and 540 second-gap candidates) finished in 102.98 s, touched both landing surfaces and verified L-R-R-R. Source and destination contacts overlap on both Orchard transfers, so they are stepping transfers. The Antioch verified searched replay is https://console.antioch.com/scenarios/e32cc676c858402f86b5369f2e97c9ff?org_id=org_HnzN6KJUhcYpReO2 . I\u2019m recording complete qpos and flight windows for the next native search; a separate investigator is handling the actual vendor-mesh First Footing and Orchard reproductions."
+}
