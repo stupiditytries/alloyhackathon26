@@ -42,6 +42,91 @@ The interfaces and implementation are in [Objective and ETA](../../sm64-AI-binds
 [directive implementations](../../sm64-AI-binds/objective-rrt-v2/objectives/src),
 and [portfolio stitching](../../sm64-AI-binds/objective-rrt-v2/tools/gpu_matrix/dp_stitcher.py).
 
+### What the pinned code actually runs
+
+Reading the 37 checked-in core atlas JSON trees at `ea2d67d` gives 1,597
+declared nodes across 66 kinds, including 471 stages, 152 Lens, 26 PhaseLens,
+33 RngLens and three ClockHand instances. These counts precede runtime trick
+attachment and exclude the separate scout atlases. PhaseLens partitions time
+within a region. ClockHand reads the actual moving object's angular position.
+On a compliant foothold the equivalent observation is the displaced ball and
+the foot approaching it. The spring-ball facet now measures offsets to the
+live cap for both feet in flight or double support. Across five historical
+replays that split six previously shared buckets and left ball-region
+reentries at zero. [Lens implementation](../../sm64-AI-binds/objective-rrt-v2/scattershot/src/objectives/lens.rs)
+and [five-replay audit](../artifacts/data/ball_landing_facet_audit.json).
+
+The Rust atlas executable defaults to a 95% GA frame allocation and winner
+harvesting. It chooses an eligible objective for an expansion and optimizes
+inputs for that objective. In steering jobs it can retarget to a compatible
+archive cell, with exceptions for momentum-sensitive moves. The optional
+policy inventory can run policies from the same starting state and seed the
+GA with the controls they actually played. The pole redirect is especially
+relevant to robotics. It remembers speed at contact, tests speed and heading
+on exit, and marks precisely timed controller inputs for mutation.
+[Atlas defaults](../../sm64-AI-binds/objective-rrt-v2/oss2/src/config.rs),
+[policy seeds](../../sm64-AI-binds/objective-rrt-v2/policy/src/seed.rs)
+and [pole redirect](../../sm64-AI-binds/objective-rrt-v2/objectives/src/extra/tech/poleredirect.rs).
+
+The G1 hard-course Python search samples and mutates directive identity and
+harvests every visited prefix. The first 4,096-candidate Gauntlet
+experiment sampled a single generation from one parent, in 16 physical
+shards. Its 121 values included four 29-joint residual knots across 500
+control frames. All 4,096 fell before the third knot could contribute. In
+that run, 2,193 reached ball one and none reached ball two. This measures
+that command distribution, not the effect of breeding. The practice runner
+can compare fresh parameters against mutation of retained archive parents,
+with both arms replaying any selected prefix from reset.
+[G1 hard search](../search.py), [Warp population](gpu_batch.py)
+and [practice search](practice/run.py).
+
+### What the stock walker can explain
+
+On the full Gauntlet with active sweepers, ten straight controls tested
+0.6, 1.0, 1.3, 1.6 and 1.9 m/s, each with immediate motion and with the
+recording's initial settling time. Their maximum was one gate. Matching
+only the recorded forward speed reached zero gates. Supplying the recorded
+steering reached three. The full recorded controls reached four and fell
+six frames after the fourth contact when continued at the final forward
+speed. These deterministic controls share a reset and run in MuJoCo Warp
+on its CPU backend. The comparison measures steering and overlay effects
+on this tape. A fresh-goal versus bred-goal comparison is still needed
+to measure the contribution of search. [Baseline runner](stock_baseline.py)
+and [per-trial gate and fall frames](../artifacts/data/gauntlet_stock_baseline.json).
+
+### Skills beyond waypoint tracking
+
+The winding walkway is a steering control. Its authored markers supply the
+centerline. The controller samples speed, look-ahead and steering parameters,
+and physical contact credits each gate. It can finish without jumping.
+Use the tilted tiles to isolate uphill placement, foot clearance and useful
+exit momentum before returning to the sprung balls.
+
+The next skill target is two consecutive airborne transfers.
+
+| Phase | Atlas and facets | Directive and success evidence |
+| --- | --- | --- |
+| Load and launch | Source and destination collider IDs, takeoff edge, landing polygon, local normal, measured foot contacts, pelvis velocity projected across the gap, loaded knee angle and rate. | Start a bound from a supported state. Vary the load duration, stance knee/ankle extension, and arm swing. Judge takeoff by upward impulse integrated over stance and the velocity when support ends. |
+| Land and rebound | Target-relative swing foot offset and velocity, which foot is leading, predicted time to the surface, space left to place the foot, and motion of the support. | Place the swing foot on the moving target. Record first contact, support normal and slip. Credit the full skill only after a second legal launch and landing, or a settled final landing. |
+| Pass a moving sweeper | Swept volume, collision body, safe passage region. Activate angle, angular velocity and predicted clearance near the encounter. | Search entry time and brace or duck timing. Require physical passage and recovered balance on the exit support. |
+
+The practice replay [transfer audit](practice/transfers.py) identifies
+adjacent, unambiguous source-to-target contacts separated by controller
+samples with no foot support. It reports the observed duration and the
+length of target support. It cannot identify the landing foot or resolve
+contacts within a 20 ms tick. The next airborne benchmark needs per-foot
+contact and impulse logging over the physics substeps. No airborne credit
+is inferred from a horizontal distance or from the usual course gate count.
+
+The comparison should use the same routes, targets, resets and simulator
+budget for the stock waypoint follower, fresh directive parameters and
+archive-guided mutation. Use a single directive family per optimization
+batch, and carry several approach states with different feet, velocities
+and obstacle phases. Qualify a portfolio entry by replaying the complete
+sequence from reset and testing the same entry on held-out spacing, lateral
+offset or obstacle phase. Publish the trial denominator and the rejected
+attempts alongside the best clip.
+
 ## Robotics implementation
 
 - The [hard atlas](hard/atlas.json) orders physical contact gates. It defines

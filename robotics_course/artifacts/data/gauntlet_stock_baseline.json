@@ -1,0 +1,195 @@
+{
+  "backend": "mujoco_warp",
+  "device": "cpu",
+  "tape": "portfolio_reset_search.json",
+  "tape_file_sha256": "7bfad5a88cf14909fe8e283b9b4197e440df8e491aee49b01b88862a968dafbb",
+  "policy_sha256": "610c27e463a8f666aa50a06346678c00b4df3859f10b54bcc1f817c28251406f",
+  "stages": [
+    "sprint_approach",
+    "timed_push_poles",
+    "spring_ball_1",
+    "spring_ball_2",
+    "spring_ball_3",
+    "precision_landing",
+    "warped_wall",
+    "finish_hold"
+  ],
+  "source_frames": 442,
+  "horizon_frames": 1500,
+  "control_hz": 50,
+  "constant_speeds_m_s": [
+    0.6,
+    1.0,
+    1.3,
+    1.6,
+    1.9
+  ],
+  "after_tape": "All recorded arms hold the final forward command with zero steering and overlays.",
+  "settle_frames": 28,
+  "trials": [
+    {
+      "case": "straight_0.6",
+      "gate_frames": [
+        531
+      ],
+      "end_frame": 576,
+      "end_xyz_m": [
+        1.80326509475708,
+        -0.5529404282569885,
+        1.2634129524230957
+      ],
+      "reason": "fall"
+    },
+    {
+      "case": "straight_1",
+      "gate_frames": [
+        337
+      ],
+      "end_frame": 564,
+      "end_xyz_m": [
+        1.8901023864746094,
+        -0.34247061610221863,
+        1.1347020864486694
+      ],
+      "reason": "fall"
+    },
+    {
+      "case": "straight_1.3",
+      "gate_frames": [
+        277
+      ],
+      "end_frame": 342,
+      "end_xyz_m": [
+        2.6404178142547607,
+        0.5835941433906555,
+        1.0551567077636719
+      ],
+      "reason": "fall"
+    },
+    {
+      "case": "straight_1.6",
+      "gate_frames": [
+        238
+      ],
+      "end_frame": 299,
+      "end_xyz_m": [
+        2.2293541431427,
+        0.8047443628311157,
+        0.7120358943939209
+      ],
+      "reason": "fall"
+    },
+    {
+      "case": "straight_1.9",
+      "gate_frames": [],
+      "end_frame": 155,
+      "end_xyz_m": [
+        0.6559730172157288,
+        0.33201971650123596,
+        0.8101343512535095
+      ],
+      "reason": "fall"
+    },
+    {
+      "case": "settle_then_straight_0.6",
+      "gate_frames": [
+        560
+      ],
+      "end_frame": 601,
+      "end_xyz_m": [
+        1.7423421144485474,
+        -0.37065568566322327,
+        1.2855284214019775
+      ],
+      "reason": "fall"
+    },
+    {
+      "case": "settle_then_straight_1",
+      "gate_frames": [
+        371
+      ],
+      "end_frame": 383,
+      "end_xyz_m": [
+        1.4576613903045654,
+        0.7645375728607178,
+        1.0315525531768799
+      ],
+      "reason": "fall"
+    },
+    {
+      "case": "settle_then_straight_1.3",
+      "gate_frames": [],
+      "end_frame": 263,
+      "end_xyz_m": [
+        0.1530199646949768,
+        0.6654214859008789,
+        0.7676043510437012
+      ],
+      "reason": "fall"
+    },
+    {
+      "case": "settle_then_straight_1.6",
+      "gate_frames": [],
+      "end_frame": 158,
+      "end_xyz_m": [
+        -1.53652024269104,
+        0.46790868043899536,
+        1.2612632513046265
+      ],
+      "reason": "fall"
+    },
+    {
+      "case": "settle_then_straight_1.9",
+      "gate_frames": [],
+      "end_frame": 143,
+      "end_xyz_m": [
+        -2.4298689365386963,
+        0.6996437311172485,
+        0.8775365352630615
+      ],
+      "reason": "fall"
+    },
+    {
+      "case": "recorded_speed_only",
+      "gate_frames": [],
+      "end_frame": 257,
+      "end_xyz_m": [
+        -0.01947641372680664,
+        0.5665087699890137,
+        1.0116620063781738
+      ],
+      "reason": "fall"
+    },
+    {
+      "case": "recorded_steering",
+      "gate_frames": [
+        322,
+        395,
+        409
+      ],
+      "end_frame": 416,
+      "end_xyz_m": [
+        3.5343501567840576,
+        0.05418781936168671,
+        1.1733516454696655
+      ],
+      "reason": "fall"
+    },
+    {
+      "case": "recorded_full",
+      "gate_frames": [
+        322,
+        395,
+        411,
+        440
+      ],
+      "end_frame": 446,
+      "end_xyz_m": [
+        4.380945682525635,
+        0.21647101640701294,
+        1.0792211294174194
+      ],
+      "reason": "fall"
+    }
+  ]
+}
