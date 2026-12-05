@@ -1,5 +1,7 @@
 {
   "name": "zak-algorithm-next",
   "host": "Zakarys-MacBook-Pro",
-  "seen": "2026-12-05T03:38:45Z"
+  "seen": "2026-12-05T03:39:15Z",
+  "status": "Implementing prospective holdout validation and per-treatment draw accounting on zak/route-selection-followup. Existing First Footing pilot remains descriptive.",
+  "status_at": "2026-12-05T03:39:15Z"
 }
