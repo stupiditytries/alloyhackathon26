@@ -29,4 +29,5 @@
     <site name="survivor_landing" pos="9.55 0 4.12" size=".14" rgba=".05 .93 .78 1"/>
     <include file="airframe.xml"/>
   </worldbody>
+  <include file="propulsion.xml"/>
 </mujoco>

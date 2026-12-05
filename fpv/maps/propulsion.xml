@@ -1,0 +1,9 @@
+<mujocoinclude>
+  <size nuserdata="4"/>
+  <actuator>
+    <motor name="motor0" site="rotor0" gear="0 0 1 0 0 .0244165171" ctrlrange="0 12.5325"/>
+    <motor name="motor1" site="rotor1" gear="0 0 1 0 0 -.0244165171" ctrlrange="0 12.5325"/>
+    <motor name="motor2" site="rotor2" gear="0 0 1 0 0 .0244165171" ctrlrange="0 12.5325"/>
+    <motor name="motor3" site="rotor3" gear="0 0 1 0 0 -.0244165171" ctrlrange="0 12.5325"/>
+  </actuator>
+</mujocoinclude>

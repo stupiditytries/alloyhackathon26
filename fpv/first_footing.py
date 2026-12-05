@@ -39,5 +39,7 @@ def scene():
                       pos=numbers((east, north, height + .8)), rgba=".98 .5 .03 1")
         ET.SubElement(world, "site", name=f"wp_{index:02}", pos=numbers((east + .5, north, height)),
                       size=".04", rgba="0 0 0 0")
-    world.append(ET.parse(Path(__file__).with_name("maps") / "airframe.xml").getroot().find("body"))
+    maps = Path(__file__).with_name("maps")
+    world.append(ET.parse(maps / "airframe.xml").getroot().find("body"))
+    model.extend(ET.parse(maps / "propulsion.xml").getroot())
     return ET.tostring(model, encoding="unicode")

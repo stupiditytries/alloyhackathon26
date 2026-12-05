@@ -1,14 +1,23 @@
 <mujocoinclude>
   <body name="quad" pos="0 0 0.18">
     <freejoint/>
-    <inertial pos="0 0 0" mass="0.8" diaginertia="0.012 0.012 0.020"/>
-    <geom name="hull" type="box" size=".13 .09 .055" rgba=".16 .24 .29 1"/>
-    <geom type="capsule" fromto="-.15 -.15 0 .15 .15 0" size=".018"/>
-    <geom type="capsule" fromto="-.15 .15 0 .15 -.15 0" size=".018"/>
-    <geom name="front_left" type="cylinder" pos=".15 .15 .02" size=".08 .01"/>
-    <geom name="front_right" type="cylinder" pos=".15 -.15 .02" size=".08 .01"/>
-    <geom name="rear_left" type="cylinder" pos="-.15 .15 .02" size=".08 .01"/>
-    <geom name="rear_right" type="cylinder" pos="-.15 -.15 .02" size=".08 .01"/>
-    <camera name="fpv" pos=".14 0 .02" xyaxes="0 -1 0 0 0 1" fovy="80"/>
+    <inertial pos="0 0 0" mass=".500" diaginertia=".00365 .00368 .00703"/>
+    <geom name="hull" type="ellipsoid" pos="0 0 -.012" size=".077 .055 .030" rgba=".11 .16 .20 1"/>
+    <geom name="canopy" type="ellipsoid" pos=".005 0 .007" size=".061 .045 .031" rgba=".88 .36 .06 1"/>
+    <geom name="camera_case" type="box" pos=".067 0 -.009" size=".018 .023 .020" rgba=".15 .20 .23 1"/>
+    <geom name="lens" type="cylinder" pos=".086 0 -.009" quat=".707107 0 .707107 0" size=".012 .004" rgba=".08 .19 .23 1"/>
+    <camera name="fpv" pos=".091 0 -.009" xyaxes="0 -1 0 0 0 1" fovy="80"/>
+    <replicate count="4" euler="0 0 -90">
+      <geom type="capsule" fromto=".028 .028 -.019 .120208 .120208 -.019" size=".008" rgba=".22 .28 .31 1"/>
+      <geom type="capsule" fromto=".035 .035 -.025 .064 .064 -.062" size=".005" rgba=".19 .23 .23 1"/>
+      <frame pos=".120208 .120208 0">
+        <site name="rotor" size=".002" rgba="0 0 0 0"/>
+        <geom type="cylinder" pos="0 0 -.012" size=".014 .016" rgba=".36 .39 .42 1"/>
+        <geom name="swept_disk" type="cylinder" size=".10 .003" rgba="0 0 0 0"/>
+        <geom type="ellipsoid" pos=".047 .006 0" size=".053 .012 .003" rgba=".19 .24 .27 1"/>
+        <geom type="ellipsoid" pos="-.047 -.006 0" size=".053 .012 .003" rgba=".19 .24 .27 1"/>
+        <geom type="sphere" size=".009" rgba=".86 .49 .13 1"/>
+      </frame>
+    </replicate>
   </body>
 </mujocoinclude>

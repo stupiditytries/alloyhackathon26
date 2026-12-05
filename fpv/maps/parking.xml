@@ -28,4 +28,5 @@
     <site name="decoy_jacket" pos="12.8 1.25 1.2" size=".14" rgba=".95 .67 .12 1"/>
     <include file="airframe.xml"/>
   </worldbody>
+  <include file="propulsion.xml"/>
 </mujoco>

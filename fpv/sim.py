@@ -4,6 +4,8 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
+from .dynamics import Hummingbird
+
 MAPS = Path(__file__).with_name("maps")
 TRACKS = ("ground_floor", "stairwell", "parking", "interior", "first_footing")
 BASELINE = (1.55, 1.9)
@@ -62,14 +64,14 @@ def command(model, data, body, desired_velocity):
     rotation = data.xmat[body].reshape(3, 3)
     mass = model.body_mass[body]
     acceleration = np.clip(4.5 * (desired_velocity - data.qvel[:3]), -4, 4)
-    acceleration[2] += 9.81
+    acceleration -= model.opt.gravity
     desired_up = acceleration / np.linalg.norm(acceleration)
     body_up = rotation[:, 2]
-    force = data.xfrc_applied[body]
-    force[:3] = mass * np.dot(acceleration, body_up) * body_up
-    torque = 1.9 * np.cross(body_up, desired_up)
-    torque[2] -= .6 * rotation[1, 0]
-    force[3:] = torque - .25 * (rotation @ data.qvel[3:6])
+    collective = mass * np.dot(acceleration, body_up)
+    angular_accel = 155. * (rotation.T @ np.cross(body_up, desired_up))
+    angular_accel[2] = -65. * rotation[1, 0]
+    torque = model.body_inertia[body] * (angular_accel - 19. * data.qvel[3:6])
+    return np.r_[collective, torque]
 
 
 def capture(model, data, destination):
@@ -86,6 +88,7 @@ def fly(model, policy=BASELINE, seed=0, frame=None):
     data.qpos[1] += random.uniform(-.10, .10)
     mujoco.mj_forward(model, data)
     body, camera = model.body("quad").id, model.camera("fpv").id
+    vehicle = Hummingbird(model)
     waypoints = sites(model, "wp_")
     markers = sites(model, "survivor_") + sites(model, "decoy_")
     gates = sites(model, "gate_")
@@ -97,11 +100,11 @@ def fly(model, policy=BASELINE, seed=0, frame=None):
         error = waypoints[current].pos - data.qpos[:3]
         desired = gain * error
         desired *= min(1., speed / max(np.linalg.norm(desired), 1e-8))
-        command(model, data, body, desired)
+        motor_speeds = vehicle.target_speeds(command(model, data, body, desired))
         before = data.qpos[:3].copy()
         collision = False
         for _ in range(round(DT / model.opt.timestep)):
-            mujoco.mj_step(model, data)
+            vehicle.step(data, motor_speeds)
             if data.ncon:
                 collision = True
                 break
@@ -126,6 +129,7 @@ def fly(model, policy=BASELINE, seed=0, frame=None):
     located = sorted(name for name in survivors if name in found and found[name]["error_m"] <= .20)
     if outcome == "finish" and (len(gate_events) != len(gates) or len(located) != len(survivors)):
         outcome = "incomplete"
-    return dict(outcome=outcome, time_s=round(data.time, 2), seed=seed, peak_z_m=round(float(peak_z), 3),
+    return dict(vehicle_model="hummingbird_rotors_v1", outcome=outcome, time_s=round(data.time, 2),
+                seed=seed, peak_z_m=round(float(peak_z), 3),
                 waypoints=current, total_waypoints=len(waypoints), gate_times_s=gate_events, total_gates=len(gates),
                 observed=found, located_survivors=located, expected_survivors=len(survivors))

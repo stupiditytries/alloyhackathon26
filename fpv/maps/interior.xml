@@ -36,4 +36,5 @@
     <site name="survivor_inner" pos="13.82 1.85 1.25" size=".14" rgba=".05 .93 .78 1"/>
     <include file="airframe.xml"/>
   </worldbody>
+  <include file="propulsion.xml"/>
 </mujoco>
