@@ -1,0 +1,10 @@
+{
+  "task": "Diagonal 45-degree zigzag lane",
+  "owner": "zak-maps",
+  "paths": [
+    "course_maker/**"
+  ],
+  "note": "Add a new side-to-side obstacle variant alongside the established angled jumps",
+  "claimed": "2026-12-05T02:14:19Z",
+  "expires": "2026-12-05T06:14:19Z"
+}
