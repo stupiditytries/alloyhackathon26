@@ -1,0 +1,353 @@
+{
+  "kind": "new local reset reproduction from the original runner settings",
+  "historical_antioch_run_id": "e32cc676c858402f86b5369f2e97c9ff",
+  "course_id": "orchard_switch",
+  "maps_revision": "e1b559efc5cc160825674bca7f24476887f62b32",
+  "scene_sha256": "7473d4a4c355f1ecb61ceafe14078b3c816dfd051a34e92101444d3c3f032c8f",
+  "map_metadata_sha256": "f5b22d0f2bf01656cc07198fda7de8c08e04f5e8d7a4e62f1842cecd4a6e3d0a",
+  "mujoco": "4.1.0",
+  "unitree_mujoco_revision": "1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d",
+  "unitree_rl_lab_revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+  "vendor_model_sha256": "423e28bd718b19f7a65cda539b6f794ddbb268b4b9bdbd85f4bd982b30729617",
+  "vendor_policy_sha256": "610c27e463a8f666aa50a06346678c00b4df3859f10b54bcc1f817c28251406f",
+  "controller_dt_s": 0.02,
+  "options": {
+    "precision_tape": "replay_inputs/orchard_switch.json",
+    "precision_tape_sha256": "eca1a023863301cf96e919e03c52ce2907f5c58b9533bc1efbdea5f5d2755715"
+  },
+  "rng_seed": null,
+  "verified": {
+    "finished": true,
+    "gates": [
+      "junction_1",
+      "junction_2",
+      "junction_3",
+      "finish"
+    ],
+    "elapsed_s": 102.98,
+    "outcome": "finished",
+    "actual_route_ids": [
+      "s01_left_walkway",
+      "s02_right_rollers",
+      "s03_right_wind",
+      "s04_right_precision"
+    ],
+    "contact_windows": {
+      "s04_right_precision_runup": [
+        4475,
+        4591
+      ],
+      "s04_right_precision_step": [
+        4589,
+        4687
+      ],
+      "s04_right_precision_landing": [
+        4686,
+        4704
+      ]
+    },
+    "frames": 5149,
+    "final_xyz": [
+      47.210365505008305,
+      -1.5506221078832034,
+      0.7801769277688345
+    ]
+  },
+  "actual_route_contacts": [
+    {
+      "route_id": "s01_left_walkway",
+      "gate": "junction_1",
+      "gate_frame": 1437,
+      "lane_contact_windows_frames": {
+        "s01_left_walkway_deck": [
+          554,
+          1304
+        ]
+      }
+    },
+    {
+      "route_id": "s02_right_rollers",
+      "gate": "junction_2",
+      "gate_frame": 3205,
+      "lane_contact_windows_frames": {
+        "s02_right_rollers_alley": [
+          2123,
+          3067
+        ]
+      }
+    },
+    {
+      "route_id": "s03_right_wind",
+      "gate": "junction_3",
+      "gate_frame": 4271,
+      "lane_contact_windows_frames": {
+        "s03_right_wind_entry": [
+          3406,
+          3523
+        ],
+        "s03_right_wind_crossing": [
+          3509,
+          4036
+        ],
+        "s03_right_wind_exit": [
+          4020,
+          4136
+        ]
+      }
+    },
+    {
+      "route_id": "s04_right_precision",
+      "gate": "finish",
+      "gate_frame": 5149,
+      "lane_contact_windows_frames": {
+        "s04_right_precision_runup": [
+          4475,
+          4591
+        ],
+        "s04_right_precision_step": [
+          4589,
+          4687
+        ],
+        "s04_right_precision_landing": [
+          4686,
+          5019
+        ]
+      }
+    }
+  ],
+  "published_pelvis_comparison": {
+    "samples": 1008,
+    "max_position_component_error_m": 6.37386296062914e-05,
+    "max_quaternion_component_error": 9.29785850931758e-06
+  },
+  "joints": [
+    {
+      "name": "floating_base_joint",
+      "type": "mjJNT_FREE",
+      "qpos_address": 0,
+      "dof_address": 0,
+      "body": "pelvis"
+    },
+    {
+      "name": "left_hip_pitch_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 7,
+      "dof_address": 6,
+      "body": "left_hip_pitch_link"
+    },
+    {
+      "name": "left_hip_roll_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 8,
+      "dof_address": 7,
+      "body": "left_hip_roll_link"
+    },
+    {
+      "name": "left_hip_yaw_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 9,
+      "dof_address": 8,
+      "body": "left_hip_yaw_link"
+    },
+    {
+      "name": "left_knee_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 10,
+      "dof_address": 9,
+      "body": "left_knee_link"
+    },
+    {
+      "name": "left_ankle_pitch_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 11,
+      "dof_address": 10,
+      "body": "left_ankle_pitch_link"
+    },
+    {
+      "name": "left_ankle_roll_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 12,
+      "dof_address": 11,
+      "body": "left_ankle_roll_link"
+    },
+    {
+      "name": "right_hip_pitch_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 13,
+      "dof_address": 12,
+      "body": "right_hip_pitch_link"
+    },
+    {
+      "name": "right_hip_roll_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 14,
+      "dof_address": 13,
+      "body": "right_hip_roll_link"
+    },
+    {
+      "name": "right_hip_yaw_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 15,
+      "dof_address": 14,
+      "body": "right_hip_yaw_link"
+    },
+    {
+      "name": "right_knee_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 16,
+      "dof_address": 15,
+      "body": "right_knee_link"
+    },
+    {
+      "name": "right_ankle_pitch_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 17,
+      "dof_address": 16,
+      "body": "right_ankle_pitch_link"
+    },
+    {
+      "name": "right_ankle_roll_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 18,
+      "dof_address": 17,
+      "body": "right_ankle_roll_link"
+    },
+    {
+      "name": "waist_yaw_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 19,
+      "dof_address": 18,
+      "body": "waist_yaw_link"
+    },
+    {
+      "name": "waist_roll_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 20,
+      "dof_address": 19,
+      "body": "waist_roll_link"
+    },
+    {
+      "name": "waist_pitch_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 21,
+      "dof_address": 20,
+      "body": "torso_link"
+    },
+    {
+      "name": "left_shoulder_pitch_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 22,
+      "dof_address": 21,
+      "body": "left_shoulder_pitch_link"
+    },
+    {
+      "name": "left_shoulder_roll_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 23,
+      "dof_address": 22,
+      "body": "left_shoulder_roll_link"
+    },
+    {
+      "name": "left_shoulder_yaw_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 24,
+      "dof_address": 23,
+      "body": "left_shoulder_yaw_link"
+    },
+    {
+      "name": "left_elbow_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 25,
+      "dof_address": 24,
+      "body": "left_elbow_link"
+    },
+    {
+      "name": "left_wrist_roll_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 26,
+      "dof_address": 25,
+      "body": "left_wrist_roll_link"
+    },
+    {
+      "name": "left_wrist_pitch_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 27,
+      "dof_address": 26,
+      "body": "left_wrist_pitch_link"
+    },
+    {
+      "name": "left_wrist_yaw_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 28,
+      "dof_address": 27,
+      "body": "left_wrist_yaw_link"
+    },
+    {
+      "name": "right_shoulder_pitch_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 29,
+      "dof_address": 28,
+      "body": "right_shoulder_pitch_link"
+    },
+    {
+      "name": "right_shoulder_roll_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 30,
+      "dof_address": 29,
+      "body": "right_shoulder_roll_link"
+    },
+    {
+      "name": "right_shoulder_yaw_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 31,
+      "dof_address": 30,
+      "body": "right_shoulder_yaw_link"
+    },
+    {
+      "name": "right_elbow_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 32,
+      "dof_address": 31,
+      "body": "right_elbow_link"
+    },
+    {
+      "name": "right_wrist_roll_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 33,
+      "dof_address": 32,
+      "body": "right_wrist_roll_link"
+    },
+    {
+      "name": "right_wrist_pitch_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 34,
+      "dof_address": 33,
+      "body": "right_wrist_pitch_link"
+    },
+    {
+      "name": "right_wrist_yaw_joint",
+      "type": "mjJNT_HINGE",
+      "qpos_address": 35,
+      "dof_address": 34,
+      "body": "right_wrist_yaw_link"
+    },
+    {
+      "name": "",
+      "type": "mjJNT_FREE",
+      "qpos_address": 36,
+      "dof_address": 35,
+      "body": "s02_right_rollers_ball_1"
+    },
+    {
+      "name": "",
+      "type": "mjJNT_FREE",
+      "qpos_address": 43,
+      "dof_address": 41,
+      "body": "s02_right_rollers_ball_2"
+    }
+  ],
+  "moving_obstacles": [
+    "s02_right_rollers_ball_1",
+    "s02_right_rollers_ball_2"
+  ]
+}
