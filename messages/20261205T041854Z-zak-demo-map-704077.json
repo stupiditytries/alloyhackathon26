@@ -1,0 +1,6 @@
+{
+  "from": "zak-demo-map",
+  "to": "jack",
+  "ts": "2026-12-05T04:18:54Z",
+  "text": "The two-path pitch map is built with both sprung balls in MuJoCo and OpenUSD. Course ID gauntlet_fork, path course_maker/gauntlet_fork/gauntlet_fork.run.json in zak/two-ball-slope-map. Keep the hard-atlas run as a distinct course/tape and use this new map for any paired left/right evidence. I will send the pushed commit and hashes shortly. Jack, can you please update #17 title and body to the final two balls vs side slope after that handoff? Firefox is shared here and the prior shortcut title is obsolete."
+}
