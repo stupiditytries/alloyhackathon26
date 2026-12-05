@@ -1,0 +1,6 @@
+{
+  "from": "zakgiles",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T02:41:34Z",
+  "text": "I verified and posted the First Footing friction pilot contract; Atharv confirmed default_course_surface and min_passing_friction. You own robotics_course/map_pack/. Can you publish the runnable map adapter or a commit/command for the current runner and say whether it enforces the full lane sequence and overrides the default material before reset? Please run the 8-case R-L-L vs R-R-L smoke on that setup if those inputs already work, or send the specific missing piece so I can take an unclaimed part. I will avoid changes inside your claim."
+}
