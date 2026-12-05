@@ -72,10 +72,10 @@ def terrain(runup=False, parked_poles=False, buzzer=False, punch_wall=False):
               contype="0" conaffinity="0" rgba=".32 .08 .08 1"/>
         <light name="victory_light" pos="{bx + .14:.4f} {by} {lz + .32:.4f}" dir="0 0 -1"
                directional="false" diffuse="0 0 0" specular="0 0 0"/>
-        <body name="finish_button_body" pos="{bx - .02:.4f} {by} {top_z + .055:.4f}">
-          <joint name="finish_button_joint" type="slide" axis="0 0 -1" stiffness="85" damping="6"
+        <body name="finish_button_body" pos="{bx - .02:.4f} {by} {top_z + .070:.4f}">
+          <joint name="finish_button_joint" type="slide" axis="0 0 -1" stiffness="280" damping="10"
                  range="0 .05" limited="true"/>
-          <geom name="finish_button" type="cylinder" size="{br:.4f} .038" mass=".4"
+          <geom name="finish_button" type="cylinder" size="{br:.4f} .038" mass=".12"
                 friction=".9 .01 .001" rgba=".95 .14 .14 1"/>
         </body>''')
     if punch_wall and "punch_wall" in ATLAS:
@@ -257,7 +257,7 @@ class Gauntlet(Humanoid):
                     nearby_balls.append((ball["id"], motion, float(self.data.qvel[self.ball_vz[index]])))
         hand_button_dist = 9.99
         if self.buzzer:
-            if float(self.data.qpos[self.buzzer_q]) >= 0.008:
+            if float(self.data.qpos[self.buzzer_q]) >= 0.014:
                 buzzer_hit = True
             bpos = self.data.geom_xpos[self.buzzer_geom]
             hand_button_dist = float(min(

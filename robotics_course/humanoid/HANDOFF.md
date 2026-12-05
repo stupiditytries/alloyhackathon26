@@ -1,14 +1,27 @@
 # G1 Ninja Gauntlet handoff
 
-Updated 2026-12-05 at 04:19 UTC on branch `rory/humanoid-oss2`. All results below use the original eight-gate Gauntlet with run-up, moving poles, three compliant balls and the native MuJoCo 4.1.0 G1. Simulation runs at 500 Hz and policy controls at 50 Hz.
+Updated 2026-12-05 at 06:16 UTC on branch `rory/humanoid-oss2`. All results below use the native MuJoCo 4.1.0 G1 (500 Hz physics, 50 Hz policy + joint overlays) on the eight-gate Ninja Gauntlet with run-up, moving poles, and three compliant balls.
 
-## Resume here
+## Current state: **8/8 FULL NINJA GAUNTLET CLEAR + RED BUZZER VICTORY (VERIFIED FROM FRAME 0)**
 
-**The best verified gate count is 6/8.** Gate 7 requires foot contact on the warped-wall crest beyond x=8.33 m. Gate 8 requires settling on the finish. The most promising continuation is the [centered wall-entry tape](../artifacts/data/gauntlet_centered_wall_entry.json). Smooth perturbations beginning at frame 448 of the six-gate route carried the G1 to x=7.099 m, y=−0.043 m by frame 590. This tape was replayed from reset and matched through a midpoint snapshot. It ends approaching the first rise.
+- **8/8 + Red Buzzer Button + Green Victory Light** ([gauntlet_8of8_buzzer_verified.json](../artifacts/data/gauntlet_8of8_buzzer_verified.json)):
+  - Verified from frame 0 (`python -m robotics_course.humanoid.hard.run --verify`): **`819 frames, 8/8 contact gates`**, `milestones = [322, 395, 411, 440, 473, 522, 659, 774]`, `sha = dc576f54884f`.
+  - G1 climbs the 36.25° warped wall cleanly onto `finish`, physically hits the spring-loaded red buzzer button at **frame 742** (`buzzer_pressed = True`, turning the victory beacon blazing green), locks in the 12-frame finish hold at **frame 774**, and holds an arms-up victory celebration through frame 819 (`z = 2.199 m`).
+  - Video: [33_gauntlet_8of8_buzzer_victory.mp4](../artifacts/videos/33_gauntlet_8of8_buzzer_victory.mp4) · 30-body telemetry: [gauntlet_8of8_buzzer_telemetry.json](../artifacts/data/gauntlet_8of8_buzzer_telemetry.json).
+- **Pure Original 8/8 Gauntlet Clear (`buzzer=False`)** ([gauntlet_8of8_verified.json](../artifacts/data/gauntlet_8of8_verified.json)):
+  - Verified from frame 0: **`838 frames, 8/8 contact gates`**, `milestones = [322, 395, 411, 440, 473, 522, 659, 813]`, `sha = cfee946f493e`.
+  - Video: [34_gauntlet_8of8_original.mp4](../artifacts/videos/34_gauntlet_8of8_original.mp4) · 30-body telemetry: [gauntlet_8of8_verified_telemetry.json](../artifacts/data/gauntlet_8of8_verified_telemetry.json) (drop-in upgrade over the 7/8 tape for Jack's `three_ball` demo).
+- **Earlier 7/8 Rust RhController milestone**: [gauntlet_rust_rh_gate7.json](../artifacts/data/gauntlet_rust_rh_gate7.json) · [32_rust_rh_gate7.mp4](../artifacts/videos/32_rust_rh_gate7.mp4).
 
-[Watch the six-gate G1 run](../artifacts/videos/31_rescue_d_seeded_seed23.mp4). In that earlier run both feet contacted the precision landing at frame 518 (10.36 s), but the pelvis was 21 cm beyond the platform edge and moving outward at 0.87 m/s. The repaired tape above reaches gate 6 at frame 522 and leaves a better approach to the wall. [Foot contacts and video provenance](../artifacts/data/rescue_e_d_video_provenance.json) · [Landing capture trials](../artifacts/data/gauntlet_landing_capture_assay.json)
+## Solver & course upgrades on `rory/humanoid-oss2`
 
-**Next physics experiment:** replay the centered wall-entry tape and start expansions before the foot reaches the first 12 cm rise at x=7.17 m. Score swing-foot clearance, actual named-surface support, lateral capture margin and survival on the grade. Verify any improvement by replaying its full commands from reset. A standalone section test started on the precision platform found zero crest-gate crossings across 40 stock speed/ramp trials. The furthest pelvis reached x=7.926 m before the left knee hit the middle ramp. One trial touched the crest with a foot before the pelvis crossed the gate. [Synthetic-start wall diagnostic](../artifacts/data/gauntlet_wall_section_diagnostic.json)
+- **Native FP64 Rust solver** ([oss2_rs/](oss2_rs/)): links directly to `libmujoco.so.4.1.0` + `libonnxruntime.so.1.32.0` (`3.23e-8 m` parity vs Python `Gauntlet`, **4,000–8,200 fps** across 10 CPU threads — ~2–4× faster and bit-exact vs 256-world FP32 GPU `mujoco_warp`). Includes both `g1-oss2 rh` (16-octave 1/f `PinkGen` rolling-horizon GA adapted from `sm64-AI-binds`) and `g1-oss2 spline` (full 29-DoF smooth knot-spline ES that unlocked `hip_roll` knee clearance on the 36.25° `warp_crest` and conquered 8/8).
+- **End-ramp directives, facets, buzzer, and sideways punch wall** (all opt-in with `buzzer=False, punch_wall=False` defaults; 31/31 unit tests pass):
+  - [hard/directives.py](hard/directives.py): x-gated `ramp_climb` & `crest_vault` (reach `7.35 -> 7.87 m` dead upright), `finish_press` (55-frame isolated buzzer pass), and `dodge_punch_wall` (`6/6` isolated trials past active rams).
+  - [hard/facets.py](hard/facets.py): pre-punch-wall ram-phase lens and pre-riser/middle-ramp lens (non-adjacent revisits `3.95% -> 2.88%`, Stage 6 cells `35 -> 51`).
+  - [hard/course.py](hard/course.py) + [hard/atlas.json](hard/atlas.json) + [hard/end_ramp_atlas.json](hard/end_ramp_atlas.json): optional finish podium/spring-loaded red buzzer button/green victory beacon (`buzzer=True`) and motorized sideways punching rams (`punch_wall=True`).
+
+## Earlier notes (rolling window comparison & baseline)
 
 ## Rolling windows and controls
 

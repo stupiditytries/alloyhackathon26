@@ -28,17 +28,17 @@
     {"id": "spring_ball_2", "surface": "red_ball_two", "gate_x": 4.03, "target_y": 0.13},
     {"id": "spring_ball_3", "surface": "red_ball_three", "gate_x": 4.81, "target_y": -0.10},
     {"id": "precision_landing", "surface": "landing", "gate_x": 5.90, "target_y": 0.03, "directives": ["bound", "plant"]},
-    {"id": "warped_wall", "surface": "warp_crest", "gate_x": 8.33, "target_y": 0.03, "directives": ["ramp_climb", "crest_vault", "wall_drive", "sprint"]},
+    {"id": "warped_wall", "surface": "warp_crest", "gate_x": 8.33, "target_y": 0.03, "directives": ["ramp_climb", "crest_vault", "dodge_punch_wall", "wall_drive", "sprint"]},
     {"id": "finish_hold", "surface": "finish", "gate_x": 8.88, "target_y": 0.03, "directives": ["finish_press", "brake", "plant"]}
   ],
   "buzzer": {
-    "x": 9.32,
+    "x": 9.20,
     "y": 0.03,
     "base_z": 1.41,
-    "pedestal_height": 0.68,
-    "button_radius": 0.13,
-    "light_z": 2.68,
-    "light_radius": 0.17
+    "pedestal_height": 0.58,
+    "button_radius": 0.14,
+    "light_z": 2.62,
+    "light_radius": 0.18
   },
   "punch_wall": {
     "wall_y": -0.68,

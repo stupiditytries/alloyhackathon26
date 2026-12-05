@@ -240,16 +240,17 @@ pub fn run_gpu_rh(
     let t0 = Instant::now();
     let mut step = 0usize;
 
+    let rng_step = |bf: usize, nv: usize, j: usize| -> SmallRng {
+        SmallRng::seed_from_u64(mix(
+            cfg.seed ^ mix(cfg.salt ^ mix(bf as u64 ^ mix(nv as u64 ^ mix(j as u64 + 1)))),
+        ))
+    };
+
     while t0.elapsed().as_secs_f64() < seconds {
         step += 1;
-        let rng_step = |j: usize| -> SmallRng {
-            SmallRng::seed_from_u64(mix(
-                cfg.seed ^ mix(cfg.salt ^ mix(base_frame as u64 ^ mix(n as u64 ^ mix(j as u64 + 1)))),
-            ))
-        };
 
         if pop.len() < cfg.pop {
-            let mut rng = rng_step(0);
+            let mut rng = rng_step(base_frame, n, 0);
             let need = cfg.pop - pop.len();
             let init_len = cfg.h + n;
             for _ in 0..need {
@@ -263,7 +264,7 @@ pub fn run_gpu_rh(
         n += cfg.k.max(1);
         let len = n + cfg.h;
 
-        let mut rng_fill = rng_step(0x5eed);
+        let mut rng_fill = rng_step(base_frame, n, 0x5eed);
         while pink_refill.len() < pop.len() {
             pink_refill.push(PinkGen::<CHANNELS>::new(&mut rng_fill));
         }
@@ -378,7 +379,7 @@ pub fn run_gpu_rh(
         }
 
         // Exact sm64-AI-binds breed + anchor_best in Rust!
-        let mut rng = rng_step(cfg.g + 1);
+        let mut rng = rng_step(base_frame, n, cfg.g + 1);
         breed_gpu(&mut pop, cfg.pop, &mut rng, len);
         if cfg.anchor > 0.0 && best_dones_max > 0 && best_pads.len() >= best_dones_max {
             let elite = (cfg.pop / 4).max(1).min(pop.len());

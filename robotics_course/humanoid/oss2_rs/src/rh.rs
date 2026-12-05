@@ -305,13 +305,23 @@ fn child(parents: &[Gen], rng: &mut SmallRng, h: usize) -> Gen {
     }
 
     let len = g.len().max(1);
-    let a = rng.random_range(0..len);
+    let active = p
+        .eval
+        .as_ref()
+        .map(|e| e.stepped)
+        .unwrap_or(len)
+        .clamp(4, len);
+    // Focus 90% of mutations inside the live pre-death horizon [0..active] so we never
+    // waste 85%+ of rollouts mutating dead air after a fall!
+    let span = if rng.random_bool(0.90) { active } else { len };
+    let a = rng.random_range(0..span);
     let op = rng.random_range(0..5u8);
     match op {
         0 => {
             // Smooth pink-noise perturbation added to a span [a..b] of 4..45 frames
-            let b = (a + rng.random_range(4..45)).min(g.len());
-            let scale = rng.random_range(0.08_f32..0.45_f32);
+            let max_w = (span.saturating_sub(a)).clamp(4, 45);
+            let b = (a + rng.random_range(3..=max_w)).min(g.len());
+            let scale = rng.random_range(0.12_f32..0.55_f32);
             let mut pg = PinkGen::<CHANNELS>::new(rng);
             // Option to perturb subset of channels (legs only, vel only, or all)
             let mode = rng.random_range(0..3u8);
@@ -326,11 +336,12 @@ fn child(parents: &[Gen], rng: &mut SmallRng, h: usize) -> Gen {
         }
         1 => {
             // Constant directional/posture shift over a window [a..b] (like SM64's stick turn op!)
-            let b = (a + rng.random_range(6..60)).min(g.len());
+            let max_w = (span.saturating_sub(a)).clamp(6, 50);
+            let b = (a + rng.random_range(4..=max_w)).min(g.len());
             let mut shift = [0.0f32; CHANNELS];
             for s in &mut shift {
-                if rng.random_bool(0.45) {
-                    *s = rng.random_range(-0.35_f32..0.35_f32);
+                if rng.random_bool(0.50) {
+                    *s = rng.random_range(-0.45_f32..0.45_f32);
                 }
             }
             for pad in &mut g[a.min(b)..b] {
@@ -341,7 +352,8 @@ fn child(parents: &[Gen], rng: &mut SmallRng, h: usize) -> Gen {
         }
         2 => {
             // Splice a fresh pink-noise segment over [a..b]
-            let b = (a + rng.random_range(5..35)).min(h);
+            let max_w = (span.saturating_sub(a)).clamp(5, 35);
+            let b = (a + rng.random_range(4..=max_w)).min(h);
             g.truncate(h);
             let seg = G1Pad::pink_seq(rng, b.saturating_sub(a).max(1));
             let lo = a.min(g.len());
@@ -351,8 +363,9 @@ fn child(parents: &[Gen], rng: &mut SmallRng, h: usize) -> Gen {
         }
         3 => {
             // Fine local gaussian polish across the active window
-            let b = (a + rng.random_range(8..50)).min(g.len());
-            let sigma = rng.random_range(0.04_f32..0.16_f32);
+            let max_w = (span.saturating_sub(a)).clamp(6, 40);
+            let b = (a + rng.random_range(4..=max_w)).min(g.len());
+            let sigma = rng.random_range(0.05_f32..0.22_f32);
             let mut pg = PinkGen::<CHANNELS>::new(rng);
             for pad in &mut g[a.min(b)..b] {
                 let d = pg.next_gauss(rng);
@@ -380,11 +393,42 @@ fn breed(pop: &mut Vec<Gen>, n: usize, rng: &mut SmallRng, h: usize) {
         (None, Some(_)) => Ordering::Greater,
         (None, None) => Ordering::Equal,
     });
-    let elite = (n / 4).max(1).min(pop.len());
-    pop.truncate(elite);
-    while pop.len() < n {
+    let elite_cap = (n / 4).max(1).min(pop.len());
+    // Deduplicate identical-trajectory clones in the elite pool so diversity never collapses!
+    let mut kept: Vec<Gen> = Vec::with_capacity(n);
+    let mut seen: Vec<(usize, i64, i64)> = Vec::with_capacity(elite_cap);
+    let mut overflow: Vec<Gen> = Vec::new();
+    for g in pop.drain(..) {
+        if kept.len() < elite_cap {
+            let sig = g.eval.as_ref().map(|e| {
+                (e.stepped, (e.fitness * 4.0).round() as i64, (e.end_x * 100.0).round() as i64)
+            });
+            if let Some(s) = sig {
+                if !seen.contains(&s) {
+                    seen.push(s);
+                    kept.push(g);
+                    continue;
+                }
+            }
+            overflow.push(g);
+        }
+    }
+    for g in overflow {
+        if kept.len() >= elite_cap {
+            break;
+        }
+        kept.push(g);
+    }
+    let elite = kept.len().max(1);
+    *pop = kept;
+    let immigrants = (n / 8).max(2);
+    let child_target = n.saturating_sub(immigrants);
+    while pop.len() < child_target {
         let c = child(&pop[..elite], rng, h);
         pop.push(c);
+    }
+    while pop.len() < n {
+        pop.push(Gen::new(G1Pad::pink_seq(rng, h)));
     }
 }
 
@@ -460,7 +504,9 @@ impl RhController {
         let f = self.base_state.frame as u64;
         let n = self.n as u64;
         SmallRng::seed_from_u64(mix(
-            self.cfg.seed ^ mix(self.cfg.salt ^ mix(f ^ mix(n ^ mix(j as u64 + 1)))),
+            self.cfg.seed
+                ^ mix(self.cfg.salt
+                    ^ mix(f ^ mix(n ^ mix(self.generation ^ mix(j as u64 + 1))))),
         ))
     }
 
@@ -622,11 +668,14 @@ impl RhController {
         self.best_pads = self.pop[bi].pads.clone();
         self.best_dones = best.dones.iter().copied().filter(|&d| d <= n).collect();
 
-        // Exact backward-window freeze logic from `rhstep.rs:687-700`.
-        // NEVER prematurely freeze to `reach` on an intermediate window completion —
-        // only freeze full `reach` when Stage 8 (course finish) is actually achieved!
+        // Exact backward-window freeze logic from `rhstep.rs:687-700`, hardened against
+        // suicidal freezes on dying rollouts (Godfather Secret #5: never commit within
+        // 20 frames of a fall, and never let `n` run away past `reach` while stuck!).
+        if best_end == End::Died {
+            self.n = self.n.min(reach.saturating_add(16));
+        }
         let back = self.cfg.back;
-        let c = if best_end_stage >= 8 {
+        let mut c = if best_end_stage >= 8 {
             reach
         } else if back == 0 {
             let mut c = n.min(reach);
@@ -647,6 +696,9 @@ impl RhController {
             }
             c.min(reach)
         };
+        if best_end == End::Died && best_end_stage < 8 && reach.saturating_sub(c) < 24 {
+            c = 0;
+        }
 
         // Breed on this generation's ranking, anchored to latest objective meet, then freeze & shift
         let mut rng = self.rng(self.cfg.g + 1);

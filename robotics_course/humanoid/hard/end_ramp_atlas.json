@@ -16,7 +16,7 @@
       "surface": "warp_entry",
       "gate_x": 7.10,
       "target_y": 0.03,
-      "directives": ["ramp_climb", "sprint"]
+      "directives": ["dodge_punch_wall", "ramp_climb", "sprint"]
     },
     {
       "id": "warp_middle_climb",

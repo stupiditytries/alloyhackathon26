@@ -31,6 +31,16 @@ def obstacle_lenses(s):
         lenses.append(("sweeper", i, window))
     for ball, _, vz in s.nearby_balls:
         lenses.append(("ball", ball, side(vz, .18)))
+    # Godfather Secret #2: pre-obstacle timing lens BEFORE the sideways punching wall (x in [5.75, 7.00])
+    if "punch_wall" in ATLAS and 5.75 <= x <= 7.02 and s.stage >= 5:
+        for i, ram in enumerate(ATLAS["punch_wall"]["rams"]):
+            dist = ram["x"] - x
+            if -0.15 <= dist <= 0.95:
+                lookahead = min(0.50, max(0.08, max(0.0, dist) / max(0.5, s.velocity[0])))
+                wave = 0.5 * (1.0 + math.sin(2.0 * math.pi * (s.obstacle_time + lookahead) / ram["period"] + ram["phase"]))
+                ext = ram["stroke"] * (wave ** 3)
+                band = "extended" if ext > 0.38 else "extending" if ext > 0.14 else "retracted"
+                lenses.append(("punch_ram", i, band))
     return tuple(lenses)
 
 
@@ -71,6 +81,9 @@ def facet(s, *, phase_lenses=True):
         if s.robot and s.robot.support_error:
             key += (side(s.robot.support_error[1], .15),)
     else:
+        if stage["id"] == "warped_wall" and 6.30 <= x <= 7.75:
+            # Pre-riser & middle-ramp lens: preserve approach gait/speed/height before the 12cm riser & 36deg crest!
+            key += ("pre_wall", round((x - 6.30) / 0.25), s.stance, side(z - 1.38, 0.08))
         if abs(s.pitch) > .43 or abs(s.yaw) > .7:
             key += ("misaligned",)
     if phase_lenses:

@@ -265,7 +265,7 @@ def main():
                 if fin_m.any():
                     slow = np.linalg.norm(vel[:, :2], axis=1) < 0.17
                     dwell[:] = np.where(fin_m & landed & slow, dwell + 1, 0)
-                    landed &= ~fin_m | ((dwell >= 12) & ((~use_buzzer) | buzzer_hit))
+                    landed &= ~fin_m | ((dwell >= 12) & ((not use_buzzer) | buzzer_hit))
                 stage += landed
 
                 alive_steps += (alive & ~done_all).astype(np.int32)

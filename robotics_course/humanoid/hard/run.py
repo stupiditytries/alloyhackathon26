@@ -78,8 +78,13 @@ def select(rng, cells, frontier, score=rank, diverse_handoffs=False):
 
 
 def snapshot_hash(snapshot):
-    (state,action,history), stage,dwell,fallen = snapshot
-    h = hashlib.sha256(state.tobytes()+action.tobytes()+bytes((stage,dwell,int(fallen))))
+    if len(snapshot) == 5:
+        (state,action,history), stage,dwell,fallen,buzzer_pressed = snapshot
+        extra = bytes((stage,dwell,int(fallen),int(buzzer_pressed)))
+    else:
+        (state,action,history), stage,dwell,fallen = snapshot
+        extra = bytes((stage,dwell,int(fallen)))
+    h = hashlib.sha256(state.tobytes()+action.tobytes()+extra)
     for term in history:
         for sample in term:
             h.update(sample.tobytes())
@@ -164,7 +169,12 @@ def main(argv=None):
         parser.error("--telemetry must have a different path from the replay")
     if args.verify:
         artifact = json.loads(args.verify.read_text())
-        sim = Gauntlet(runup=artifact.get("runup", False), parked_poles=artifact.get("parked_poles", False))
+        sim = Gauntlet(
+            runup=artifact.get("runup", False),
+            parked_poles=artifact.get("parked_poles", False),
+            buzzer=artifact.get("buzzer", False),
+            punch_wall=artifact.get("punch_wall", False),
+        )
         frames = []
         if args.body_transforms:
             body_ids = sorted(sim.robot_bodies)

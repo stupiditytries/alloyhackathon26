@@ -366,6 +366,313 @@ fn main() -> Result<()> {
         return Ok(());
     }
 
-    println!("Usage:\n  g1-oss2 verify <replay.json>\n  g1-oss2 rh --seed-replay <path> --from <frame> --out <path> --seconds 60");
+    if cmd == "spline" {
+        use rand::rngs::SmallRng;
+        use rand::{Rng, SeedableRng};
+        use rayon::prelude::*;
+
+        let mut seed_replay: Option<PathBuf> = None;
+        let mut from_frame: usize = 0;
+        let mut out_path = PathBuf::from("/tmp/g1_spline_out.json");
+        let mut seconds: f64 = 90.0;
+        let mut pop_n: usize = 160;
+        let mut knots: usize = 8;
+        let mut horizon: usize = 110;
+        let mut threads: usize = 10;
+        let mut seed: u64 = 42;
+        let mut i = 2;
+        while i < args.len() {
+            match args[i].as_str() {
+                "--seed-replay" => { i += 1; seed_replay = Some(PathBuf::from(&args[i])); }
+                "--from" => { i += 1; from_frame = args[i].parse()?; }
+                "--out" => { i += 1; out_path = PathBuf::from(&args[i]); }
+                "--seconds" => { i += 1; seconds = args[i].parse()?; }
+                "--pop" => { i += 1; pop_n = args[i].parse()?; }
+                "--knots" => { i += 1; knots = args[i].parse()?; }
+                "--horizon" => { i += 1; horizon = args[i].parse()?; }
+                "--threads" => { i += 1; threads = args[i].parse()?; }
+                "--seed" => { i += 1; seed = args[i].parse()?; }
+                other => anyhow::bail!("unknown flag {other}"),
+            }
+            i += 1;
+        }
+
+        let factory = G1Factory::new(&repo_root, true, false)?;
+        let mut sim = factory.spawn()?;
+        let mut template: Option<ReplayFile> = None;
+        let mut prefix_cmds: Vec<RawCmd> = Vec::new();
+        if let Some(ref rp) = seed_replay {
+            let rep: ReplayFile = serde_json::from_str(&std::fs::read_to_string(rp)?)?;
+            let cut = if from_frame > 0 { from_frame.min(rep.commands.len()) } else { rep.commands.len() };
+            for c in &rep.commands[..cut] {
+                let rc = RawCmd::from_slice(c)?;
+                let st = sim.step(&rc)?;
+                anyhow::ensure!(!st.fallen, "seed replay fell before cut frame {cut}");
+                prefix_cmds.push(rc);
+            }
+            template = Some(rep);
+        }
+
+        let base_save = sim.save_state();
+        let base_state = sim.read();
+        let fin_idx = factory.atlas.surfaces.iter().position(|s| s.id == "finish").expect("finish surface");
+        let fin_bit: u32 = 1u32 << fin_idx;
+
+        println!(
+            "SplineES start: frame={} stage={}/8 xyz=({:.3},{:+.3},{:.3}) pop={} knots={} horizon={} threads={} budget={:.0}s",
+            base_state.frame, base_state.stage,
+            base_state.r.xyz[0], base_state.r.xyz[1], base_state.r.xyz[2],
+            pop_n, knots, horizon, threads, seconds
+        );
+
+        let pool = rayon::ThreadPoolBuilder::new().num_threads(threads).build()?;
+        let mut workers: Vec<crate::sim::G1Sim> = Vec::with_capacity(threads);
+        for _ in 0..threads {
+            let mut w = factory.spawn()?;
+            w.load_state(&base_save);
+            workers.push(w);
+        }
+
+        let dim = knots * 32;
+        let mut mean = vec![0.0f64; dim];
+        let mut sigma = vec![0.35f64; dim];
+        for k in 0..knots {
+            mean[k * 32] = 1.4;
+            sigma[k * 32] = 0.65;
+            sigma[k * 32 + 1] = 0.30;
+            sigma[k * 32 + 2] = 0.35;
+        }
+
+        let mut rng = SmallRng::seed_from_u64(seed);
+        let mut randn = |r: &mut SmallRng| -> f64 {
+            let u1: f64 = r.random::<f64>().max(1e-12);
+            let u2: f64 = r.random::<f64>();
+            (-2.0 * u1.ln()).sqrt() * (std::f64::consts::TAU * u2).cos()
+        };
+
+        let mut best_global: Option<((usize, usize, u32, i64), Vec<RawCmd>, usize, usize, f64, f64)> = None;
+        let mut total_frames = 0u64;
+        let t0 = Instant::now();
+        let mut gen = 0usize;
+
+        while t0.elapsed().as_secs_f64() < seconds {
+            gen += 1;
+            let mut cands: Vec<Vec<f64>> = Vec::with_capacity(pop_n);
+            for ci in 0..pop_n {
+                let mut v = vec![0.0f64; dim];
+                let scale = if ci == 0 {
+                    0.0
+                } else if ci % 5 == 0 {
+                    1.65 // 20% wide exploration bursts!
+                } else {
+                    1.0
+                };
+                for j in 0..dim {
+                    let raw = mean[j] + scale * sigma[j] * randn(&mut rng);
+                    let ch = j % 32;
+                    v[j] = if ch == 0 {
+                        raw.clamp(-0.6, 2.45)
+                    } else if ch == 1 {
+                        raw.clamp(-0.55, 0.55)
+                    } else if ch == 2 {
+                        raw.clamp(-0.85, 0.85)
+                    } else {
+                        raw.clamp(-0.62, 0.62)
+                    };
+                }
+                cands.push(v);
+            }
+
+            let chunk = (pop_n + threads - 1) / threads;
+            let evals: Vec<(usize, (usize, usize, u32, i64), Vec<RawCmd>, usize, f64, f64, usize)> = pool.install(|| {
+                workers
+                    .par_iter_mut()
+                    .enumerate()
+                    .flat_map(|(ti, w)| {
+                        let lo = ti * chunk;
+                        let hi = ((ti + 1) * chunk).min(pop_n);
+                        let mut out = Vec::with_capacity(hi.saturating_sub(lo));
+                        for ci in lo..hi {
+                            let cand = &cands[ci];
+                            w.load_state(&base_save);
+                            let mut cmds = Vec::with_capacity(horizon);
+                            let mut max_stg = base_state.stage;
+                            let mut max_dw = 0u32;
+                            let mut fin_frames = 0usize;
+                            let mut best_fit = -1e9f64;
+                            let mut best_len = 0usize;
+                            let mut end_x = base_state.r.xyz[0];
+                            let mut end_z = base_state.r.xyz[2];
+                            let mut stepped = 0usize;
+                            for t in 0..horizon {
+                                let cur = w.read();
+                                let rc = if cur.stage >= 7
+                                    && cur.r.xyz[0] >= 8.78
+                                    && (cur.r.support & fin_bit) != 0
+                                    && cur.r.upright >= 0.85
+                                {
+                                    // Smooth auto-brake to lock in Stage 8 finish hold!
+                                    let vx = ((8.98_f64 - cur.r.xyz[0]) * 1.4_f64).clamp(-0.20, 0.55);
+                                    let vy = ((0.03_f64 - cur.r.xyz[1]) * 1.6_f64).clamp(-0.25, 0.25);
+                                    let yw = (-2.2_f64 * cur.r.yaw).clamp(-0.40, 0.40);
+                                    RawCmd::Vel([vx, vy, yw])
+                                } else {
+                                    let u = (t as f64 / (horizon.saturating_sub(15).max(1)) as f64)
+                                        .min(1.0)
+                                        * (knots - 1) as f64;
+                                    let i0 = (u.floor() as usize).min(knots - 1);
+                                    let i1 = (i0 + 1).min(knots - 1);
+                                    let frac = u - i0 as f64;
+                                    let mut vel = [0.0f64; 3];
+                                    let mut ov = [0.0f64; 29];
+                                    for c in 0..3 {
+                                        vel[c] = (1.0 - frac) * cand[i0 * 32 + c]
+                                            + frac * cand[i1 * 32 + c];
+                                    }
+                                    for c in 0..29 {
+                                        ov[c] = (1.0 - frac) * cand[i0 * 32 + 3 + c]
+                                            + frac * cand[i1 * 32 + 3 + c];
+                                    }
+                                    RawCmd::Overlay(vel, ov)
+                                };
+                                let st = w.step(&rc).unwrap();
+                                stepped += 1;
+                                if st.fallen {
+                                    break;
+                                }
+                                cmds.push(rc);
+                                max_stg = max_stg.max(st.stage);
+                                max_dw = max_dw.max(st.dwell);
+                                if (st.r.support & fin_bit) != 0 {
+                                    fin_frames += 1;
+                                }
+                                let max_fz = st.r.left_foot[2].max(st.r.right_foot[2]);
+                                let min_fx = st.r.left_foot[0].min(st.r.right_foot[0]);
+                                let max_fx = st.r.left_foot[0].max(st.r.right_foot[0]);
+                                let on_fin = (st.r.support & fin_bit) != 0;
+                                // Pull pelvis (and trailing foot) forward OVER the planted finish foot,
+                                // and penalize kicking a foot way out in front or high in the air!
+                                let foot_overreach = (max_fx - st.r.xyz[0] - 0.32).max(0.0);
+                                let fit = 950.0 * st.r.xyz[0].min(9.05)
+                                    + 300.0 * min_fx.min(8.95)
+                                    + 220.0 * st.r.xyz[2].min(2.22)
+                                    + 300.0 * st.r.upright
+                                    - 420.0 * st.r.pitch.abs()
+                                    - 350.0 * foot_overreach
+                                    - 240.0 * (max_fz - 1.62).max(0.0)
+                                    - 220.0 * (st.r.xyz[1] - 0.03).abs()
+                                    - 60.0 * st.r.vel[1].abs()
+                                    + 35.0 * (fin_frames as f64)
+                                    + if on_fin && st.r.xyz[0] >= 8.70 { 500.0 } else { 0.0 }
+                                    + if on_fin && st.r.xyz[0] >= 8.88 { 1500.0 } else { 0.0 }
+                                    + 700.0 * max_stg as f64
+                                    + 350.0 * max_dw as f64;
+                                if fit > best_fit || st.stage == 8 {
+                                    best_fit = fit;
+                                    best_len = cmds.len();
+                                    end_x = st.r.xyz[0];
+                                    end_z = st.r.xyz[2];
+                                }
+                                if st.stage == 8 {
+                                    break;
+                                }
+                            }
+                            cmds.truncate(best_len);
+                            let sc = (
+                                max_stg,
+                                max_dw as usize,
+                                max_dw,
+                                (best_fit * 100.0) as i64,
+                            );
+                            out.push((ci, sc, cmds, stepped, end_x, end_z, best_len));
+                        }
+                        out
+                    })
+                    .collect()
+            });
+
+            let mut ranked = evals;
+            for r in &ranked {
+                total_frames += r.3 as u64;
+            }
+            ranked.sort_by(|a, b| b.1.cmp(&a.1));
+
+            let top = &ranked[0];
+            let improved = best_global.as_ref().map(|b| top.1 > b.0).unwrap_or(true);
+            if improved {
+                best_global = Some((top.1, top.2.clone(), top.6, top.1.1, top.4, top.5));
+            }
+
+            let elite_k = (pop_n / 8).clamp(8, 24).min(ranked.len());
+            let mut new_mean = vec![0.0f64; dim];
+            for e in &ranked[..elite_k] {
+                let c = &cands[e.0];
+                for j in 0..dim {
+                    new_mean[j] += c[j] / elite_k as f64;
+                }
+            }
+            for j in 0..dim {
+                let mut var = 0.0f64;
+                for e in &ranked[..elite_k] {
+                    let diff = cands[e.0][j] - new_mean[j];
+                    var += diff * diff / elite_k as f64;
+                }
+                mean[j] = 0.45 * mean[j] + 0.55 * new_mean[j];
+                let lo = if j % 32 == 0 { 0.10 } else { 0.06 };
+                let hi = if j % 32 == 0 { 0.70 } else { 0.48 };
+                sigma[j] = (0.85 * sigma[j] + 0.15 * (var.sqrt() + 0.05)).clamp(lo, hi);
+            }
+
+            let elapsed = t0.elapsed().as_secs_f64();
+            let fps = total_frames as f64 / elapsed.max(1e-6);
+            let bg = best_global.as_ref().unwrap();
+            if gen <= 5 || gen % 10 == 0 || improved || bg.0.0 == 8 {
+                println!(
+                    "spline gen={:3} t={:5.1}s fps={:6.0} best=(stg={} fin={:2} dw={:2} x={:.3} z={:.3} fit={:.0}) global=(stg={} fin={:2} dw={:2} x={:.3} z={:.3})",
+                    gen, elapsed, fps,
+                    top.1.0, top.1.1, top.1.2, top.4, top.5, top.1.3 as f64 / 100.0,
+                    bg.0.0, bg.0.1, bg.0.2, bg.4, bg.5
+                );
+            }
+            if bg.0.0 == 8 {
+                println!("*** SPLINE ES REACHED STAGE 8/8 FULL NINJA GAUNTLET CLEAR!! ***");
+                break;
+            }
+        }
+
+        if let Some((_, best_cmds, _, _, _, _)) = best_global {
+            let mut full_cmds = prefix_cmds.clone();
+            full_cmds.extend(best_cmds.iter().cloned());
+            let (v_stage, milestones, xyz, dwell) = verify_replay(&factory, &full_cmds)?;
+            println!(
+                "VERIFIED FROM RESET: {} frames, stage={}/8, dwell={}, milestones={:?}, xyz=({:.3},{:+.3},{:.3})",
+                full_cmds.len(), v_stage, dwell, milestones, xyz[0], xyz[1], xyz[2]
+            );
+            let mut out_rep = template.unwrap_or(ReplayFile {
+                extra: serde_json::Map::new(),
+                commands: Vec::new(),
+                stage: 0,
+                frames: 0,
+                finish: false,
+                milestones: Vec::new(),
+                final_xyz: [0.0; 3],
+            });
+            out_rep.commands = full_cmds.iter().map(|c| c.to_vec()).collect();
+            out_rep.frames = full_cmds.len();
+            out_rep.stage = v_stage;
+            out_rep.finish = v_stage == 8;
+            out_rep.milestones = milestones;
+            out_rep.final_xyz = xyz;
+            out_rep.extra.remove("final_state_sha256");
+            std::fs::write(&out_path, serde_json::to_string(&out_rep)? + "\n")?;
+            println!("Wrote verified smooth 29-DoF replay to {}", out_path.display());
+            if v_stage < 8 {
+                dump_failure_physics(&factory, &prefix_cmds, &best_cmds)?;
+            }
+        }
+        return Ok(());
+    }
+
+    println!("Usage:\n  g1-oss2 verify <replay.json>\n  g1-oss2 rh --seed-replay <path> --from <frame> --out <path> --seconds 60\n  g1-oss2 spline --seed-replay <path> --from <frame> --out <path> --seconds 90");
     Ok(())
 }

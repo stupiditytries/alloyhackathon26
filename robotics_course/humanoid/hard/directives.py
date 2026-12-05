@@ -32,6 +32,7 @@ PORTFOLIO = {
     "ankle_reach": (1.05,2.4,8,.50),
     "adaptive_bound": (.95,2.45,9,.58),
     "reorient": (.20,.73,0,0.0),
+    "dodge_punch_wall": (.75,1.65,16,.24),
     "wall_drive": (.80,1.48,22,.23),
     "ramp_climb": (1.15,2.25,18,.60),
     "crest_vault": (1.05,2.10,16,.60),
@@ -430,68 +431,101 @@ class Directives:
             elif name == "rebound" and tick < timing and state.stance:
                 crouch = Directive("swing_clearance", speed*.76, 2.0, overlay=modifier*.65)
                 command = crouch.command(sim,state,y,tick)
+            elif name == "dodge_punch_wall":
+                # Godfather Secret #2: predict sideways punching ram stroke at arrival and
+                # shift smoothly into the safe +y lane or hold briefly before the ram window.
+                x_now = state.xyz[0]
+                dodge_y = y
+                ctl_spd = speed
+                if getattr(sim, "punch_wall", False) and "punch_wall" in ATLAS:
+                    rams = ATLAS["punch_wall"]["rams"]
+                    ahead = [r for r in rams if r["x"] >= x_now - 0.18]
+                    if ahead:
+                        ram = ahead[0]
+                        dist = max(0.0, ram["x"] - x_now)
+                        if dist < 0.95:
+                            arrival = min(0.55, dist / max(0.45, state.velocity[0], speed * 0.75))
+                            t_arr = state.obstacle_time + arrival
+                            wave = 0.5 * (1.0 + math.sin(2.0 * math.pi * t_arr / ram["period"] + ram["phase"]))
+                            ext = ram["stroke"] * (wave ** 3)
+                            if ext > 0.22:
+                                # Shift toward +y (away from wall_y = -0.68) with arm brace
+                                dodge_y = min(0.36, y + 0.24 + 0.14 * genes[2])
+                                if 0.20 < dist < 0.55 and ext > 0.42:
+                                    ctl_spd = min(speed, 0.38)
+                command = Directive("arm_brace", ctl_spd, 2.3, overlay=modifier).command(sim, state, dodge_y, tick)
             elif name in ("ramp_climb", "crest_vault"):
-                # Slope-aware uphill climbing with dorsiflexed stance+swing ankles,
-                # double-support handling, and arms tucked back clear of the 20-36 deg wall.
+                # Stay on centered sprint (arms slightly tucked) on flat warp_entry until x >= 6.92,
+                # then engage slope-aware dorsiflexed uphill climbing on warp_middle (20 deg) & warp_crest (36 deg).
                 base = Directive("sprint", speed, 2.2).command(sim, state, y, tick)
                 ov = np.zeros(sim.model.nu)
                 gain = max(.20, modifier)
-                steep = 1.0 if (name == "crest_vault" or state.xyz[0] >= 7.80) else 0.78
-                taper = float(np.clip((8.78 - state.xyz[0]) / .35, .15, 1.0)) if state.xyz[0] > 8.43 else 1.0
-                g = gain * taper
-                ov[sim.joint_index["waist_pitch_joint"]] = .18 * g * steep
-                ov[sim.joint_index["left_shoulder_pitch_joint"]] = .45 * g
-                ov[sim.joint_index["right_shoulder_pitch_joint"]] = .45 * g
-                ov[sim.joint_index["left_elbow_joint"]] = .32 * g
-                ov[sim.joint_index["right_elbow_joint"]] = .32 * g
-                sw_hip = -.72 * g * steep
-                sw_knee = .78 * g
-                sw_ank = -.88 * g * steep
-                st_hip = .35 * g * steep
-                st_knee = -.48 * g
-                st_ank = -.85 * g * steep
-                if state.stance in (1, 2):
-                    st_side, sw_side = ("left", "right") if state.stance == 1 else ("right", "left")
-                    ov[sim.joint_index[f"{sw_side}_hip_pitch_joint"]] = sw_hip
-                    ov[sim.joint_index[f"{sw_side}_knee_joint"]] = sw_knee
-                    ov[sim.joint_index[f"{sw_side}_ankle_pitch_joint"]] = sw_ank
-                    ov[sim.joint_index[f"{st_side}_hip_pitch_joint"]] = st_hip
-                    ov[sim.joint_index[f"{st_side}_knee_joint"]] = st_knee
-                    ov[sim.joint_index[f"{st_side}_ankle_pitch_joint"]] = st_ank
-                elif state.stance == 3:
-                    lx = float(sim.data.xpos[sim.ordered_feet[0], 0])
-                    rx = float(sim.data.xpos[sim.ordered_feet[1], 0])
-                    lead, trail = ("left", "right") if lx >= rx else ("right", "left")
-                    ov[sim.joint_index[f"{lead}_hip_pitch_joint"]] = .5 * sw_hip
-                    ov[sim.joint_index[f"{lead}_knee_joint"]] = .35 * sw_knee
-                    ov[sim.joint_index[f"{lead}_ankle_pitch_joint"]] = sw_ank
-                    ov[sim.joint_index[f"{trail}_hip_pitch_joint"]] = st_hip
-                    ov[sim.joint_index[f"{trail}_knee_joint"]] = st_knee
-                    ov[sim.joint_index[f"{trail}_ankle_pitch_joint"]] = st_ank
+                x_now = state.xyz[0]
+                if x_now < 6.92:
+                    ov[sim.joint_index["left_shoulder_pitch_joint"]] = .25 * gain
+                    ov[sim.joint_index["right_shoulder_pitch_joint"]] = .25 * gain
+                    ov[sim.joint_index["left_elbow_joint"]] = .18 * gain
+                    ov[sim.joint_index["right_elbow_joint"]] = .18 * gain
+                    command = (*base, *map(float, ov))
                 else:
-                    lead = "left" if genes[2] < .5 else "right"
-                    trail = "right" if lead == "left" else "left"
-                    ov[sim.joint_index[f"{lead}_hip_pitch_joint"]] = -.95 * g
-                    ov[sim.joint_index[f"{lead}_knee_joint"]] = .45 * g
-                    ov[sim.joint_index[f"{lead}_ankle_pitch_joint"]] = sw_ank
-                    ov[sim.joint_index[f"{trail}_hip_pitch_joint"]] = .25 * g
-                    ov[sim.joint_index[f"{trail}_knee_joint"]] = .55 * g
-                    ov[sim.joint_index[f"{trail}_ankle_pitch_joint"]] = sw_ank
-                command = (*base, *map(float, ov))
+                    steep = 1.0 if (name == "crest_vault" or x_now >= 7.80) else 0.80
+                    taper = float(np.clip((8.78 - x_now) / .35, .15, 1.0)) if x_now > 8.43 else 1.0
+                    g = gain * taper
+                    ov[sim.joint_index["waist_pitch_joint"]] = .10 * g * steep
+                    ov[sim.joint_index["left_shoulder_pitch_joint"]] = .42 * g
+                    ov[sim.joint_index["right_shoulder_pitch_joint"]] = .42 * g
+                    ov[sim.joint_index["left_elbow_joint"]] = .25 * g
+                    ov[sim.joint_index["right_elbow_joint"]] = .25 * g
+                    sw_hip = -.50 * g * steep
+                    sw_knee = .82 * g
+                    sw_ank = -.88 * g * steep
+                    st_hip = .32 * g * steep
+                    st_knee = -.52 * g
+                    st_ank = -.95 * g * steep
+                    if state.stance in (1, 2):
+                        st_side, sw_side = ("left", "right") if state.stance == 1 else ("right", "left")
+                        ov[sim.joint_index[f"{sw_side}_hip_pitch_joint"]] = sw_hip
+                        ov[sim.joint_index[f"{sw_side}_knee_joint"]] = sw_knee
+                        ov[sim.joint_index[f"{sw_side}_ankle_pitch_joint"]] = sw_ank
+                        ov[sim.joint_index[f"{st_side}_hip_pitch_joint"]] = st_hip
+                        ov[sim.joint_index[f"{st_side}_knee_joint"]] = st_knee
+                        ov[sim.joint_index[f"{st_side}_ankle_pitch_joint"]] = st_ank
+                    elif state.stance == 3:
+                        lx = float(sim.data.xpos[sim.ordered_feet[0], 0])
+                        rx = float(sim.data.xpos[sim.ordered_feet[1], 0])
+                        lead, trail = ("left", "right") if lx >= rx else ("right", "left")
+                        ov[sim.joint_index[f"{lead}_hip_pitch_joint"]] = .5 * sw_hip
+                        ov[sim.joint_index[f"{lead}_knee_joint"]] = .25 * sw_knee
+                        ov[sim.joint_index[f"{lead}_ankle_pitch_joint"]] = sw_ank * .6
+                        ov[sim.joint_index[f"{trail}_hip_pitch_joint"]] = st_hip
+                        ov[sim.joint_index[f"{trail}_knee_joint"]] = st_knee
+                        ov[sim.joint_index[f"{trail}_ankle_pitch_joint"]] = st_ank
+                    else:
+                        lead = "left" if genes[2] < .5 else "right"
+                        trail = "right" if lead == "left" else "left"
+                        ov[sim.joint_index[f"{lead}_hip_pitch_joint"]] = -.85 * g
+                        ov[sim.joint_index[f"{lead}_knee_joint"]] = .45 * g
+                        ov[sim.joint_index[f"{lead}_ankle_pitch_joint"]] = sw_ank
+                        ov[sim.joint_index[f"{trail}_hip_pitch_joint"]] = .25 * g
+                        ov[sim.joint_index[f"{trail}_knee_joint"]] = .50 * g
+                        ov[sim.joint_index[f"{trail}_ankle_pitch_joint"]] = sw_ank
+                    command = (*base, *map(float, ov))
             elif name == "finish_press":
                 # Smoothly decelerate on the finish platform and reach forward to press the buzzer.
-                stop_x = 8.95 + .18 * genes[2]
+                stop_x = 8.92 + .18 * genes[2]
                 cmd_spd = float(np.clip((stop_x - state.xyz[0]) * 1.9 - .35 * max(0., state.velocity[0]), 0., speed))
                 base = Directive("brake", cmd_spd, 2.2).command(sim, state, y, tick)
                 ov = np.zeros(sim.model.nu)
-                reach = float(np.clip((state.xyz[0] - 8.68) / .30, 0., 1.))
+                reach = float(np.clip((state.xyz[0] - 8.65) / .28, 0., 1.))
                 if reach > 0.0:
-                    arm_gain = max(.35, modifier) * reach
-                    ov[sim.joint_index["waist_pitch_joint"]] = .26 * arm_gain
+                    arm_gain = max(.45, modifier) * reach
+                    ov[sim.joint_index["waist_pitch_joint"]] = .32 * arm_gain
                     ov[sim.joint_index["left_shoulder_pitch_joint"]] = -1.0 * arm_gain
                     ov[sim.joint_index["right_shoulder_pitch_joint"]] = -1.0 * arm_gain
-                    ov[sim.joint_index["left_elbow_joint"]] = -.85 * arm_gain
-                    ov[sim.joint_index["right_elbow_joint"]] = -.85 * arm_gain
+                    ov[sim.joint_index["left_shoulder_roll_joint"]] = -.35 * arm_gain
+                    ov[sim.joint_index["right_shoulder_roll_joint"]] = .35 * arm_gain
+                    ov[sim.joint_index["left_elbow_joint"]] = -1.0 * arm_gain
+                    ov[sim.joint_index["right_elbow_joint"]] = -1.0 * arm_gain
                 command = (*base, *map(float, ov))
             else:
                 command = directive.command(sim,state,y,tick,stop_x=9.12 if name=="brake" else None)

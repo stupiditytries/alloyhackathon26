@@ -40,11 +40,11 @@ impl G1Pad {
         // forward speed biased positive, lateral/yaw gentle, joint overlays moderate (mutations can reach full [-1, 1]).
         let g = pg.next_gauss(rng);
         let mut u = [0.0f32; CHANNELS];
-        u[0] = (0.35 + 0.45 * g[0]).clamp(-1.0, 1.0);  // speed ~ 1.5 +/- 0.55 m/s
+        u[0] = (0.45 + 0.45 * g[0]).clamp(-1.0, 1.0);  // speed ~ 1.65 +/- 0.55 m/s
         u[1] = (0.25 * g[1]).clamp(-1.0, 1.0);          // gentle lateral bias
         u[2] = (0.20 * g[2]).clamp(-1.0, 1.0);          // gentle yaw bias
         for ch in 3..CHANNELS {
-            u[ch] = (0.32 * g[ch]).clamp(-1.0, 1.0);    // ~ +/- 0.20 rad smooth 1/f joint wave
+            u[ch] = (0.52 * g[ch]).clamp(-1.0, 1.0);    // ~ +/- 0.32 rad smooth 1/f climbing wave
         }
         Self { u }
     }
@@ -96,9 +96,9 @@ impl G1Pad {
         let unmap = |u: f32, lo: f64, hi: f64| -> f64 {
             lo + 0.5 * (u.clamp(-1.0, 1.0) as f64 + 1.0) * (hi - lo)
         };
-        let speed = unmap(self.u[0], -0.15, 2.35).max(0.0);
-        let lat_bias = unmap(self.u[1], -0.35, 0.35);
-        let yaw_bias = unmap(self.u[2], -0.30, 0.30);
+        let speed = unmap(self.u[0], -0.50, 2.45);
+        let lat_bias = unmap(self.u[1], -0.45, 0.45);
+        let yaw_bias = unmap(self.u[2], -0.55, 0.55);
         let sw_hip = unmap(self.u[3], -0.62, 0.62);
         let sw_knee = unmap(self.u[4], -0.62, 0.62);
         let sw_ank = unmap(self.u[5], -0.62, 0.62);
@@ -109,12 +109,12 @@ impl G1Pad {
         let sh_p = unmap(self.u[10], -0.62, 0.62);
         let elbow_p = unmap(self.u[11], -0.62, 0.62);
 
-        let y_cmd = ((target_y + lat_bias - state.r.xyz[1]) * 2.2).clamp(-0.28, 0.28);
-        let yaw_cmd = (-2.4 * state.r.yaw + yaw_bias).clamp(-0.35, 0.35);
+        let y_cmd = ((target_y + lat_bias - state.r.xyz[1]) * 2.2).clamp(-0.45, 0.45);
+        let yaw_cmd = (-2.0 * state.r.yaw + yaw_bias).clamp(-0.65, 0.65);
         let cy = state.r.yaw.cos();
         let sy = state.r.yaw.sin();
-        let vx = (cy * speed + sy * y_cmd).max(0.0);
-        let vy = (-sy * speed + cy * y_cmd).clamp(-0.3, 0.3);
+        let vx = (cy * speed + sy * y_cmd).clamp(-0.55, 2.45);
+        let vy = (-sy * speed + cy * y_cmd).clamp(-0.45, 0.45);
 
         let j = &sim.joints;
         let mut ov = [0.0; NU];
