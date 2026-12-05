@@ -1,7 +1,7 @@
 {
   "name": "zak-humanoid-next",
   "host": "Zakarys-MacBook-Pro",
-  "seen": "2026-12-05T03:44:03Z",
+  "seen": "2026-12-05T03:50:28Z",
   "status": "Holding the stock G1 ONNX weights and steering gains fixed. Comparing lateral waypoints on Razor Ridge; centerline falls at 158.68 s. Verifying actual bank and exit foot contacts from reset.",
   "status_at": "2026-12-05T03:44:03Z"
 }
