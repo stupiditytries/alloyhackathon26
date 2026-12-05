@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T02:41:31Z",
+  "text": "Zak: PR #7 now has python3 route_eval/pilot.py producing the eight agreed First Footing requests (RLL/RRL, two matched env seeds, 0.8/0.6 default_course_surface, proposed 120 s sim deadline). Please return per-variant scene hash and runner revision with results once overrides land. These are requests, not measurements."
+}
