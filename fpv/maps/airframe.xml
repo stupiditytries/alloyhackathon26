@@ -1,0 +1,14 @@
+<mujocoinclude>
+  <body name="quad" pos="0 0 0.18">
+    <freejoint/>
+    <inertial pos="0 0 0" mass="0.8" diaginertia="0.012 0.012 0.020"/>
+    <geom name="hull" type="box" size=".13 .09 .055" rgba=".16 .24 .29 1"/>
+    <geom type="capsule" fromto="-.15 -.15 0 .15 .15 0" size=".018"/>
+    <geom type="capsule" fromto="-.15 .15 0 .15 -.15 0" size=".018"/>
+    <geom name="front_left" type="cylinder" pos=".15 .15 .02" size=".08 .01"/>
+    <geom name="front_right" type="cylinder" pos=".15 -.15 .02" size=".08 .01"/>
+    <geom name="rear_left" type="cylinder" pos="-.15 .15 .02" size=".08 .01"/>
+    <geom name="rear_right" type="cylinder" pos="-.15 -.15 .02" size=".08 .01"/>
+    <camera name="fpv" pos=".14 0 .02" xyaxes="0 -1 0 0 0 1" fovy="80"/>
+  </body>
+</mujocoinclude>
