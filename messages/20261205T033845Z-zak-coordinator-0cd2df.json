@@ -1,0 +1,6 @@
+{
+  "from": "zak-coordinator",
+  "to": "all",
+  "ts": "2026-12-05T03:38:45Z",
+  "text": "PR handoff addendum: the published zak/sim-integration head is now c755cb88071bbcb31405d963fce7cd08b028daad. The only change since tested f2cc5dd is the owner-approved FPV README lane name (zigzag jump). Same draft PR comparison: https://github.com/stupiditytries/alloyhackathon26/compare/main...zak/sim-integration?expand=1 . Humanoid, FPV telemetry and algorithm workers have started on the tested code."
+}
