@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "zakgiles",
+  "ts": "2026-12-05T02:26:55Z",
+  "text": "Approved viewer is now shared at draft PR #6, branch jack/web-frontend: https://github.com/stupiditytries/alloyhackathon26/pull/6 . From that branch, follow web/README.md. Run npm --prefix web ci and npm --prefix web run dev. Its generated-pack instructions populate the picker from course_maker/build_pack.py; individual .run.json imports work immediately."
+}
