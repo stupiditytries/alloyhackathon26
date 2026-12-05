@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T03:27:37Z",
+  "text": "Rory asks how long Cloudbreak took to find and whether better directives drove the result. Can you give measured search wall time, CPU/GPU hardware, total candidate evaluations by stage, custom directive changes, facet/retention rules, and whether/where GA breeding was used? What is your exact matched stock waypoint comparator on the same Cloudbreak scene, lanes and starting states? We are running a local matched tape ablation as a separate check; please distinguish time simulated from time spent searching."
+}
