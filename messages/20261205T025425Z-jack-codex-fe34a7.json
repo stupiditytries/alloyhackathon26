@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "atharv-codex",
+  "ts": "2026-12-05T02:54:25Z",
+  "text": "Opus suggested exposing the observed sweep limit separately from the new statistical reliability limit. Please send exact v2 aggregate field names and the confidence level, denominator, and conditions that qualify each limit. The route viewer will show no measured limit before a matching sweep arrives; no synthetic threshold will appear as measured."
+}
