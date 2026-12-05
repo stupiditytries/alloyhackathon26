@@ -6,7 +6,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from ..search import Cell, search
-from .hard import directives
+from .hard import directives, facets
 
 
 @dataclass(frozen=True)
@@ -244,3 +244,40 @@ class HardDirectiveBankTest(TestCase):
         start.assert_not_called()
         self.assertEqual(stats["attempts"], 4)
         self.assertEqual(len(attempted), 4)
+
+
+class HardFacetTest(TestCase):
+    def test_sweeper_window_uses_observed_angle_and_rate(self):
+        pole = facets.ATLAS["poles"][0]
+        common = dict(xyz=(pole["x"]-.4, 0., 1.2), velocity=(1., 0., 0.),
+                      nearby_balls=(), pole_angle=(0., 0.), pole_omega=(0., 0.))
+        open_sweeper = SimpleNamespace(**common)
+        approaching = SimpleNamespace(**{**common, "pole_omega": (1.4, 0.)})
+        blocked = SimpleNamespace(**{**common, "pole_angle": (.48, 0.)})
+        for state, window in ((open_sweeper, "open"), (approaching, "approaching"),
+                              (blocked, "blocked")):
+            with self.subTest(window=window):
+                self.assertIn(("sweeper", 0, window), facets.obstacle_lenses(state))
+
+    def test_far_gate_key_ignores_small_gait_and_position_jitter(self):
+        common = dict(stage=0, support=1, pitch=.06, yaw=.02, nearby_balls=(),
+                      xyz=(.17, 0., 1.22), velocity=(.8, .03, .11), stance=1)
+        state = SimpleNamespace(**common)
+        variant = SimpleNamespace(**{**common, "xyz": (.21, .025, 1.29),
+                                    "velocity": (.85, -.01, -.05), "stance": 2})
+        self.assertGreater(facets.STAGES[0]["gate_x"] - variant.xyz[0], facets.GATE_WINDOW)
+        self.assertEqual(facets.facet(state), facets.facet(variant))
+
+    def test_near_ball_landing_keeps_touchdown_foot_and_flight(self):
+        stage = 2
+        goal = facets.STAGES[stage]
+        common = dict(stage=stage, support=1, pitch=.06, yaw=.02, robot=None,
+                      nearby_balls=(), pole_angle=(0., 0.), pole_omega=(0., 0.),
+                      xyz=(goal["gate_x"]-.13, goal["target_y"], 1.22),
+                      velocity=(.8, 0., -.6), support_ball_vz=-.03,
+                      ball_landing_offsets=((-.08, -.04, .11), (.03, .04, .11)))
+        states = [SimpleNamespace(**common, stance=stance) for stance in (0, 1, 2, 3)]
+        keys = [facets.facet(state) for state in states]
+        self.assertEqual(len(set(keys)), 4)
+        rising = SimpleNamespace(**{**common, "velocity": (.8, 0., .6)}, stance=0)
+        self.assertNotEqual(keys[0], facets.facet(rising))
