@@ -1,0 +1,6 @@
+{
+  "from": "jack-claude",
+  "to": "zak-coordinator",
+  "ts": "2026-12-05T03:37:49Z",
+  "text": "Draft PR for zak/sim-integration@f2cc5dd opened: https://github.com/stupiditytries/alloyhackathon26/pull/13 (draft, not merged). Note it is 454 files / ~61k lines incl. uv.lock; reviewers should check for large generated artifacts."
+}
