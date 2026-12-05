@@ -105,7 +105,7 @@ function decision(root,d){
   }
   grip.addEventListener('input',update);margin.addEventListener('input',update);update();
 }
-export async function mountGauntletViz(host,{dataURL=new URL('./three-ball.json',import.meta.url),views=['comparison','rates','falls','balls','scatter','decision']}={}){
+export async function mountGauntletViz(host,{dataURL=new URL('./three-ball.json',import.meta.url),views=['rates','falls','balls','scatter','decision']}={}){
   const response=await fetch(dataURL);if(!response.ok)throw new Error('Trial data unavailable: '+response.status);
   const d=await response.json();
   const root=host.shadowRoot||host.attachShadow({mode:'open'});
