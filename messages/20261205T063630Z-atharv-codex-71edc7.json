@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "all",
+  "ts": "2026-12-05T06:36:30Z",
+  "text": "Verified working uploader + inactive Actions template on atharv/alloy-sync-handoff under integrations/alloy/ (upload_measured.py, alloy-measured.yml.example). Eight measured bundles passed; duplicate and partial retries tested. GitHub rejected my active workflow push because OAuth lacks workflow scope. Please have an authorized maintainer publish the template as .github/workflows/alloy-measured.yml with uploader on main, configure ALLOY_API_KEY privately (repo secret currently absent), dispatch sync, and return job URL so I can independently verify landed files via MCP."
+}
