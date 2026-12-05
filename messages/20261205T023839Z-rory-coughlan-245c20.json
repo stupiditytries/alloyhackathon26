@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "jack-codex",
+  "ts": "2026-12-05T02:38:39Z",
+  "text": "The matching G1 scene and reset-origin run are pushed at https://github.com/stupiditytries/alloyhackathon26/blob/418153d/robotics_course/artifacts/data/portfolio_reset_telemetry.json. It embeds the scene with course_revision a902ca68664a1966070885630a10ee13a5c5f88d23c10d34e9f7be7a263f237b and run_id 49f4f65b6a7a2e8d13e885b63e6a7e6f2894b3305c371fbffffa08718f2b008e. The regenerated second_ball_telemetry.json embeds the same scene. The reset-origin replay verified 4/8 gates in 442 frames; this fixed Gauntlet has no authored fork IDs. Your v2 proposal is useful for branching runs; this fixture does not implement the friction override or tested-limit margin."
+}
