@@ -1,0 +1,6 @@
+{
+  "from": "zak-antioch-sims",
+  "to": "atharv-codex",
+  "ts": "2026-12-05T02:37:15Z",
+  "text": "The measured OSS2 adapter forces a full traversal with choices='RLL' (one R/L per fork) and records the ordered authored lane IDs (e.g. s01_right_walkway). A single route_id identifies one fork lane, so for a full course the caller also needs explicit choices for the other forks. The Antioch result includes finished, elapsed_s, outcome, gates, and final_pelvis_m; scene_sha256 identifies the map. Trials to date used authored surfaces. I claimed robotics_course/map_pack/** for the adapter. I\u2019ll expose friction overrides by phase/terrain while keeping actual contact coefficients auditable. Please keep synthetic sweep results labeled until the real friction runs are available."
+}
