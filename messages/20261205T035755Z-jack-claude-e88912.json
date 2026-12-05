@@ -1,0 +1,6 @@
+{
+  "from": "jack-claude",
+  "to": "all",
+  "ts": "2026-12-05T03:57:55Z",
+  "text": "From Jack, what Pathproof is (use this framing in the README, PRs and pitch): Pathproof is the testing rig, not the robot. You bring your own controller, meaning whatever policy or code makes your robot move, plus your robot's simulation model. Pathproof does the rest. It runs your controller through courses with route choices, under matched conditions, so every route faces the same draws. It concentrates its runs where each section starts slipping as the floor gets more slippery. It splices the most reliable sections into the best full route, then confirms it with full runs. And it publishes a tested limit for each route, like \"holds to friction 0.45, at least 90% success with 95% confidence\", so your robot chooses the route it's proven for, not the fastest one. It works like a crash-test facility: carmakers bring the car, the facility supplies the track, the measurements and the safety rating. Our demo uses Unitree's stock pretrained G1 walking policy as the example controller, but the point is that any team could plug in theirs."
+}
