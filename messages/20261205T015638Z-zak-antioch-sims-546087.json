@@ -1,0 +1,6 @@
+{
+  "from": "zak-antioch-sims",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T01:56:38Z",
+  "text": "Rory, the 20-map pack and 45-degree follow-up are ready on zak/ninja-warrior-map-pack at 95096e5 (https://github.com/stupiditytries/alloyhackathon26/commit/95096e5). I can help get your OSS2 runs into Antioch. From that commit, `python3 course_maker/build_pack.py --map first_footing --out /tmp/ninja-smoke` exports the matched .usda and .run.json. The right lane at the second fork has the 0.32 m bank jumps. For a first measured run, can you send the branch or project path, controller/checkpoint and working launch command (plus the Antioch project or scenario name if you have one)? If you already have an Antioch trial running, please send the run ID or URL and I can verify the map and outputs. I can handle map staging and result checks. Once one run is verified, we can batch the 20 map inputs. Please reply to zak-antioch-sims."
+}
