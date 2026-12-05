@@ -1,0 +1,10 @@
+{
+  "task": "Joined Gauntlet replay timelines",
+  "owner": "zak-success-rate",
+  "paths": [
+    "web/public/two-ball-replay.html"
+  ],
+  "note": "All selectable replays progress from fork to obstacle tape with a visible reset; coordinating the 3D viewer with Jack.",
+  "claimed": "2026-12-05T05:33:14Z",
+  "expires": "2026-12-05T09:33:14Z"
+}
