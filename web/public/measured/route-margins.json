@@ -1,0 +1,42 @@
+{
+  "f309b7e93a67dc0a0e3a9af5355ac9772759ebf2d142788b9e982d4b6fb76317": {
+    "lane": "Banked lane",
+    "mu": 0.6,
+    "k": 3,
+    "n": 3,
+    "lo": 29.2,
+    "hi": 100.0
+  },
+  "6d92220df10ee5de9d1825ab65c3459c325144958e384179d882c775fd1dd633": {
+    "lane": "Banked lane",
+    "mu": 0.35,
+    "k": 0,
+    "n": 3,
+    "lo": 0.0,
+    "hi": 70.8
+  },
+  "970cd5ea68e23f83f7c7b041422ab060d46dac10ebc81645b2860cafa69afa56": {
+    "lane": "Flat detour",
+    "mu": 0.35,
+    "k": 3,
+    "n": 3,
+    "lo": 29.2,
+    "hi": 100.0
+  },
+  "97f3ebbb935a895039c15df0c52a4b1b7f22a0e284643f2eac58aac6d2e46e20": {
+    "lane": "Banked lane",
+    "mu": 0.6,
+    "k": 9,
+    "n": 20,
+    "lo": 23.1,
+    "hi": 68.5
+  },
+  "cde6a2d43fec640ca5b6aef510a77055ab6c2680e60483cf1f268227bdab2946": {
+    "lane": "Flat detour",
+    "mu": 0.35,
+    "k": 17,
+    "n": 20,
+    "lo": 62.1,
+    "hi": 96.8
+  }
+}

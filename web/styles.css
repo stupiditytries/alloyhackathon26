@@ -14,7 +14,11 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-[hidden] { display: none !important; }
+[hidden], body:not([data-debug]) [data-debug-only] { display: none !important; }
+body:not([data-debug]) .viewport { height: clamp(365px, calc(100svh - 170px), 900px); }
+body:not([data-debug]) [data-recorded-view="playback"] .viewport {
+  height: clamp(365px, calc(100svh - 222px), 900px);
+}
 button, input, select { font: inherit; }
 button { cursor: pointer; color: inherit; }
 button:disabled { cursor: default; opacity: .45; }
@@ -34,8 +38,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, label:has(:focu
 }
 .brand { font-size: 19px; font-weight: 700; letter-spacing: -.025em; white-space: nowrap; }
 .top-actions { display: flex; align-items: center; gap: 16px; }
+.debug-toggle { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: 14px; cursor: pointer; }
+.debug-toggle input { margin: 0; accent-color: var(--accent); }
 .source { color: var(--muted); font-size: 14px; max-width: 250px; overflow-wrap: anywhere; }
-#import-button, #demo-button, #course-picker, #play {
+#import-button, #course-picker, #measured-run, #play {
   min-height: 31px;
   border: 1px solid #c8d1db;
   border-radius: 4px;
@@ -45,8 +51,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, label:has(:focu
   white-space: nowrap;
   background: #fff;
 }
-#import-button:hover, #demo-button:hover { background: #eff3f6; }
-#course-picker { color: inherit; max-width: 240px; }
+#import-button:hover { background: #eff3f6; }
+#course-picker, #measured-run { color: inherit; width: 190px; }
+#measured-run:disabled { color: var(--muted); }
+body:not([data-debug]) #measured-run { width: min(310px, 40vw); }
 #import-button span { margin-right: 3px; }
 #play { min-width: 64px; background: var(--accent); border-color: var(--accent); color: #fff; }
 #play:not(:disabled):hover { background: #27485f; }
@@ -101,6 +109,34 @@ legend { float: left; margin: 0 9px 0 0; padding: 0; font-size: 14px; color: var
   padding: 6px 10px;
   font-size: 14px;
 }
+.bank-section { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.bank-section:not([data-active]) { display: none; }
+.bank-section[data-active] .bank-lens { animation: bank-lens-in 160ms ease-out; }
+@keyframes bank-lens-in { from { opacity: 0; transform: scale(.94); } }
+.bank-leader { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bank-leader line { stroke: #171a1d; stroke-width: 1; stroke-dasharray: 3 3; }
+.bank-leader circle { fill: #fff; stroke: #171a1d; stroke-width: 1.5; }
+.bank-leader[data-off] { display: none; }
+.bank-lens { position: absolute; bottom: 36px; right: 12px; margin: 0; display: grid; justify-items: center; gap: 4px; }
+.bank-lens figcaption { order: -1; }
+.bank-lens svg {
+  width: 176px; height: 176px; border-radius: 50%;
+  border: 1.5px solid #171a1d; background: #fff; box-shadow: 0 1px 6px #1f2a3424;
+  font: 10px var(--mono); overflow: hidden;
+}
+.bank-lens figcaption {
+  display: grid; justify-items: center; padding: 3px 8px; border: 1px solid #cdd5de; border-radius: 4px;
+  background: #ffffffed; font-size: 12px; line-height: 1.3;
+}
+.bank-lens figcaption span + span { color: var(--muted); font-size: 11px; }
+.bank-lens .surface { fill: #f1ddcf; stroke: #171a1d; stroke-width: 1.5; stroke-linejoin: round; }
+.bank-lens .level { stroke: #78838e; stroke-width: 1; stroke-dasharray: 4 3; }
+.bank-lens .angle { fill: none; stroke: #315975; stroke-width: 2; }
+.bank-lens .drop { stroke: #8a392b; stroke-width: 1; }
+.bank-lens text { fill: #232932; }
+.bank-lens .angle-label { fill: #315975; font-weight: 600; font-size: 13px; }
+.bank-lens .pit { fill: #8a392b; }
+.bank-lens .muted { fill: var(--muted); }
 .map-controls, .scale, .scene-message { position: absolute; color: var(--muted); font-size: 13px; pointer-events: none; }
 .map-controls { left: 13px; bottom: 11px; }
 .scale { display: flex; align-items: center; gap: 6px; right: 13px; bottom: 11px; }
@@ -170,3 +206,81 @@ h2 { font-size: 15px; font-weight: 700; margin: 0; }
 .map-route[aria-pressed="true"] { background: var(--selection); color: #244863; border-color: #94aabf; }
 
 #conditions[hidden] + .viewport { margin-top: 12px; }
+
+#measured-view { position: absolute; inset: 0; cursor: grab; }
+#measured-view canvas { display: block; touch-action: none; }
+#course-workspace[data-recorded-view] #atlas-options,
+#course-workspace[data-recorded-view] .view-options,
+#course-workspace[data-recorded-view] .map-controls,
+#course-workspace[data-recorded-view] .scale { display: none; }
+#course-workspace[data-recorded-view="playback"] #map-routes { display: none; }
+#measured-run-panel { padding: 10px 0 20px; }
+#trajectory-controls { padding-bottom: 8px; }
+#trajectory-controls button { padding: 5px 8px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+#trajectory-controls input { width: 100%; accent-color: var(--accent); }
+#trajectory-time { font: 11px var(--mono); white-space: nowrap; }
+#measured-replay-error { color: #8a392b; margin: 0; }
+#measured-replay-error:not(:empty) { margin-bottom: 8px; }
+.run-summary { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; font-size: 13px; }
+#measured-seed, #trajectory-provenance { color: var(--muted); }
+#replay-segment:empty { display: none; }
+#replay-junction { margin-left: auto; padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+#measured-details { margin-top: 8px; font-size: 13px; }
+#measured-details summary { cursor: pointer; width: fit-content; }
+#measured-engine { margin: 7px 0; color: var(--muted); }
+#measured-checkpoints { padding-left: 25px; margin: 6px 0; }
+#measured-checkpoints li span { margin-left: 8px; font: 11px var(--mono); }
+#measured-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 7px; }
+#measured-links a { color: var(--accent); text-underline-offset: 3px; }
+.route-overlay { position: absolute; inset: 0; pointer-events: none; }
+.risk-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-content: center;
+  background: #fff;
+  color: #384855;
+  border: 1px solid #8593a0;
+  border-radius: 50%;
+  font-size: 16px;
+  pointer-events: auto;
+}
+.risk-marker:hover { background: #e3ebf2; }
+.path-evaluation { font-size: 13px; }
+.whole-route { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.whole-route label { font-weight: 650; }
+#whole-route-select { max-width: min(550px, 70vw); padding: 6px 8px; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+#route-evidence, #risk-inspector > span { color: var(--muted); }
+#risk-inspector { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; margin-top: 9px; padding: 8px 0; border-top: 1px solid var(--line); }
+#risk-inspector strong::first-letter { text-transform: uppercase; }
+#risk-inspector dl { display: flex; flex-wrap: wrap; gap: 5px 10px; margin: 0; }
+#risk-inspector dd { margin: 0; font-weight: 600; }
+#route-choices summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+#route-choices #map-route-count { margin-left: 8px; font-weight: 400; }
+#route-choices #map-route-list { margin-top: 7px; }
+.trajectory-timeline { position: relative; flex: 1; padding-bottom: 19px; }
+.trajectory-timeline input { display: block; margin: 0; }
+.trajectory-markers { position: absolute; bottom: 0; left: 6px; right: 6px; height: 18px; }
+#trajectory-controls .trajectory-marker {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: 0 3px;
+  border: 0;
+  background: #e7eef4;
+  color: #254963;
+  font: 9px var(--mono);
+  line-height: 15px;
+  min-width: 14px;
+}
+
+#trajectory-controls .trajectory-join { background: #171a1d; color: #fff; z-index: 1; }
+#trajectory-controls .trajectory-join::before {
+  content: ""; position: absolute; left: 50%; bottom: 100%; height: 22px; border-left: 1.5px dashed #171a1d;
+}
+
+#trajectory-controls .trajectory-follow { white-space: nowrap; }
+#trajectory-controls .trajectory-follow[aria-pressed="true"] { background: var(--selection); color: var(--accent); }

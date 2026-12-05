@@ -1,0 +1,63 @@
+{
+  "version": 2,
+  "runs": [
+    {
+      "run_id": "e32cc676c858402f86b5369f2e97c9ff",
+      "course_id": "orchard_switch",
+      "course_revision": "7473d4a4c355f1ecb61ceafe14078b3c816dfd051a34e92101444d3c3f032c8f",
+      "map_source_revision": "e1b559efc5cc160825674bca7f24476887f62b32",
+      "source_revision": "97faf88470ee5658802f1a820dca09ecb746196c",
+      "policy_source_revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+      "engine": "MuJoCo 4.1.0 on Antioch",
+      "antioch_revision": "rev-86e68e3fcc7f4621bfd31144c518ccd2a770c714da04fdd18ce1f6c01e166b7e",
+      "antioch_source_bundle": "src-3e589e198c99e4b8f27b9c00adb821eb54be931755d53c5eaae6685592d9b638",
+      "cohort": "precision_replay",
+      "finished": true,
+      "outcome": "finished",
+      "time_s": 102.98,
+      "seed": null,
+      "conditions": null,
+      "planned_route_ids": [
+        "s01_left_walkway",
+        "s02_right_rollers",
+        "s03_right_wind",
+        "s04_right_precision"
+      ],
+      "actual_route_ids": [
+        "s01_left_walkway",
+        "s02_right_rollers",
+        "s03_right_wind",
+        "s04_right_precision"
+      ],
+      "route_ids": [
+        "s01_left_walkway",
+        "s02_right_rollers",
+        "s03_right_wind",
+        "s04_right_precision"
+      ],
+      "source_url": "https://console.antioch.com/scenarios/e32cc676c858402f86b5369f2e97c9ff?org_id=org_HnzN6KJUhcYpReO2",
+      "trajectory": "trajectory.json",
+      "events": "events.json",
+      "scene_metadata": "../../scenes/7473d4a4c355f1ecb61ceafe14078b3c816dfd051a34e92101444d3c3f032c8f.run.json",
+      "mission_url": null,
+      "video_url": null,
+      "mcap": null,
+      "last_contact_gate": "finish",
+      "search": "search.json",
+      "contact_windows": {
+        "s04_right_precision_runup": [
+          4475,
+          4591
+        ],
+        "s04_right_precision_step": [
+          4589,
+          4687
+        ],
+        "s04_right_precision_landing": [
+          4686,
+          4704
+        ]
+      }
+    }
+  ]
+}

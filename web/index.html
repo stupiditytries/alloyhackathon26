@@ -7,23 +7,28 @@
   <title>Pathproof</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
+  <style>
+    #route-success-margin:not([hidden]) { display: grid; gap: .3rem; margin: .6rem 0; padding: .7rem 1rem; border: 1px solid #bac9d6; border-radius: .4rem; color: #203346; background: #f5f8fb; }
+  </style>
+  <script type="module" src="./route-margin.js"></script>
 </head>
 <body>
   <header class="topbar">
     <strong class="brand">Pathproof</strong>
     <div class="top-actions">
       <span id="source" class="source">Loading courses</span>
-      <select id="course-picker" aria-label="Choose an authored course" hidden>
-        <option value="">Choose a course</option>
+      <select id="course-picker" data-debug-only aria-label="Choose a course" hidden>
+        <option value="">Demo course</option>
       </select>
-      <button id="demo-button" type="button" hidden>Demo course</button>
-      <button id="import-button" type="button"><span aria-hidden="true">↑</span> Import JSON</button>
+      <select id="measured-run" aria-label="Choose a measured run" disabled hidden></select>
+      <button id="import-button" data-debug-only type="button"><span aria-hidden="true">↑</span> Import JSON</button>
       <input id="import-file" type="file" accept=".json,application/json" hidden>
+      <label class="debug-toggle"><input id="debug-mode" type="checkbox" autocomplete="off"> Debug</label>
     </div>
   </header>
-  <main>
+  <main id="course-workspace">
     <div id="notice" role="status"></div>
-    <section id="conditions" class="conditions" aria-label="Trial conditions">
+    <section id="conditions" class="conditions" data-debug-only aria-label="Trial conditions">
       <fieldset><legend>Surface</legend>
         <div class="choices">
           <label><input type="radio" name="surface" value="dry">Dry</label>
@@ -39,16 +44,64 @@
       <p id="condition-details"></p>
     </section>
     <section class="viewport" aria-label="3D course">
-      <div id="course" tabindex="0" aria-label="3D course. Drag or use arrow keys to orbit. Scroll or press plus and minus to zoom."></div>
+      <div id="course" hidden tabindex="0" aria-label="3D course. Drag or use arrow keys to orbit. Scroll or press plus and minus to zoom."></div>
+      <div id="measured-view" class="trajectory-view" aria-label="3D scene with the humanoid and recorded obstacles" hidden></div>
+      <span id="recording-message" class="scene-message" role="status"></span>
       <div class="view-options" role="group" aria-label="Camera view">
         <button type="button" id="orbit" aria-pressed="true">Orbit</button>
         <button type="button" id="top-view" aria-pressed="false">Top</button>
+        <button type="button" id="toggle-paths" data-debug-only aria-pressed="false" hidden>Paths &amp; risks</button>
       </div>
+      <div id="bank-section" class="bank-section" hidden>
+        <svg class="bank-leader" aria-hidden="true"><line id="bank-leader-line"></line><circle id="bank-leader-dot" r="3.5"></circle></svg>
+        <figure class="bank-lens">
+          <svg id="bank-section-diagram" viewBox="-90 -90 180 180" role="img"></svg>
+          <figcaption><span id="bank-section-label"></span><span id="bank-section-width"></span></figcaption>
+        </figure>
+      </div>
+      <fieldset class="atlas-options" id="atlas-options" data-debug-only hidden>
+        <legend>Map layers</legend>
+        <label><input type="checkbox" value="gates"> Gates</label>
+        <label><input type="checkbox" value="footprints"> Footprints</label>
+        <label><input type="checkbox" value="phase"> Obstacle regions</label>
+      </fieldset>
       <span id="scene-message" class="scene-message" role="status"></span>
       <div id="map-controls" class="map-controls" aria-hidden="true">Drag to orbit · Scroll to zoom</div>
       <div class="scale" aria-hidden="true"><span></span> 1 m</div>
     </section>
-    <section id="replay" class="replay" aria-labelledby="replay-title">
+    <section id="measured-run-panel" aria-label="Measured run" hidden>
+      <div id="trajectory-controls" class="transport" hidden>
+        <button class="trajectory-play" type="button">Play</button>
+        <button class="trajectory-follow" type="button" aria-pressed="false">Follow G1</button>
+        <div class="trajectory-timeline">
+          <input type="range" aria-label="Recorded simulation time" min="0" max="1" step="0.001" value="0">
+          <div class="trajectory-markers" role="group" aria-label="Jump to a checkpoint"></div>
+        </div>
+        <output id="trajectory-time"></output>
+      </div>
+      <p id="measured-replay-error" role="status"></p>
+      <div class="run-summary">
+        <strong id="measured-status"></strong>
+        <span id="measured-duration"></span>
+        <span id="measured-seed"></span>
+        <span id="trajectory-provenance"></span>
+        <button id="replay-junction" type="button" hidden>Gauntlet from junction</button>
+      </div>
+      <aside id="route-success-margin" aria-label="Route margin of error" aria-live="polite" hidden>
+        <strong></strong>
+        <output></output>
+        <small>Sampling uncertainty for the simulated fork. Hardware margin of error is unknown.</small>
+        <a href="./two-ball-replay.html">Compare routes in 2D</a>
+      </aside>
+      <p id="replay-segment" class="replay-note"></p>
+      <details id="measured-details">
+        <summary>Run details</summary>
+        <p id="measured-engine"></p>
+        <ol id="measured-checkpoints" aria-label="Checkpoint times"></ol>
+        <nav id="measured-links" aria-label="Run artifacts"></nav>
+      </details>
+    </section>
+    <section id="replay" class="replay" data-debug-only aria-labelledby="replay-title">
       <div class="replay-heading">
         <h2 id="replay-title">Replay</h2>
         <span id="run-outcome"></span>
@@ -60,14 +113,24 @@
         <output id="time" for="scrub">—</output>
       </div>
     </section>
-    <section id="results" class="results" aria-labelledby="results-title">
+    <section id="results" class="results" data-debug-only aria-labelledby="results-title">
       <div class="results-heading"><h2 id="results-title">Results</h2><span id="run-count"></span></div>
       <div id="route-list" role="group" aria-label="Select route"></div>
       <p class="replay-note" id="replay-note"></p>
     </section>
     <section id="map-routes" class="results" aria-labelledby="map-title" hidden>
-      <div class="results-heading"><h2 id="map-title"></h2><span id="map-route-count"></span></div>
-      <div id="map-route-list" role="group" aria-label="Select map route"></div>
+      <div id="path-evaluation" class="path-evaluation" hidden>
+        <div class="whole-route">
+          <label for="whole-route-select">Route</label>
+          <select id="whole-route-select"></select>
+          <span id="route-evidence">No sweep data yet</span>
+        </div>
+        <aside id="risk-inspector" aria-label="Branch risk details" hidden></aside>
+      </div>
+      <details id="route-choices" open>
+        <summary><span id="map-title"></span><span id="map-route-count"></span></summary>
+        <div id="map-route-list" role="group" aria-label="Select map route"></div>
+      </details>
     </section>
   </main>
 </body>

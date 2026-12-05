@@ -1,0 +1,77 @@
+{
+  "version": 2,
+  "runs": [
+    {
+      "run_id": "f309b7e93a67dc0a0e3a9af5355ac9772759ebf2d142788b9e982d4b6fb76317",
+      "course_id": "two_ball_ninja_gauntlet",
+      "course_title": "Ninja Gauntlet \u00b7 two balls",
+      "course_revision": "02d9ffd4ee614384a00064b261b82841952efdb7e44c384c5d4bb6fbc37d6eed",
+      "source_revision": "b488136be9526f2ce9efde5443ed21511fbbaa49",
+      "source_url": "https://github.com/stupiditytries/alloyhackathon26/blob/b488136be9526f2ce9efde5443ed21511fbbaa49/robotics_course/artifacts/data/two_ball_telemetry/fork_fast_mu0.60_seed1.json",
+      "section": "spliced",
+      "finished": false,
+      "outcome": "incomplete",
+      "engine": "MuJoCo",
+      "seed": 1,
+      "time_s": 19.540000000000042,
+      "display_outcome": "Fork reached junction \u00b7 independent reset \u00b7 Gauntlet reached 5/7 gates",
+      "replay_label": "Banked lane \u00b7 \u03bc 0.60 \u2192 Gauntlet",
+      "conditions": {
+        "friction_coefficient": 0.6
+      },
+      "trajectory": "joined_fast_mu0.60_seed1.json",
+      "events": "joined_fast_mu0.60_seed1.events.json",
+      "robot_model": "../robot/g1-source.glb",
+      "recorded_body_poses": true,
+      "splice_time_s": 9.44
+    },
+    {
+      "run_id": "6d92220df10ee5de9d1825ab65c3459c325144958e384179d882c775fd1dd633",
+      "course_id": "two_ball_ninja_gauntlet",
+      "course_title": "Ninja Gauntlet \u00b7 two balls",
+      "course_revision": "02d9ffd4ee614384a00064b261b82841952efdb7e44c384c5d4bb6fbc37d6eed",
+      "source_revision": "b488136be9526f2ce9efde5443ed21511fbbaa49",
+      "source_url": "https://github.com/stupiditytries/alloyhackathon26/blob/b488136be9526f2ce9efde5443ed21511fbbaa49/robotics_course/artifacts/data/two_ball_telemetry/fork_fast_mu0.35_seed1.json",
+      "section": "spliced",
+      "finished": false,
+      "outcome": "incomplete",
+      "engine": "MuJoCo",
+      "seed": 1,
+      "time_s": 14.380000000000042,
+      "display_outcome": "Fork fell before junction \u00b7 independent reset \u00b7 Gauntlet reached 5/7 gates",
+      "replay_label": "Banked lane \u00b7 \u03bc 0.35 \u2192 Gauntlet",
+      "conditions": {
+        "friction_coefficient": 0.35
+      },
+      "trajectory": "joined_fast_mu0.35_seed1.json",
+      "events": "joined_fast_mu0.35_seed1.events.json",
+      "robot_model": "../robot/g1-source.glb",
+      "recorded_body_poses": true,
+      "splice_time_s": 4.28
+    },
+    {
+      "run_id": "970cd5ea68e23f83f7c7b041422ab060d46dac10ebc81645b2860cafa69afa56",
+      "course_id": "two_ball_ninja_gauntlet",
+      "course_title": "Ninja Gauntlet \u00b7 two balls",
+      "course_revision": "02d9ffd4ee614384a00064b261b82841952efdb7e44c384c5d4bb6fbc37d6eed",
+      "source_revision": "b488136be9526f2ce9efde5443ed21511fbbaa49",
+      "source_url": "https://github.com/stupiditytries/alloyhackathon26/blob/b488136be9526f2ce9efde5443ed21511fbbaa49/robotics_course/artifacts/data/two_ball_telemetry/fork_safe_mu0.35_seed1.json",
+      "section": "spliced",
+      "finished": false,
+      "outcome": "incomplete",
+      "engine": "MuJoCo",
+      "seed": 1,
+      "time_s": 24.700000000000042,
+      "display_outcome": "Fork reached junction \u00b7 independent reset \u00b7 Gauntlet reached 5/7 gates",
+      "replay_label": "Flat detour \u00b7 \u03bc 0.35 \u2192 Gauntlet",
+      "conditions": {
+        "friction_coefficient": 0.35
+      },
+      "trajectory": "joined_safe_mu0.35_seed1.json",
+      "events": "joined_safe_mu0.35_seed1.events.json",
+      "robot_model": "../robot/g1-source.glb",
+      "recorded_body_poses": true,
+      "splice_time_s": 14.6
+    }
+  ]
+}

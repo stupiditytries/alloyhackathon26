@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "run_id": "1ca5f20b1c6544cf8d0be5096e87b957",
+  "events": [
+    {
+      "type": "trial_end",
+      "time_s": 54.66,
+      "finished": false,
+      "outcome": "checkpoint timeout"
+    }
+  ]
+}

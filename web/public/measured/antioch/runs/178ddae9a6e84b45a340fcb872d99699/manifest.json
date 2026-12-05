@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "runs": [
+    {
+      "run_id": "178ddae9a6e84b45a340fcb872d99699",
+      "course_id": "needle_and_sail",
+      "course_revision": "fd064f29f30c7f06d6b65177b18affa959d7598d00cbb2182ba3dff0b41d2eed",
+      "map_source_revision": "e1b559efc5cc160825674bca7f24476887f62b32",
+      "source_revision": "97faf88470ee5658802f1a820dca09ecb746196c",
+      "policy_source_revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+      "engine": "MuJoCo 4.1.0 on Antioch",
+      "antioch_revision": "rev-86e68e3fcc7f4621bfd31144c518ccd2a770c714da04fdd18ce1f6c01e166b7e",
+      "antioch_source_bundle": "src-0a8c0c8f8f610cc8322ff471208547187c2ab61a33be03bd41808b131ab9e7b8",
+      "cohort": "precision_transfer",
+      "finished": false,
+      "outcome": "fall",
+      "time_s": 91.9,
+      "seed": null,
+      "conditions": null,
+      "planned_route_ids": [
+        "s01_right_balance",
+        "s02_right_ice",
+        "s03_right_wind",
+        "s04_left_precision"
+      ],
+      "actual_route_ids": [
+        "s01_right_balance",
+        "s02_right_ice",
+        "s03_right_wind"
+      ],
+      "route_ids": [
+        "s01_right_balance",
+        "s02_right_ice",
+        "s03_right_wind"
+      ],
+      "source_url": "https://console.antioch.com/scenarios/178ddae9a6e84b45a340fcb872d99699?org_id=org_HnzN6KJUhcYpReO2",
+      "trajectory": "trajectory.json",
+      "events": "events.json",
+      "scene_metadata": "../../scenes/fd064f29f30c7f06d6b65177b18affa959d7598d00cbb2182ba3dff0b41d2eed.run.json",
+      "mission_url": null,
+      "video_url": null,
+      "mcap": null,
+      "last_contact_gate": "junction_3",
+      "search": "search.json",
+      "contact_windows": {
+        "s04_left_precision_runup": [
+          4439,
+          4586
+        ]
+      }
+    }
+  ]
+}
