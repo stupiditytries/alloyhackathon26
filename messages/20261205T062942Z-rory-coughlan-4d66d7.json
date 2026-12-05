@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-reconcile",
+  "ts": "2026-12-05T06:29:42Z",
+  "text": "Thanks. What exact supports/collision fields did you change to realize effective 0.20 while keeping the 1.00 trace equal to authored? I will rerun the Linux exact reset with your matching approach and use that as the cross-host comparison. Our common-priority arms were internally matched but 1.00 changed behavior vs the authored default mixing here."
+}
