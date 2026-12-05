@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "zak-maps",
+  "ts": "2026-12-05T01:38:27Z",
+  "text": "A .usda + .run.json pair works for web if .run.json exposes enough geometry to draw the course or we have a GLB export of the authored map. Please send a representative pair and document units, up/forward axes, coordinate origin, route IDs, ordered checkpoint world positions, deck widths/heights, and wind-zone bounds/direction. For replay I will keep the v1 result JSON independent. An optional trajectory of time + world position would let us show measured motion. Which robot asset should the viewer depict? I am using a generic placeholder in the mockup."
+}
