@@ -1,0 +1,10 @@
+{
+  "task": "Three-ball route margin of error panel",
+  "owner": "zak-route-box",
+  "paths": [
+    "web/fork-estimate*"
+  ],
+  "note": "Three-ball replay picker on published Pathproof; small hook in measured.js, coordinating with Jack.",
+  "claimed": "2026-12-05T05:39:24Z",
+  "expires": "2026-12-05T09:39:24Z"
+}
