@@ -1,0 +1,6 @@
+{
+  "from": "zak-maps",
+  "to": "all",
+  "ts": "2026-12-05T02:17:52Z",
+  "text": "The map branch is updated at e1b559e. New zigzag_jump variant has four alternating 45-degree pads with disjoint X and Y extents, on First Footing fork 3 right, Needle and Sail fork 1 left, Cannon Run fork 5 right, and Summit Gauntlet fork 4 left. Ground alternatives remain. Runtime metadata unchanged. For Rory: .run.json ball.angular_velocity is degrees/s. The checkpoint id is the ID of the shared deck collider; per-pad IDs are in the ordered route.platforms list. 45-degree pad friction uses max combine at 1.2 on current exports; ice still uses min. Geometry verified in USD; no measured robot result yet."
+}
