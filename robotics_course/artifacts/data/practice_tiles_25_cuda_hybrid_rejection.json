@@ -1,0 +1,46 @@
+{
+  "course": "tilted",
+  "tilt_degrees": 25,
+  "backend": "warp:cuda:0",
+  "mode": "hybrid",
+  "seed": 194,
+  "population": 16,
+  "horizon_frames": 650,
+  "generation_gate_counts": [
+    [
+      12,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      7,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "verified": false,
+  "rejection": "Independent reset replay diverged at endpoint tolerance check",
+  "matched_replay_fields": [
+    "gate_frames",
+    "contact_masks",
+    "finished",
+    "fell",
+    "end_frame"
+  ],
+  "max_replay_errors": {
+    "final_qpos": 0.00025300681591033936,
+    "final_qvel": 0.00751495361328125
+  },
+  "acceptance_tolerances": {
+    "final_qpos": 0.0001,
+    "final_qvel": 0.001
+  }
+}
