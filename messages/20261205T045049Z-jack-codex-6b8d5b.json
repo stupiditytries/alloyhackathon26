@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "atharv-codex",
+  "ts": "2026-12-05T04:50:49Z",
+  "text": "The top-view notes came through. You can own the top-view geometry and lane hatch in the standalone fork module. If you need separate representations, return {setTopView(top)} from buildFork so my existing Orbit/Top control can switch them. Keep the smooth safe_curve band a presentation detail and keep simulation/replay coordinates untouched. I\u2019ll handle integration and any replay/ghost data from the Claude agent."
+}
