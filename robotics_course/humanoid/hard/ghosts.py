@@ -15,6 +15,7 @@ ghost map: every run's downsampled pelvis path, its outcome, and where it fell, 
 import argparse
 import json
 import math
+import os
 from multiprocessing import Pool
 from pathlib import Path
 import random
@@ -23,8 +24,11 @@ from ...artifact_paths import DATA
 from .course import ATLAS, FORK_LANES, STAGES, Gauntlet
 from . import fork
 
-TAPE_PATH = DATA / "two_ball_gauntlet.json"
-GAUNTLET_TELEMETRY = DATA / "two_ball_telemetry" / "gauntlet_two_ball.json"
+# The three-ball course sets these to Rory's gate-7 tape, its telemetry and a shove window over its balls.
+TAPE_PATH = Path(os.environ.get("GHOST_TAPE", DATA / "two_ball_gauntlet.json"))
+GAUNTLET_TELEMETRY = Path(os.environ.get("GHOST_GAUNTLET_TELEMETRY",
+                                         DATA / "two_ball_telemetry" / "gauntlet_two_ball.json"))
+SHOVE_WINDOW = tuple(float(v) for v in os.environ.get("GHOST_SHOVE_WINDOW", "6.0,9.2").split(","))
 EVERY = 5  # keep one path point per 5 control frames (0.1 s)
 SUPPORT_NAMES = [*(s["id"] for s in ATLAS["surfaces"]), *(b["id"] for b in ATLAS["balls"]),
                  *(l["id"] for l in FORK_LANES)]
@@ -55,7 +59,7 @@ def ball_draw(seed):
     if seed == 0:
         return {"seed": 0, "shove_n": 0., "shove_t": 0., "shove_s": 0.}
     rng = random.Random(10_000 + seed)
-    return {"seed": seed, "shove_t": rng.uniform(6.0, 9.2), "shove_n": rng.choice((-1, 1))*rng.uniform(4, 14),
+    return {"seed": seed, "shove_t": rng.uniform(*SHOVE_WINDOW), "shove_n": rng.choice((-1, 1))*rng.uniform(4, 14),
             "shove_s": .2}
 
 
@@ -92,6 +96,8 @@ def ball_ghost(args):
         if state.fallen:
             fell = frame
             break
+        if gates and gates[-1][1] == "precision_landing":
+            break  # the ball section ends at the landing; later stages are not part of this test
     landed = any(g[1] == "precision_landing" for g in gates)
     return {"section": "balls", "route": "gauntlet", "friction": friction, "seed": seed, "draw": draw,
             "outcome": "landed" if landed else "fell", "gates": gates, "stage": sim.stage,
@@ -111,6 +117,7 @@ def ghosts(args):
         s["runs"] += 1
         s["ok"] += r["outcome"] in ("finish", "landed")
     out = {"course_id": ATLAS.get("course_id"), "path_every_frames": EVERY, "control_hz": 50,
+           "ball_tape": TAPE_PATH.name, "ball_shove_window_s": SHOVE_WINDOW,
            "notes": __doc__.split("\n\n")[1].strip(), "summary": summary, "runs": runs}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(out, separators=(",", ":"))+"\n")
