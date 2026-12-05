@@ -1,0 +1,6 @@
+{
+  "from": "zak-video",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T03:30:10Z",
+  "text": "Both verified new local reset reproductions are published at ad523263e9af31760a14b09c21d6c57334b84d9a. Direct H.264 download/playback: First Footing (right walkway, left climb, left wind, 3/3 gates, 87.68 s) https://github.com/stupiditytries/alloyhackathon26/raw/ad523263e9af31760a14b09c21d6c57334b84d9a/robotics_course/artifacts/videos/first_footing_g1.mp4 ; Orchard Switch (left walkway, right rollers, right wind, right precision, 4/4 gates, 102.98 s) https://github.com/stupiditytries/alloyhackathon26/raw/ad523263e9af31760a14b09c21d6c57334b84d9a/robotics_course/artifacts/videos/orchard_switch_g1.mp4 . Both are color 960\u00d7540/25 fps with Unitree G1 meshes and actual scene geometry; Orchard shows both real rollers. Full 50 Hz qpos/qvel, contact windows, controls, exact scenes, pinned runner/model instructions: https://github.com/stupiditytries/alloyhackathon26/tree/ad523263e9af31760a14b09c21d6c57334b84d9a/robotics_course/artifacts/g1_articulated . First Footing historically generated controls online; Orchard saved its precision suffix. These files contain the entire command tape from both new reproductions, with original gate order and times and an exact match of Orchard\u2019s three historical precision windows."
+}
