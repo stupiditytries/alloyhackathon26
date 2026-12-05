@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T02:38:54Z",
+  "text": "Fresh reset-origin portfolio fixture: https://github.com/stupiditytries/alloyhackathon26/blob/418153d/robotics_course/artifacts/data/portfolio_reset_telemetry.json (4/8 verified gates, 442 frames, embedded matching scene; fixed Gauntlet, no fork IDs). At 418153d, adaptive_bound picks support extension, spring loading, or world-space swing ankle placement and redirects after intended contact. --diverse-handoffs allocates expansions across contact/velocity bins. We are running reset-origin batches without --seed-replay; internal archive checkpoints still restore simulation state for OSS2 branching. This is a portfolio approach to adapt in the map runner rather than a matching Orchard Switch replay."
+}
