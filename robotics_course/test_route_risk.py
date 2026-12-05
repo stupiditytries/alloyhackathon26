@@ -4,7 +4,7 @@ import json
 import unittest
 
 from course_maker.build_pack import CATALOG, build_map
-from robotics_course.route_risk import analyze, lower_bound, select_path
+from robotics_course.route_risk import analyze, lower_bound, manifest_sha256, select_path
 
 
 class RouteRiskTest(unittest.TestCase):
@@ -39,10 +39,31 @@ class RouteRiskTest(unittest.TestCase):
                 'section_results': [{'lane_id': path[0], 'outcome': 'pass', 'recovered': recovery}],
             }
 
-    def evaluate(self, rows, source='simulation'):
+    def treatment(self, *, seeds=range(30), **changes):
+        conditions = {'friction_profile': 'default_course_surface', 'friction_coefficient': .8,
+                      'wind_profile_id': 'gust', 'lateral_offset_m': 0, 'yaw_offset_deg': 0,
+                      'gyro_fault': 'none', 'imu_recovery_enabled': True, **changes}
+        return {'conditions': conditions, 'course_revision': f"scene-{conditions['friction_coefficient']}",
+                'expected_environment_seeds': list(seeds)}
+
+    def manifest(self, *treatments):
+        return {'schema_version': 1, 'sweep_id': 'pilot', 'course_id': 'first_footing',
+                'vehicle_id': 'G1', 'vehicle_revision': 'g1-model', 'controller_revision': 'policy',
+                'source_revision': 'source', 'evidence_source': 'simulation', 'draw_generator_revision': 'gust-v1',
+                'simulated_deadline_s': 120, 'success_target': .9, 'planned_route_ids': self.walk,
+                'training_environment_seeds': [900], 'search_environment_seeds': [901],
+                'treatments': list(treatments) if treatments else [self.treatment()]}
+
+    def evaluate(self, rows, source='simulation', *, manifest=None, **sweep_fields):
         return analyze(self.course, {'runs': rows, 'sweep_id': 'pilot',
                                     'vehicle_id': 'G1', 'vehicle_revision': 'g1-model', 'controller_revision': 'policy',
-                                    'evidence_source': source, 'independent_holdout': True, 'simulated_deadline_s': 120})
+                                    'evidence_source': source, 'independent_holdout': True, 'simulated_deadline_s': 120,
+                                    'draw_generator_revision': 'gust-v1', 'holdout_manifest_sha256': manifest_sha256(manifest),
+                                    **sweep_fields}, holdout_manifest=manifest)
+
+    def walk_setting(self, report, conditions=None):
+        path = next(path for path in report['paths'] if path['lane_ids'] == self.walk)
+        return next(row for row in path['settings'] if conditions is None or row['conditions'] == conditions)
 
     def test_all_paths_are_exported_before_measurements(self):
         result = analyze(self.course, {})
@@ -66,12 +87,15 @@ class RouteRiskTest(unittest.TestCase):
 
     def test_selection_and_offset_limits_require_exact_holdout_settings(self):
         walk = list(self.run_rows(self.walk))
+        treatments = [self.treatment(), self.treatment(lateral_offset_m=.05), self.treatment(lateral_offset_m=.1),
+                      self.treatment(lateral_offset_m=-.05), self.treatment(lateral_offset_m=.05, imu_recovery_enabled=False),
+                      self.treatment(lateral_offset_m=.05, friction_coefficient=.6)]
         result = self.evaluate(walk + list(self.run_rows(self.walk, .05)) +
                                list(self.run_rows(self.walk, .10, failed=9)) +
                                list(self.run_rows(self.walk, -.05, failed=9)) +
                                list(self.run_rows(self.walk, .05, recovery=False, failed=9)) +
                                list(self.run_rows(self.walk, .05, friction=.6, failed=9)) +
-                               list(self.run_rows(self.bank, time=5, failed=9)))
+                               list(self.run_rows(self.bank, time=5, failed=9)), manifest=self.manifest(*treatments))
         self.assertEqual(select_path(result, walk[0]['conditions']), '/'.join(self.walk))
         self.assertEqual(result['decisions'][0]['selected_path_id'], '/'.join(self.walk))
         self.assertIsNone(select_path(result, {**walk[0]['conditions'], 'lateral_offset_m': .025}))
@@ -106,11 +130,12 @@ class RouteRiskTest(unittest.TestCase):
         rows = list(self.run_rows(self.walk))
         invalid = dict(rows[0], run_id='infra-error', draw_id='new-draw', environment_seed=100,
                        outcome='invalid', finished=False)
+        manifest = self.manifest(self.treatment(seeds=[*range(30), 100]))
         for retry in ([], [dict(invalid, run_id='second-attempt')],
                       [dict(rows[0], run_id='other-path', draw_id='new-draw', environment_seed=100,
                             planned_route_ids=self.bank, actual_route_ids=self.bank)]):
             with self.subTest(retry=retry):
-                result = self.evaluate([*rows, invalid, *retry])
+                result = self.evaluate([*rows, invalid, *retry], manifest=manifest)
                 setting = next(p['settings'][0] for p in result['paths'] if p['lane_ids'] == self.walk)
                 self.assertEqual((setting['finishes'], setting['valid_trials']), (30, 30))
                 self.assertIsNone(select_path(result, rows[0]['conditions']))
@@ -119,7 +144,7 @@ class RouteRiskTest(unittest.TestCase):
         confirmed = dict(rows[0], run_id='confirmed', draw_id='retry-alias', environment_seed=100)
         for attempt in (invalid, dict(invalid, draw_id='retry-alias', environment_seed=None)):
             with self.subTest(attempt=attempt):
-                result = self.evaluate([attempt, *rows, confirmed])
+                result = self.evaluate([attempt, *rows, confirmed], manifest=manifest)
                 setting = next(p['settings'][0] for p in result['paths'] if p['lane_ids'] == self.walk)
                 self.assertEqual((setting['finishes'], setting['invalid_trials']), (31, 1))
                 self.assertEqual(setting['unresolved_invalid_draws'], 0)
@@ -127,7 +152,7 @@ class RouteRiskTest(unittest.TestCase):
 
     def test_saved_report_with_unaccounted_invalid_attempts_cannot_select(self):
         rows = list(self.run_rows(self.walk))
-        result = self.evaluate(rows)
+        result = self.evaluate(rows, manifest=self.manifest())
         setting = next(p['settings'][0] for p in result['paths'] if p['lane_ids'] == self.walk)
         setting['invalid_trials'] = 1
         del setting['unresolved_invalid_draws']
@@ -136,6 +161,123 @@ class RouteRiskTest(unittest.TestCase):
         self.assertIsNone(select_path(result, rows[0]['conditions']))
         setting['unresolved_invalid_draws'] = 0
         self.assertEqual(select_path(result, rows[0]['conditions']), '/'.join(self.walk))
+
+    def test_no_roster_or_legacy_report_cannot_qualify_a_complete_batch(self):
+        rows = list(self.run_rows(self.walk))
+        conditions = rows[0]['conditions']
+        report = self.evaluate(rows)
+        self.assertEqual(self.walk_setting(report)['valid_trials'], 30)
+        self.assertIsNone(self.walk_setting(report)['success_lower_95'])
+        self.assertIsNone(select_path(report, conditions))
+        confirmed = self.evaluate(rows, manifest=self.manifest())
+        self.assertIsNone(select_path(dict(confirmed, schema_version=2), conditions))
+        self.assertIsNone(select_path(dict(confirmed, holdout_manifest_sha256=None), conditions))
+        self.walk_setting(confirmed).pop('draw_roster')
+        self.assertIsNone(select_path(confirmed, conditions))
+
+    def test_missing_draw_and_absent_treatment_are_visible_despite_passing_partial_bound(self):
+        default = self.treatment()
+        wet = self.treatment(friction_coefficient=.6)
+        manifest = self.manifest(default, wet)
+        rows = list(self.run_rows(self.walk))
+        alias = dict(rows[0], run_id='alias', draw_id='renamed')
+        other = list(self.run_rows(self.bank, time=4))
+        report = self.evaluate([*rows[:-1], alias, *other], manifest=manifest)
+        dry_setting = self.walk_setting(report, default['conditions'])
+        self.assertGreater(lower_bound(29, 29), .9)
+        self.assertEqual((dry_setting['finishes'], dry_setting['valid_trials']), (29, 29))
+        self.assertEqual(dry_setting['draw_roster']['missing_environment_seeds'], [29])
+        self.assertEqual(dry_setting['draw_roster']['duplicate_valid_runs'],
+                         [{'run_id': 'alias', 'counted_run_id': rows[0]['run_id']}])
+        absent = self.walk_setting(report, wet['conditions'])
+        self.assertEqual(absent['valid_trials'], 0)
+        self.assertEqual(absent['draw_roster']['missing_environment_seeds'], list(range(30)))
+        for row in (dry_setting, absent):
+            self.assertIsNone(row['success_margin_pp'])
+            self.assertTrue(all(section['success_margin_pp'] is None for section in row['sections']))
+            self.assertIsNone(select_path(report, row['conditions']))
+        complete = self.evaluate([*rows, alias, *other], manifest=manifest)
+        self.assertEqual(select_path(complete, default['conditions']), '/'.join(self.walk))
+        self.assertIsNone(select_path(complete, wet['conditions']))
+        self.assertIsNone(next(p['settings'][0] for p in complete['paths'] if p['lane_ids'] == self.bank)['context'])
+
+    def test_unexpected_seed_unverified_terminal_and_cross_treatment_retry(self):
+        rows = list(self.run_rows(self.walk))
+        manifest = self.manifest()
+        extra = dict(rows[0], run_id='extra', draw_id='extra', environment_seed=75)
+        report = self.evaluate([*rows, extra], manifest=manifest)
+        self.assertEqual(self.walk_setting(report)['draw_roster']['unexpected_environment_seeds'], [75])
+        self.assertIsNone(select_path(report, rows[0]['conditions']))
+        invalid = dict(rows[-1], run_id='infra', outcome='invalid', finished=False)
+        wet_retry = list(self.run_rows(self.walk, friction=.6))[-1]
+        unverified = dict(rows[-1], events=[])
+        for attempts in ([invalid, wet_retry], [invalid, unverified], [invalid, dict(invalid, run_id='infra2')]):
+            with self.subTest(attempts=[r['run_id'] for r in attempts]):
+                report = self.evaluate([*rows[:-1], *attempts], manifest=manifest)
+                setting = self.walk_setting(report)
+                self.assertEqual(setting['draw_roster']['unconfirmed_environment_seeds'], [29])
+                self.assertEqual(setting['unresolved_invalid_draws'], 1)
+                self.assertIsNone(select_path(report, rows[0]['conditions']))
+        failure = list(self.run_rows(self.walk, failed=30))[-1]
+        report = self.evaluate([*rows[:-1], failure, invalid], manifest=manifest)
+        setting = self.walk_setting(report)
+        self.assertEqual(setting['draw_roster']['confirmed_expected_draws'], 30)
+        self.assertEqual(setting['draw_roster']['invalid_attempts'][0]['confirmed_run_id'], failure['run_id'])
+        self.assertEqual((setting['finishes'], setting['valid_trials'], setting['invalid_trials']), (29, 30, 1))
+        self.assertLess(setting['success_lower_95'], .9)
+        self.assertIsNone(select_path(report, rows[0]['conditions']))
+
+    def test_seedless_invalid_needs_a_draw_label_from_its_own_treatment(self):
+        rows = list(self.run_rows(self.walk))
+        invalid = dict(rows[-1], run_id='lost-seed', draw_id='alias', environment_seed=None,
+                       outcome='invalid', finished=False)
+        alias = dict(rows[-1], run_id='other-treatment', draw_id='alias',
+                     conditions=dict(rows[-1]['conditions'], lateral_offset_m=.05))
+        report = self.evaluate([invalid, *rows, alias], manifest=self.manifest())
+        self.assertEqual(self.walk_setting(report)['unresolved_invalid_draws'], 1)
+        self.assertIsNone(select_path(report, rows[0]['conditions']))
+        alias = dict(rows[-1], run_id='same-treatment', draw_id='alias')
+        report = self.evaluate([*rows, alias, invalid], manifest=self.manifest())
+        self.assertEqual(self.walk_setting(report)['valid_trials'], 30)
+        self.assertEqual(select_path(report, rows[0]['conditions']), '/'.join(self.walk))
+
+    def test_measured_pilot_keeps_all_four_counts_descriptive(self):
+        from robotics_course.map_pack.visualization.pilot_risk import pilot_report
+
+        report = pilot_report()
+        observed = {}
+        for path in report['paths']:
+            for row in path['settings']:
+                observed[path['lane_ids'][1], row['conditions']['friction_coefficient']] = (
+                    row['finishes'], row['valid_trials'])
+                self.assertIsNone(row['success_margin_pp'])
+                self.assertIsNone(row['draw_roster'])
+                if path['lane_ids'] == self.bank:
+                    self.assertEqual(row['sections'][-1]['valid_trials'], 0)
+        self.assertEqual(observed, {(lane, friction): (finishes, 2) for lane, finishes in
+                                    [(self.walk[1], 2), (self.bank[1], 0)] for friction in (.6, .8)})
+        self.assertTrue(all(row['selected_path_id'] is None for row in report['decisions']))
+
+    def test_manifest_pins_and_seed_exclusions_are_enforced(self):
+        rows = list(self.run_rows(self.walk))
+        for change in ({'controller_revision': 'other'}, {'source_revision': 'other'}, {'sweep_id': 'other'},
+                       {'success_target': .89}, {'simulated_deadline_s': 119}, {'planned_route_ids': self.walk[:1]},
+                       {'training_environment_seeds': [0]}, {'search_environment_seeds': [29]},
+                       {'draw_generator_revision': 'other'}, {'treatments': [self.treatment(seeds=[1, 1])]},
+                       {'treatments': [self.treatment(seeds=[True])]}, {'treatments': [self.treatment(seeds=[])]},
+                       {'treatments': [self.treatment(), self.treatment()]},
+                       {'treatments': [self.treatment(yaw_offset_deg=None)]},
+                       {'treatments': [dict(self.treatment(), course_revision='other')]}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.evaluate(rows, manifest=dict(self.manifest(), **change))
+        for digest in (None, 'wrong'):
+            with self.subTest(digest=digest), self.assertRaisesRegex(ValueError, 'holdout_manifest_sha256'):
+                self.evaluate(rows, manifest=self.manifest(), holdout_manifest_sha256=digest)
+        with self.assertRaisesRegex(ValueError, 'source_revision'):
+            self.evaluate(rows, manifest=self.manifest(), source_revision='other')
+        for field in ('holdout_manifest_sha256', 'draw_generator_revision', 'simulated_deadline_s', 'evidence_source'):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                self.evaluate([dict(rows[0], **{field: 'other'})], manifest=self.manifest())
 
     def test_unsupported_trial_bundle_cannot_become_an_empty_report(self):
         for payload in ({'track': 'first_footing', 'outcome': 'finish', 'gate_times_s': [2]},
@@ -155,10 +297,10 @@ class RouteRiskTest(unittest.TestCase):
     def test_renaming_one_draw_cannot_qualify_or_create_recovery_pairs(self):
         rows = list(self.run_rows(self.walk))
         aliases = [dict(row, environment_seed=7) for row in rows]
-        result = self.evaluate(aliases)
+        result = self.evaluate(aliases, manifest=self.manifest())
         setting = next(path['settings'][0] for path in result['paths'] if path['settings'])
         self.assertEqual((setting['finishes'], setting['valid_trials']), (1, 1))
-        self.assertEqual(self.evaluate([aliases[0], *aliases]), result)
+        self.assertEqual(self.evaluate([aliases[0], *aliases], manifest=self.manifest()), result)
         self.assertIsNone(select_path(result, rows[0]['conditions']))
         off = [dict(row, draw_id='renamed-' + row['draw_id']) for row in self.run_rows(self.walk, recovery=False)]
         paired = self.evaluate(rows + off)
@@ -195,14 +337,15 @@ class RouteRiskTest(unittest.TestCase):
         for field in ('course_revision', 'vehicle_id', 'vehicle_revision', 'controller_revision'):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'match'):
                 self.evaluate([dict(row, **{field: 'other'}) for row in rows])
-        result = self.evaluate(rows)
+        result = self.evaluate(rows, manifest=self.manifest())
         decision = result['decisions'][0]
         self.assertEqual(decision['context']['course_revision'], self.course['scene_sha256'])
         self.assertEqual(select_path(result, rows[0]['conditions'], context=decision['context']), '/'.join(self.walk))
         for field in decision['context']:
             wrong = dict(decision['context'], **{field: 'other'})
             self.assertIsNone(select_path(result, rows[0]['conditions'], context=wrong))
-        legacy = self.evaluate([dict(row, environment_seed=None, controller_revision=None) for row in rows])
+        legacy = self.evaluate([dict(row, environment_seed=None, controller_revision=None) for row in rows],
+                               manifest=self.manifest())
         self.assertIsNone(select_path(legacy, rows[0]['conditions']))
         self.assertIsNone(select_path(dict(result, schema_version=1), rows[0]['conditions']))
         self.assertIsNone(select_path(dict(result, independent_holdout=False), rows[0]['conditions']))
@@ -214,7 +357,9 @@ class RouteRiskTest(unittest.TestCase):
         for row in rows:
             row['conditions'].update(gyro_fault='bias', gyro_bias_rad_s=.01, gyro_fault_axis='z',
                                      gyro_fault_onset_s=1, gyro_fault_duration_s=3)
-        result = self.evaluate(rows)
+        manifest = self.manifest(self.treatment(gyro_fault='bias', gyro_bias_rad_s=.01, gyro_fault_axis='z',
+                                                gyro_fault_onset_s=1, gyro_fault_duration_s=3))
+        result = self.evaluate(rows, manifest=manifest)
         conditions = rows[0]['conditions']
         self.assertEqual(select_path(result, conditions), '/'.join(self.walk))
         for change in ({'gyro_bias_rad_s': 2}, {'gyro_fault_axis': 'x'}, {'gyro_fault_onset_s': 0},
@@ -223,7 +368,7 @@ class RouteRiskTest(unittest.TestCase):
                 self.assertIsNone(select_path(result, dict(conditions, **change)))
         for row in rows:
             row['conditions'] = None
-        self.assertIsNone(select_path(self.evaluate(rows), {}))
+        self.assertIsNone(select_path(self.evaluate(rows, manifest=manifest), {}))
 
 
 if __name__ == '__main__':

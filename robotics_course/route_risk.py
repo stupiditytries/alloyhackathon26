@@ -1,12 +1,13 @@
 """Build per-path Pathproof risk data from a course export and a single sweep.
 
-A sweep declares its source, ID and runs in the v2 measured-run format. Trial
-conditions carry the signed lateral and yaw offsets, gyro fault, and recovery
-mode. Optional section_results report only observed or attempted lanes.
+A sweep declares its source, ID and runs in the v2 measured-run format.
+Qualification requires a separately frozen manifest with the candidate path
+and expected environmental seeds at each exact treatment.
 """
 
 import argparse
 from collections import defaultdict
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -343,7 +344,112 @@ def sweep_runs(evidence):
     return runs
 
 
-def analyze(course, evidence, target=.9):
+def manifest_sha256(manifest):
+    canonical = json.dumps(manifest, sort_keys=True, separators=(',', ':'), allow_nan=False)
+    return hashlib.sha256(canonical.encode('utf-8')).hexdigest()
+
+
+def seed_set(record, field):
+    seeds = record.get(field)
+    if not isinstance(seeds, list) or any(type(seed) is not int for seed in seeds):
+        raise ValueError(f'{field} must be an array of integer environmental seeds')
+    if len(set(seeds)) != len(seeds):
+        raise ValueError(f'{field} must contain unique environmental seeds')
+    return set(seeds)
+
+
+def read_holdout_manifest(manifest, paths, scenes, deployment):
+    version = manifest.get('schema_version') if isinstance(manifest, dict) else None
+    if type(version) is not int or version != 1:
+        raise ValueError('Expected a version 1 holdout manifest')
+    for field, actual in deployment.items():
+        declared = manifest.get(field)
+        if field in ('success_target', 'simulated_deadline_s'):
+            valid = finite(declared)
+        else:
+            valid = text_id(declared)
+        if not valid or declared != actual:
+            raise ValueError(f'Holdout manifest {field} must match the deployment')
+    if not text_id(manifest.get('source_revision')):
+        raise ValueError('Holdout manifest must pin the runner source_revision')
+    lanes = manifest.get('planned_route_ids')
+    if not isinstance(lanes, list) or not lanes or tuple(lanes) not in paths:
+        raise ValueError('Holdout manifest must freeze one authored complete path')
+    excluded = seed_set(manifest, 'training_environment_seeds') | seed_set(manifest, 'search_environment_seeds')
+    treatments = manifest.get('treatments')
+    if not isinstance(treatments, list) or not treatments:
+        raise ValueError('Holdout manifest requires a nonempty treatment grid')
+    rosters = {}
+    for treatment in treatments:
+        if not isinstance(treatment, dict):
+            raise ValueError('Each holdout treatment must be an object')
+        values = read_conditions(treatment)
+        if not fully_specified(values) or values in rosters:
+            raise ValueError('Holdout treatments must be fully specified and unique')
+        if not text_id(treatment.get('course_revision')) or treatment['course_revision'] != scenes.get(values[:2]):
+            raise ValueError('Holdout treatment must match the pinned course variant')
+        seeds = seed_set(treatment, 'expected_environment_seeds')
+        if not seeds or seeds & excluded:
+            raise ValueError('Expected environmental seeds must be nonempty and disjoint from training and search')
+        rosters[values] = seeds
+    return tuple(lanes), rosters
+
+
+def reconcile_draws(group, expected):
+    """Join infrastructure attempts to verified outcomes inside one path and treatment."""
+    valid, invalid, label_seeds, aliases = {}, [], {}, []
+    for run in group:
+        seed, label = run.get('environment_seed'), run['draw_id']
+        if seed is not None:
+            label_seeds[label] = seed
+        if run['outcome'] == 'invalid':
+            invalid.append(run)
+            continue
+        key = ('seed', seed) if seed is not None else ('label', label)
+        if key in valid:
+            previous = valid[key]
+            facts = ('outcome', 'time_s', 'actual_route_ids', 'section_results', 'verified_terminal',
+                     'pinned', 'environment_realization', 'source_revision', 'course_revision', *IDENTITY)
+            if any(previous.get(field) != run.get(field) for field in facts):
+                raise ValueError('Conflicting observations of the same environmental draw')
+            aliases.append({'run_id': run['run_id'], 'counted_run_id': previous['run_id']})
+        else:
+            valid[key] = run
+    confirmed = {run['environment_seed']: run['run_id'] for run in valid.values()
+                 if run.get('environment_seed') is not None and run['pinned'] and run['verified_terminal']}
+    unresolved = set()
+    attempts = []
+    for run in invalid:
+        seed = label_seeds.get(run['draw_id'])
+        if seed not in confirmed:
+            unresolved.add(('seed', seed) if seed is not None else ('label', run['draw_id']))
+        attempts.append({'run_id': run['run_id'], 'draw_id': run['draw_id'], 'environment_seed': seed,
+                         'confirmed_run_id': confirmed.get(seed)})
+    accounting = None
+    if expected is not None:
+        observed = set(label_seeds.values())
+        accounting = {
+            'expected_environment_seeds': sorted(expected),
+            'missing_environment_seeds': sorted(expected - observed),
+            'unconfirmed_environment_seeds': sorted((expected & observed) - confirmed.keys()),
+            'unexpected_environment_seeds': sorted(observed - expected),
+            'confirmed_expected_draws': len(expected & confirmed.keys()),
+            'invalid_attempts': attempts, 'duplicate_valid_runs': aliases,
+        }
+    return [*valid.values(), *invalid], len(unresolved), accounting
+
+
+def complete_roster(accounting, valid_trials):
+    if not isinstance(accounting, dict):
+        return False
+    expected = accounting.get('expected_environment_seeds')
+    return (isinstance(expected, list) and valid_trials > 0 and len(expected) == valid_trials
+            and accounting.get('confirmed_expected_draws') == valid_trials
+            and all(accounting.get(field) == [] for field in (
+                'missing_environment_seeds', 'unconfirmed_environment_seeds', 'unexpected_environment_seeds')))
+
+
+def analyze(course, evidence, target=.9, *, holdout_manifest=None):
     if not 0 < target < 1:
         raise ValueError('The success target must be between zero and one')
     graph = course['route_graph']
@@ -367,7 +473,19 @@ def analyze(course, evidence, target=.9):
         if course.get(field) is not None and evidence.get(field, course[field]) != course[field]:
             raise ValueError(f'Sweep {field} must match the loaded course')
         pins[field] = course.get(field) or evidence.get(field)
-    draws, run_ids, label_seeds = {}, {}, {}
+    candidate, rosters = None, {}
+    if holdout_manifest is not None:
+        deployment = dict(pins, course_id=course['course_id'], sweep_id=evidence.get('sweep_id'),
+                          evidence_source=evidence_source, simulated_deadline_s=deadline, success_target=target,
+                          draw_generator_revision=evidence.get('draw_generator_revision'))
+        candidate, rosters = read_holdout_manifest(holdout_manifest, paths, scenes, deployment)
+        if 'source_revision' in evidence and evidence['source_revision'] != holdout_manifest['source_revision']:
+            raise ValueError('Sweep source_revision must match the holdout manifest')
+        if evidence.get('holdout_manifest_sha256') != manifest_sha256(holdout_manifest):
+            raise ValueError('Sweep must pin the predeclared holdout_manifest_sha256')
+        for values in rosters:
+            evidence_by_path[candidate][values] = []  # Include treatments with zero received attempts.
+    run_ids, label_seeds = {}, {}
     revisions, observed_scenes, realizations = set(), {}, {}
     for run in runs:
         path = tuple(run['planned_route_ids'])
@@ -381,6 +499,12 @@ def analyze(course, evidence, target=.9):
                 raise ValueError('Conflicting records for the same run ID')
             continue
         run_ids[run['run_id']] = run
+        if holdout_manifest is not None:
+            if run['source_revision'] != holdout_manifest['source_revision']:
+                raise ValueError('Trial source_revision must match the holdout manifest')
+            for field in ('holdout_manifest_sha256', 'draw_generator_revision', 'simulated_deadline_s', 'evidence_source'):
+                if field in run and run[field] != evidence[field]:
+                    raise ValueError(f'Trial {field} must match the sweep')
         revisions.add(run['source_revision'])
         material = values[:2]
         scene = scenes.get(material)
@@ -406,17 +530,6 @@ def analyze(course, evidence, target=.9):
             realization = run.get('environment_realization')
             if realizations.setdefault((values[2], seed), realization) != realization:
                 raise ValueError('One environmental seed and profile must reproduce the same realization')
-        # Invalid infrastructure attempts stay visible beside the valid retry.
-        if trial['outcome'] != 'invalid':
-            key = (path, values, ('seed', seed) if seed is not None else ('label', label))
-            facts = tuple(trial.get(k) for k in ('outcome', 'time_s', 'actual_route_ids', 'section_results',
-                                                  'verified_terminal', 'pinned', 'environment_realization',
-                                                  'source_revision', 'course_revision', *IDENTITY))
-            if key in draws:
-                if draws[key] != facts:
-                    raise ValueError('Conflicting observations of the same environmental draw')
-                continue
-            draws[key] = facts
         evidence_by_path[path][values].append(trial)
     if len(revisions) > 1:
         raise ValueError('Compare evidence from a single controller and runner source revision')
@@ -425,24 +538,16 @@ def analyze(course, evidence, target=.9):
         groups = evidence_by_path[path]
         summaries = {}
         for values, group in groups.items():
+            expected = rosters.get(values) if path == candidate else None
+            group, unresolved, accounting = reconcile_draws(group, expected)
             outcomes = [trial_outcome(run, path) for run in group]
             times = sorted(run['time_s'] for run in group if run['outcome'] == 'finish')
-            valid = [run for run in group if run['outcome'] != 'invalid']
-            proven = bool(valid) and all(run['pinned'] and run['verified_terminal']
-                                         and run.get('environment_seed') is not None for run in valid)
-            confirmed = {run.get('environment_seed') for run in valid if run['verified_terminal']}
-            unresolved = set()
-            for run in group:
-                if run['outcome'] != 'invalid':
-                    continue
-                seed = label_seeds.get((values[2], run['draw_id']))
-                if seed is None or seed not in confirmed:
-                    unresolved.add(('seed', seed) if seed is not None else ('label', run['draw_id']))
-            qualify = holdout and proven and not unresolved and fully_specified(values)
+            valid_trials = len(outcomes) - outcomes.count('invalid')
+            qualify = holdout and not unresolved and complete_roster(accounting, valid_trials)
             context = dict(pins, course_id=course['course_id'], course_revision=scenes[values[:2]]) if qualify else None
             summaries[values] = {
                 'conditions': condition_record(values), 'context': context, **summarize(outcomes, target, qualify),
-                'unresolved_invalid_draws': len(unresolved),
+                'unresolved_invalid_draws': unresolved, 'draw_roster': accounting,
                 'p90_finish_time_s': times[math.ceil(.9 * len(times)) - 1] if times else None,
                 'sections': observed_sections(group, path, target, qualify),
                 'imu_comparison': recovery_comparison(groups, values, path),
@@ -457,11 +562,14 @@ def analyze(course, evidence, target=.9):
             passing_limits(section_rows, 3)
         output_paths.append({'id': '/'.join(path), 'lane_ids': section_ids, 'settings': list(summaries.values())})
     result = {
-        'schema_version': 2, **pins, 'scene_variants': [
+        'schema_version': 3, 'frozen_path_id': '/'.join(candidate) if candidate else None,
+        'holdout_manifest_sha256': evidence['holdout_manifest_sha256'] if candidate else None,
+        **pins, 'scene_variants': [
             {'friction_profile': key[0], 'friction_coefficient': key[1], 'course_revision': scene}
             for key, scene in scenes.items()],
         'course_id': course['course_id'], 'title': course.get('title', course['course_id']),
-        'sweep_id': evidence.get('sweep_id'), 'evidence_source': evidence_source, 'independent_holdout': holdout,
+        'sweep_id': evidence.get('sweep_id'), 'evidence_source': evidence_source,
+        'independent_holdout': holdout and candidate is not None,
         'success_target': target, 'simulated_deadline_s': deadline, 'nodes': graph['nodes'],
         'platforms': [deck for deck in course.get('geometry', {}).get('platforms', [])
                       if deck['id'] != 'catch_floor'],
@@ -480,7 +588,8 @@ def analyze(course, evidence, target=.9):
 
 def select_path(result, conditions, *, context=None):
     """Use this report's deployment, or require the caller's exact deployment."""
-    if (result.get('schema_version') != 2 or result.get('independent_holdout') is not True
+    if (result.get('schema_version') != 3 or not text_id(result.get('holdout_manifest_sha256'))
+            or result.get('independent_holdout') is not True
             or result.get('evidence_source') not in ('simulation', 'hardware')):
         return None
     try:
@@ -497,20 +606,23 @@ def select_path(result, conditions, *, context=None):
     expected['course_revision'] = variants[0]
     if context is not None and context != expected:
         return None
-    choices = []
     for path in result['paths']:
+        if path['id'] != result.get('frozen_path_id'):
+            continue
         for setting in path['settings']:
             if (setting.get('context') == expected and read_conditions(setting) == values
-                    and (setting['invalid_trials'] == 0 or setting.get('unresolved_invalid_draws') == 0)
+                    and setting.get('unresolved_invalid_draws') == 0
+                    and complete_roster(setting.get('draw_roster'), setting['valid_trials'])
                     and setting['risk'] in {'amber', 'green'}):
-                choices.append((setting['p90_finish_time_s'], -setting['success_margin_pp'], path['id']))
-    return min(choices)[2] if choices else None
+                return path['id']
+    return None
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('course', type=Path, help='Course maker .run.json')
     parser.add_argument('--trials', type=Path, help='JSON object with evidence_source, sweep_id and runs')
+    parser.add_argument('--holdout-manifest', type=Path, help='Separately frozen candidate and expected draws JSON')
     parser.add_argument('--target', type=float, default=.9, help='Minimum completion probability')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
@@ -520,7 +632,10 @@ def main():
         for run in sweep_runs(evidence):
             if isinstance(run.get('events'), str):
                 run['events'] = json.loads((args.trials.parent / run['events']).read_text())
-    output = analyze(json.loads(args.course.read_text()), evidence, args.target)
+    manifest = json.loads(args.holdout_manifest.read_text()) if args.holdout_manifest else None
+    if args.holdout_manifest and manifest is None:
+        parser.error('--holdout-manifest requires a manifest object')
+    output = analyze(json.loads(args.course.read_text()), evidence, args.target, holdout_manifest=manifest)
     args.out.write_text(json.dumps(output, indent=2, allow_nan=False) + '\n')
 
 

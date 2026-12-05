@@ -24,17 +24,60 @@ The G1 coordinator confirmed that the original Kite Yard bank controller fell at
 
 ## Checker interface and validation
 
-The route-risk CLI writes schema version 2. The loaded course supplies `scene_sha256` and `surface_friction`. Additional material variants must be pinned on that course in `scene_variants`, each with `friction_profile`, `friction_coefficient` and `course_revision`. Freeze `vehicle_id`, `vehicle_revision` and `controller_revision` on the sweep and record them on each run. A supplied course deployment pin takes precedence. The caller can pass the five-field decision `context` to `select_path(report, conditions, context=deployment)` to check against its intended course, scene, model and controller.
+The route-risk CLI writes schema version 3. The loaded course supplies `scene_sha256` and `surface_friction`. Additional material variants must be pinned on that course in `scene_variants`, each with `friction_profile`, `friction_coefficient` and `course_revision`. Freeze `vehicle_id`, `vehicle_revision` and `controller_revision` on the sweep and record them on each run. A supplied course deployment pin takes precedence. The caller can pass the five-field decision `context` to `select_path(report, conditions, context=deployment)` to check against its intended course, scene, model and controller.
 
 Each evaluation draw supplies an integer `environment_seed` within its sweep and wind profile. A producer can also supply `environment_realization` for a consistency check. The checker collapses duplicate draws per assigned path and exact treatment and joins recovery pairs on the underlying seed. Conflicting records raise an error. A search seed is unsuitable as an environmental seed. `events` accepts an ordered list, a measured event envelope, or a JSON filename relative to the sweep file on the CLI. Each section pass requires the actual assigned lane and its downstream checkpoint before or at the first terminal event. Missing trace or deployment metadata leaves the run descriptive.
 
-Bias and dropout treatments specify an immutable `gyro_fault_profile_id` or explicit axis, onset and duration, with `gyro_bias_rad_s` for bias. Treat a change to any supplied parameter as a distinct condition. The viewer displays raw counts from older exports and restricts recommendations and margins to a matching version 2 deployment.
+Bias and dropout treatments specify an immutable `gyro_fault_profile_id` or explicit axis, onset and duration, with `gyro_bias_rad_s` for bias. Treat a change to any supplied parameter as a distinct condition. The viewer displays raw counts from older exports and restricts recommendations and margins to a matching version 3 deployment with a complete holdout roster.
 
 On a normalized copy of the eight published G1 trial records, the CLI reproduced the four route counts above. At each friction setting on the bank path it credited the walkway with 2/2, the bank with 0/2 and the wind lane with zero observations. Every preferred path stayed unknown.
 
+## Freeze a candidate for confirmation
+
+Before collecting holdout outcomes, save a versioned manifest and record its digest in the sweep configuration. This example declares two draws to illustrate the format. Replace the example revisions with the actual pins. A 90% target requires at least 29 independent successes at one exact treatment to pass the one-sided 95% test.
+
+```json
+{
+  "schema_version": 1,
+  "sweep_id": "confirmation-001",
+  "course_id": "first_footing",
+  "planned_route_ids": ["s01_right_walkway", "s02_left_climb", "s03_left_wind"],
+  "vehicle_id": "G1",
+  "vehicle_revision": "model-revision",
+  "controller_revision": "policy-revision",
+  "source_revision": "runner-revision",
+  "evidence_source": "simulation",
+  "simulated_deadline_s": 120,
+  "success_target": 0.9,
+  "draw_generator_revision": "gust-generator-revision",
+  "training_environment_seeds": [101],
+  "search_environment_seeds": [102],
+  "treatments": [{
+    "conditions": {
+      "friction_profile": "default_course_surface", "friction_coefficient": 0.8,
+      "wind_profile_id": "gust", "lateral_offset_m": 0, "yaw_offset_deg": 0,
+      "gyro_fault": "none", "imu_recovery_enabled": true
+    },
+    "course_revision": "scene-hash-at-0.8",
+    "expected_environment_seeds": [201, 202]
+  }]
+}
+```
+
+The two exclusion lists cover all environmental draws used to train or select the candidate. Use an empty array when a phase used none. Keep the planner's own RNG seed in its separate field. Each treatment may reuse the same environmental seeds for paired comparisons.
+
+Set the sweep's `holdout_manifest_sha256` to `robotics_course.route_risk.manifest_sha256(manifest)`, which hashes UTF-8 from Python's `json.dumps(manifest, sort_keys=True, separators=(',', ':'), allow_nan=False)`. Record `draw_generator_revision` and the existing sweep pins alongside it. Set `independent_holdout` to true for independently sampled confirmation runs. The digest ties the results to the declared plan. The versioned collection record establishes when the plan was frozen and the producer supplies the seed history and sampling provenance.
+
+```sh
+python3 -m robotics_course.route_risk course.run.json --trials sweep.json \
+  --holdout-manifest holdout.json --target 0.9 --out risk.json
+```
+
+Each declared treatment appears even when it received zero attempts. Its `draw_roster` lists the expected seeds, seeds never received, observed seeds lacking a pinned terminal result, and unexpected seeds. It records which valid run counted for each duplicate and which confirmed run resolved each invalid attempt. An invalid attempt with no seed can be joined by its draw ID inside the same route and treatment. A verified failure accounts for one draw and contributes a failure. An unresolved attempt, missing draw or extra seed leaves that setting's bound and margins unknown. A completed treatment can qualify independently of another treatment. Bounds describe individual prespecified settings. The checker can validate the declared roster and detect conflicting observations, while sampling independence still requires producer evidence.
+
 ## Remaining validation work
 
-1. **Checker and trial producers.** Define a predeclared evaluation manifest with the frozen controller and scene variants, treatment grid, draw generator/version, expected environmental draws and disjoint training/search seeds. Validate run metadata against it. Preserve actual sampled perturbations, invalid attempts and retry lineage. Jack confirmed that the viewer matches exact course/run revisions, uses the underlying environmental draw for pairing and stops playback at the terminal event.
+1. **Trial producers.** Freeze and version the confirmation manifest before the first draw, persist its digest in the sweep, and export draw provenance and all attempts. The checker accepts the manifest above. The eight-run historical pilot has no prospective confirmation roster.
 2. **G1 and FPV runner owners.** Supply one known pass and one known failure with gate events. On G1, normalize the published `finished` outcome to `finish`, map the producer's friction and wind keys, and establish section passes from the downstream gate. On FPV, retain collision and incomplete mission as valid failures. Export gate ID, crossing direction/time and terminal event. Record vehicle-envelope clearance, altitude and lateral error; expose thrust or battery reserve only where instrumented. Preserve the failure cause for both vehicles.
 3. **Sweep and checker owners.** Use Atharv's empirical counts and fitted friction curve for screening. Freeze the shortlisted route and controller before testing fresh draws from the declared operating distribution. Use the exact one-sided lower completion bound for qualification. At a 90% target and 95% confidence, 29 successes in 29 prespecified independent trials qualify one frozen configuration. A larger prespecified trial count can accommodate failures. Testing many paths and selecting from their pointwise bounds needs fresh confirmation of the winner or simultaneous bounds. [Sweep methods](https://github.com/stupiditytries/alloyhackathon26/blob/3ad1d36/route_eval/README.md)
 4. **Viewer and integration owners.** Run the eight real records through ingestion and the slider. Require the four observed counts above. Show the actual failed bank segment and leave the wind segment unobserved on those trials. Changing to an untested offset, fault profile, vehicle or scene must clear the recommendation. For the position slider, test signed offsets on each side of the nominal entry and record actual entry error and yaw. At each tested offset and fault profile, compare recovery enabled and disabled on matched draws. Report how often recovery helped and how often it hurt. Display the limiting signed physical clearance in metres at its gate when instrumented. Distinguish insufficient evidence from an observed physical failure.

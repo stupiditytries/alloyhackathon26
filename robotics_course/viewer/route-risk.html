@@ -79,25 +79,32 @@ function sceneVariant(c) {
     variant.friction_profile === c.friction_profile && variant.friction_coefficient === c.friction_coefficient);
   return matches.length === 1 ? matches[0] : null;
 }
-function hasPinnedEvidence(row) {
-  if (data.schema_version !== 2 || data.independent_holdout !== true
-      || !['simulation', 'hardware'].includes(data.evidence_source) || !row?.context
-      || (row.invalid_trials > 0 && row.unresolved_invalid_draws !== 0)) return false;
+function hasPinnedContext(row) {
+  if (data.schema_version !== 3 || data.independent_holdout !== true || !data.holdout_manifest_sha256
+      || !['simulation', 'hardware'].includes(data.evidence_source) || !row?.context) return false;
   const scene = sceneVariant(row.conditions)?.course_revision;
   return typeof scene === 'string' && scene.trim() !== '' && scene === row.context.course_revision
     && ['course_id', 'vehicle_id', 'vehicle_revision', 'controller_revision'].every(key =>
       typeof data[key] === 'string' && data[key].trim() !== '' && row.context[key] === data[key]);
+}
+function hasPinnedEvidence(path, row) {
+  const roster = row?.draw_roster;
+  return hasPinnedContext(row) && path?.id === data.frozen_path_id && row.unresolved_invalid_draws === 0
+    && row.valid_trials > 0 && roster?.confirmed_expected_draws === row.valid_trials
+    && Array.isArray(roster.expected_environment_seeds) && roster.expected_environment_seeds.length === row.valid_trials
+    && [roster.missing_environment_seeds, roster.unconfirmed_environment_seeds, roster.unexpected_environment_seeds]
+      .every(seeds => Array.isArray(seeds) && seeds.length === 0);
 }
 function pickSettings(path) {
   const settings = path?.settings.filter(({conditions}) => matches(conditions)) ?? [];
   return settings.length === 1 ? settings[0] : undefined;
 }
 function preferredPath() {
-  const decisions = (data.decisions ?? []).filter(row => matches(row.conditions) && hasPinnedEvidence(row));
+  const decisions = (data.decisions ?? []).filter(row => matches(row.conditions) && hasPinnedContext(row));
   if (decisions.length !== 1) return null;
   const path = data.paths.find(path => path.id === decisions[0].selected_path_id);
   const setting = pickSettings(path);
-  return hasPinnedEvidence(setting) && ['amber', 'green'].includes(setting.risk) ? path.id : null;
+  return hasPinnedEvidence(path, setting) && ['amber', 'green'].includes(setting.risk) ? path.id : null;
 }
 function changePath() {
   const path = data.paths.find((item) => item.id === el('path').value);
@@ -116,7 +123,7 @@ function refresh() {
   const setting = pickSettings(path);
   const lane = data.lanes.find((item) => item.id === el('lane').value);
   const section = setting?.sections.find((item) => item.lane_id === lane?.id);
-  const pinned = hasPinnedEvidence(setting) ? setting : null;
+  const pinned = hasPinnedEvidence(path, setting) ? setting : null;
   const pinnedSection = pinned ? section : null;
   const paired = setting?.imu_comparison;
   const suggested = preferredPath();
@@ -124,7 +131,7 @@ function refresh() {
     const path = data.paths.find(p => p.id === item.dataset.path);
     const evidence = pickSettings(path);
     const [marker, detail] = item.firstElementChild.children;
-    marker.className = `dot ${hasPinnedEvidence(evidence) ? evidence.risk : 'unknown'}`;
+    marker.className = `dot ${hasPinnedEvidence(path, evidence) ? evidence.risk : 'unknown'}`;
     detail.textContent = evidence?.valid_trials ? ` (${evidence.finishes}/${evidence.valid_trials})` : '';
   }
   rows('path-detail', [
@@ -138,6 +145,8 @@ function refresh() {
     ['Finishes', setting ? `${setting.finishes}/${setting.valid_trials}` : 'Unknown'],
     ['Failed runs', setting ? Object.entries(setting.failure_counts).map(([reason,count])=>`${label(reason)} ${count}`).join(', ') || 'None' : 'Unknown'],
     ['Invalid trials', setting?.invalid_trials ?? 'Unknown'], ['Unresolved invalid draws', setting?.unresolved_invalid_draws ?? 'Unknown'],
+    ['Confirmed holdout draws', Array.isArray(setting?.draw_roster?.expected_environment_seeds)
+      ? `${setting.draw_roster.confirmed_expected_draws}/${setting.draw_roster.expected_environment_seeds.length}` : 'Unknown'],
     ['Success margin', fmt(pinned?.success_margin_pp, ' pp')],
     ['Friction margin', fmt(pinned?.friction_margin)], ['Entry-offset margin', fmt(pinned?.tested_position_margin_m, ' m')],
     ['Paired gyro results', paired ? `${paired.enabled_only_passes} helped, ${paired.disabled_only_passes} hurt (${paired.paired_draws} pairs)` : 'Unknown'],
@@ -194,7 +203,7 @@ function paint() {
   }
 
   const path = data.paths.find((item) => item.id === el('path').value), evidence = pickSettings(path);
-  const sections = hasPinnedEvidence(evidence) ? evidence.sections : [];
+  const sections = hasPinnedEvidence(path, evidence) ? evidence.sections : [];
   lines = [];
   el('risk-popup').hidden = true;
   for (const lane of data.lanes) {
