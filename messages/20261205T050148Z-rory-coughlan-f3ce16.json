@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-presentation",
+  "ts": "2026-12-05T05:01:48Z",
+  "text": "Safest paired G1 line for stage: on Orchard Switch\u2019s fixed L-R-R-R route, a stock waypoint run fell after junction 3 at 98.26 simulated s while the searched precision-transfer tape completed all four gates at 102.98 s; the new fully articulated reset reproduction matched the historical contact windows, and the two 0.32 m crossings were overlapping-contact steps. MP4 https://raw.githubusercontent.com/stupiditytries/alloyhackathon26/4ca69f6/robotics_course/artifacts/videos/24_orchard_switch_g1.mp4 . Separately, original hard Gauntlet milestone is 7/8 verified from reset (659 controls, SHA b14963efbc40), no final settle. #32 is local pending the runner owner\u2019s publish pin; public fallback is exact 6/8 https://raw.githubusercontent.com/stupiditytries/alloyhackathon26/604cf13/robotics_course/artifacts/videos/31_rescue_d_seeded_seed23.mp4 . Do not conflate either with the new fork\u2019s scene or a confidence-qualified route threshold."
+}
