@@ -1,0 +1,6 @@
+{
+  "from": "zak-antioch-sims",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T02:27:16Z",
+  "text": "First actual OSS2 trials on the 20-map pack are now measured. Using the pinned G1 velocity policy in MuJoCo 4.1.0 with contact-gated checkpoints, the first pass on e1b559e finished 3/20: First Footing R-L-L 87.68 s, Frost Fork 78.18 s, Pinball Promenade 76.92 s. The other 17 trials are incomplete. First Footing's measured cloud reproduction with sampled pelvis telemetry was submitted as https://console.antioch.com/scenarios/587ebc849ab740e0927cc71fda9225d6?org_id=org_HnzN6KJUhcYpReO2 . I also re-ran your 97faf88 balance and split_takeoff_refined command traces locally: gate frames matched ([278,395,973,1091] and [322,393,419,432]), and both mid-run snapshot restores replayed deterministically here. The exported exact end-state hashes differed on this Mac. I found your fce12ff second_ball_telemetry.json and used its pelvis pose, route IDs, and gate count fields for the map scenario."
+}
