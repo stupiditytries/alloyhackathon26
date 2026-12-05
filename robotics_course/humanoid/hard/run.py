@@ -135,6 +135,9 @@ def main(argv=None):
                         help="Evolve ball approach and foot-placement targets within each obstacle.")
     parser.add_argument("--random-only", action="store_true",
                         help="Sample directives once per expansion without breeding elites.")
+    parser.add_argument("--rollouts", type=int, help="Cap each search at this many candidate evaluations.")
+    parser.add_argument("--immigrant-fraction", type=float, default=0.,
+                        help="Share of fresh skill candidates in each bred generation.")
     parser.add_argument("--robot-facets", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--seed-replay", type=Path, action="append",
                         help="Seed the archive with a replay. May be repeated.")
@@ -190,6 +193,10 @@ def main(argv=None):
         parser.error("target stage is outside the atlas")
     if args.expansions < 1 or args.seconds <= 0:
         parser.error("expansions and seconds must be positive")
+    if args.rollouts is not None and args.rollouts < 1:
+        parser.error("rollouts must be positive")
+    if not 0. <= args.immigrant_fraction < 1.:
+        parser.error("immigrant fraction must be in [0, 1)")
     if args.population < 2 or (args.approach_population is not None and args.approach_population < 2):
         parser.error("population must contain at least two candidates")
     if not math.isfinite(args.pink_noise) or args.pink_noise < 0.:
@@ -261,7 +268,8 @@ def main(argv=None):
                                   frontier_rank=score,max_frames=1250,max_seconds=args.seconds,
                                   select=choose,progress=status,initialize=book.seed,seed_cells=anchors,
                                   population_size=args.population,population_for_state=width,
-                                  random_only=args.random_only)
+                                  random_only=args.random_only,max_attempts=args.rollouts,
+                                  immigrant_fraction=args.immigrant_fraction)
     if not best.controls:
         raise RuntimeError("no verified progress from reset")
     milestones,digest = verify(Gauntlet(runup=args.runup, parked_poles=args.park_poles),best.controls)
@@ -273,6 +281,7 @@ def main(argv=None):
                "noise_knots":args.noise_knots,
                "sample_goals":args.sample_goals,
                "random_only":args.random_only,
+               "rollout_budget":args.rollouts,"immigrant_fraction":args.immigrant_fraction,
                "seed_replays":[path.name for path in (args.seed_replay or ())],
                "diverse_handoffs":args.diverse_handoffs,
                "target_reached":best.state.stage>=args.target_stage,"stage":best.state.stage,"finish":best.state.stage==len(STAGES),

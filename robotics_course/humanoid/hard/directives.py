@@ -126,6 +126,18 @@ def ankle_reference(sim, base, side, target, blend):
     return (*base,*map(float,reference),*map(float,mask))
 
 
+def ball_ankle_target(center, ball, dx, dy, project):
+    """Keep sampled landing goals over the ball's upward-facing cap."""
+    radius = ball["radius"]
+    rise = radius
+    if project:
+        distance = math.hypot(dx,dy)
+        scale = min(1.,.66*radius/max(distance,1e-9))
+        dx,dy = dx*scale,dy*scale
+        rise = math.sqrt(radius**2-dx**2-dy**2)
+    return center+np.array((dx,dy,rise+.065))
+
+
 class Directives:
     def __init__(self, transfer_quality=None, *, pink_noise=0., coupled_noise=False,
                  noise_knots=0, sample_goals=False, seed=0):
@@ -252,7 +264,8 @@ class Directives:
                     center = sim.data.geom(active_ball["id"]).xpos
                     base = Directive("sprint",speed,2.4).command(sim,state,float(center[1]),tick)
                     side = "left" if genes[2] < .5 else "right"
-                    target = center+np.array((-.11+goal_dx,goal_dy+.12*(genes[3]-.5),active_ball["radius"]+.065))
+                    target = ball_ankle_target(center,active_ball,-.11+goal_dx,
+                                               goal_dy+.12*(genes[3]-.5),self.sample_goals)
                     command = ankle_reference(sim,base,side,target,.74)
                 else:
                     command = Directive("ball_bound",speed,2.6,overlay=modifier).command(sim,state,y,tick)
@@ -278,7 +291,8 @@ class Directives:
                 else:
                     lead = 1 if state.stance == 1 else 0 if state.stance == 2 else int(genes[2]>.5)
                     side = ("left","right")[lead]
-                    target = center+np.array((-.14+goal_dx,goal_dy+.14*(genes[3]-.5),ball["radius"]+.065))
+                    target = ball_ankle_target(center,ball,-.14+goal_dx,
+                                               goal_dy+.14*(genes[3]-.5),self.sample_goals)
                     command = ankle_reference(sim,base,side,target,.5+modifier)
             elif name in ("target_ball", "center_plant"):
                 ball = BALLS_BY_ID[goal["surface"]]

@@ -22,6 +22,7 @@ def run_trial(seed, args):
         "--seconds", str(args.seconds), "--expansions", str(args.expansions),
         "--pink-noise", str(args.pink_noise),
         "--noise-knots", str(args.noise_knots),
+        "--immigrant-fraction",str(args.immigrant_fraction),
         "--output", str(replay),
     ]
     if args.diverse_handoffs:
@@ -34,6 +35,8 @@ def run_trial(seed, args):
         command.append("--sample-goals")
     if args.random_only:
         command.append("--random-only")
+    if args.rollouts is not None:
+        command.extend(("--rollouts",str(args.rollouts)))
     start = time.time()
     print(f"Started seed {seed} | {log}", flush=True)
     returncode = 0
@@ -76,6 +79,8 @@ def main():
     parser.add_argument("--noise-knots", type=int, default=0)
     parser.add_argument("--sample-goals", action="store_true")
     parser.add_argument("--random-only", action="store_true")
+    parser.add_argument("--rollouts", type=int)
+    parser.add_argument("--immigrant-fraction", type=float, default=0.)
     args = parser.parse_args()
     if min(args.trials,args.workers,args.seconds,args.expansions) <= 0 or args.population < 2:
         parser.error("trials, workers, search time, and expansions must be positive, and population at least 2")

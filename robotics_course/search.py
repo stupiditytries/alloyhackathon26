@@ -17,7 +17,8 @@ class Cell:
 def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_genes,
            stage_count, seed_cells=(), frontier_rank=None, max_frames=2400,
            max_seconds=None, select=None, progress=None, initialize=None, population_size=6,
-           population_for_state=None, random_only=False):
+           population_for_state=None, random_only=False, max_attempts=None,
+           immigrant_fraction=0.):
     if population_size < 2:
         raise ValueError("population must contain at least two candidates")
     rng = random.Random(seed)
@@ -35,8 +36,11 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
     started = time.monotonic()
     deadline = started+max_seconds if max_seconds is not None else float("inf")
 
+    def exhausted():
+        return time.monotonic() >= deadline or (max_attempts is not None and stats["attempts"] >= max_attempts)
+
     for _ in range(budget):
-        if time.monotonic() >= deadline:
+        if exhausted():
             break
         frame_limit = len(incumbent.controls) if incumbent else max_frames
         eligible = [cell for cell in archive.values()
@@ -57,7 +61,7 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
         for _ in range(1 if random_only else 3):
             ranked = []
             for genes in population:
-                if time.monotonic() >= deadline:
+                if exhausted():
                     break
                 fitness, trace, fallen = rollout(sim, cell, genes)
                 stats["attempts"] += 1
@@ -87,7 +91,9 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
             if random_only or len(ranked) < len(population):
                 break
             elite = [genes for _, genes in sorted(ranked, reverse=True)[:2]]
-            population = [mutation(rng, elite[i % len(elite)]) for i in range(width)]
+            immigrants = min(width-1,round(width*immigrant_fraction)) if initialize else 0
+            population = [mutation(rng, elite[i % len(elite)]) for i in range(width-immigrants)]
+            population.extend(initialize(rng,cell.state) for _ in range(immigrants))
         cell.successes += improved
         stats["expansions"] += 1
         if progress:

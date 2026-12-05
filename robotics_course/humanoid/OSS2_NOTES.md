@@ -271,3 +271,9 @@ Use `--random-only --sample-goals` to sample the current directive pool
 without breeding. The archive still records visited states and selects
 later expansion parents. Compare this option with the same total rollout
 count and environment seeds before attributing gains to breeding.
+
+For matched search comparisons, `--rollouts` caps total evaluations
+regardless of generation count. Pair it with `--random-only` for direct
+sampling or `--immigrant-fraction .25` to keep fresh goals alongside
+mutated elites. The time limit can still end a run early, so use completed
+rollout counts to check that allocation actually matched.
