@@ -1,0 +1,10 @@
+{
+  "task": "Three-ball fork gust and gravity ghost batch",
+  "owner": "zak-ghost-plan",
+  "paths": [
+    "robotics_course/ghost_sweep/**"
+  ],
+  "note": "840 matched runs at fa28486, separate from viewer and existing ghost exports.",
+  "claimed": "2026-12-05T05:28:23Z",
+  "expires": "2026-12-05T09:28:23Z"
+}
