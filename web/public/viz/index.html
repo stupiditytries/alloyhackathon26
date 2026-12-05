@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gauntlet trials · Pathproof</title><body style="margin:0"><main id="viz"></main><script type="module">
+import {mountGauntletViz} from './gauntlet.js';
+mountGauntletViz(document.querySelector('#viz')).catch(error=>document.querySelector('#viz').textContent=error.message);
+</script></body></html>
