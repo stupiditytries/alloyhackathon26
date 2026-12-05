@@ -78,5 +78,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--today", type=float, default=0.6)
+    parser.add_argument("--method", choices=["empirical","statistical"], default="empirical")
+    parser.add_argument("--target", type=float, default=.90)
+    parser.add_argument("--margin", type=float, default=.05)
+    parser.add_argument("--budget", type=int, default=60, help="Statistical trial cap per route")
     args = parser.parse_args()
-    args.output.write_text(json.dumps(sweep(args.today), indent=2, allow_nan=False)+"\n")
+    if args.method == "statistical":
+        if __package__:
+            from .reliability import statistical_sweep
+        else:
+            from reliability import statistical_sweep
+        result = statistical_sweep(args.today,args.target,args.margin,args.budget)
+    else:
+        result = sweep(args.today)
+    args.output.write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")

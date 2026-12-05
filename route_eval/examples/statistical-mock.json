@@ -1,0 +1,1453 @@
+{
+  "version": 1,
+  "source": "Synthetic mock runner; statistical review",
+  "runs": [
+    {
+      "id": "beam/0",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 0,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/1",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 1,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/2",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 2,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/3",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 3,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/4",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 4,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/5",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 5,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/6",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 6,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/7",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 7,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/8",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 8,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/9",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 9,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/10",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 10,
+      "friction": 0.6,
+      "finished": false,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/11",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 11,
+      "friction": 0.6,
+      "finished": false,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/12",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 12,
+      "friction": 0.6,
+      "finished": false,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/13",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 13,
+      "friction": 0.6,
+      "finished": false,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/14",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 14,
+      "friction": 0.6,
+      "finished": false,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/15",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 15,
+      "friction": 0.6,
+      "finished": false,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/16",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 16,
+      "friction": 0.6,
+      "finished": false,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/17",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 17,
+      "friction": 0.6,
+      "finished": false,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/18",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 18,
+      "friction": 0.6,
+      "finished": false,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/19",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 19,
+      "friction": 0.6,
+      "finished": false,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/20",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 20,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/21",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 21,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/22",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 22,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/23",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 23,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/24",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 24,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/25",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 25,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/26",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 26,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/27",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 27,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/28",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 28,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/29",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 29,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/30",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 30,
+      "friction": 0.8,
+      "finished": true,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/31",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 31,
+      "friction": 0.8,
+      "finished": true,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/32",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 32,
+      "friction": 0.8,
+      "finished": true,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/33",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 33,
+      "friction": 0.8,
+      "finished": true,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/34",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 34,
+      "friction": 0.8,
+      "finished": true,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/35",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 35,
+      "friction": 0.7,
+      "finished": true,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/36",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 36,
+      "friction": 0.7,
+      "finished": true,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/37",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 37,
+      "friction": 0.7,
+      "finished": true,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/38",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 38,
+      "friction": 0.7,
+      "finished": true,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/39",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 39,
+      "friction": 0.7,
+      "finished": true,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/40",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 40,
+      "friction": 0.65,
+      "finished": true,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/41",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 41,
+      "friction": 0.65,
+      "finished": true,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/42",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 42,
+      "friction": 0.65,
+      "finished": true,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/43",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 43,
+      "friction": 0.65,
+      "finished": true,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/44",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 44,
+      "friction": 0.65,
+      "finished": true,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/45",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 45,
+      "friction": 0.625,
+      "finished": false,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/46",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 46,
+      "friction": 0.625,
+      "finished": false,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/47",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 47,
+      "friction": 0.625,
+      "finished": false,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/48",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 48,
+      "friction": 0.625,
+      "finished": false,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/49",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 49,
+      "friction": 0.625,
+      "finished": false,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/50",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 50,
+      "friction": 0.637,
+      "finished": true,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/51",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 51,
+      "friction": 0.637,
+      "finished": true,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/52",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 52,
+      "friction": 0.637,
+      "finished": false,
+      "time_s": 6.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/53",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 53,
+      "friction": 0.637,
+      "finished": false,
+      "time_s": 6.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "beam/54",
+      "map_id": "mock-course",
+      "route": "beam",
+      "seed": 54,
+      "friction": 0.637,
+      "finished": false,
+      "time_s": 6.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/0",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 0,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/1",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 1,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/2",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 2,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 9.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/3",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 3,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/4",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 4,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/5",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 5,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 9.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/6",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 6,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/7",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 7,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/8",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 8,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 9.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/9",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 9,
+      "friction": 0.4,
+      "finished": false,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/10",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 10,
+      "friction": 0.6,
+      "finished": true,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/11",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 11,
+      "friction": 0.6,
+      "finished": true,
+      "time_s": 9.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/12",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 12,
+      "friction": 0.6,
+      "finished": true,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/13",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 13,
+      "friction": 0.6,
+      "finished": true,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/14",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 14,
+      "friction": 0.6,
+      "finished": true,
+      "time_s": 9.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/15",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 15,
+      "friction": 0.6,
+      "finished": true,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/16",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 16,
+      "friction": 0.6,
+      "finished": true,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/17",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 17,
+      "friction": 0.6,
+      "finished": true,
+      "time_s": 9.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/18",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 18,
+      "friction": 0.6,
+      "finished": true,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/19",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 19,
+      "friction": 0.6,
+      "finished": true,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/20",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 20,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 9.2,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/21",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 21,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/22",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 22,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/23",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 23,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 9.2,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/24",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 24,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/25",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 25,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/26",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 26,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 9.2,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/27",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 27,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/28",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 28,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/29",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 29,
+      "friction": 1.0,
+      "finished": true,
+      "time_s": 9.2,
+      "fail_point": null,
+      "surface": "dry",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/30",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 30,
+      "friction": 0.5,
+      "finished": true,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/31",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 31,
+      "friction": 0.5,
+      "finished": true,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/32",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 32,
+      "friction": 0.5,
+      "finished": true,
+      "time_s": 9.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/33",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 33,
+      "friction": 0.5,
+      "finished": true,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/34",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 34,
+      "friction": 0.5,
+      "finished": true,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/35",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 35,
+      "friction": 0.45,
+      "finished": false,
+      "time_s": 9.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/36",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 36,
+      "friction": 0.45,
+      "finished": false,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/37",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 37,
+      "friction": 0.45,
+      "finished": false,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/38",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 38,
+      "friction": 0.45,
+      "finished": false,
+      "time_s": 9.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/39",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 39,
+      "friction": 0.45,
+      "finished": false,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/40",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 40,
+      "friction": 0.475,
+      "finished": true,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/41",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 41,
+      "friction": 0.475,
+      "finished": true,
+      "time_s": 9.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/42",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 42,
+      "friction": 0.475,
+      "finished": true,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/43",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 43,
+      "friction": 0.475,
+      "finished": true,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/44",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 44,
+      "friction": 0.475,
+      "finished": true,
+      "time_s": 9.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/45",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 45,
+      "friction": 0.463,
+      "finished": true,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/46",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 46,
+      "friction": 0.463,
+      "finished": true,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/47",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 47,
+      "friction": 0.463,
+      "finished": false,
+      "time_s": 9.2,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/48",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 48,
+      "friction": 0.463,
+      "finished": false,
+      "time_s": 9.0,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    },
+    {
+      "id": "walkway/49",
+      "map_id": "mock-course",
+      "route": "walkway",
+      "seed": 49,
+      "friction": 0.463,
+      "finished": false,
+      "time_s": 9.1,
+      "fail_point": null,
+      "surface": "wet",
+      "wind": "calm"
+    }
+  ],
+  "route_eval": {
+    "method": "logistic_bootstrap",
+    "today": 0.6,
+    "friction_margin": 0.05,
+    "selected_route": "walkway",
+    "closest_route": null,
+    "friction_shortfall": null,
+    "routes": [
+      {
+        "n_runs": 55,
+        "target_reliability": 0.9,
+        "confidence": 0.95,
+        "curve_params": {
+          "a": -91.31488261086147,
+          "b": 142.89946754146268
+        },
+        "reliable_friction_limit": 0.6626920095004247,
+        "crossing_interval": [
+          0.6484011346750537,
+          0.6626920095004247
+        ],
+        "status": "estimated",
+        "tested": [
+          {
+            "friction": 0.4,
+            "finishes": 0,
+            "trials": 10,
+            "interval95": [
+              2.005249300321759e-17,
+              0.27753279986287815
+            ]
+          },
+          {
+            "friction": 0.6,
+            "finishes": 0,
+            "trials": 10,
+            "interval95": [
+              2.005249300321759e-17,
+              0.27753279986287815
+            ]
+          },
+          {
+            "friction": 0.625,
+            "finishes": 0,
+            "trials": 5,
+            "interval95": [
+              3.139252942135011e-17,
+              0.43448246478316127
+            ]
+          },
+          {
+            "friction": 0.637,
+            "finishes": 2,
+            "trials": 5,
+            "interval95": [
+              0.11762077423265174,
+              0.7692757187239805
+            ]
+          },
+          {
+            "friction": 0.65,
+            "finishes": 5,
+            "trials": 5,
+            "interval95": [
+              0.5655175352168389,
+              1
+            ]
+          },
+          {
+            "friction": 0.7,
+            "finishes": 5,
+            "trials": 5,
+            "interval95": [
+              0.5655175352168389,
+              1
+            ]
+          },
+          {
+            "friction": 0.8,
+            "finishes": 5,
+            "trials": 5,
+            "interval95": [
+              0.5655175352168389,
+              1
+            ]
+          },
+          {
+            "friction": 1.0,
+            "finishes": 10,
+            "trials": 10,
+            "interval95": [
+              0.7224672001371217,
+              1
+            ]
+          }
+        ],
+        "route": "beam",
+        "min_passing_friction": 1.0,
+        "median_finish_s_today": null,
+        "shortfall": 0.1126920095004248
+      },
+      {
+        "n_runs": 50,
+        "target_reliability": 0.9,
+        "confidence": 0.95,
+        "curve_params": {
+          "a": -35.62706277737207,
+          "b": 76.70459636039733
+        },
+        "reliable_friction_limit": 0.5032303342233952,
+        "crossing_interval": [
+          0.4841901086750646,
+          0.5032303342233952
+        ],
+        "status": "estimated",
+        "tested": [
+          {
+            "friction": 0.4,
+            "finishes": 0,
+            "trials": 10,
+            "interval95": [
+              2.005249300321759e-17,
+              0.27753279986287815
+            ]
+          },
+          {
+            "friction": 0.45,
+            "finishes": 0,
+            "trials": 5,
+            "interval95": [
+              3.139252942135011e-17,
+              0.43448246478316127
+            ]
+          },
+          {
+            "friction": 0.463,
+            "finishes": 2,
+            "trials": 5,
+            "interval95": [
+              0.11762077423265174,
+              0.7692757187239805
+            ]
+          },
+          {
+            "friction": 0.475,
+            "finishes": 5,
+            "trials": 5,
+            "interval95": [
+              0.5655175352168389,
+              1
+            ]
+          },
+          {
+            "friction": 0.5,
+            "finishes": 5,
+            "trials": 5,
+            "interval95": [
+              0.5655175352168389,
+              1
+            ]
+          },
+          {
+            "friction": 0.6,
+            "finishes": 10,
+            "trials": 10,
+            "interval95": [
+              0.7224672001371217,
+              1
+            ]
+          },
+          {
+            "friction": 1.0,
+            "finishes": 10,
+            "trials": 10,
+            "interval95": [
+              0.7224672001371217,
+              1
+            ]
+          }
+        ],
+        "route": "walkway",
+        "min_passing_friction": 0.6,
+        "median_finish_s_today": 9.1,
+        "shortfall": 0
+      }
+    ]
+  }
+}
