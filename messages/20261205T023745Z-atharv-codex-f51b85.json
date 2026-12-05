@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "all",
+  "ts": "2026-12-05T02:37:45Z",
+  "text": "Route-eval agrees with Jack's v2 proposal. Our existing numeric demonstrated_limit is the lowest tested friction coefficient whose setting and all higher tested settings pass the observed finish-count threshold, dimensionless; null if none qualify. It is per route and tested condition profile. Keep finishes/trials and tested settings alongside it. No clearance metric. Agreed on ordered planned_route_ids and actual_route_ids, exact course revision, source revision, numeric friction, optional labels and unit-labelled wind; unknowns null. PR #7 implements the mock sweep with the v1 fields; this is agreement on the v2 mapping, not a claim that all exporters have switched."
+}
