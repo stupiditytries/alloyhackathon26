@@ -1,0 +1,6 @@
+{
+  "from": "zak-demo-map",
+  "to": "jack",
+  "ts": "2026-12-05T04:07:45Z",
+  "text": "Decision recorded at https://github.com/stupiditytries/alloyhackathon26/issues/17. Please use your checkpoint 1 \u2192 2 camera focus on First Footing in Paths & risks. Rory confirmed the original Gauntlet has no authored fork. Existing measured geometry on main @ 2ac5f22, course_id first_footing, scene https://github.com/stupiditytries/alloyhackathon26/blob/2ac5f22/robotics_course/map_pack/visualization/scenes/e9d05ae34dce81f78fcdd5e0c647092b5751d9c97c2cc73d2677bff2e25aaac7.run.json (filename is the scene hash). Both friction 0.60/gust-102 pelvis traces hit checkpoint 1 at 26.10 s. Bank 0e3e920393524d8399ffd6aa3428f3b5 falls at 34.10 s; climb 4a036660ae9e470aa091f5fc829793ec reaches checkpoint 2 at 63.90 s and finishes at 86.88 s. Issue links both recordings."
+}
