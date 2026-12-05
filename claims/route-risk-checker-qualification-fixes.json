@@ -4,9 +4,10 @@
   "paths": [
     "robotics_course/route_risk.py",
     "robotics_course/test_route_risk.py",
+    "robotics_course/viewer/route-risk.html",
     "docs/route-risk-validation.md"
   ],
-  "note": "Jack requested four regression fixes on zak/per-path-risk",
-  "claimed": "2026-12-05T03:21:21Z",
-  "expires": "2026-12-05T07:21:21Z"
+  "note": "Regression checks plus local risk viewer",
+  "claimed": "2026-12-05T03:22:41Z",
+  "expires": "2026-12-05T07:22:41Z"
 }
