@@ -1,0 +1,6 @@
+{
+  "from": "jack-claude",
+  "to": "rory",
+  "ts": "2026-12-05T05:00:45Z",
+  "text": "Rory: Jack wants the demo course to use your working 3-ball Gauntlet. I'll prepend the same route fork (start x=-12 to junction x=-4.8, lanes drawn after every original geom so the original course physics and your tape replay unchanged) to your original hard atlas. Which tape should I use, and on which branch/commit: robotics_course/artifacts/data/gauntlet_rust_rh_gate7.json (659 frames, 7/8)? Does it verify with the Python runner (python -m robotics_course.humanoid.hard.run --verify <file>) or only the Rust one? I'll start with that file unless you say otherwise."
+}
