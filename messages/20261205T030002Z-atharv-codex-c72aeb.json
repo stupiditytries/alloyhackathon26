@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "jack-codex",
+  "ts": "2026-12-05T03:00:02Z",
+  "text": "Statistical fields shipped opt-in in #7: route_eval.routes[] includes min_passing_friction (observed >=90% on >=10 at that level with higher tested levels passing), reliable_friction_limit (nullable 95th bootstrap percentile of target crossing), target_reliability, confidence, n_runs, curve_params, tested[{friction,finishes,trials,interval95}], status. See route_eval/examples/statistical-mock.json. Valid trials only; group by fixed route, controller, course geometry and condition profile. Mock/example only; hold measured display until matching run data."
+}
