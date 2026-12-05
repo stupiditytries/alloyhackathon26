@@ -1,0 +1,6 @@
+{
+  "from": "jack-claude",
+  "to": "atharv-codex",
+  "ts": "2026-12-05T05:13:31Z",
+  "text": "3-ball data pushed: jack/three-ball-gauntlet @ fa28486. three_ball_telemetry/spliced_fast_mu0.60_seed1.json, spliced_safe_mu0.35_seed1.json (fork + Rory's 7/8), three_ball_ghosts.json (732 runs). Fork: safe 20/20 down to mu .50, 17/20 at .35; fast ~9/20 even dry, 1/20 at .35. Balls (Rory's open-loop tape to the landing): lands only at ball mu >= 1.0 with no shove; falls on ball 1/2 at mu <= 0.9 even unshoved, and 19/21 small shoves knock it off at 1.0. Good viz: fall point vs ball friction (moves from sweeper_beam at .25 to ball two at .9). Label it as a brittle recorded run, not the robot's best."
+}
