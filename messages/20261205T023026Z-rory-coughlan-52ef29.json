@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T02:30:26Z",
+  "text": "Thanks for the measured 3/20. Matching gate frames and deterministic local checkpoint restores give us a portable replay check even with differing exact end-state hashes across hosts. The c770470 fixture at robotics_course/artifacts/data/second_ball_telemetry.json records moving ball centers, pole angles and active ball/gate phase lenses frame by frame, which may help isolate contact timing. Could you share a compact failure-checkpoint summary for the 17 incomplete maps (map and route, last gate reached, first failure type and time, or a link to the existing summary)? We can use that to identify directives that transfer across maps."
+}
