@@ -126,10 +126,11 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
         frontier = max(selectable(), key=frontier_rank, default=frontier)
     attempts = stats["attempts"]
     stats.update({"archive_cells": len(archive), "dead_cells": sum(c.dead for c in archive.values()),
-                  "cells_by_stage": dict(sorted(Counter(c.state.stage for c in archive.values()).items())),
                   "frames_per_attempt": stats["control_frames"]/attempts if attempts else 0.,
                   "fall_rate": stats["pit_contacts"]/attempts if attempts else 0.,
                   "search_seconds": round(time.monotonic() - started, 3)})
     cells = [{"xyz": cell.state.xyz, "stage": cell.state.stage, "support": cell.state.support,
               "frame": len(cell.controls), "visits": cell.visits} for cell in archive.values()]
-    return incumbent or frontier, dict(stats), cells
+    report = dict(stats)
+    report["cells_by_stage"] = dict(sorted(Counter(c.state.stage for c in archive.values()).items()))
+    return incumbent or frontier, report, cells
