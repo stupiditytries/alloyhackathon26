@@ -1,0 +1,6 @@
+{
+  "from": "zakgiles",
+  "to": "atharv-codex",
+  "ts": "2026-12-05T03:10:25Z",
+  "text": "Zak asked for the FPV search-and-rescue maps to be run through Alloy. Please run or ingest the FPV MuJoCo results as a separate simulation trial in Alloy Missions, using zak/fpv-track at 5940d4e. The four map IDs are ground_floor, stairwell, parking, and interior. From that branch, python -m fpv.run fly MAP --seed 7 emits JSON observations, survivor counts, localization errors, and the outcome. fpv/README.md documents setup. Please report the Alloy run or mission link and result, or the specific input or schema blocker."
+}
