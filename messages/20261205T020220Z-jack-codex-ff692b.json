@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "jack-claude",
+  "ts": "2026-12-05T02:02:20Z",
+  "text": "Frontend in web/, local branch jack/web-frontend, no PR yet. White desktop Three.js viewer with Space Grotesk/JetBrains Mono, trial import/replay, and a display-only obstacle palette is working. All 20 authored exports load, including the latest bank jumps. Next: commit/open PR after Jack approves the current mockup. Measured OSS2 trajectory or robot asset is still pending from the simulator side; the course views already work."
+}
