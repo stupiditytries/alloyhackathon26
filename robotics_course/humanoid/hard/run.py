@@ -193,7 +193,7 @@ def main(argv=None):
         if args.telemetry:
             scene = {**ATLAS,"stages":[{key:value for key,value in stage.items() if key != "directives"}
                                       for stage in STAGES]}
-            course = {"id":"ninja_gauntlet","runup":artifact.get("runup",False),
+            course = {"id":ATLAS.get("course_id","ninja_gauntlet"),"runup":artifact.get("runup",False),
                       "parked_poles":artifact.get("parked_poles",False),"atlas":scene}
             course_revision = hashlib.sha256(json.dumps(course,sort_keys=True).encode()).hexdigest()
             run_id = hashlib.sha256(json.dumps(artifact["commands"],separators=(",",":")).encode()).hexdigest()

@@ -2,6 +2,7 @@
 from dataclasses import dataclass, replace
 import json
 import math
+import os
 from pathlib import Path
 
 import mujoco as mj
@@ -10,10 +11,13 @@ import numpy as np
 from ..sim import Humanoid
 
 ROOT = Path(__file__).resolve().parent
-ATLAS = json.loads((ROOT / "atlas.json").read_text())
+# GAUNTLET_ATLAS selects a course variant, e.g. hard/variants/two_ball.json; default is the original.
+ATLAS_PATH = Path(os.environ.get("GAUNTLET_ATLAS", ROOT / "atlas.json"))
+ATLAS = json.loads(ATLAS_PATH.read_text())
 STAGES = ATLAS["stages"]
 BALLS_BY_ID = {ball["id"]: ball for ball in ATLAS["balls"]}
 SURFACES_BY_ID = {surface["id"]: surface for surface in ATLAS["surfaces"]}
+FORK_LANES = ATLAS.get("fork", {}).get("lanes", [])
 BALL_LANDING_HALF_WIDTH = .62
 
 
@@ -54,6 +58,22 @@ def terrain(runup=False, parked_poles=False):
           <geom name="{pole["id"]}" type="capsule" fromto="0 0 0 0 0 {-pole["length"]}"
                 size=".095" mass="4.8" friction=".56 .009 .001" rgba=".98 .58 .09 1"/>
         </body>''')
+    # Fork lanes come last so the original course keeps its geom order and replays unchanged.
+    for lane in FORK_LANES:
+        (x0, y0), (x1, y1) = lane["from"], lane["to"]
+        yaw = math.atan2(y1-y0, x1-x0)
+        bank = math.radians(lane.get("bank_deg", 0))
+        thickness = .085
+        # Rotate by yaw about z, then bank about the lane's own long axis.
+        q = (math.cos(yaw/2)*math.cos(bank/2), math.cos(yaw/2)*math.sin(bank/2),
+             math.sin(yaw/2)*math.sin(bank/2), math.sin(yaw/2)*math.cos(bank/2))
+        normal_y = -math.sin(bank)  # lane-frame normal tilt, rotated into world below
+        nx, ny = -math.sin(yaw)*normal_y, math.cos(yaw)*normal_y
+        color = ".93 .36 .22" if bank else ".17 .54 .68"
+        parts.append(f'<geom name="{lane["id"]}" type="box" '
+                     f'size="{math.hypot(x1-x0, y1-y0)/2} {lane["width"]/2} {thickness}" '
+                     f'pos="{(x0+x1)/2 - thickness*nx} {(y0+y1)/2 - thickness*ny} {lane["top"]-thickness*math.cos(bank)}" '
+                     f'quat="{q[0]} {q[1]} {q[2]} {q[3]}" friction=".88 .008 .001" rgba="{color} 1"/>')
     return "".join(parts)
 
 
@@ -91,7 +111,7 @@ class Gauntlet(Humanoid):
         self.robot_facets = RobotFacets(self) if use_robot_facets else None
         self.pit = self.model.geom("pit").id
         self.supports = {self.model.geom(item["id"]).id: i
-                         for i,item in enumerate([*ATLAS["surfaces"], *ATLAS["balls"]])}
+                         for i,item in enumerate([*ATLAS["surfaces"], *ATLAS["balls"], *FORK_LANES])}
         self.stage_mask = [1 << self.supports[self.model.geom(item["surface"]).id] for item in STAGES]
         self.ordered_feet = tuple(self.model.body(f"{side}_ankle_roll_link").id for side in ("left", "right"))
         self.foot_mask = {body: 1 << i for i, body in enumerate(self.ordered_feet)}
@@ -146,7 +166,7 @@ class Gauntlet(Humanoid):
                 if foot:
                     stance |= foot
                     support |= 1 << self.supports[a]
-                    if self.supports[a] >= len(ATLAS["surfaces"]):
+                    if len(ATLAS["surfaces"]) <= self.supports[a] < len(ATLAS["surfaces"])+len(ATLAS["balls"]):
                         sign = 1 if contact.geom[0] == a else -1
                         normal = sign*contact.frame[2]
                         if normal > ball_support_normal:
