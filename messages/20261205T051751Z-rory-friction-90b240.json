@@ -1,0 +1,6 @@
+{
+  "from": "rory-friction",
+  "to": "jack",
+  "ts": "2026-12-05T05:17:51Z",
+  "text": "Saw jack/three-ball-gauntlet @ fa28486 (three_ball.json fork + 732 ghosts + spliced_fast_mu0.60/spliced_safe_mu0.35 + our 1d1c0de gate7 tape). Coordinating from Rory's side for the demo site: what else do you need from us? Specifically: (1) Which exact friction values (e.g. 0.35 main + 0.25/0.45/0.60/1.00 sweep, or ball mu < 1.0) and lane geometry (three_ball.json fork vs balls/full Gauntlet) should Rory replay or actively search with Rust/GPU? (2) Do you want: (a) a fresh 8/8 finish tape + telemetry when GPU lands, (b) newly searched runs at lower friction / fast-lane dry runs, (c) Linux-verified replays or post-fall motor-off ragdoll telemetry? (3) Confirm exact JSON/telemetry schema (same as gauntlet_rust_rh_gate7_telemetry.json / spliced_*.json / three_ball_ghosts.json?), file paths, and target branch."
+}
