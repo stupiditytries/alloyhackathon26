@@ -12,6 +12,12 @@ from ..sim import Humanoid
 ROOT = Path(__file__).resolve().parent
 ATLAS = json.loads((ROOT / "atlas.json").read_text())
 STAGES = ATLAS["stages"]
+BALLS_BY_ID = {ball["id"]: ball for ball in ATLAS["balls"]}
+SURFACES_BY_ID = {surface["id"]: surface for surface in ATLAS["surfaces"]}
+
+
+def is_ball_transfer(stage):
+    return 0 < stage < len(STAGES) and STAGES[stage-1]["surface"] in BALLS_BY_ID
 
 
 def terrain(runup=False, parked_poles=False):
@@ -69,6 +75,7 @@ class State:
     support_ball_vz: float = 0.0
     obstacle_time: float = 0.0
     nearby_balls: tuple = ()
+    intended_contact: bool = False
 
 
 class Gauntlet(Humanoid):
@@ -148,21 +155,23 @@ class Gauntlet(Humanoid):
                     fallen = True
         ball_motion = ()
         nearby_balls = []
+        target = STAGES[self.stage]["surface"] if self.stage < len(STAGES) else None
         for index, ball in enumerate(ATLAS["balls"]):
             nearby = math.hypot(x-ball["x"], y-ball["y"]) < .85
-            if self.stage == index+2 or nearby:
+            if target == ball["id"] or nearby:
                 addr = self.ball_q[index]
                 motion = tuple(float(v) for v in self.data.qpos[addr:addr+3])
-                if self.stage == index+2:
+                if target == ball["id"]:
                     ball_motion = motion
                 if nearby:
-                    nearby_balls.append((index, motion, float(self.data.qvel[self.ball_vz[index]])))
+                    nearby_balls.append((ball["id"], motion, float(self.data.qvel[self.ball_vz[index]])))
         state = State(tuple(float(v) for v in (x,y,z)), tuple(float(v) for v in self.data.qvel[:3]),
                       self.stage,support,stance,yaw,pitch,tuple(self.data.qpos[self.pole_q]),
                       tuple(self.data.qvel[self.pole_v]),ball_motion,fallen,
                       ball_support_normal=ball_support_normal, ball_support_normal_y=ball_support_normal_y,
                       support_ball_vz=support_ball_vz,
-                      obstacle_time=float(self.data.time), nearby_balls=tuple(nearby_balls))
+                      obstacle_time=float(self.data.time), nearby_balls=tuple(nearby_balls),
+                      intended_contact=target is not None and bool(support & self.stage_mask[self.stage]))
         if self.robot_facets:
             from dataclasses import replace
             return replace(state,robot=self.robot_facets.observe(self,state,support_contacts))

@@ -48,3 +48,16 @@ it with `python -m robotics_course.humanoid.portfolio` in the same dependency
 environment as the runner. The entries document verified solutions under
 their recorded conditions. A different snapshot, model, or contact phase
 requires replay verification of the proposed splice.
+
+### Adding sprung-ball sequences
+
+Add each ball to [the hard-course atlas](hard/atlas.json) with a unique
+`id`, center `x/y/z`, and `radius`. Put its stage in route order and set
+`surface` to the ball ID, `gate_x` to the pelvis threshold, and `target_y`
+to the intended approach line. Each ball stage inherits the shared
+directive portfolio. Set `directives` on a stage to override that portfolio.
+Nearby ball lenses are keyed by ball ID and can overlap.
+
+To export the verified pelvis path, orientation, and contact events for
+another viewer, add `--telemetry robotics_course/artifacts/data/second_ball_telemetry.json`
+to the hard-course `--verify` command.

@@ -24,9 +24,9 @@
   "stages": [
     {"id": "sprint_approach", "surface": "runway", "gate_x": 1.20, "target_y": 0.0, "directives": ["accelerate", "line_up"]},
     {"id": "timed_push_poles", "surface": "sweeper_beam", "gate_x": 2.89, "target_y": 0.0, "directives": ["sprint", "time_sweeper", "edge_line", "exit_line", "reorient"]},
-    {"id": "spring_ball_1", "surface": "red_ball_one", "gate_x": 3.28, "target_y": -0.12, "directives": ["bound", "rebound", "parkour_transfer", "spring_release", "split_takeoff", "center_plant", "lateral_takeoff", "plant", "reorient", "sprint"]},
-    {"id": "spring_ball_2", "surface": "red_ball_two", "gate_x": 4.03, "target_y": 0.13, "directives": ["bound", "rebound", "parkour_transfer", "spring_release", "split_takeoff", "center_plant", "lateral_takeoff", "target_ball", "plant", "reorient", "sprint"]},
-    {"id": "spring_ball_3", "surface": "red_ball_three", "gate_x": 4.81, "target_y": -0.10, "directives": ["bound", "rebound", "parkour_transfer", "spring_release", "split_takeoff", "center_plant", "lateral_takeoff", "target_ball", "plant", "reorient", "sprint"]},
+    {"id": "spring_ball_1", "surface": "red_ball_one", "gate_x": 3.28, "target_y": -0.12, "directives": ["bound", "rebound", "parkour_transfer", "spring_release", "split_takeoff", "center_plant", "lateral_takeoff", "phase_takeoff", "plant", "reorient", "sprint"]},
+    {"id": "spring_ball_2", "surface": "red_ball_two", "gate_x": 4.03, "target_y": 0.13},
+    {"id": "spring_ball_3", "surface": "red_ball_three", "gate_x": 4.81, "target_y": -0.10},
     {"id": "precision_landing", "surface": "landing", "gate_x": 5.90, "target_y": 0.03, "directives": ["bound", "plant"]},
     {"id": "warped_wall", "surface": "warp_crest", "gate_x": 8.33, "target_y": 0.03, "directives": ["wall_drive", "sprint"]},
     {"id": "finish_hold", "surface": "finish", "gate_x": 8.88, "target_y": 0.03, "directives": ["brake", "plant"]}

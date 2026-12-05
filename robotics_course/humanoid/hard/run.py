@@ -8,13 +8,10 @@ import math
 from pathlib import Path
 
 from ...search import Cell, search
-from .course import ATLAS, STAGES, Gauntlet
+from .course import ATLAS, BALLS_BY_ID, STAGES, SURFACES_BY_ID, Gauntlet, is_ball_transfer
 from .directives import Directives, eta
 from ..directives import Directive
 from .facets import facet
-
-SURFACE_BITS = {item["id"]: 1 << index
-                for index, item in enumerate((*ATLAS["surfaces"], *ATLAS["balls"]))}
 
 
 def rank(cell):
@@ -26,7 +23,7 @@ def rank(cell):
 
 def transfer_rank(cell):
     state = cell.state
-    if not 3 <= state.stage <= 5:
+    if not is_ball_transfer(state.stage):
         return rank(cell)
     return (state.stage, transfer_quality(state), -len(cell.controls))
 
@@ -36,25 +33,26 @@ def transfer_quality(state):
     goal = STAGES[state.stage]
     # Estimate the launch-speed deficit over the next gap. The nominal
     # pelvis clearance allows the leading foot to land ahead of the hips.
-    if state.stage <= 4:
-        ball = ATLAS["balls"][state.stage-2]
+    ball = BALLS_BY_ID.get(goal["surface"])
+    if ball:
         target_top = ball["z"]+ball["radius"]
     else:
-        target_top = next(pad["top"] for pad in ATLAS["surfaces"] if pad["id"] == goal["surface"])
+        target_top = SURFACES_BY_ID[goal["surface"]]["top"]
     flight = max(.06, (goal["gate_x"]-state.xyz[0])/max(.65,vx))
     launch_deficit = max(0., (target_top+.63-state.xyz[2])/flight + 4.905*flight-vz)
     cross_track = abs(goal["target_y"]-state.xyz[1]-flight*vy)
-    intended_contact = bool(state.support & SURFACE_BITS[goal["surface"]])
     quality = (state.ball_support_normal + .22*state.support_ball_vz
                - .55*launch_deficit - 1.4*cross_track - .6*abs(state.yaw)
-               - .45*abs(state.pitch) + .65*intended_contact)
+               - .45*abs(state.pitch) + .65*state.intended_contact)
     return quality-.45*eta(state,state.stage)
 
 
 def select(rng, cells, frontier, score=rank):
-    if score is transfer_rank and 3 <= frontier.state.stage <= 5 and rng.random() < .30:
-        backtrack = 2 if frontier.state.stage >= 4 and rng.random() < .35 else 1
-        if frontier.state.stage == 4 and rng.random() < .15:
+    stage = frontier.state.stage
+    if score is transfer_rank and is_ball_transfer(stage) and rng.random() < .30:
+        earlier_transfer = is_ball_transfer(stage-1)
+        backtrack = 2 if earlier_transfer and rng.random() < .35 else 1
+        if earlier_transfer and STAGES[stage]["surface"] in BALLS_BY_ID and rng.random() < .15:
             backtrack = 3
         approach = [cell for cell in cells if cell.state.stage == frontier.state.stage-backtrack
                     and eta(cell.state, cell.state.stage) < .95]
@@ -118,13 +116,36 @@ def main():
     parser.add_argument("--transfer-rank", action="store_true")
     parser.add_argument("--output",type=Path,default=DATA / "gauntlet.json")
     parser.add_argument("--verify", type=Path, help="Replay an artifact using its recorded course layout.")
+    parser.add_argument("--telemetry", type=Path, help="Write world-frame telemetry from a verified replay.")
     args = parser.parse_args()
+    if args.telemetry and not args.verify:
+        parser.error("--telemetry requires --verify")
+    if args.telemetry and args.telemetry.resolve() == args.verify.resolve():
+        parser.error("--telemetry must have a different path from the replay")
     if args.verify:
         artifact = json.loads(args.verify.read_text())
         sim = Gauntlet(runup=artifact.get("runup", False), parked_poles=artifact.get("parked_poles", False))
-        milestones, digest = verify(sim, artifact["commands"])
+        frames = []
+
+        def capture(frame, state):
+            frames.append({"frame":frame,"elapsed_s":float(sim.data.time),
+                           "pelvis_xyz_m":state.xyz,"pelvis_quat_wxyz":sim.data.qpos[3:7].tolist(),
+                           "velocity_m_s":state.velocity,"gate_count":state.stage,
+                           "support_mask":state.support,"stance_mask":state.stance})
+
+        milestones, digest = verify(sim, artifact["commands"], capture if args.telemetry else None)
         if milestones != artifact["milestones"] or digest != artifact["final_state_sha256"]:
             raise ValueError("replay milestones or final state differ from the artifact")
+        if args.telemetry:
+            course = {"id":"ninja_gauntlet","runup":artifact.get("runup",False),
+                      "parked_poles":artifact.get("parked_poles",False),"atlas":ATLAS}
+            course_revision = hashlib.sha256(json.dumps(course,sort_keys=True).encode()).hexdigest()
+            telemetry = {"course_id":course["id"],"course_revision":course_revision,
+                         "route_ids":[],"seed":artifact.get("seed"),"finished":len(milestones)==len(STAGES),
+                         "elapsed_s":frames[-1]["elapsed_s"] if frames else 0.,
+                         "gate_frames":milestones,"final_state_sha256":digest,"frames":frames}
+            args.telemetry.parent.mkdir(parents=True,exist_ok=True)
+            args.telemetry.write_text(json.dumps(telemetry,separators=(",",":"))+"\n")
         print(f"Verified {len(artifact['commands'])} frames and {len(milestones)}/{len(STAGES)} contact gates")
         return
     if not 1<=args.target_stage<=len(STAGES):

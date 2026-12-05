@@ -2,7 +2,7 @@
 import math
 
 from ..facets import local_locomotion, universal
-from .course import ATLAS, STAGES
+from .course import ATLAS, BALLS_BY_ID, STAGES
 
 
 def obstacle_lenses(s):
@@ -28,7 +28,8 @@ def facet(s, *, phase_lenses=True):
         key = universal(s,s.robot)
         if s.stage < len(STAGES):
             stage = STAGES[s.stage]
-            key += local_locomotion(stage["id"],s,s.robot,stage["gate_x"])
+            lens = "spring_ball" if stage["surface"] in BALLS_BY_ID else stage["id"]
+            key += local_locomotion(lens,s,s.robot,stage["gate_x"])
     if phase_lenses:
         key += obstacle_lenses(s)
     if s.ball_support_normal > 0:

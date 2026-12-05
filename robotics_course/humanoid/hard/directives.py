@@ -5,7 +5,7 @@ import numpy as np
 
 from ..directives import Directive
 from ..jump import launch_input, plant_reference
-from .course import ATLAS, STAGES
+from .course import ATLAS, BALLS_BY_ID, STAGES, is_ball_transfer
 
 # Each directive exposes a physically meaningful speed, timing or limb-offset axis.
 PORTFOLIO = {
@@ -24,11 +24,24 @@ PORTFOLIO = {
     "center_plant": (.75,2.2,9,0.0),
     "split_takeoff": (1.15,2.35,12,.60),
     "lateral_takeoff": (1.15,2.35,12,.60),
+    "phase_takeoff": (1.10,2.4,9,.68),
     "reorient": (.20,.73,0,0.0),
     "wall_drive": (.80,1.48,22,.23),
     "brake": (.38,.94,0,0.0),
     "recover": (.30,.68,19,.18),
 }
+
+BALL_DIRECTIVES = ("bound", "rebound", "parkour_transfer", "spring_release", "split_takeoff",
+                   "center_plant", "lateral_takeoff", "phase_takeoff", "target_ball",
+                   "plant", "reorient", "sprint")
+
+
+def directive_names(goal):
+    if "directives" in goal:
+        return goal["directives"]
+    if goal["surface"] in BALLS_BY_ID:
+        return BALL_DIRECTIVES
+    raise ValueError(f"stage {goal['id']} needs explicit directives")
 
 
 def eta(state, start_stage):
@@ -63,12 +76,13 @@ def sweeper_control(state, speed, phase_bias):
     return speed,support_y
 
 
-def split_takeoff(sim, state, speed, y, tick, gain, lead, *, lateral_gain=0.0):
+def split_takeoff(sim, state, speed, y, tick, gain, lead, *, lateral_gain=0.0,
+                  load_stance=False):
     base = Directive("sprint", speed, 2.2).command(sim, state, y, tick)
     overlay = np.zeros(sim.model.nu)
     for index, side in enumerate(("left", "right")):
         if state.stance & (1 << index):
-            offsets = (.17, -.43, .37)
+            offsets = (-.18, .24, -.16) if load_stance else (.17, -.43, .37)
         elif index == lead or state.stance:
             offsets = (-.56, .34, -.12)
         else:
@@ -95,9 +109,10 @@ class Directives:
         return tuple(max(0.0,min(1.0,rng.gauss(value,.25))) for value in genes)
 
     def seed(self, rng, state):
-        names = STAGES[state.stage]["directives"]
+        goal = STAGES[state.stage]
+        names = directive_names(goal)
         weights = [(self.met[state.stage,name]+1)/(self.tried[state.stage,name]+2) for name in names]
-        if state.stage in (2,3,4):
+        if goal["surface"] in BALLS_BY_ID:
             weights = [weight*(1.55 if name=="parkour_transfer" else 1)
                        for name,weight in zip(names,weights)]
         if state.stage==1:
@@ -112,7 +127,7 @@ class Directives:
         state = cell.state
         stage = state.stage
         goal = STAGES[stage]
-        names = goal["directives"]
+        names = directive_names(goal)
         name = names[min(len(names)-1,int(genes[0]*len(names)))]
         low,high,max_wait,max_overlay = PORTFOLIO[name]
         speed = low+(high-low)*genes[1]
@@ -130,6 +145,7 @@ class Directives:
         horizon = 80 if name != "time_sweeper" else 96
         airborne=0
         crossed_at = None
+        loading_frames = 0
         for tick in range(horizon):
             y = goal["target_y"]
             if name == "edge_line":
@@ -145,16 +161,20 @@ class Directives:
             if name == "time_sweeper" and not sim.parked_poles:
                 controlled_speed,y = sweeper_control(state,speed, .11*(genes[2]-.5))
                 directive = Directive("arm_brace",controlled_speed,2.3,overlay=.17*genes[3])
-            if name in ("split_takeoff", "lateral_takeoff"):
-                next_goal = STAGES[min(state.stage + int(state.stage == stage),5)]
+            if name in ("split_takeoff", "lateral_takeoff", "phase_takeoff"):
+                next_goal = STAGES[min(stage+1,len(STAGES)-1)]
                 if state.stage > stage or state.ball_support_normal > .10 or tick >= timing:
+                    load = (name == "phase_takeoff" and state.ball_support_normal > .35
+                            and state.support_ball_vz < -.03 and loading_frames < timing)
+                    loading_frames += int(load)
                     command = split_takeoff(sim,state,speed,next_goal["target_y"],tick,
                                             .60+modifier,int(genes[2] >= .5),
-                                            lateral_gain=1.3 if name == "lateral_takeoff" else 0.)
+                                            lateral_gain=1.3 if name != "split_takeoff" else 0.,
+                                            load_stance=load)
                 else:
                     command = directive.command(sim,state,y,tick)
             elif name in ("target_ball", "center_plant"):
-                ball = ATLAS["balls"][stage-2]
+                ball = BALLS_BY_ID[goal["surface"]]
                 bx, by, bz = (ball[axis]+deflection for axis,deflection
                               in zip("xyz",state.ball_motion))
                 base = Directive("sprint",speed,2.6).command(sim,state,by,tick)
@@ -218,9 +238,9 @@ class Directives:
                 if crossed_at is None:
                     self.met[tag] += 1
                     crossed_at = tick
-                if name in ("split_takeoff", "lateral_takeoff") and state.stage == stage+1 and tick-crossed_at < 7:
+                if name in ("split_takeoff", "lateral_takeoff", "phase_takeoff") and state.stage == stage+1 and tick-crossed_at < 7:
                     continue
-                if self.transfer_quality and 3 <= state.stage <= 5:
+                if self.transfer_quality and is_ball_transfer(state.stage):
                     score += self.transfer_quality(state)
                 return (True,score),trace,False
         return (False,best),trace,False
