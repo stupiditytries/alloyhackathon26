@@ -255,7 +255,7 @@ def generation(sim, d, target, launch, policy, baseline, population, frames, pro
     return result,scores,alive,x_max,commands,best_stage if probe else None,trajectory
 
 
-def build_execution(sim, worlds, hard):
+def build_execution(sim, worlds, hard, *, track_contacts=False):
     m=mjw.put_model(sim.model)
     m.opt.deterministic=int(mjw.DeterminismType.ALL)
     d=mjw.put_data(sim.model,sim.data,nworld=worlds,nconmax=104,njmax=256)
@@ -272,6 +272,7 @@ def build_execution(sim, worlds, hard):
                    wp.array(sim.pole_v.astype(np.int32)),
                    wp.array(np.array([pole["period"] for pole in poles],dtype=np.float32)),
                    wp.array(np.array([pole["phase"] for pole in poles],dtype=np.float32)),d.qfrc_applied]
+    if hard or track_contacts:
         robot=wp.array(np.isin(sim.model.geom_bodyid,list(sim.robot_bodies)).astype(np.int32))
         feet=wp.array(np.isin(sim.model.geom_bodyid,list(sim.foot_bodies)).astype(np.int32))
         mask=np.zeros(sim.model.ngeom,dtype=np.int32)

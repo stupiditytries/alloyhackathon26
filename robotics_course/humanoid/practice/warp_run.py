@@ -1,0 +1,173 @@
+"""Closed-loop rollout and fixed-tape replay for the practice courses in Warp."""
+import time
+
+import numpy as np
+import warp as wp
+
+from ..gpu_batch import batch_history, build_execution, policy_targets
+from ..sim import DT
+
+
+def _target_codec(course, desired, commands):
+    overlay = commands[:, 3:]
+    if overlay.shape[1] == course.model.nu:
+        desired += np.clip(overlay, -course.overlay_limit, course.overlay_limit)
+    elif overlay.shape[1] == 2 * course.model.nu:
+        reference, weight = np.split(overlay, 2, axis=1)
+        desired += np.clip(weight, 0, 1) * np.clip(
+            reference - desired, -course.overlay_limit, course.overlay_limit
+        )
+    if overlay.shape[1]:
+        desired = np.clip(desired, *course.target_limits.T)
+    return desired.astype(np.float32)
+
+
+def _run(course, population, max_frames, controller, *, device, sample_every, source):
+    worlds = len(population)
+    if worlds < 1 or max_frames < 1 or sample_every < 0:
+        raise ValueError("positive world count and horizon required; sample_every cannot be negative")
+
+    course.reset()
+    wp.init()
+    setup_started = time.perf_counter()
+    with wp.ScopedDevice(device):
+        data, target, launch, policy, initial, probe = build_execution(
+            course, worlds, False, track_contacts=True
+        )
+        for field, value in zip((data.qpos, data.qvel, data.qacc_warmstart, data.time), initial):
+            field.assign(value)
+        history, last = batch_history(course, worlds)
+        qpos, qvel = initial[:2]
+        stages = course.stages
+        gate_x = np.array([gate["gate_x"] for gate in stages])
+        gate_masks = np.asarray(course.stage_mask)
+        stage = np.zeros(worlds, dtype=np.int32)
+        support = np.zeros(worlds, dtype=np.int32)
+        dwell = np.zeros(worlds, dtype=np.int32)
+        alive = np.ones(worlds, dtype=bool)
+        finished = np.zeros(worlds, dtype=bool)
+        end_frame = np.zeros(worlds, dtype=np.int32)
+        end_qpos, end_qvel = qpos.copy(), qvel.copy()
+        clips = []
+        gate_history = []
+        support_history = []
+        snapshots = [(0, qpos.copy(), stage.copy(), ~alive)] if sample_every else []
+        setup_s = time.perf_counter() - setup_started
+        started = time.perf_counter()
+        for frame in range(max_frames):
+            live = alive & ~finished
+            observations = {
+                "qpos": qpos,
+                "qvel": qvel,
+                "stage": stage.copy(),
+                "support": support.copy(),
+                "alive": alive.copy(),
+                "finished": finished.copy(),
+                "dwell": dwell.copy(),
+            }
+            commands = np.array(controller(observations, population, frame), dtype=np.float64)
+            widths = (3, 3 + course.model.nu, 3 + 2 * course.model.nu)
+            if commands.ndim != 2 or commands.shape[0] != worlds or commands.shape[1] not in widths:
+                raise ValueError(f"expected [{worlds}, {widths}] commands at frame {frame}")
+            if not np.isfinite(commands[live]).all():
+                raise ValueError(f"non-finite controller output at frame {frame}")
+            commands[~live] = 0
+            clips.append(commands)
+            observed_pos = np.where(live[:, None], qpos, end_qpos)
+            observed_vel = np.where(live[:, None], qvel, 0.)
+            desired, _, last = policy_targets(
+                course, policy, observed_pos, observed_vel, commands[:, :3], history, last
+            )
+            target.assign(_target_codec(course, desired, commands))
+            launch()
+            qpos, qvel = data.qpos.numpy(), data.qvel.numpy()
+            support, foreign_contact = probe()
+            upright = 1. - 2. * np.sum(qpos[:, 4:6] ** 2, axis=1)
+            finite = np.isfinite(qpos).all(axis=1) & np.isfinite(qvel).all(axis=1)
+            valid = (qpos[:, 2] >= course.minimum_z) & (upright >= course.minimum_upright)
+            alive[live] &= (valid & finite & ~foreign_contact)[live]
+            expected = np.minimum(stage, len(stages) - 1)
+            landed = live & alive & (qpos[:, 0] >= gate_x[expected])
+            landed &= (support & gate_masks[expected]) != 0
+            at_finish = stage == len(stages) - 1
+            slow = np.hypot(qvel[:, 0], qvel[:, 1]) < .17
+            dwell[:] = np.where(at_finish & landed & slow, dwell + 1, 0)
+            landed &= ~at_finish | (dwell >= 12)
+            stage += landed
+            finished[:] = stage == len(stages)
+            gate_history.append(landed)
+            support_history.append(support.copy())
+
+            tick = frame + 1
+            sample = live & finite
+            end_qpos[sample], end_qvel[sample] = qpos[sample], qvel[sample]
+            end_frame[live] = tick
+            if sample_every and tick % sample_every == 0:
+                snapshots.append((tick, end_qpos.copy(), stage.copy(), ~alive))
+            if (finished | ~alive).all():
+                break
+        wp.synchronize()
+        wall_s = time.perf_counter() - started
+
+    gates = np.stack(gate_history)
+    contacts = np.stack(support_history)
+    trials = []
+    for world in range(worlds):
+        trials.append({
+            "world": world,
+            "gate": int(stage[world]),
+            "gate_frames": (np.flatnonzero(gates[:, world]) + 1).tolist(),
+            "finished": bool(finished[world]),
+            "fell": not bool(alive[world]),
+            "end_frame": int(end_frame[world]),
+            "time_s": float(end_frame[world] * DT),
+            "final_qpos": end_qpos[world].tolist(),
+            "final_qvel": end_qvel[world].tolist(),
+        })
+
+    def quality(trial):
+        progress = -trial["end_frame"] if trial["finished"] else trial["final_qpos"][0]
+        return trial["gate"], not trial["fell"], progress
+
+    best = max(trials, key=quality).copy()
+    world, last_frame = best["world"], best["end_frame"]
+    best["commands"] = [command[world].tolist() for command in clips[:last_frame]]
+    best["contact_masks"] = contacts[:last_frame, world].tolist()
+    if sample_every:
+        poses = [{"frame": frame, "qpos": pose[world].tolist(), "stage": int(gate[world]),
+                  "fallen": bool(fell[world])}
+                 for frame, pose, gate, fell in snapshots if frame <= last_frame]
+        if poses[-1]["frame"] != last_frame:
+            poses.append({"frame": last_frame, "qpos": best["final_qpos"], "stage": best["gate"],
+                          "fallen": best["fell"]})
+        best["poses"] = poses
+    return {
+        "backend": f"warp:{device}",
+        "source": source,
+        "atlas": course.atlas,
+        "frame_dt": DT,
+        "trials": trials,
+        "best": best,
+        "wall_s": wall_s,
+        "setup_s": setup_s,
+        "physical_world_control_frames": worlds * len(clips),
+        "live_world_control_frames": int(end_frame.sum()),
+    }
+
+
+def run_practice(course, population, max_frames, controller, *, device="cuda:0",
+                 sample_every=0, source="closed_loop"):
+    """Evaluate independent controller candidates. The controller receives a zero-based frame."""
+    return _run(course, population, max_frames, controller, device=device,
+                sample_every=sample_every, source=source)
+
+
+def replay_practice(course, tape, *, device="cuda:0", sample_every=0, worlds=2):
+    """Replay the supplied actions from a fresh Warp reset."""
+    commands = tape["commands"] if isinstance(tape, dict) else tape
+
+    def fixed_tape(_observations, population, frame):
+        return np.broadcast_to(commands[frame], (len(population), len(commands[frame])))
+
+    return _run(course, np.zeros((worlds, 0)), len(commands), fixed_tape, device=device,
+                sample_every=sample_every, source="fixed_tape")
