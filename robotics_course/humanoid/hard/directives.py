@@ -8,6 +8,7 @@ import numpy as np
 from ..directives import Directive
 from ..jump import launch_input, plant_reference
 from .course import ATLAS, BALLS_BY_ID, STAGES, SURFACES_BY_ID, is_ball_transfer
+from .takeoff import BallTakeoff
 
 # Each directive exposes a physically meaningful speed, timing or limb-offset axis.
 PORTFOLIO = {
@@ -40,6 +41,7 @@ BALL_DIRECTIVES = ("bound", "rebound", "parkour_transfer", "spring_release", "sp
                    "center_plant", "lateral_takeoff", "phase_takeoff", "target_ball",
                    "bank_takeoff", "ankle_reach", "adaptive_bound", "plant", "reorient", "sprint")
 TAKEOFF_DIRECTIVES = {"split_takeoff", "lateral_takeoff", "phase_takeoff", "bank_takeoff", "adaptive_bound"}
+SPLINE_DIRECTIVES = TAKEOFF_DIRECTIVES | {"bound", "rebound", "parkour_transfer", "spring_release"}
 
 
 def directive_names(goal):
@@ -165,13 +167,15 @@ def ball_ankle_target(center, ball, dx, dy, project):
 
 class Directives:
     def __init__(self, transfer_quality=None, *, pink_noise=0., coupled_noise=False,
-                 noise_knots=0, sample_goals=False, seed=0):
+                 noise_knots=0, sample_goals=False, seed=0, spline_takeoff=False):
         self.tried = Counter()
         self.met = Counter()
         self.lost = Counter()
         self.elites = {}
         self.active_tag = None
         self.warm_seeds = Counter()
+        self.spline_takeoff = spline_takeoff
+        self.spline_launches = Counter()
         self.transfer_quality = transfer_quality
         self.pink_noise = pink_noise
         self.coupled_noise = coupled_noise
@@ -276,6 +280,10 @@ class Directives:
         crossed_at = None
         loading_frames = 0
         ball_goal = goal["surface"] in BALLS_BY_ID
+        use_spline = (self.spline_takeoff and name in SPLINE_DIRECTIVES and stage > 0
+                      and (ball_goal or is_ball_transfer(stage)))
+        spline = None
+        launch_tick = 0
         perturbations = genes[4:]
         goal_dx,goal_dy = 0.,0.
         if self.sample_goals and ball_goal:
@@ -412,6 +420,14 @@ class Directives:
                 command = crouch.command(sim,state,y,tick)
             else:
                 command = directive.command(sim,state,y,tick,stop_x=9.12 if name=="brake" else None)
+            if use_spline:
+                if (spline is None and state.stage == stage and state.support & sim.stage_mask[stage-1]
+                        and not state.intended_contact and 0 < goal["gate_x"]-state.xyz[0] < .88):
+                    spline = BallTakeoff(sim, state, stage, genes)
+                    launch_tick = tick
+                    self.spline_launches[tag] += 1
+                if spline is not None:
+                    command = spline.command(command, tick-launch_tick)
             if noisy_ball:
                 offsets = np.zeros(sim.model.nu) if len(command) == 3 else np.array(command[3:])
                 noise_tick = min(tick, horizon-1)
@@ -461,5 +477,6 @@ class Directives:
     def report(self):
         return [{"stage":STAGES[stage]["id"],"directive":name,"tried":tried,
                  "met":self.met[stage,name],"lost":self.lost[stage,name],
-                 "elite_count":len(self.elites.get((stage,name), ())),"warm_seeds":self.warm_seeds[stage,name]}
+                 "elite_count":len(self.elites.get((stage,name), ())),"warm_seeds":self.warm_seeds[stage,name],
+                 "spline_launches":self.spline_launches[stage,name]}
                 for (stage,name),tried in sorted(self.tried.items())]

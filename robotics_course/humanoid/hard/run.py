@@ -126,6 +126,8 @@ def main(argv=None):
                         help="Amplitude knots per noise channel over the first 0.48 seconds.")
     parser.add_argument("--sample-goals", action="store_true",
                         help="Evolve ball approach and foot-placement targets within each obstacle.")
+    parser.add_argument("--spline-takeoff", action=argparse.BooleanOptionalAction, default=True,
+                        help="Use a contact-triggered five-knot leg and arm reference on ball jumps.")
     parser.add_argument("--random-only", action="store_true",
                         help="Sample directives once per expansion without breeding elites.")
     parser.add_argument("--rollouts", type=int, help="Cap each search at this many candidate evaluations.")
@@ -224,7 +226,8 @@ def main(argv=None):
     sim = Gauntlet(use_robot_facets=args.robot_facets,runup=args.runup, parked_poles=args.park_poles)
     book = Directives(transfer_quality if args.transfer_rank else None,
                       pink_noise=args.pink_noise,coupled_noise=args.coupled_noise,
-                      noise_knots=args.noise_knots,sample_goals=args.sample_goals,seed=args.seed)
+                      noise_knots=args.noise_knots,sample_goals=args.sample_goals,seed=args.seed,
+                      spline_takeoff=args.spline_takeoff)
     score = transfer_rank if args.transfer_rank else rank
     previous = (-1, -math.inf)
     best_rank = None
@@ -297,6 +300,7 @@ def main(argv=None):
                "coupled_noise":args.coupled_noise,
                "noise_knots":args.noise_knots,
                "sample_goals":args.sample_goals,
+               "spline_takeoff":args.spline_takeoff,
                "random_only":args.random_only,
                "rollout_budget":args.rollouts,"immigrant_fraction":args.immigrant_fraction,
                "seed_replays":[path.name for path in (args.seed_replay or ())],

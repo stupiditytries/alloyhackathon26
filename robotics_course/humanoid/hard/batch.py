@@ -34,6 +34,9 @@ def run_trial(seed, args):
         command.append("--coupled-noise")
     if args.sample_goals:
         command.append("--sample-goals")
+    command.append("--spline-takeoff" if args.spline_takeoff else "--no-spline-takeoff")
+    for path in args.seed_replay:
+        command.extend(("--seed-replay", str(path)))
     if args.random_only:
         command.append("--random-only")
     if args.rollouts is not None:
@@ -80,6 +83,9 @@ def main():
     parser.add_argument("--coupled-noise", action="store_true")
     parser.add_argument("--noise-knots", type=int, default=0)
     parser.add_argument("--sample-goals", action="store_true")
+    parser.add_argument("--spline-takeoff", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--seed-replay", type=Path, action="append", default=[],
+                        help="Seed each worker from this replay after playing it from reset.")
     parser.add_argument("--random-only", action="store_true")
     parser.add_argument("--rollouts", type=int)
     parser.add_argument("--immigrant-fraction", type=float, default=0.)
