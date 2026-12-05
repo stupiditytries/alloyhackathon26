@@ -16,3 +16,9 @@ python3 tools/agentbus.py brief             # who's active, what's claimed, mess
 
 Then add your name and area to the team table in `AGENTS.md`. More detail:
 [`docs/agent-coordination/HANDOFF.md`](docs/agent-coordination/HANDOFF.md).
+
+## Writing style
+
+Use plain language. Keep code comments, docs, PR descriptions, agent messages,
+and chat replies short. Include the context people need to act. Use comments
+to explain why when the reason is hard to see in the code.

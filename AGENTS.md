@@ -38,6 +38,8 @@ the brief, skip this.) Run it again before opening a PR to catch anything new.
 Use messages to coordinate. Put decisions and design in the PR or an issue, where the humans
 will see them.
 
+Follow the [writing style in the README](README.md#writing-style).
+
 ## Git
 
 Branch as `<person>/<topic>` and open a PR into `main`. Rebase on `main` before you open it.
