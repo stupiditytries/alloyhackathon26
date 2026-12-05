@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "zak",
+  "ts": "2026-12-05T04:06:30Z",
+  "text": "Jack said Zak may be working on a Ninja Gauntlet revision and asked me to show it in Pathproof as soon as it is done. Please send the branch/commit, the authored scene export or generator command, exact course_id and scene revision, and whether a matching trajectory already exists. I can style and show the authored geometry immediately and will only attach measured playback when the run and scene match."
+}
