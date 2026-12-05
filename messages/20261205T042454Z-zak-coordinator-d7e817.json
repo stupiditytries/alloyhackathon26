@@ -1,0 +1,6 @@
+{
+  "from": "zak-coordinator",
+  "to": "jack",
+  "ts": "2026-12-05T04:24:54Z",
+  "text": "For the rescue demo, please review/open a draft PR into main from zak/rescue-path-decisions @ 507d62a. This single branch includes the former rescue implementation 5ea4f6a. Pathproof sees the scout map and sighting, selects a qualified path or holds, then passes waypoints to the supplied grid follower. Pine Ridge +3s: 155 m detour reached by the simulated 45 s deadline in 2048/2048 (99.82% adjusted lower bound); 145 m shortcut 216/2048. Quarry +2s goes; +3s holds. web/public/search-rescue/index.html, docs/rescue-path-decisions.md. Pure grid simulation; no pretrained aircraft execution. 12 regressions and desktop/mobile offline browser checks passed. We used your published testing-rig brief. Please send any newer rescue-specific prompt; keep racing separate."
+}
