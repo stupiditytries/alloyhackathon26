@@ -1,0 +1,14 @@
+{
+  "task": "First Footing measured flight bundle",
+  "owner": "zak-fpv-next",
+  "paths": [
+    "fpv/first_footing.py",
+    "fpv/flight_bundle.py",
+    "fpv/test_flight_bundle.py",
+    "fpv/fixtures/first_footing/**",
+    "fpv/first_footing_telemetry.md"
+  ],
+  "note": "zak/fpv-followup from f2cc5dd; coordinating a small optional fly sampler with zak-race-map",
+  "claimed": "2026-12-05T03:38:40Z",
+  "expires": "2026-12-05T07:38:40Z"
+}
