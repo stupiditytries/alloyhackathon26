@@ -1,0 +1,10 @@
+{
+  "task": "Robot course demo web frontend",
+  "owner": "jack-codex",
+  "paths": [
+    "web/**"
+  ],
+  "note": "Interactive course and trial explorer with a defined data integration boundary",
+  "claimed": "2026-12-05T01:24:22Z",
+  "expires": "2026-12-05T05:24:22Z"
+}
