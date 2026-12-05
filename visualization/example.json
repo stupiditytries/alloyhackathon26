@@ -1,0 +1,438 @@
+{
+  "version": 1,
+  "source": "Synthetic example \u00b7 for layout preview only",
+  "runs": [
+    {
+      "id": "beam-0-0",
+      "route": "beam",
+      "surface": "dry",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 7.0,
+      "fail_point": null
+    },
+    {
+      "id": "beam-0-1",
+      "route": "beam",
+      "surface": "dry",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 7.1,
+      "fail_point": null
+    },
+    {
+      "id": "beam-0-2",
+      "route": "beam",
+      "surface": "dry",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 7.2,
+      "fail_point": null
+    },
+    {
+      "id": "beam-0-3",
+      "route": "beam",
+      "surface": "dry",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 7.3,
+      "fail_point": null
+    },
+    {
+      "id": "beam-1-0",
+      "route": "beam",
+      "surface": "dry",
+      "wind": "gusty",
+      "finished": false,
+      "time_s": 3.0,
+      "fail_point": null
+    },
+    {
+      "id": "beam-1-1",
+      "route": "beam",
+      "surface": "dry",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 7.6,
+      "fail_point": null
+    },
+    {
+      "id": "beam-1-2",
+      "route": "beam",
+      "surface": "dry",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 7.7,
+      "fail_point": null
+    },
+    {
+      "id": "beam-1-3",
+      "route": "beam",
+      "surface": "dry",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 7.8,
+      "fail_point": null
+    },
+    {
+      "id": "beam-2-0",
+      "route": "beam",
+      "surface": "wet",
+      "wind": "calm",
+      "finished": false,
+      "time_s": 3.0,
+      "fail_point": null
+    },
+    {
+      "id": "beam-2-1",
+      "route": "beam",
+      "surface": "wet",
+      "wind": "calm",
+      "finished": false,
+      "time_s": 3.5,
+      "fail_point": null
+    },
+    {
+      "id": "beam-2-2",
+      "route": "beam",
+      "surface": "wet",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 8.2,
+      "fail_point": null
+    },
+    {
+      "id": "beam-2-3",
+      "route": "beam",
+      "surface": "wet",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 8.3,
+      "fail_point": null
+    },
+    {
+      "id": "beam-3-0",
+      "route": "beam",
+      "surface": "wet",
+      "wind": "gusty",
+      "finished": false,
+      "time_s": 3.0,
+      "fail_point": null
+    },
+    {
+      "id": "beam-3-1",
+      "route": "beam",
+      "surface": "wet",
+      "wind": "gusty",
+      "finished": false,
+      "time_s": 3.5,
+      "fail_point": null
+    },
+    {
+      "id": "beam-3-2",
+      "route": "beam",
+      "surface": "wet",
+      "wind": "gusty",
+      "finished": false,
+      "time_s": 4.0,
+      "fail_point": null
+    },
+    {
+      "id": "beam-3-3",
+      "route": "beam",
+      "surface": "wet",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 8.8,
+      "fail_point": null
+    },
+    {
+      "id": "walkway-0-0",
+      "route": "walkway",
+      "surface": "dry",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 9.0,
+      "fail_point": null
+    },
+    {
+      "id": "walkway-0-1",
+      "route": "walkway",
+      "surface": "dry",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 9.1,
+      "fail_point": null
+    },
+    {
+      "id": "walkway-0-2",
+      "route": "walkway",
+      "surface": "dry",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 9.2,
+      "fail_point": null
+    },
+    {
+      "id": "walkway-0-3",
+      "route": "walkway",
+      "surface": "dry",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 9.3,
+      "fail_point": null
+    },
+    {
+      "id": "walkway-1-0",
+      "route": "walkway",
+      "surface": "dry",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 9.5,
+      "fail_point": null
+    },
+    {
+      "id": "walkway-1-1",
+      "route": "walkway",
+      "surface": "dry",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 9.6,
+      "fail_point": null
+    },
+    {
+      "id": "walkway-1-2",
+      "route": "walkway",
+      "surface": "dry",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 9.7,
+      "fail_point": null
+    },
+    {
+      "id": "walkway-1-3",
+      "route": "walkway",
+      "surface": "dry",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 9.8,
+      "fail_point": null
+    },
+    {
+      "id": "walkway-2-0",
+      "route": "walkway",
+      "surface": "wet",
+      "wind": "calm",
+      "finished": false,
+      "time_s": 3.0,
+      "fail_point": null
+    },
+    {
+      "id": "walkway-2-1",
+      "route": "walkway",
+      "surface": "wet",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 10.1,
+      "fail_point": null
+    },
+    {
+      "id": "walkway-2-2",
+      "route": "walkway",
+      "surface": "wet",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 10.2,
+      "fail_point": null
+    },
+    {
+      "id": "walkway-2-3",
+      "route": "walkway",
+      "surface": "wet",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 10.3,
+      "fail_point": null
+    },
+    {
+      "id": "walkway-3-0",
+      "route": "walkway",
+      "surface": "wet",
+      "wind": "gusty",
+      "finished": false,
+      "time_s": 3.0,
+      "fail_point": null
+    },
+    {
+      "id": "walkway-3-1",
+      "route": "walkway",
+      "surface": "wet",
+      "wind": "gusty",
+      "finished": false,
+      "time_s": 3.5,
+      "fail_point": null
+    },
+    {
+      "id": "walkway-3-2",
+      "route": "walkway",
+      "surface": "wet",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 10.7,
+      "fail_point": null
+    },
+    {
+      "id": "walkway-3-3",
+      "route": "walkway",
+      "surface": "wet",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 10.8,
+      "fail_point": null
+    },
+    {
+      "id": "offset-0-0",
+      "route": "offset",
+      "surface": "dry",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 11.0,
+      "fail_point": null
+    },
+    {
+      "id": "offset-0-1",
+      "route": "offset",
+      "surface": "dry",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 11.1,
+      "fail_point": null
+    },
+    {
+      "id": "offset-0-2",
+      "route": "offset",
+      "surface": "dry",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 11.2,
+      "fail_point": null
+    },
+    {
+      "id": "offset-0-3",
+      "route": "offset",
+      "surface": "dry",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 11.3,
+      "fail_point": null
+    },
+    {
+      "id": "offset-1-0",
+      "route": "offset",
+      "surface": "dry",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 11.5,
+      "fail_point": null
+    },
+    {
+      "id": "offset-1-1",
+      "route": "offset",
+      "surface": "dry",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 11.6,
+      "fail_point": null
+    },
+    {
+      "id": "offset-1-2",
+      "route": "offset",
+      "surface": "dry",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 11.7,
+      "fail_point": null
+    },
+    {
+      "id": "offset-1-3",
+      "route": "offset",
+      "surface": "dry",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 11.8,
+      "fail_point": null
+    },
+    {
+      "id": "offset-2-0",
+      "route": "offset",
+      "surface": "wet",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 12.0,
+      "fail_point": null
+    },
+    {
+      "id": "offset-2-1",
+      "route": "offset",
+      "surface": "wet",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 12.1,
+      "fail_point": null
+    },
+    {
+      "id": "offset-2-2",
+      "route": "offset",
+      "surface": "wet",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 12.2,
+      "fail_point": null
+    },
+    {
+      "id": "offset-2-3",
+      "route": "offset",
+      "surface": "wet",
+      "wind": "calm",
+      "finished": true,
+      "time_s": 12.3,
+      "fail_point": null
+    },
+    {
+      "id": "offset-3-0",
+      "route": "offset",
+      "surface": "wet",
+      "wind": "gusty",
+      "finished": false,
+      "time_s": 3.0,
+      "fail_point": null
+    },
+    {
+      "id": "offset-3-1",
+      "route": "offset",
+      "surface": "wet",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 12.6,
+      "fail_point": null
+    },
+    {
+      "id": "offset-3-2",
+      "route": "offset",
+      "surface": "wet",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 12.7,
+      "fail_point": null
+    },
+    {
+      "id": "offset-3-3",
+      "route": "offset",
+      "surface": "wet",
+      "wind": "gusty",
+      "finished": true,
+      "time_s": 12.8,
+      "fail_point": null
+    }
+  ]
+}
