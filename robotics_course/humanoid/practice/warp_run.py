@@ -1,4 +1,5 @@
 """Closed-loop rollout and fixed-tape replay for the practice courses in Warp."""
+from copy import copy
 import time
 
 import numpy as np
@@ -48,21 +49,31 @@ def _target_codec(course, desired, commands):
     return desired.astype(np.float32)
 
 
-def _run(course, population, max_frames, controller, *, device, sample_every, source, track_foot_quat):
+def _run(course, population, max_frames, controller, *, device, sample_every, source,
+         track_foot_quat, policy_adapter):
     worlds = len(population)
     if worlds < 1 or max_frames < 1 or sample_every < 0:
         raise ValueError("positive world count and horizon required; sample_every cannot be negative")
 
+    if policy_adapter is not None:
+        # Model-specific reset posture and PD gains belong to this run. A later
+        # stock-policy run may reuse the same course instance.
+        course = copy(course)
+        course.nominal, course.kp, course.kd = course.nominal.copy(), course.kp.copy(), course.kd.copy()
+        policy_adapter.configure(course)
     course.reset()
+    if policy_adapter is not None:
+        policy_adapter.reset(course, worlds)
     wp.init()
     setup_started = time.perf_counter()
     with wp.ScopedDevice(device):
         data, target, launch, policy, initial, probe = build_execution(
-            course, worlds, False, track_feet=True
+            course, worlds, False, track_feet=True, load_stock=policy_adapter is None
         )
         for field, value in zip((data.qpos, data.qvel, data.qacc_warmstart, data.time), initial):
             field.assign(value)
-        history, last = batch_history(course, worlds)
+        if policy_adapter is None:
+            history, last = batch_history(course, worlds)
         qpos, qvel = initial[:2]
         stages = course.stages
         gate_x = np.array([gate["gate_x"] for gate in stages])
@@ -111,9 +122,14 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
             clips.append(commands)
             observed_pos = np.where(live[:, None], qpos, end_qpos)
             observed_vel = np.where(live[:, None], qvel, 0.)
-            desired, _, last = policy_targets(
-                course, policy, observed_pos, observed_vel, commands[:, :3], history, last
-            )
+            if policy_adapter is None:
+                desired, _, last = policy_targets(
+                    course, policy, observed_pos, observed_vel, commands[:, :3], history, last
+                )
+            else:
+                desired = policy_adapter.targets(course, observed_pos, observed_vel, commands[:, :3], frame)
+                if desired.shape != (worlds, course.model.nu) or not np.isfinite(desired[live]).all():
+                    raise ValueError(f"invalid pretrained joint targets at frame {frame}")
             target.assign(_target_codec(course, desired, commands))
             launch()
             qpos, qvel = data.qpos.numpy(), data.qvel.numpy()
@@ -172,6 +188,8 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
         return trial["gate"], not trial["fell"], progress
 
     best = max(trials, key=quality).copy()
+    if policy_adapter is not None:
+        best["policy_id"] = policy_adapter.policy_id
     world, last_frame = best["world"], best["end_frame"]
     best["commands"] = [command[world].tolist() for command in clips[:last_frame]]
     best["contact_masks"] = contacts[:last_frame, world].tolist()
@@ -202,18 +220,22 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
 
 
 def run_practice(course, population, max_frames, controller, *, device="cuda:0",
-                 sample_every=0, source="closed_loop", track_foot_quat=False):
+                 sample_every=0, source="closed_loop", track_foot_quat=False, policy_adapter=None):
     """Evaluate controllers with 50 Hz left/right support masks and optional WXYZ foot orientations."""
     return _run(course, population, max_frames, controller, device=device,
-                sample_every=sample_every, source=source, track_foot_quat=track_foot_quat)
+                sample_every=sample_every, source=source, track_foot_quat=track_foot_quat,
+                policy_adapter=policy_adapter)
 
 
-def replay_practice(course, tape, *, device="cuda:0", sample_every=0, worlds=2):
+def replay_practice(course, tape, *, device="cuda:0", sample_every=0, worlds=2, policy_adapter=None):
     """Replay the supplied actions from a fresh Warp reset."""
+    if isinstance(tape, dict) and tape.get("policy_id") != getattr(policy_adapter, "policy_id", None):
+        raise ValueError("Tape and replay use different low-level policies")
     commands = tape["commands"] if isinstance(tape, dict) else tape
 
     def fixed_tape(_observations, population, frame):
         return np.broadcast_to(commands[frame], (len(population), len(commands[frame])))
 
     return _run(course, np.zeros((worlds, 0)), len(commands), fixed_tape, device=device,
-                sample_every=sample_every, source="fixed_tape", track_foot_quat=False)
+                sample_every=sample_every, source="fixed_tape", track_foot_quat=False,
+                policy_adapter=policy_adapter)

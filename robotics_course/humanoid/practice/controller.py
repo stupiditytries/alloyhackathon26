@@ -13,12 +13,13 @@ BANK_BOUNDS = np.array([[.12, .85], [.04, .42]])
 
 
 class PracticeController:
-    def __init__(self, course, prefixes, archive, straight=False, bank_step=False):
+    def __init__(self, course, prefixes, archive, straight=False, bank_step=False, plant_turn=False):
         self.course = course
         self.prefixes = prefixes
         self.archive = archive
         self.straight = straight
         self.bank_step = bank_step
+        self.plant_turn = plant_turn
         self.tape = []
         stages = course.stages
         self.gate_x = np.array([s["gate_x"] for s in stages])
@@ -58,6 +59,21 @@ class PracticeController:
         vy = np.clip(lateral_gain*(goal_y - y) - damping*v[:, 1], -.35, .35)
         heading_error = (tangent - yaw + math.pi) % math.tau - math.pi
         omega = np.clip(turn*heading_error - .18*v[:, 5], -.48, .48)
+        if self.plant_turn:
+            # Face an interior foothold. Once the receiving foot has planted,
+            # the next gate can be steered towards without pivoting on a free foot.
+            planted = np.any(obs["foot_support"] & self.stage_mask[index, None], axis=1)
+            landing_x = self.gate_x[index] + .18
+            bearing = np.arctan2(self.marker[index, 1] - y, np.maximum(.24, landing_x-x))
+            yaw_error = (bearing - yaw + math.pi) % math.tau - math.pi
+            # Keep lateral correction available while the feet change support.
+            # qvel angular components are body-local. Project onto world up.
+            vertical_spin = (2*(qx*qz - qw*qy)*v[:, 3] + 2*(qy*qz + qw*qx)*v[:, 4]
+                             + (1 - 2*(qx*qx + qy*qy))*v[:, 5])
+            omega = np.clip((turn+1)*yaw_error - .18*vertical_spin, -.95, .95)
+            braking = ~end & ~planted & (landing_x-x < .60)
+            vx = np.where(braking, vx - .5*np.maximum(v[:, 0] - speed, 0), vx)
+            vx = np.maximum(vx, -.16)
         if self.straight:
             command = np.column_stack((vx, np.zeros_like(vx), np.zeros_like(vx)))
         else:
@@ -110,6 +126,8 @@ class PracticeController:
                 if abs(self.roll[index[i]]) > 0:
                     key += (tuple(map(int, obs["foot_support"][i])), round(roll[i]/.16),
                             round((q[i,self.knees[0]]-q[i,self.knees[1]])/.36))
+                if self.plant_turn:
+                    key += (bool(planted[i]), round(yaw_error[i]/.14), round(vertical_spin[i]/.40))
                 old = self.archive.get(key)
                 if old is None or frame < old[0]:
                     self.archive[key] = (frame, self.tape, i, genes[i].copy())

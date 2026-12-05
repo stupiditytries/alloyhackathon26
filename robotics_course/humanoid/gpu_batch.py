@@ -258,11 +258,11 @@ def generation(sim, d, target, launch, policy, baseline, population, frames, pro
     return result,scores,alive,x_max,commands,best_stage if probe else None,trajectory
 
 
-def build_execution(sim, worlds, hard, *, track_contacts=False, track_feet=False):
+def build_execution(sim, worlds, hard, *, track_contacts=False, track_feet=False, load_stock=True):
     m=mjw.put_model(sim.model)
     m.opt.deterministic=int(mjw.DeterminismType.ALL)
     d=mjw.put_data(sim.model,sim.data,nworld=worlds,nconmax=104,njmax=256)
-    policy=batch_policy()
+    policy=batch_policy() if load_stock else None
     target=wp.array(np.broadcast_to(sim.nominal,(worlds,sim.model.nu)).astype(np.float32),ndim=2)
     kernel=[d.qpos,d.qvel,target,wp.array(sim.qpos_ids.astype(np.int32)),
             wp.array(sim.qvel_ids.astype(np.int32)),wp.array(sim.kp.astype(np.float32)),
