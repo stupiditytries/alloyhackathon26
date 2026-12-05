@@ -61,3 +61,11 @@ Nearby ball lenses are keyed by ball ID and can overlap.
 To export the verified pelvis path, orientation, and contact events for
 another viewer, add `--telemetry robotics_course/artifacts/data/second_ball_telemetry.json`
 to the hard-course `--verify` command.
+
+Add `--body-transforms` to export the model's body poses and actuator joint
+angles for each verified frame. The `robot` metadata lists the pinned model
+revision and the order of the body and joint arrays. In each frame,
+`robot_body_poses` contains MuJoCo world-space XYZ in metres followed by a
+WXYZ quaternion, and `robot_joint_rad` contains joint angles in radians.
+The [reset-origin body replay](../artifacts/data/portfolio_reset_body_telemetry.json)
+shares the scene and run identifiers of the pelvis-only replay.

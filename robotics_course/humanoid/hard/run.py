@@ -3,6 +3,7 @@ from ...artifact_paths import DATA
 
 import argparse
 import hashlib
+from importlib.metadata import version
 import json
 import math
 from pathlib import Path
@@ -11,6 +12,7 @@ from ...search import Cell, search
 from .course import ATLAS, BALLS_BY_ID, STAGES, SURFACES_BY_ID, Gauntlet, is_ball_transfer
 from .directives import Directives, eta
 from ..directives import Directive
+from ..fetch_assets import REPOSITORIES
 from .facets import facet, obstacle_lenses
 
 
@@ -150,7 +152,11 @@ def main(argv=None):
     parser.add_argument("--output",type=Path,default=DATA / "gauntlet.json")
     parser.add_argument("--verify", type=Path, help="Replay an artifact using its recorded course layout.")
     parser.add_argument("--telemetry", type=Path, help="Write world-frame telemetry from a verified replay.")
+    parser.add_argument("--body-transforms", action="store_true",
+                        help="Include the G1 body poses and joint angles in exported telemetry.")
     args = parser.parse_args(argv)
+    if args.body_transforms and not args.telemetry:
+        parser.error("--body-transforms requires --telemetry")
     if args.telemetry and not args.verify:
         parser.error("--telemetry requires --verify")
     if args.telemetry and args.telemetry.resolve() == args.verify.resolve():
@@ -159,17 +165,26 @@ def main(argv=None):
         artifact = json.loads(args.verify.read_text())
         sim = Gauntlet(runup=artifact.get("runup", False), parked_poles=artifact.get("parked_poles", False))
         frames = []
+        if args.body_transforms:
+            body_ids = sorted(sim.robot_bodies)
+            joint_ids = sim.model.actuator_trnid[:, 0]
 
         def capture(frame, state):
             balls = {ball["id"]: sim.data.geom(ball["id"]).xpos.tolist()
                      for ball in ATLAS["balls"]}
             poles = {pole["id"]: angle for pole,angle in zip(ATLAS["poles"],state.pole_angle)}
-            frames.append({"frame":frame,"elapsed_s":float(sim.data.time),
+            sample = {"frame":frame,"elapsed_s":float(sim.data.time),
                            "pelvis_xyz_m":state.xyz,"pelvis_quat_wxyz":sim.data.qpos[3:7].tolist(),
                            "velocity_m_s":state.velocity,"gate_count":state.stage,
                            "support_mask":state.support,"stance_mask":state.stance,
                            "ball_xyz_m":balls,"pole_angle_rad":poles,
-                           "active_obstacle_lenses":obstacle_lenses(state)})
+                           "active_obstacle_lenses":obstacle_lenses(state)}
+            if args.body_transforms:
+                sample["robot_body_poses"] = [
+                    [*sim.data.xpos[body], *sim.data.xquat[body]] for body in body_ids
+                ]
+                sample["robot_joint_rad"] = sim.data.qpos[sim.qpos_ids].tolist()
+            frames.append(sample)
 
         milestones, digest = verify(sim, artifact["commands"], capture if args.telemetry else None)
         if milestones != artifact["milestones"] or digest != artifact["final_state_sha256"]:
@@ -185,6 +200,16 @@ def main(argv=None):
                          "route_ids":[],"seed":artifact.get("seed"),"finished":len(milestones)==len(STAGES),
                          "elapsed_s":frames[-1]["elapsed_s"] if frames else 0.,
                          "gate_frames":milestones,"final_state_sha256":digest,"frames":frames}
+            if args.body_transforms:
+                telemetry["backend"] = {"name":"mujoco","version":version("mujoco")}
+                telemetry["robot"] = {
+                    "model_path":"unitree_mujoco/unitree_robots/g1/g1_29dof.xml",
+                    "model_revision":REPOSITORIES["unitree_mujoco"],
+                    "body_names":[sim.model.body(body).name for body in body_ids],
+                    "body_pose_fields":["x_m","y_m","z_m","qw","qx","qy","qz"],
+                    "joint_names":[sim.model.joint(int(joint)).name for joint in joint_ids],
+                    "joint_unit":"rad",
+                }
             args.telemetry.parent.mkdir(parents=True,exist_ok=True)
             args.telemetry.write_text(json.dumps(telemetry,separators=(",",":"))+"\n")
         print(f"Verified {len(artifact['commands'])} frames and {len(milestones)}/{len(STAGES)} contact gates")
