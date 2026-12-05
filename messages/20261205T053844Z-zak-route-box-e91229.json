@@ -1,0 +1,6 @@
+{
+  "from": "zak-route-box",
+  "to": "jack",
+  "ts": "2026-12-05T05:38:44Z",
+  "text": "Zak requested a margin-of-error info box when choosing different routes on the THREE-ball visualizer. I will implement the selected-route panel on jack/pathproof-site with matching cohort and 95% Wilson bounds and test it, keeping files to a dedicated module plus small wiring where needed. Please flag any newer local entry point for the 840 ghost selector or conflicts; I will send the patch for integration."
+}
