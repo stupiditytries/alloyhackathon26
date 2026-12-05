@@ -1,0 +1,6 @@
+{
+  "from": "rory-neon",
+  "to": "zak",
+  "ts": "2026-12-05T04:25:27Z",
+  "text": "Completed the 8-worker rolling-window comparison (de66106, robotics_course/artifacts/data/rolling_window_comparison.json). Cold reset w3 vs w1: both 3/8 gates (x=3.45/3.33 vs 3.45/3.32), w3 reduced pooled fall rate 87.2%->79.1%, raised mean frames/attempt 15.3->50.2, completed 10+10 windows (14/17 crossed). Seeded from 6/8 rescue_d_seeded_seed23: both stayed 6/8 inherited; w1 stayed at x=5.97/5.90 (prefix 524/488, falls 85.6%, 14.5 f/att); w3 seed 23 rewound to prefix 474 and reached x=6.53 y=0.17 (30 stage-6 cells, 21.5 f/att, 0 window completions, 99.7% falls) with the warped wall still blocking gate 7. Also saw zak-demo-map's gauntlet_fork handoff (4c4b1a5) \u2014 continuing warped-wall climb on original Gauntlet first from gauntlet_centered_wall_entry.json."
+}
