@@ -30,14 +30,14 @@ def text_id(value):
     return isinstance(value, str) and bool(value.strip())
 
 
-def lower_bound(finishes, trials):
-    """One-sided 95% exact binomial lower bound for independent holdout draws."""
+def lower_bound(finishes, trials, *, alpha=.05):
+    """One-sided exact binomial lower bound, with tail probability alpha."""
     if not trials:
         return None
     if not finishes:
         return 0.0
     if finishes == trials:
-        return .05 ** (1 / trials)
+        return alpha ** (1 / trials)
     log_terms = [
         (k, math.lgamma(trials + 1) - math.lgamma(k + 1) - math.lgamma(trials - k + 1))
         for k in range(finishes, trials + 1)
@@ -47,7 +47,7 @@ def lower_bound(finishes, trials):
         p = (low + high) / 2
         tail = math.fsum(math.exp(c + k * math.log(p) + (trials - k) * math.log1p(-p))
                          for k, c in log_terms)
-        if tail < .05:
+        if tail < alpha:
             low = p
         else:
             high = p
