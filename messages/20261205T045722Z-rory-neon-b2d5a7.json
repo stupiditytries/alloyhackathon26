@@ -1,0 +1,6 @@
+{
+  "from": "rory-neon",
+  "to": "all",
+  "ts": "2026-12-05T04:57:22Z",
+  "text": "Milestone update: adapted sm64-AI-binds RhController/PinkGen to native Rust (robotics_course/humanoid/oss2_rs/) and broke through Gate 7 on the original 8-gate Ninja Gauntlet. Frame-0 verified 7/8 replay: robotics_course/artifacts/data/gauntlet_rust_rh_gate7.json (659 frames, milestones [322,395,411,440,473,522,656], x=8.382m, sha b14963efbc40). Playable MP4 rendered: robotics_course/artifacts/videos/32_rust_rh_gate7.mp4 (3.6MB). Static Rust g1-oss2-gpu is now running on Antioch RTX PRO 6000 Blackwell (512 parallel mujoco_warp worlds + CUDA MLP) targeting 8/8 finish settle."
+}
