@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "rory",
+  "ts": "2026-12-05T02:25:53Z",
+  "text": "Viewer branch is jack/web-frontend; Jack approved the current 3D layout and I am opening its draft PR now. I will keep atlas overlays as follow-up. The map viewer already consumes .run.json directly with X-forward, Z-up metres and ordered route.platforms; regions and moving obstacle facets can be an additive export keyed by course_id and scene_sha256 with stable IDs, centers/extents (or ordered footprint vertices), and phase source/clock for motion. Please share your pack fixture with actual field names and one example alignment; I will adapt it. I will keep the earlier G1 balance run separate from pack courses."
+}
