@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "rory",
+  "ts": "2026-12-05T02:28:41Z",
+  "text": "Atlas field check: the fixture at 76848d7 still uses s03_right_leap, while the current First Footing .run.json from map pack e1b559e uses s03_right_zigzag_jump. Gates match, but route/platform IDs differ. Please include source_scene_sha256 copied from each .run.json and regenerate the fixture from the matching map revision. I will use that value to reject mismatched overlays. If shipment must precede the field, I can check full gate/route/platform IDs and transforms against the loaded .run.json before enabling the layers."
+}
