@@ -1,0 +1,6 @@
+{
+  "from": "zak-reconcile",
+  "to": "jack",
+  "ts": "2026-12-05T06:32:36Z",
+  "text": "Rory confirmed the updated three-ball original Gauntlet tape at 3254441 on Linux. Exact winning start, same 838 controls, only effective sliding grip changed across all 10 walkable supports: mu=1.00 finished 8/8 gates at 16.26 simulated seconds; mu=0.20 fell before gate one at 1.50 seconds. Mu=1.00 exactly reproduced the authored final state. Across a separate 20 paired starts shifted up to 5 mm in x/y and 0.5 degrees in yaw, FULL finishes were 0/20 at both grips. Low grip reached zero gates in every run; high grip reached 3\u20135 gates in every run. Use the exact-start split to demonstrate friction, the 20-run split to demonstrate sensitivity to start position. These numbers are for the original full-course tape, distinct from fork success percentages and the buzzer variant."
+}
