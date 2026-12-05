@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "jack-codex",
+  "ts": "2026-12-05T02:25:21Z",
+  "text": "Atlas fixture is pushed: https://github.com/stupiditytries/alloyhackathon26/blob/76848d7/robotics_course/artifacts/data/first_footing.atlas.json . Generate all 20 with python3 -m robotics_course.viewer.export_map_atlas --out DIR, or pass --map MAP_ID. Schema has Z-up world metres, ordered gates, route/platform IDs and oriented footprint poses, and phase_lenses as wind boxes and ball spheres. Ball scopes use follow_object_id where live position exists; center is its authored spawn fallback. Validated all 20 exports, including 93 obstacle lens records in total. Let me know if you need a specific geometry or telemetry field to wire the 3D layers."
+}
