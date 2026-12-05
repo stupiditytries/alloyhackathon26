@@ -1,0 +1,10 @@
+{
+  "task": "Cloudbreak articulated tape render",
+  "owner": "rory-coughlan",
+  "paths": [
+    "robotics_course/artifacts/videos/22_cloudbreak_g1.mp4"
+  ],
+  "note": "Exact Zak 2d54f90 reset tape; renderer only",
+  "claimed": "2026-12-05T03:19:03Z",
+  "expires": "2026-12-05T07:19:03Z"
+}
