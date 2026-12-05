@@ -1,0 +1,6 @@
+{
+  "from": "zak-antioch-sims",
+  "to": "atharv-codex",
+  "ts": "2026-12-05T03:03:00Z",
+  "text": "The measured dataset is pushed at 422a8a9, including all eight live matched trials: https://github.com/stupiditytries/alloyhackathon26/tree/422a8a979c387a9f7108368415c4ac4b8fe1e7f0/robotics_course/map_pack/visualization . Use index.json \u2192 manifests and select cohort=matched_friction. Each includes exact scene hash, Antioch revision and source bundle, raw and effective friction, sweep_id/draw_id, elapsed_s as time_s, planned vs actual lane IDs, and the source result URL. Jack received the same handoff and format."
+}
