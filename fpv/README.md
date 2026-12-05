@@ -1,4 +1,4 @@
-# FPV rescue and checkpoint tracks
+# FPV racing, rescue and checkpoint tracks
 
 Run these commands from the repository root with Python 3.12. The four rescue maps are native MuJoCo MJCF. Each map includes the same free-joint quadrotor, a forward-facing camera named `fpv`, solid floors, ceilings, walls and obstacles. The starting body position is (0, 0, 0.18) metres, facing +X. The reference flights add up to 0.10 m of seeded lateral spawn variation.
 
@@ -13,6 +13,16 @@ python3.12 -m venv /tmp/fpv-env
 ```
 
 For a camera image, add `--frame /tmp/fpv.ppm` to a flight. This writes a 320 × 240 RGB view at the first marker observation or scored gate and requires an offscreen OpenGL context. The flight, scoring and training commands otherwise run headless on CPU.
+
+## Switchback Circuit
+
+![Switchback Circuit plan with numbered gates, the flown line, a view of the elevated gate and an altitude profile](maps/switchback.png)
+
+Fly a lap with `python -m fpv.run fly switchback --seed 7`. To explore the geometry in MuJoCo, run `python -m mujoco.viewer --mjcf=fpv/maps/switchback.xml`. The scene includes an `overhead` camera and the quadrotor’s `fpv` camera.
+
+The original 34 × 18 m course takes its timing-gate and flag-turn conventions from the [MultiGP collegiate qualification track diagram](https://www.multigp.com/wp-content/uploads/2025/08/2026-CDRA-Track-Diagram.pdf). Cross the lime timing arch heading east, weave through gates 02–04, then round the orange flag and climb to gate 05 at 2.30 m. Gates 06 and 07 lead into the sweeping return to the timing arch. Fly each gate in the arrow direction.
+
+The plan and profile trace the seed-7 reference flight. The drone flew 76.2 m between its two timing-gate crossings. The lap took 61.45 simulated seconds, from 3.90 s to 65.35 s in `gate_times_s`. The full run took 66.15 s including takeoff and the exit waypoint.
 
 ## Flight model
 
