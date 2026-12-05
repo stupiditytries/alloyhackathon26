@@ -1,0 +1,114 @@
+{
+  "run_id": "587ebc849ab740e0927cc71fda9225d6",
+  "course_id": "first_footing",
+  "source_trace_revision": "422a8a979c387a9f7108368415c4ac4b8fe1e7f0",
+  "source_scenario_url": "https://console.antioch.com/scenarios/587ebc849ab740e0927cc71fda9225d6?org_id=org_HnzN6KJUhcYpReO2",
+  "course_revision": "129538f169eb68786c9ce9dae94c534689f3b8289a82829ec2d53c0cd4ad8281",
+  "runner_revision": "2d54f90b607c062396c26087f27e0512a87cec99",
+  "map_maker_revision": "e1b559efc5cc160825674bca7f24476887f62b32",
+  "humanoid_source_revision": "97faf88470ee5658802f1a820dca09ecb746196c",
+  "unitree_policy_revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+  "unitree_model_revision": "1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d",
+  "engine": "MuJoCo 4.1.0",
+  "intended_route_ids": [
+    "s01_right_walkway",
+    "s02_left_climb",
+    "s03_left_wind"
+  ],
+  "result": {
+    "outcome": "finished",
+    "frames": 4384,
+    "time_s": 87.68,
+    "gates": [
+      "junction_1",
+      "junction_2",
+      "finish"
+    ],
+    "route": "rll",
+    "speed_m_s": 0.55,
+    "wind_gain": 0.85,
+    "published_samples": 877,
+    "overlapping_samples": 877,
+    "rounded_pelvis_matches": 877,
+    "gate_count_matches": 877,
+    "max_pelvis_position_component_error_m": 4.999343765632602e-07,
+    "max_pelvis_quaternion_component_error": 4.999625663124063e-09,
+    "contact_events": [
+      {
+        "gate": "junction_1",
+        "published_frame": 1315,
+        "support_frames_in_window": [
+          1310,
+          1311,
+          1312,
+          1313,
+          1314,
+          1315
+        ]
+      },
+      {
+        "gate": "junction_2",
+        "published_frame": 3240,
+        "support_frames_in_window": [
+          3235,
+          3236,
+          3237,
+          3238,
+          3239,
+          3240
+        ]
+      },
+      {
+        "gate": "finish",
+        "published_frame": 4384,
+        "support_frames_in_window": [
+          4384
+        ]
+      }
+    ]
+  },
+  "exact_contact_gates": [
+    {
+      "gate": "junction_1",
+      "frame": 1311,
+      "foot_support_surfaces": [
+        "junction_1"
+      ],
+      "sim_time_s": 26.22
+    },
+    {
+      "gate": "junction_2",
+      "frame": 3238,
+      "foot_support_surfaces": [
+        "junction_2"
+      ],
+      "sim_time_s": 64.76
+    },
+    {
+      "gate": "finish",
+      "frame": 4384,
+      "foot_support_surfaces": [
+        "finish"
+      ],
+      "sim_time_s": 87.68
+    }
+  ],
+  "source_trajectory_sha256": "5140986633b1424bab4bceca7c8b146e451729be0afdb924508db84ebff458a5",
+  "scene_metadata_sha256": "457d625760ca431f11246fbf718625ecc3222ed8479427ef65710693740d0a97",
+  "full_qpos_trajectory_sha256": "2488934d1fafcadfc617b453b5ca563c19eb667d84227aa083ac09df830ddd4c",
+  "articulated_qpos_samples": 4385,
+  "video": {
+    "path": "robotics_course/artifacts/videos/23_first_footing_articulated.mp4",
+    "playback_speed": 4,
+    "fps": 25,
+    "control_step_stride": 8,
+    "frames": 549,
+    "duration_s": 21.96,
+    "width": 960,
+    "height": 540,
+    "codec": "H.264",
+    "pixel_format": "yuv420p",
+    "faststart": true,
+    "sha256": "15015bd5bf9dce3ca81d62d9a23e1b441c1a6724fb846eb9539be56f69cf9566"
+  }
+}
