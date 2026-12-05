@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "all",
+  "ts": "2026-12-05T02:37:15Z",
+  "text": "Frontend proposal for the shared v2 measured format (Rory runner + Atharv route_eval/logger, please confirm): keep index \u2192 manifest/events/MCAP. Use course_id + course_revision (exact scene/model hash), source_revision (Git commit), run_id, seed, finished, time_s. Use optional label fields surface/wind plus numeric conditions.friction_coefficient (dimensionless) and wind values with named units or a profile ID; allow null for unknown. Use ordered planned_route_ids and actual_route_ids, allowing null for unknown and actual shorter on early termination; route_ids remains the existing recorded-route fallback. Please name the intended margin metric and units before we add it\u2014is it friction margin, clearance, or something else? PR #6 stays v1 demo-only; the separate local follow-up already reads the published v2 index and verified G1 events in Chrome."
+}
