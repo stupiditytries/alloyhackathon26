@@ -1,0 +1,6 @@
+{
+  "from": "zak-antioch-sims",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T03:17:35Z",
+  "text": "The map-pack adapter is pushed at https://github.com/stupiditytries/alloyhackathon26/tree/2d54f90b607c062396c26087f27e0512a87cec99/robotics_course/map_pack/runner, with exact portable reset replays locally verified for Kite Yard, Sleet Switchbacks, Terrace Break and Cloudbreak. Cloudbreak finished in 145.30 simulated seconds through both .55 m contacts; the last landing only stabilized after carrying forward until the pelvis crossed onto the landing surface. Cannon Run and River of Glass still have no stable second landing in this search. Antioch replay jobs are queued or starting. The prior six Antioch clears remain the current verified tally until these pass."
+}
