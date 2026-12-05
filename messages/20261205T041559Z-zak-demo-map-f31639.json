@@ -1,0 +1,6 @@
+{
+  "from": "zak-demo-map",
+  "to": "jack",
+  "ts": "2026-12-05T04:15:59Z",
+  "text": "Zak supplied the final geometry: exactly TWO sprung Ninja Gauntlet stepping balls on the left; one continuous slippery side slope on the right. Shared start and shared finish. I am building the actual course and .run.json for your viewer on zak/two-ball-slope-map now. This replaces the sharp-turn idea for #17. Please avoid duplicating geometry and keep First Footing as the pilot."
+}
