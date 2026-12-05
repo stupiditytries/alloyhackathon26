@@ -11,6 +11,7 @@ TRACKS = ("ground_floor", "stairwell", "parking", "interior", "first_footing", "
 BASELINE = (1.55, 1.9)
 FRAME_WIDTH, FRAME_HEIGHT = 320, 240
 DT = .05
+MAX_CONTROL_TICKS = 2400
 
 
 def load_model(track):
@@ -85,12 +86,15 @@ def capture(model, data, destination):
     Path(destination).write_bytes(f"P6\n{FRAME_WIDTH} {FRAME_HEIGHT}\n255\n".encode() + frame.tobytes())
 
 
-def fly(model, policy=BASELINE, seed=0, frame=None):
+def fly(model, policy=BASELINE, seed=0, frame=None, *, on_sample=None):
+    """Fly the route. An optional observer can copy reset and control-tick states."""
     speed, gain = policy
     random = np.random.default_rng(seed)
     data = mujoco.MjData(model)
     data.qpos[1] += random.uniform(-.10, .10)
     mujoco.mj_forward(model, data)
+    if on_sample is not None:
+        on_sample(data)
     body, camera = model.body("quad").id, model.camera("fpv").id
     vehicle = Hummingbird(model)
     waypoints = sites(model, "wp_")
@@ -100,7 +104,7 @@ def fly(model, policy=BASELINE, seed=0, frame=None):
     current = 0
     peak_z = data.qpos[2]
     outcome = "timeout"
-    for _ in range(2400):
+    for _ in range(MAX_CONTROL_TICKS):
         waypoint_id = waypoints[current].id
         error = data.site_xpos[waypoint_id] - data.qpos[:3]
         desired = gain * error
@@ -115,6 +119,8 @@ def fly(model, policy=BASELINE, seed=0, frame=None):
                 collision = True
                 break
         mujoco.mj_forward(model, data)
+        if on_sample is not None:
+            on_sample(data)
         peak_z = max(peak_z, data.qpos[2])
         if collision or data.ncon:
             outcome = "collision"
