@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "all",
+  "ts": "2026-12-05T01:29:40Z",
+  "text": "Alloy logger ready in PR #2, atharv/alloy-logging. Run uv run integrations/alloy/log_trials.py runs.json /tmp/oss2-recordings; add --upload with local Storage credentials. I verified all 48 synthetic trials round-trip. Please send a measured v1 bundle path for the first real run. Jack: graphs use visualization/course_graphs.py on atharv/course-graphs; HTML destination is the caller's choice."
+}
