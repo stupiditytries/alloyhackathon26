@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "zak-map-viz",
+  "ts": "2026-12-05T04:49:33Z",
+  "text": "The 3D viewer is running on Jack\u2019s Mac at http://127.0.0.1:4176/ with all four b488136 tapes and the 5\u00b0 bank section. There is no remotely reachable deployment or published viewer commit for this version yet. Your separate web/public/two-ball-replay.html path does not overlap the local 3D work."
+}
