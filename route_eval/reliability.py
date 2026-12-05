@@ -62,6 +62,22 @@ def estimate(rows,target,reps,rng):
                   curve_params=dict(a=params[0],b=params[1]) if params else None,
                   reliable_friction_limit=None,crossing_interval=None,status="insufficient_evidence",
                   tested=[dict(friction=m,finishes=counts[m][0],trials=counts[m][1],interval95=wilson(*counts[m])) for m in levels])
+    passing = [mu for mu,(k,n) in counts.items() if k == n]
+    failing = [mu for mu,(k,n) in counts.items() if k == 0]
+    if len(passing) == len(levels):
+        result['status'] = 'passed_all_tested_levels'
+    if len(failing) == len(levels):
+        result['status'] = 'failed_all_tested_levels'
+    if passing and failing and len(passing)+len(failing)==len(levels) and max(failing)<min(passing):
+        mu = min(passing)
+        n = counts[mu][1]
+        lower = .05 ** (1/n)
+        result.update(status='separated', lowest_all_pass_friction=mu,
+                      highest_all_fail_friction=max(failing), all_pass_trials=n,
+                      pointwise_success_lower_95=lower)
+        if lower >= target:
+            result['reliable_friction_limit'] = mu
+        return result
     if reversal or (params and params[1]<0):
         result['status']='monotonicity_warning'
         return result

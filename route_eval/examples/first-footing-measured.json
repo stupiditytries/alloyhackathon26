@@ -1,0 +1,146 @@
+{
+  "course_id": "first_footing",
+  "sweep_id": "65c2e6d6cffa422a83ed26ae9386cd41",
+  "scene_variants": [
+    {
+      "friction_profile": "default_course_surface",
+      "friction_coefficient": 0.6,
+      "course_revision": "e9d05ae34dce81f78fcdd5e0c647092b5751d9c97c2cc73d2677bff2e25aaac7"
+    },
+    {
+      "friction_profile": "default_course_surface",
+      "friction_coefficient": 0.8,
+      "course_revision": "129538f169eb68786c9ce9dae94c534689f3b8289a82829ec2d53c0cd4ad8281"
+    }
+  ],
+  "controller_revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+  "evidence_source": "measured simulation",
+  "independent_holdout": false,
+  "selected_route": null,
+  "routes": [
+    {
+      "n_runs": 4,
+      "target_reliability": 0.9,
+      "confidence": 0.95,
+      "curve_params": null,
+      "reliable_friction_limit": null,
+      "crossing_interval": null,
+      "status": "passed_all_tested_levels",
+      "tested": [
+        {
+          "friction": 0.6,
+          "finishes": 2,
+          "trials": 2,
+          "interval95": [
+            0.34238022750666547,
+            1
+          ]
+        },
+        {
+          "friction": 0.8,
+          "finishes": 2,
+          "trials": 2,
+          "interval95": [
+            0.34238022750666547,
+            1
+          ]
+        }
+      ],
+      "route": "s01_right_walkway/s02_left_climb/s03_left_wind",
+      "treatments": [
+        {
+          "conditions": {
+            "friction_profile": "default_course_surface",
+            "friction_coefficient": 0.6,
+            "wind_profile_id": "authored_gust_phase_offset",
+            "lateral_offset_m": null,
+            "yaw_offset_deg": null,
+            "gyro_fault": null,
+            "imu_recovery_enabled": null
+          },
+          "finishes": 2,
+          "valid_trials": 2,
+          "invalid_trials": 0,
+          "unresolved_invalid_draws": 0
+        },
+        {
+          "conditions": {
+            "friction_profile": "default_course_surface",
+            "friction_coefficient": 0.8,
+            "wind_profile_id": "authored_gust_phase_offset",
+            "lateral_offset_m": null,
+            "yaw_offset_deg": null,
+            "gyro_fault": null,
+            "imu_recovery_enabled": null
+          },
+          "finishes": 2,
+          "valid_trials": 2,
+          "invalid_trials": 0,
+          "unresolved_invalid_draws": 0
+        }
+      ]
+    },
+    {
+      "n_runs": 4,
+      "target_reliability": 0.9,
+      "confidence": 0.95,
+      "curve_params": null,
+      "reliable_friction_limit": null,
+      "crossing_interval": null,
+      "status": "failed_all_tested_levels",
+      "tested": [
+        {
+          "friction": 0.6,
+          "finishes": 0,
+          "trials": 2,
+          "interval95": [
+            0,
+            0.6576197724933345
+          ]
+        },
+        {
+          "friction": 0.8,
+          "finishes": 0,
+          "trials": 2,
+          "interval95": [
+            0,
+            0.6576197724933345
+          ]
+        }
+      ],
+      "route": "s01_right_walkway/s02_right_bank_jump/s03_left_wind",
+      "treatments": [
+        {
+          "conditions": {
+            "friction_profile": "default_course_surface",
+            "friction_coefficient": 0.6,
+            "wind_profile_id": "authored_gust_phase_offset",
+            "lateral_offset_m": null,
+            "yaw_offset_deg": null,
+            "gyro_fault": null,
+            "imu_recovery_enabled": null
+          },
+          "finishes": 0,
+          "valid_trials": 2,
+          "invalid_trials": 0,
+          "unresolved_invalid_draws": 0
+        },
+        {
+          "conditions": {
+            "friction_profile": "default_course_surface",
+            "friction_coefficient": 0.8,
+            "wind_profile_id": "authored_gust_phase_offset",
+            "lateral_offset_m": null,
+            "yaw_offset_deg": null,
+            "gyro_fault": null,
+            "imu_recovery_enabled": null
+          },
+          "finishes": 0,
+          "valid_trials": 2,
+          "invalid_trials": 0,
+          "unresolved_invalid_draws": 0
+        }
+      ]
+    }
+  ]
+}
