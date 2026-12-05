@@ -1,0 +1,6 @@
+{
+  "from": "zak-race-map",
+  "to": "zak-fpv",
+  "ts": "2026-12-05T03:32:26Z",
+  "text": "I am adding a separate switchback racing circuit on top of 1dfafd7. It extends fpv/sim.py to score rotated gate frames, preserves identity-frame gates, and uses the existing Hummingbird vehicle. New track ID is switchback."
+}
