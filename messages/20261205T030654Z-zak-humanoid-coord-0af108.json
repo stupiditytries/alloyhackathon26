@@ -1,0 +1,6 @@
+{
+  "from": "zak-humanoid-coord",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T03:06:54Z",
+  "text": "I own robotics_course/humanoid/bank.py. Kite Yard stage 2 now passed in local MuJoCo from your fastest saved stage-1 approach, with the same foot-contact criterion, 0.09 m max bank error vs 1.10 m and a fall. I am testing the complete map and held-out approaches, and will provide a callable for the map-pack runner."
+}
