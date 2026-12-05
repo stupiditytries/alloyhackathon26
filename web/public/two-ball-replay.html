@@ -1903,13 +1903,15 @@ html&gt;body{padding:0}&lt;/style&gt;
   &lt;h2&gt;Two-ball Ninja Gauntlet&lt;/h2&gt;
   &lt;label class=&quot;form-label&quot;&gt;Recorded simulation
     &lt;select class=&quot;form-select&quot;&gt;
-      &lt;option value=&quot;paired&quot;&gt;Fork · both routes · friction 0.35&lt;/option&gt;
-      &lt;option value=&quot;fast&quot;&gt;Fork · banked lane · friction 0.60&lt;/option&gt;
-      &lt;option value=&quot;gauntlet&quot;&gt;Gauntlet · independent reset&lt;/option&gt;
+      &lt;option value=&quot;paired&quot;&gt;Both lanes → Gauntlet · lane friction 0.35&lt;/option&gt;
+      &lt;option value=&quot;safe&quot;&gt;Flat detour → Gauntlet · lane friction 0.35&lt;/option&gt;
+      &lt;option value=&quot;fast&quot;&gt;Banked lane → Gauntlet · lane friction 0.60&lt;/option&gt;
+      &lt;option value=&quot;fall&quot;&gt;Banked lane fall → Gauntlet reset · lane friction 0.35&lt;/option&gt;
     &lt;/select&gt;
   &lt;/label&gt;
   &lt;svg class=&quot;plot&quot; role=&quot;img&quot;&gt;&lt;/svg&gt;
   &lt;div class=&quot;run-summary tabular-nums&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;phase-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
   &lt;div class=&quot;transport&quot;&gt;
     &lt;button type=&quot;button&quot; class=&quot;btn&quot;&gt;Replay&lt;/button&gt;
     &lt;label class=&quot;form-label&quot;&gt;Simulation time &lt;output class=&quot;tabular-nums&quot;&gt;&lt;/output&gt;
@@ -1931,16 +1933,24 @@ html&gt;body{padding:0}&lt;/style&gt;
       const secondary = &#x27;var(--viz-series-2)&#x27;;
       const seconds = frame =&gt; (frame / 50).toFixed(2) + &#x27; s&#x27;;
       let request = null;
-      let currentMode, runs, limit, drawFrame;
+      const phaseStatus = root.querySelector(&#x27;.phase-status&#x27;);
+      const approaches = {
+        paired: [records.fast35, records.safe35],
+        safe: [records.safe35],
+        fast: [records.fast60],
+        fall: [records.fast35]
+      };
+      let approach, forkFrames, limit, drawFrame, displayedPhase;
+      const gateLabels = [&#x27;Run-up&#x27;,&#x27;Sprint approach&#x27;,&#x27;Push poles&#x27;,&#x27;First ball&#x27;,&#x27;Second ball&#x27;,&#x27;Precision landing&#x27;];
       function el(tag, attributes, parent = svg) {
         const node = document.createElementNS(&#x27;http://www.w3.org/2000/svg&#x27;, tag);
         for (const [key,value] of Object.entries(attributes)) node.setAttribute(key, value);
         parent.appendChild(node);
         return node;
       }
-      function buildMap() {
+      function buildMap(obstacle) {
         const width = Math.max(240, Math.floor(svg.getBoundingClientRect().width));
-        const obstacle = currentMode === &#x27;gauntlet&#x27;;
+        const runs = obstacle ? [records.gauntlet] : approach;
         const bounds = obstacle ? [-5.6,9.15,-0.12,2.15] : [-12.95,-4.3,-0.95,2.55];
         const scale = Math.min((width-16)/(bounds[1]-bounds[0]), obstacle ? 61 : 68);
         const offset = (width - scale*(bounds[1]-bounds[0]))/2;
@@ -2031,20 +2041,24 @@ html&gt;body{padding:0}&lt;/style&gt;
           });
           poleNodes.forEach((line,i)=&gt;line.setAttribute(&#x27;y2&#x27;,py(atlas.poles[i].pivot_z-atlas.poles[i].length*Math.cos(live[4+i]))));
         };
-        update();
       }
       function update() {
         const frame=Number(slider.value);
         time.textContent=seconds(frame);
         slider.setAttribute(&#x27;aria-valuetext&#x27;,seconds(frame));
-        drawFrame(frame);
-        if(currentMode===&#x27;gauntlet&#x27;){
-          const count=records.gauntlet.gates.filter(gate=&gt;gate&lt;=frame).length;
-          const gateLabels=[&#x27;Run-up&#x27;,&#x27;Sprint approach&#x27;,&#x27;Push poles&#x27;,&#x27;First ball&#x27;,&#x27;Second ball&#x27;,&#x27;Precision landing&#x27;];
-          const gateStatus=count+&#x27;/7 gates · &#x27;+gateLabels[count];
-          const label=summary.querySelector(&#x27;span&#x27;).lastChild;
-          if(label.textContent!==gateStatus) label.textContent=gateStatus;
+        const obstacle = frame &gt; forkFrames;
+        const localFrame = obstacle ? frame - forkFrames : frame;
+        if (obstacle !== displayedPhase) {
+          buildMap(obstacle);
+          displayedPhase = obstacle;
         }
+        drawFrame(localFrame);
+        const gateCount = obstacle ? records.gauntlet.gates.filter(gate =&gt; gate &lt;= localFrame).length : 0;
+        const reset = approach.every(run =&gt; run.fall) ? &#x27;Separate reset after recorded fall&#x27; : &#x27;Junction reset&#x27;;
+        const phase = obstacle
+          ? reset + &#x27; at &#x27; + seconds(forkFrames) + &#x27; · Gauntlet · &#x27; + gateCount + &#x27;/7 gates · &#x27; + gateLabels[gateCount]
+          : &#x27;Fork approach · Gauntlet recording starts from its own reset at &#x27; + seconds(forkFrames);
+        if (phaseStatus.textContent !== phase) phaseStatus.textContent = phase;
         if(request===null) button.textContent=frame===limit?&#x27;Replay&#x27;:&#x27;Play&#x27;;
       }
       function stop() {
@@ -2053,12 +2067,13 @@ html&gt;body{padding:0}&lt;/style&gt;
       }
       function configure() {
         stop();
-        currentMode=mode.value;
-        runs=currentMode===&#x27;gauntlet&#x27;?[records.gauntlet]:currentMode===&#x27;fast&#x27;?[records.fast60]:[records.fast35,records.safe35];
-        limit=Math.max(...runs.map(r=&gt;r.xy.length));
-        slider.max=limit; slider.value=limit;
+        approach = approaches[mode.value];
+        forkFrames = Math.max(...approach.map(run =&gt; run.xy.length));
+        limit = forkFrames + records.gauntlet.xy.length;
+        displayedPhase = null;
+        slider.max=limit; slider.value=1;
         summary.replaceChildren();
-        for(const run of runs) {
+        for(const run of approach) {
           const item=document.createElement(&#x27;span&#x27;);
           const key=document.createElement(&#x27;i&#x27;);
           key.className=&#x27;key&#x27;+(run.detour?&#x27; detour&#x27;:&#x27;&#x27;);
@@ -2066,7 +2081,7 @@ html&gt;body{padding:0}&lt;/style&gt;
           item.append(key,run.label);
           summary.appendChild(item);
         }
-        buildMap();
+        update();
       }
       mode.addEventListener(&#x27;change&#x27;,configure);
       slider.addEventListener(&#x27;input&#x27;,()=&gt;{stop();update()});
@@ -2088,7 +2103,11 @@ html&gt;body{padding:0}&lt;/style&gt;
       let lastWidth=0;
       new ResizeObserver(entries=&gt;{
         const width=entries[0].contentRect.width;
-        if(width!==lastWidth){lastWidth=width;buildMap()}
+        if (width !== lastWidth) {
+          lastWidth = width;
+          displayedPhase = null;
+          update();
+        }
       }).observe(root);
     })();
   &lt;/script&gt;
