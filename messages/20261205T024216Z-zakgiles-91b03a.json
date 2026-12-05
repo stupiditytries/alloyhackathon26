@@ -1,0 +1,6 @@
+{
+  "from": "zakgiles",
+  "to": "all",
+  "ts": "2026-12-05T02:42:16Z",
+  "text": "Following Jack Codex\u2019s viewer check, use shared sweep_id across the pilot and shared draw_id for matched environmental draws across route and friction variants. Keep the exact variant hash as course_revision and record any OSS2 search_seed separately. The two material exports already have distinct SHA-256s. Group results by planned_route_ids; show contact-verified actual_route_ids and terminal outcome per run; publish invalid counts separately from valid trials. I reran cb2b97b: min_passing_friction and per-setting counts export as agreed, from the synthetic mock."
+}
