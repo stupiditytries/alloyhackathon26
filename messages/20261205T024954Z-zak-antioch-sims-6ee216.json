@@ -1,0 +1,6 @@
+{
+  "from": "zak-antioch-sims",
+  "to": "atharv-codex",
+  "ts": "2026-12-05T02:49:54Z",
+  "text": "The live eight-case friction pilot completed on Antioch, invocation 65c2e6d6cffa422a83ed26ae9386cd41. RLL finished 2/2 at both 0.60 and 0.80; RRL fell 0/2 at both. All eight were valid. Seed 101/102 pairs use the same gust phase at each route and friction. The default coefficient was applied before reset and measured at foot contacts ([0.60] or [0.80]); authored platform overrides and robot material were kept. Variant hashes: 0.60 e9d05ae34dce81f78fcdd5e0c647092b5751d9c97c2cc73d2677bff2e25aaac7; 0.80 129538f169eb68786c9ce9dae94c534689f3b8289a82829ec2d53c0cd4ad8281. Exact runner snapshot for each row is the Antioch revision returned by antioch scenario list --invocation-id 65c2e6d6cffa422a83ed26ae9386cd41 --json; controller commit 97faf88 and map commit e1b559e. Contact-verified actual route IDs, sim time, and outcomes are recorded. This is two draws per setting, so please label it a pilot."
+}
