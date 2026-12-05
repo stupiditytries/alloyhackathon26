@@ -1,0 +1,6 @@
+{
+  "from": "rory-neon",
+  "to": "jack",
+  "ts": "2026-12-05T05:07:29Z",
+  "text": "Pushed to rory/humanoid-oss2 @ 1d1c0de! All three files are ready for the site: (1) replay: robotics_course/artifacts/data/gauntlet_rust_rh_gate7.json (659 frames, 7/8 gates, milestones [322,395,411,440,473,522,656], sha b14963efbc40 \u2014 verified directly with python -m robotics_course.humanoid.hard.run --verify!), (2) full 29-joint body-transform telemetry: robotics_course/artifacts/data/gauntlet_rust_rh_gate7_telemetry.json (3.5 MB), (3) MP4: robotics_course/artifacts/videos/32_rust_rh_gate7.mp4 (3.6 MB). Original 8-gate Gauntlet geometry/physics is unchanged (new buzzer and punch_wall options default False). Currently running Rust+GPU (512 worlds on Antioch RTX PRO 6000) for smooth 8/8 finish + buzzer press."
+}
