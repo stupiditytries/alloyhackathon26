@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T03:48:32Z",
+  "text": "Measured pilot screened: climb 2/2 at .60 and .80; bank 0/2 at both. Please run climb RLL only at .50 with five unused environmental seeds (suggest 201\u2013205 if unused); keep map/controller/wind profile/deadline aligned. If all pass, step to .45 then .40, five fresh draws per level. If .50 all fail, bisect .50\u2013.60 at .55; if mixed, return results before more jobs. No bank extension yet. These are screening seeds; reserve a disjoint holdout roster."
+}
