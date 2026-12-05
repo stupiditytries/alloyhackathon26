@@ -1,5 +1,7 @@
 """Export a Ninja Warrior course as collidable OpenUSD geometry and run metadata."""
 
+from __future__ import annotations
+
 import argparse
 import hashlib
 import json
@@ -20,6 +22,19 @@ class Platform:
     size: Vector
     yaw_degrees: float
     color: Vector
+    pitch_degrees: float = 0.0
+    roll_degrees: float = 0.0
+    friction: float | None = None
+
+
+@dataclass(frozen=True)
+class Ball:
+    id: str
+    center: Vector
+    radius: float
+    mass: float
+    velocity: Vector
+    angular_velocity: Vector
 
 
 @dataclass(frozen=True)
@@ -39,6 +54,7 @@ class Course:
     platforms: list[Platform]
     checkpoints: list[Region]
     finish: Region
+    balls: tuple[Ball, ...] = ()
 
 
 def object_value(value, label):
@@ -81,7 +97,31 @@ def read_platform(value):
     color = vector(value.get("color", [0.25, 0.55, 0.65]), f"{region.id}.color")
     if min(color) < 0 or max(color) > 1:
         raise ValueError(f"{region.id}.color components must be between 0 and 1")
-    return Platform(region.id, region.center, region.size, yaw, color)
+    pitch = number(value.get("pitch_degrees", 0), f"{region.id}.pitch_degrees")
+    roll = number(value.get("roll_degrees", 0), f"{region.id}.roll_degrees")
+    friction = value.get("friction")
+    if friction is not None:
+        friction = number(friction, f"{region.id}.friction")
+        if friction < 0:
+            raise ValueError(f"{region.id}.friction must be non-negative")
+    return Platform(region.id, region.center, region.size, yaw, color, pitch, roll, friction)
+
+
+def read_ball(value):
+    value = object_value(value, "ball")
+    ball_id = identifier(value.get("id"), "ball id")
+    radius = number(value.get("radius"), f"{ball_id}.radius")
+    mass = number(value.get("mass"), f"{ball_id}.mass")
+    if min(radius, mass) <= 0:
+        raise ValueError(f"{ball_id} radius and mass must be positive")
+    return Ball(
+        ball_id,
+        vector(value.get("center"), f"{ball_id}.center"),
+        radius,
+        mass,
+        vector(value.get("velocity", [0, 0, 0]), f"{ball_id}.velocity"),
+        vector(value.get("angular_velocity", [0, 0, 0]), f"{ball_id}.angular_velocity"),
+    )
 
 
 def ensure_unique(items, label):
@@ -96,11 +136,15 @@ def read_course(path, friction_override=None):
         raise ValueError("the course must contain at least one platform")
     if not isinstance(data.get("checkpoints"), list):
         raise ValueError("checkpoints must be a list")
+    if not isinstance(data.get("balls", []), list):
+        raise ValueError("balls must be a list")
 
     platforms = [read_platform(item) for item in data["platforms"]]
+    balls = tuple(read_ball(item) for item in data.get("balls", []))
     checkpoints = [read_region(item, "checkpoint") for item in data["checkpoints"]]
     finish = read_region(data.get("finish"), "finish")
     ensure_unique(platforms, "platform")
+    ensure_unique(balls, "ball")
     ensure_unique([*checkpoints, finish], "checkpoint and finish")
 
     start = object_value(data.get("start"), "start")
@@ -124,6 +168,7 @@ def read_course(path, friction_override=None):
         platforms,
         checkpoints,
         finish,
+        balls,
     )
 
 
@@ -131,7 +176,14 @@ def usd_vector(values):
     return "(" + ", ".join(map(str, values)) + ")"
 
 
-def render_platform(platform):
+def render_platform(platform, material="Surface"):
+    # Keep the original rotateZ op for flat legacy platforms.
+    rotation_op = "rotateZ"
+    rotation = f"double xformOp:rotateZ = {platform.yaw_degrees}"
+    if platform.pitch_degrees or platform.roll_degrees:
+        rotation_op = "rotateXYZ"
+        angles = (platform.roll_degrees, platform.pitch_degrees, platform.yaw_degrees)
+        rotation = f"double3 xformOp:rotateXYZ = {usd_vector(angles)}"
     return f'''        def Cube "{platform.id}" (
             prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
         )
@@ -139,16 +191,60 @@ def render_platform(platform):
             double size = 1
             float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
             double3 xformOp:translate = {usd_vector(platform.center)}
-            double xformOp:rotateZ = {platform.yaw_degrees}
+            {rotation}
             double3 xformOp:scale = {usd_vector(platform.size)}
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:{rotation_op}", "xformOp:scale"]
             color3f[] primvars:displayColor = [{usd_vector(platform.color)}]
-            rel material:binding:physics = </Course/Materials/Surface>
+            rel material:binding:physics = </Course/Materials/{material}>
+        }}'''
+
+
+def render_ball(ball):
+    extent = usd_vector((ball.radius,) * 3)
+    negative_extent = usd_vector((-ball.radius,) * 3)
+    return f'''        def Sphere "{ball.id}" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+        )
+        {{
+            double radius = {ball.radius}
+            float3[] extent = [{negative_extent}, {extent}]
+            double3 xformOp:translate = {usd_vector(ball.center)}
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            float physics:mass = {ball.mass}
+            vector3f physics:velocity = {usd_vector(ball.velocity)}
+            vector3f physics:angularVelocity = {usd_vector(ball.angular_velocity)}
+            color3f[] primvars:displayColor = [(0.92, 0.27, 0.14)]
+            rel material:binding:physics = </Course/Materials/Ball>
+        }}'''
+
+
+def render_material(name, friction, *, slippery=False, ball=False):
+    schema = ', "PhysxMaterialAPI"' if slippery or ball else ""
+    properties = ""
+    if slippery:
+        properties += '\n            uniform token physxMaterial:frictionCombineMode = "min"'
+    if ball:
+        properties += '\n            float physics:restitution = 0.62'
+        properties += '\n            uniform token physxMaterial:restitutionCombineMode = "max"'
+    return f'''        def Material "{name}" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"{schema}]
+        )
+        {{
+            float physics:staticFriction = {friction}
+            float physics:dynamicFriction = {friction}{properties}
         }}'''
 
 
 def render_scene(course):
-    platforms = "\n\n".join(render_platform(platform) for platform in course.platforms)
+    friction_values = sorted({p.friction for p in course.platforms if p.friction is not None})
+    surface_names = {value: f"Traction_{i}" for i, value in enumerate(friction_values, 1)}
+    materials = [render_material("Surface", course.surface_friction)]
+    materials.extend(render_material(name, value, slippery=True) for value, name in surface_names.items())
+    if course.balls:
+        materials.append(render_material("Ball", 0.55, ball=True))
+    material_text = "\n\n".join(materials)
+    platforms = [render_platform(p, surface_names.get(p.friction, "Surface")) for p in course.platforms]
+    geometry = "\n\n".join([*platforms, *(render_ball(ball) for ball in course.balls)])
     return f'''#usda 1.0
 (
     defaultPrim = "Course"
@@ -160,18 +256,12 @@ def Xform "Course"
 {{
     def Scope "Materials"
     {{
-        def Material "Surface" (
-            prepend apiSchemas = ["PhysicsMaterialAPI"]
-        )
-        {{
-            float physics:staticFriction = {course.surface_friction}
-            float physics:dynamicFriction = {course.surface_friction}
-        }}
+{material_text}
     }}
 
     def Xform "Geometry"
     {{
-{platforms}
+{geometry}
     }}
 }}
 '''
@@ -187,16 +277,13 @@ def replace_file(path, content):
         temporary_path.unlink(missing_ok=True)
 
 
-def export_course(source, output, friction):
+def write_course(course, output, extra_metadata=None):
     if output.suffix != ".usda":
         raise ValueError("--out filename must end in .usda")
     metadata_path = output.with_suffix(".run.json")
-    if source.resolve() in {output.resolve(), metadata_path.resolve()}:
-        raise ValueError("output files must differ from the source file")
-
-    course = read_course(source, friction)
     scene = render_scene(course).encode("utf-8")
     metadata = {
+        **(extra_metadata or {}),
         "course_id": course.id,
         "scene": output.name,
         "scene_sha256": hashlib.sha256(scene).hexdigest(),
@@ -210,6 +297,12 @@ def export_course(source, output, friction):
     replace_file(output, scene)
     replace_file(metadata_path, (json.dumps(metadata, indent=2) + "\n").encode("utf-8"))
     return metadata_path
+
+
+def export_course(source, output, friction):
+    if source.resolve() in {output.resolve(), output.with_suffix(".run.json").resolve()}:
+        raise ValueError("output files must differ from the source file")
+    return write_course(read_course(source, friction), output)
 
 
 def main():
