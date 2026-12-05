@@ -10,6 +10,11 @@ let runScope = {};
 let options = new Map();
 let requestId = 0;
 let stopReplay = null;
+let openGhosts;
+export function setGhostViewer(open) { openGhosts = open; }
+const ghostOption = 'ghost-batch';
+const customOption = 'custom-replay';
+function hasGhosts() { return openGhosts && activeCourse === 'three_ball_ninja_gauntlet' && !standalone; }
 
 export function courseLabel(run) {
   return run.course_title ?? run.course_id.replace(/[_-]/g, ' ')
@@ -196,9 +201,13 @@ function updateRunPicker() {
     option.title = run.run_id;
     return option;
   }));
-  selector.hidden = !activeCourse || (runScope.hideEmptyPicker && !entries.length);
-  selector.disabled = !entries.length;
-  if (selectedRun && entries.some(({ run }) => run.run_id === selectedRun)) {
+  if (hasGhosts()) {
+    selector.add(new Option('Ghost runs · friction sweep', ghostOption));
+    selector.add(new Option('Custom replay', customOption));
+  }
+  selector.hidden = !activeCourse || (runScope.hideEmptyPicker && !entries.length && !hasGhosts());
+  selector.disabled = !entries.length && !hasGhosts();
+  if ((hasGhosts() && [ghostOption, customOption].includes(selectedRun)) || entries.some(({ run }) => run.run_id === selectedRun)) {
     selector.value = selectedRun;
     return;
   }
@@ -227,6 +236,11 @@ get('replay-junction').addEventListener('click', (event) => {
 });
 
 selector.addEventListener('change', () => {
+  if ([ghostOption, customOption].includes(selector.value) && hasGhosts()) {
+    clearRun();
+    stopReplay = openGhosts(selector.value === customOption);
+    return;
+  }
   const entry = options.get(selector.value);
   if (entry) void showRun(entry);
   else clearRun();

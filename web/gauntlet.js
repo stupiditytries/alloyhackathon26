@@ -105,12 +105,30 @@ function buildMergedFork(group, fork, outline) {
 
   const safe = fork.safe_outline?.polygon;
   if (safe?.length >= 3) {
-    const surface = makeMesh(group, new THREE.ShapeGeometry(makeDeckShape(safe)), rgb.safeLane);
-    surface.quaternion.copy(sourceRotation());
-    surface.position.y = deck_top;
-    surface.material.polygonOffset = true;
-    surface.material.polygonOffsetFactor = -1;
-    surface.material.polygonOffsetUnits = -1;
+    // Paint the merged top face directly so a second coplanar mesh cannot cover its rim.
+    const canvas = document.createElement('canvas');
+    canvas.width = 2048;
+    canvas.height = 512;
+    const ctx = canvas.getContext('2d');
+    deckGeometry.computeBoundingBox();
+    const { min, max } = deckGeometry.boundingBox;
+    const dx = max.x - min.x, dy = max.y - min.y;
+    ctx.fillStyle = '#' + rgb.deck.toString(16);
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#' + rgb.safeLane.toString(16);
+    ctx.beginPath();
+    safe.forEach(([x, y], i) => {
+      const u = (x - min.x) / dx * canvas.width;
+      const v = (max.y - y) / dy * canvas.height;
+      if (i === 0) ctx.moveTo(u, v);
+      else ctx.lineTo(u, v);
+    });
+    ctx.fill();
+    const paint = new THREE.CanvasTexture(canvas);
+    paint.colorSpace = THREE.SRGBColorSpace;
+    paint.repeat.set(1 / dx, 1 / dy);
+    paint.offset.set(-min.x / dx, -min.y / dy);
+    deck.material = [new THREE.MeshBasicMaterial({ map: paint }), deck.material];
   }
 
   // Pull the lane 1 mm back from each deck so its end faces never z-fight the deck sides,
@@ -156,24 +174,16 @@ export function buildGauntlet({ id, title, atlas, runup }) {
   const startX = runup ? atlas.runup.surface_start_x : atlas.surfaces[0].x[0];
   const finishX = atlas.surfaces.at(-1).x[1];
   const firstX = atlas.fork ? Math.min(startX, ...atlas.fork.lanes.flatMap(({ from, to }) => [from[0], to[0]])) : startX;
-  // Size the floor from what is actually drawn, so a fork's arc gets an even margin.
+  // Size the camera bounds from what is actually drawn, so a fork's arc gets an even margin.
   const ys = atlas.surfaces.flatMap(({ y, width }) => [y - width / 2, y + width / 2]);
   for (const lane of atlas.fork?.lanes ?? []) for (const [, y] of [lane.from, lane.to]) ys.push(y - lane.width / 2, y + lane.width / 2);
   for (const [, y] of atlas.fork?.safe_outline?.polygon ?? atlas.fork?.viewer?.deck_outline ?? []) ys.push(y);
   for (const { y, radius } of atlas.balls) ys.push(y - radius, y + radius);
   const [lowY, highY] = [Math.min(...ys), Math.max(...ys)];
   const target = new THREE.Vector3((firstX + finishX) / 2, 0.55, -(lowY + highY) / 2);
-  const floorWidth = Math.max(3.45, highY - lowY + 1.15);
+  const boundsWidth = Math.max(3.45, highY - lowY + 1.15);
   const group = new THREE.Group();
   const floorHeight = Math.min(atlas.pit_height ?? 0, ...atlas.balls.map(({ z, radius }) => z - radius)) - 0.035;
-  const floorMaterial = new THREE.MeshBasicMaterial({ color: 0xf9fbfd });
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(finishX - firstX + 1.15, floorWidth), floorMaterial);
-  floor.position.set(target.x, floorHeight - 0.006, target.z);
-  floor.rotation.x = -Math.PI / 2;
-  group.add(floor);
-  const floorEdge = new THREE.LineBasicMaterial({ color: 0xdce4ec });
-  floor.add(new THREE.LineSegments(new THREE.EdgesGeometry(floor.geometry), floorEdge));
-
   const outline = courseStroke();
   const silhouette = courseSilhouette();
   const bankLane = atlas.fork ? buildFork(group, atlas.fork, outline) : null;
@@ -215,8 +225,8 @@ export function buildGauntlet({ id, title, atlas, runup }) {
   });
 
   const bounds = new THREE.Box3(
-    world([firstX, -target.z + floorWidth / 2, atlas.pit_height ?? 0]),
-    world([finishX, -target.z - floorWidth / 2, atlas.surfaces.at(-1).top]),
+    world([firstX, -target.z + boundsWidth / 2, atlas.pit_height ?? 0]),
+    world([finishX, -target.z - boundsWidth / 2, atlas.surfaces.at(-1).top]),
   );
   const labels = atlas.fork ? [
     // Hang the fork labels just off the pit-side edge so they never cover a deck join.
@@ -232,10 +242,10 @@ export function buildGauntlet({ id, title, atlas, runup }) {
       const materials = new Set();
       group.traverse((object) => {
         if (object.geometry) geometries.add(object.geometry);
-        if (object.material) materials.add(object.material);
+        for (const material of [].concat(object.material ?? [])) materials.add(material);
       });
       for (const geometry of geometries) geometry.dispose();
-      for (const material of materials) material.dispose();
+      for (const material of materials) { material.map?.dispose(); material.dispose(); }
     },
   };
 }

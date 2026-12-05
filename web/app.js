@@ -1,4 +1,6 @@
-import { courseLabel, setMeasuredRuns, setRunCourse } from './measured.js';
+import { setupPathMath } from './path-math.js';
+import { openGhostBatch, ghostSource } from './ghosts.js';
+import { courseLabel, setGhostViewer, setMeasuredRuns, setRunCourse } from './measured.js';
 import { loadFeaturedRuns, loadMeasuredRuns } from './measured-index.js';
 import { measuredPilot } from './route-results.js';
 import { isCourseMap } from './course-map.js';
@@ -19,6 +21,8 @@ let indexedRuns = new Map();
 let openRequest = 0;
 const bundledCourses = new Map();
 const measuredCourses = new Map();
+
+setupPathMath(ghostSource, () => activeMap?.id === 'three_ball_ninja_gauntlet');
 
 const seconds = (value) => value.toFixed(1) + ' s';
 
@@ -151,6 +155,8 @@ try {
   get('orbit').disabled = true;
   get('top-view').disabled = true;
 }
+
+if (course) setGhostViewer(custom => openGhostBatch(course, custom));
 
 for (const [id, top] of [['orbit', false], ['top-view', true]]) {
   get(id).addEventListener('click', () => {
@@ -361,10 +367,7 @@ function updateBankSection(lane) {
   course?.setCalloutListener(updateBankLeader); // re-render so the leader finds the now-visible lens
 }
 
-// The magnifier is hidden until the pointer is over the fast lane (map view) or a replayed
-// robot walks across it; after a replay leaves the lane it lingers briefly, then fades out.
 let replayCallout = null;
-let replayLinger = 0;
 function setBankActive(active) {
   const section = get('bank-section');
   if (active) section.dataset.active = '';
@@ -376,28 +379,15 @@ function updateBankLeader(anchor) {
   drawBankLeader(anchor);
 }
 window.addEventListener('bank-callout', ({ detail }) => {
-  clearTimeout(replayLinger);
-  if (!detail.active) {
-    if (!replayCallout) return;
-    const hide = () => {
-      replayCallout = null;
-      setBankActive(false);
-    };
-    if (detail.x === undefined) return hide();
-    replayCallout = detail;
-    drawBankLeader(detail);
-    replayLinger = setTimeout(hide, 1500);
-    return;
-  }
-  replayCallout = detail;
-  setBankActive(true);
+  replayCallout = detail.replay && detail.x !== undefined ? detail : null;
+  setBankActive(Boolean(detail.active));
   drawBankLeader(detail);
 });
 
 function drawBankLeader(anchor) {
   const leader = document.querySelector('.bank-leader');
   const lens = get('bank-section-diagram');
-  if (!leader || get('bank-section').hidden || !anchor?.inFrame || !anchor.active && !replayCallout) {
+  if (!leader || get('bank-section').hidden || !anchor?.inFrame || !anchor.active) {
     leader?.setAttribute('data-off', '');
     return;
   }

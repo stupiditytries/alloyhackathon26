@@ -184,6 +184,7 @@ export function createCourse(container, onRoute, onPathSelection, onRisk) {
   let hoveredCheckpoint = null;
   let calloutPoint = null;
   let hoveringLane = false;
+  let ghostAnchor = null;
   let onCallout = null;
 
   function setLabels(nextLabels) {
@@ -215,12 +216,12 @@ export function createCourse(container, onRoute, onPathSelection, onRisk) {
         && label.text.startsWith('Checkpoint') && label !== hoveredCheckpoint);
     }
     if (onCallout) {
-      if (calloutPoint) projected.copy(calloutPoint).project(camera);
+      if (calloutPoint) projected.copy(ghostAnchor ?? calloutPoint).project(camera);
       onCallout(calloutPoint && {
         x: (0.5 + projected.x / 2) * size.x,
         y: (0.5 - projected.y / 2) * size.y,
         inFrame: Math.abs(projected.x) <= 1 && Math.abs(projected.y) <= 1,
-        active: hoveringLane,
+        active: Boolean(ghostAnchor) || hoveringLane,
       });
     }
     container.parentElement.style.setProperty('--meter-size', size.x * camera.zoom / (camera.right - camera.left) + 'px');
@@ -385,6 +386,14 @@ export function createCourse(container, onRoute, onPathSelection, onRisk) {
   return {
     view,
     showMap,
+    attachGhosts(mesh) {
+      scene.add(mesh);
+      return {
+        bankLane: importedMap?.bankLane,
+        render(anchor) { ghostAnchor = anchor; render(); },
+        remove() { ghostAnchor = null; scene.remove(mesh); render(); },
+      };
+    },
     setCalloutListener(listener) {
       onCallout = listener;
       render();

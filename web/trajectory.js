@@ -128,7 +128,7 @@ export function disposeArticulation(articulation) {
     for (const material of items) if (material) materials.add(material);
   });
   for (const geometry of geometries) geometry.dispose();
-  for (const material of materials) material.dispose();
+  for (const material of materials) { material.map?.dispose(); material.dispose(); }
 }
 
 const worldBasis = sourceRotation();
@@ -231,7 +231,7 @@ function flattenRobot(model) {
     if (object.isMesh) links.push(object);
   });
   const originalMaterials = new Set();
-  const edge = courseStroke({ color: 0x35404a, linewidth: 1.1, transparent: true, opacity: 0.52, depthWrite: false });
+  const edge = courseStroke({ color: 0x35404a, linewidth: 1.45, transparent: true, opacity: 0.68, depthWrite: false });
   for (const mesh of links) {
     function flat(material) {
       originalMaterials.add(material);
@@ -299,8 +299,9 @@ export function openTrajectory(data, run, container, {
     }
     if (bankLane) {
       // Tell the page while the pelvis is over the banked lane so it can pop the 5° magnifier.
-      const [x, y] = start.pelvis_xyz_m;
-      const onLane = x >= bankLane.x[0] && x <= bankLane.x[1] && Math.abs(y - bankLane.y) <= bankLane.width / 2 + 0.15;
+      const x = pelvis.x;
+      const y = -pelvis.z;
+      const onLane = x >= bankLane.x[0] && x <= bankLane.x[1] && Math.abs(y - bankLane.y) <= bankLane.width / 2;
       const projected = pelvis.clone().project(camera);
       const { clientWidth: width, clientHeight: height } = view;
       window.dispatchEvent(new CustomEvent('bank-callout', { detail: {
@@ -367,7 +368,7 @@ export function openTrajectory(data, run, container, {
   function toggleFollow() {
     tracking = !tracking;
     follow.setAttribute('aria-pressed', String(tracking));
-    const trackedHeight = 0.93;
+    const trackedHeight = 1.22;
     const closeUpZoom = halfWidth * view.clientHeight / Math.max(1, view.clientWidth) / trackedHeight;
     camera.zoom = tracking ? Math.max(1, closeUpZoom) : 1;
     if (!tracking) {
@@ -451,7 +452,7 @@ export function openTrajectory(data, run, container, {
       const items = Array.isArray(object.material) ? object.material : [object.material];
       for (const material of items) if (material) materials.add(material);
     });
-    for (const material of materials) material.dispose();
+    for (const material of materials) { material.map?.dispose(); material.dispose(); }
     renderer.dispose();
     renderer.domElement.remove();
     markers.replaceChildren();

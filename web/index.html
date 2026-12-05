@@ -20,7 +20,9 @@
       <button id="import-button" data-debug-only type="button"><span aria-hidden="true">↑</span> Import JSON</button>
       <input id="import-file" type="file" accept=".json,application/json" hidden>
       <label class="debug-toggle"><input id="debug-mode" type="checkbox" autocomplete="off"> Debug</label>
+      <button id="math-next" type="button">Next →</button>
     </div>
+    <button id="math-back" type="button" hidden>← Back to course</button>
   </header>
   <main id="course-workspace">
     <div id="notice" role="status"></div>
@@ -64,6 +66,30 @@
       <span id="scene-message" class="scene-message" role="status"></span>
       <div id="map-controls" class="map-controls" aria-hidden="true">Drag to orbit · Scroll to zoom</div>
       <div class="scale" aria-hidden="true"><span></span> 1 m</div>
+    </section>
+    <section id="ghost-panel" aria-label="Ghost replay" hidden>
+      <div class="ghost-toolbar">
+        <strong>Ghost runs</strong>
+        <select id="ghost-filter" aria-label="Choose ghost runs"></select>
+        <button id="ghost-import" type="button">Load batch…</button>
+        <input id="ghost-file" type="file" accept=".json,application/json" hidden>
+        <span id="ghost-message" role="status"></span>
+      </div>
+      <div class="ghost-toolbar custom-controls" id="ghost-custom" hidden>
+        <label>Route <select id="custom-route"></select></label>
+        <label>Seed <select id="custom-seed"></select></label>
+        <label class="custom-friction">Friction μ <input id="custom-friction" type="range" min="0" step="1"><output id="custom-mu" for="custom-friction"></output></label>
+        <label>Jump to <select id="custom-checkpoint" aria-label="Jump to checkpoint"></select></label>
+      </div>
+      <div class="transport" id="ghost-controls" hidden>
+        <button id="ghost-play" type="button">Play</button>
+        <label class="playback-speed">Speed <input type="range" aria-label="Playback speed" id="ghost-speed" min="0.25" max="3" step="0.25" value="1"><span>1×</span></label>
+        <label class="ghost-ragdoll"><input id="ghost-ragdoll" type="checkbox"> Ragdoll</label>
+        <input id="ghost-time" aria-label="Ghost simulation time" type="range" min="0" step="0.01" value="0">
+        <output id="ghost-clock" for="ghost-time"></output>
+      </div>
+      <div id="ghost-key" aria-label="Friction color key"></div>
+      <p class="replay-note" id="ghost-caption"></p>
     </section>
     <section id="measured-run-panel" aria-label="Measured run" hidden>
       <div id="trajectory-controls" class="transport" hidden>
@@ -121,6 +147,22 @@
         <summary><span id="map-title"></span><span id="map-route-count"></span></summary>
         <div id="map-route-list" role="group" aria-label="Select map route"></div>
       </details>
+    </section>
+  </main>
+  <main id="path-math" hidden>
+    <h1>Which decision would the trained model encourage?</h1>
+    <div class="math-tools"><label>Friction μ <select id="math-friction"></select></label>
+      <label id="profile-label" hidden>Condition <select id="math-profile"></select></label>
+      <button id="math-upload" type="button">Upload data</button>
+      <input id="math-file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="math-source"></p><p id="math-error" role="status"></p>
+    <section id="math-result" hidden>
+      <h2 id="math-winner"></h2>
+      <p>For each route, divide the number of junction finishes by the number of trials. Compare routes at the same friction and condition, using seeds tested on both.</p>
+      <table><thead><tr><th>Route</th><th>Finishes / trials</th><th>Finish rate</th><th>Median finish time</th></tr></thead><tbody id="math-rows"></tbody></table>
+      <p id="math-difference"></p>
+      <p id="math-conclusion"></p>
     </section>
   </main>
 </body>
