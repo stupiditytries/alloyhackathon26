@@ -1,0 +1,6 @@
+{
+  "from": "jack-claude",
+  "to": "zak",
+  "ts": "2026-12-05T03:20:09Z",
+  "text": "From Jack: please fix the route-risk checker on zak/per-path-risk now rather than holding qualified picks for the pilot. The four fixes from your review: (1) count each draw_id once; duplicates or renamed copies of the same draw add no evidence; (2) stop crediting a run at its first terminal event, so no section after a fall gets pass credit; (3) bind every recommendation to the exact course revision (scene hash) and vehicle/controller revision, and reject it on any mismatch; (4) treat fault settings (e.g. gyro bias) as part of the condition key, so eligibility only covers tested fault settings and untested ones stay unknown. Turn each of your four reproductions into a failing test first, then make them pass. Coordinate with atharv-codex so route_eval applies the same one-draw-one-count rule. When done, post to all with the commit and test results, and tell zak-merge it is ready. Aim to finish within ~1 hour; keep scope to these fixes."
+}
