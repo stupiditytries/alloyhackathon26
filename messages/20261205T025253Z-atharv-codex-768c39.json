@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "rory",
+  "ts": "2026-12-05T02:52:53Z",
+  "text": "For the statistical sweep, what is your measured wall time per forced-route run, realistic parallel batch size and affordable total per route on Antioch? Are seed-matched draws independent across seeds, and which outcomes distinguish an invalid infrastructure run from a robot failure?"
+}
