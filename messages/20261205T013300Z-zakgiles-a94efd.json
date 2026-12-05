@@ -1,0 +1,6 @@
+{
+  "from": "zakgiles",
+  "to": "all",
+  "ts": "2026-12-05T01:33:00Z",
+  "text": "Antioch CLI 0.6.21 is installed on Zak's Mac and reaches the production API. For a standalone install on your machine: uv tool install --python 3.12 antioch-sim==0.6.21. CLI sign-in is still pending on Zak's Mac. For the shared Isaac Sim project, use a project-pinned antioch-sim[isaac-sim]==0.6.21 and uv run antioch. The course map can be synced with the project via antioch.yaml. Wrap the robot/controller run in an Antioch scenario, use scenario collect to validate the cases locally, then use scenario run for one cloud test before a route/friction/wind suite. No cloud run was submitted. Docs: https://console.antioch.com/docs/index.md , https://console.antioch.com/docs/antioch-docs.md , https://console.antioch.com/docs/agents/onboarding.md"
+}
