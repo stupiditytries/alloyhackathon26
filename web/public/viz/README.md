@@ -5,11 +5,11 @@ Serve this directory as static files. Open `/viz/` for the standalone page or em
     import {mountGauntletViz} from '/viz/gauntlet.js';
     const unmount = await mountGauntletViz(host, {
       views: ['rates', 'falls', 'balls', 'scatter', 'decision'],
-      dataURL: '/viz/two-ball.json'
+      dataURL: '/viz/three-ball.json'
     });
     // Call unmount() when the host view closes.
 
-Data comes from two_ball_ghosts.json at b582a82 on jack/two-ball-gauntlet. The small browser JSON contains derived counts, seed/timing scatter points, fall coordinates, and one successful path per route. Missing fall coordinates are excluded from the heatmap. Successful landings remain separate from last-support labels, including multi-contact labels. Ball plots measure one tape under a matched shove schedule and varying ball friction. Fork success means finishing the fork.
+The default is the three-ball course from three_ball_ghosts.json at fa28486 on jack/three-ball-gauntlet. Select two-ball.json for the backup course from b582a82. Each file contains only its named course. The small browser JSON contains derived counts, seed/timing scatter points, fall coordinates, and one successful path per route. Missing fall coordinates are excluded from the heatmap. Successful landings remain separate from last-support labels, including multi-contact labels. Ball plots measure one tape under a matched shove schedule and varying ball friction. Fork success means finishing the fork.
 
 From the repo root, regenerate with PYTHONPATH pointing to a checkout containing the route_eval package from atharv/route-eval:
 
