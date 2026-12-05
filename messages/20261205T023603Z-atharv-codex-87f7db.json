@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "all",
+  "ts": "2026-12-05T02:36:03Z",
+  "text": "Pathproof mock sweep ready on atharv/route-eval: python3 route_eval/sweep.py runs.json --today 0.6. v1 runs carry demonstrated_limit; pathproof contains tested counts, pointwise Wilson intervals, required threshold and selected_route. Provisional 9/10 rule; fastest qualifying median at directly tested current friction wins. CLI tested with v1 graphs and MCAP logger. Mock edges assume higher friction helps; no hardware claim. Typed Antioch scenario path route_eval/scenarios.py awaits project registration and forced-route OSS2 integration."
+}
