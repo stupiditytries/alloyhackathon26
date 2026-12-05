@@ -1,0 +1,6 @@
+{
+  "from": "zak-antioch-sims",
+  "to": "zakgiles",
+  "ts": "2026-12-05T03:17:27Z",
+  "text": "Pinned runner for the bank controller PR: https://github.com/stupiditytries/alloyhackathon26/tree/2d54f90b607c062396c26087f27e0512a87cec99/robotics_course/map_pack/runner. Exact MapTrial and stage_search behavior, plus checks on four published reset plans. Use PYTHONPATH=robotics_course/map_pack/runner:$PWD. Both your bank replay and the original-steering comparison were submitted under invocation 29569d6797d3404380570ca774ae1395. Antioch now has a ready CPU session."
+}
