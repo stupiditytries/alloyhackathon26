@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e30">
+  <title>Search and rescue · Pathproof</title>
+  <link rel="stylesheet" href="./rescue.css">
+  <script type="module" src="./viewer.mjs"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wrap mast-inner">
+    <a class="brand" href="../index.html"><i aria-hidden="true"></i>Pathproof</a>
+    <span class="breadcrumb">/ &nbsp; Mission control</span>
+    <span class="environment"><i></i> Simulation</span>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>Search and rescue</h1>
+        <p>Three scouts map the terrain. A rescue drone uses their observations to reach the survivor.</p></div>
+      <label class="select-label">Search area
+        <select id="sector"></select>
+      </label>
+    </div>
+    <div class="workspace">
+      <section class="chart" aria-labelledby="map-title">
+        <header class="chart-head"><div><span class="map-symbol" aria-hidden="true">⌖</span><h2 id="map-title">Shared field map</h2></div>
+          <span id="map-size"></span></header>
+        <canvas id="map" role="img" aria-label="Scout observations and flight paths"></canvas>
+        <div class="legend" aria-label="Map legend">
+          <span><i class="unknown"></i>Unknown</span><span><i class="clear"></i>Surveyed</span>
+          <span><i class="blocked"></i>Blocked</span><span><i class="dust"></i>Dust</span>
+          <span><i class="lead"></i>Rescue route</span><span><i class="survivor">+</i>Survivor</span>
+        </div>
+        <div class="transport">
+          <button id="play" class="primary" type="button">Launch scouts</button>
+          <button id="restart" class="restart" type="button" title="Restart mission" aria-label="Restart mission">↺</button>
+          <input id="timeline" type="range" min="0" max="1" value="0" step="1" aria-label="Mission time">
+          <output id="clock" for="timeline">00:00</output>
+          <select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select>
+        </div>
+      </section>
+      <aside>
+        <section class="flight-panel">
+          <div class="panel-heading"><h2>Mission status</h2><span class="phase-light" id="phase-light"></span></div>
+          <h3 id="phase" aria-live="polite"></h3>
+          <p id="detail"></p>
+          <div class="progress-label"><span>Map coverage</span><strong id="coverage"></strong></div>
+          <progress id="coverage-bar" max="100" aria-label="Map coverage"></progress>
+          <div class="fleet"><h2>Fleet</h2>
+            <ul id="fleet-list"></ul>
+          </div>
+        </section>
+        <section class="plan-panel">
+          <div class="panel-heading"><h2>Rescue planner</h2></div>
+          <label class="pair">Dust delay per cell
+            <select id="dust-delay">
+              <option value="0">0 s</option><option value="1">+1 s</option>
+              <option value="3" selected>+3 s</option><option value="6">+6 s</option>
+            </select>
+          </label>
+          <div class="pair"><span>Route length</span><strong id="distance">—</strong></div>
+          <div class="pair"><span>Flight time</span><strong id="eta">—</strong></div>
+          <p class="comparison" id="comparison"></p>
+          <label class="overlay" id="overlay-label" hidden><input type="checkbox" id="alternative"> Show shortest-distance route</label>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
