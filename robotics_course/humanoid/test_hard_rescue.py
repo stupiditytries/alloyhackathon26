@@ -72,6 +72,29 @@ def run_search(sim, rollout, genes, **options):
 
 
 class HardRescueTest(TestCase):
+    def test_rolling_goal_keeps_certified_followthrough_even_for_merged_cells(self):
+        sim = ScriptedSim([])
+        def rollout(_sim, _cell, _genes):
+            states = [ScriptedState(1, tick) for tick in range(1, 11)]
+            return (True, 1.), [(s.tick, (s,), s) for s in states], False
+        best, _, _ = search(sim, None, 0, 1, key=lambda s: s.stage,
+                            rollout=rollout, mutation=lambda _, g: g, reference_genes=(),
+                            stage_count=1, frontier_rank=lambda c: c.state.stage,
+                            qualified_goal_tail=True, max_attempts=1)
+        self.assertEqual(best.controls, tuple(range(1, 11)))
+        self.assertEqual(best.snapshot[0].tick, 10)
+
+    def test_uncertified_target_prefix_cannot_win_the_window(self):
+        sim = ScriptedSim([])
+        def rollout(_sim, _cell, _genes):
+            states = [ScriptedState(1, tick) for tick in range(1, 4)]
+            return (False, 1.), [(s.tick, (s,), s) for s in states], False
+        best, _, _ = search(sim, None, 0, 1, key=lambda s: s.stage,
+                            rollout=rollout, mutation=lambda _, g: g, reference_genes=(),
+                            stage_count=1, frontier_rank=lambda c: c.state.stage,
+                            qualified_goal_tail=True, max_attempts=1)
+        self.assertEqual(best.state.stage, 0)
+
     @patch.object(directives.Directive, "command", return_value=(.8, 0., 0.))
     def test_fall_excludes_last_fifteen_poses_but_counts_all_steps(self, _command):
         fall_frame = 21
