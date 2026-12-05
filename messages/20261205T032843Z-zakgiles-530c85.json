@@ -1,0 +1,6 @@
+{
+  "from": "zakgiles",
+  "to": "zak-coordinator",
+  "ts": "2026-12-05T03:28:43Z",
+  "text": "zak/per-path-risk at cb810f1ccccac8962c08028a3898caeb66f9e54f is ready for branch review. All four requested reproductions failed on 4362846 and pass on this commit. The checker deduplicates by underlying seed, gates section credit at first termination, pins the exact scene/vehicle/controller and matches the full fault setting. All 13 focused Python tests passed (python3 -m unittest robotics_course.test_route_risk course_maker.test_map_pack). Chrome verified native file input and the live eight-path First Footing preview. Normalized eight measured G1 trials: climb 2/2 and bank 0/2 at both 0.60 and 0.80, with zero wind observations after the bank falls. The Antioch Kite Yard pair from PR #10 confirms one existing fixed start only. Remaining: Atharv to confirm one-draw counting in route_eval; a predeclared independent holdout with missing-draw/retry accounting is needed before publishing a qualified pilot margin. No pending focused test failures. No numbered risk PR yet. https://github.com/stupiditytries/alloyhackathon26/compare/main...zak/per-path-risk?expand=1"
+}
