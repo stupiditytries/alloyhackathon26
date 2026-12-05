@@ -1,6 +1,7 @@
 """Stage-local named directive portfolio and ETA for dynamic obstacles."""
 from collections import Counter
 import math
+import random
 import mujoco as mj
 import numpy as np
 
@@ -126,14 +127,33 @@ def ankle_reference(sim, base, side, target, blend):
 
 
 class Directives:
-    def __init__(self, transfer_quality=None):
+    def __init__(self, transfer_quality=None, *, pink_noise=0., coupled_noise=False,
+                 noise_knots=0, seed=0):
         self.tried = Counter()
         self.met = Counter()
         self.lost = Counter()
         self.transfer_quality = transfer_quality
+        self.pink_noise = pink_noise
+        self.coupled_noise = coupled_noise
+        self.noise_knots = noise_knots
+        self.noise = None
+        self.noise_rng = random.Random(seed ^ 0x193A41)
+        if pink_noise:
+            rng = np.random.default_rng(seed)
+            samples = rng.standard_normal((96,6))
+            if coupled_noise:
+                samples = np.column_stack((samples,rng.standard_normal(96)))
+            spectrum = np.fft.rfft(samples, axis=0)
+            spectrum[0] = 0.
+            # Scale amplitude by 1/sqrt(f) for a 1/f power spectrum.
+            spectrum[1:] /= np.sqrt(np.arange(1,len(spectrum)))[:,None]
+            shaped = np.fft.irfft(spectrum,n=len(samples),axis=0)
+            self.noise = shaped / shaped.std(axis=0)
 
     def mutate(self, rng, genes):
-        return tuple(max(0.0,min(1.0,rng.gauss(value,.25))) for value in genes)
+        mutated = tuple(max(0.,min(1.,rng.gauss(value,.25))) for value in genes[:4])
+        mutated += tuple(max(0.,min(1.,self.noise_rng.gauss(value,.25))) for value in genes[4:])
+        return mutated
 
     def seed(self, rng, state):
         goal = STAGES[state.stage]
@@ -147,7 +167,11 @@ class Directives:
                        for name,weight in zip(names,weights)]
         # The base probabilities decay on failure, while uniform mixing keeps rare timings alive.
         i = rng.choices(range(len(names)), [w+.08 for w in weights])[0]
-        return ((i+.5)/len(names), rng.random(), rng.random(), rng.random())
+        genes = ((i+.5)/len(names), rng.random(), rng.random(), rng.random())
+        if not self.pink_noise or goal["surface"] not in BALLS_BY_ID:
+            return genes
+        dimensions = self.noise_knots*self.noise.shape[1] if self.noise_knots else 1
+        return (*genes,*(self.noise_rng.random() for _ in range(dimensions)))
 
     def rollout(self, sim, cell, genes):
         sim.restore(cell.snapshot)
@@ -175,6 +199,18 @@ class Directives:
         airborne=0
         crossed_at = None
         loading_frames = 0
+        noisy_ball = self.noise is not None and goal["surface"] in BALLS_BY_ID
+        if noisy_ball:
+            noise_joints = [sim.joint_index[f"{side}_{joint}_joint"]
+                            for side in ("left","right")
+                            for joint in ("hip_pitch","knee","ankle_pitch")]
+            amplitudes = self.pink_noise*(2.*np.array(genes[4:])-1.)
+            if self.noise_knots:
+                knots = amplitudes.reshape(self.noise_knots,-1)
+                knot_frames = np.linspace(0,24,self.noise_knots)
+                amplitudes = np.column_stack(
+                    [np.interp(np.arange(horizon),knot_frames,channel) for channel in knots.T]
+                )
         for tick in range(horizon):
             y = goal["target_y"]
             if name == "edge_line":
@@ -285,6 +321,24 @@ class Directives:
                 command = crouch.command(sim,state,y,tick)
             else:
                 command = directive.command(sim,state,y,tick,stop_x=9.12 if name=="brake" else None)
+            if noisy_ball:
+                offsets = np.zeros(sim.model.nu) if len(command) == 3 else np.array(command[3:])
+                noise = self.noise[tick]
+                if self.noise_knots:
+                    noise = noise*(amplitudes[tick]/self.pink_noise)
+                perturbation = noise[:6]
+                if self.coupled_noise:
+                    support = (.55,-.84,.74)
+                    swing = (-.83,.65,-.46)
+                    mix = np.array([support if state.stance & (1 << limb) else swing
+                                    for limb in range(2)]).ravel()
+                    perturbation = mix*noise[6]+np.sqrt(1.-mix**2)*perturbation
+                scale = self.pink_noise if self.noise_knots else amplitudes[0]
+                perturbation = scale*np.clip(perturbation,-2.,2.)
+                if offsets.size == 2*sim.model.nu:
+                    perturbation *= offsets[sim.model.nu+np.array(noise_joints)] > 0
+                offsets[noise_joints] += perturbation
+                command = (*command[:3],*map(float,offsets))
             state = sim.step(command)
             current = eta(state,stage)
             if not math.isfinite(current):

@@ -221,3 +221,26 @@ velocity bins near the last few gates. Evaluate controller changes with
 no `--seed-replay`, so the run-up and all obstacle controls originate at
 reset. Internal archive checkpoints still restore simulation state for
 branching, as in OSS2.
+
+### Queue searches from reset
+
+The batch runner uses a single installed Python environment and refills
+workers as soon as a trial exits. Every seed gets its own replay and log.
+The summary records exit codes, confirmed gates, rollout counts, and
+search duration as trials finish.
+
+```bash
+uv run --no-project --with-requirements robotics_course/humanoid/requirements.txt python -m robotics_course.humanoid.hard.batch --workers 3 --trials 12 --seconds 45 --target-stage 5 --output /tmp/alloy-oss2-batch
+```
+
+`--pink-noise .035` is an experimental alternative. A run-seeded 1/f
+waveform perturbs the sagittal leg targets during ball directives.
+A gene sets its signed amplitude, and the replay stores the final
+perturbed inputs. Compare against `--pink-noise 0` on matched seeds
+and budgets. The stock policy and actuator clipping still apply.
+
+Combine `--pink-noise .055 --coupled-noise --noise-knots 4` for the
+32-parameter ball genome. The six pitch-joint channels and one shared
+stance/swing channel each have four interpolated gain knots over the
+first 0.48 seconds. The noise genes have an independent random stream
+from the four directive genes. Saved tapes retain the exact controls.

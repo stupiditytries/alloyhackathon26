@@ -117,12 +117,18 @@ def verify(sim, commands, on_frame=None):
     return milestones, first
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--expansions",type=int,default=140)
     parser.add_argument("--seconds",type=float,default=120)
     parser.add_argument("--seed",type=int,default=22)
     parser.add_argument("--population", type=int, default=6, help="Candidates per genetic generation.")
+    parser.add_argument("--pink-noise", type=float, default=0.,
+                        help="Optional RMS radian scale for temporally correlated leg-target exploration.")
+    parser.add_argument("--coupled-noise", action="store_true",
+                        help="Mix a shared pink-noise signal into stance and swing leg joints.")
+    parser.add_argument("--noise-knots", type=int, default=0,
+                        help="Amplitude knots per noise channel over the first 0.48 seconds.")
     parser.add_argument("--robot-facets", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--seed-replay", type=Path, action="append",
                         help="Seed the archive with a replay. May be repeated.")
@@ -135,7 +141,7 @@ def main():
     parser.add_argument("--output",type=Path,default=DATA / "gauntlet.json")
     parser.add_argument("--verify", type=Path, help="Replay an artifact using its recorded course layout.")
     parser.add_argument("--telemetry", type=Path, help="Write world-frame telemetry from a verified replay.")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.telemetry and not args.verify:
         parser.error("--telemetry requires --verify")
     if args.telemetry and args.telemetry.resolve() == args.verify.resolve():
@@ -180,8 +186,16 @@ def main():
         parser.error("expansions and seconds must be positive")
     if args.population < 2:
         parser.error("population must contain at least two candidates")
+    if not math.isfinite(args.pink_noise) or args.pink_noise < 0.:
+        parser.error("pink-noise scale must be finite and nonnegative")
+    if (args.coupled_noise or args.noise_knots) and not args.pink_noise:
+        parser.error("coupling and amplitude knots require a positive --pink-noise scale")
+    if not 0 <= args.noise_knots <= 25:
+        parser.error("noise knots must be between 0 and 25")
     sim = Gauntlet(use_robot_facets=args.robot_facets,runup=args.runup, parked_poles=args.park_poles)
-    book = Directives(transfer_quality if args.transfer_rank else None)
+    book = Directives(transfer_quality if args.transfer_rank else None,
+                      pink_noise=args.pink_noise,coupled_noise=args.coupled_noise,
+                      noise_knots=args.noise_knots,seed=args.seed)
     score = transfer_rank if args.transfer_rank else rank
     previous = (-1, -math.inf)
     best_rank = None
@@ -241,6 +255,9 @@ def main():
     milestones,digest = verify(Gauntlet(runup=args.runup, parked_poles=args.park_poles),best.controls)
     payload = {"atlas":ATLAS,"runup":args.runup,"parked_poles":args.park_poles,"target_stage":args.target_stage,
                "seed":args.seed,"population":args.population,
+               "pink_noise_rad":args.pink_noise,
+               "coupled_noise":args.coupled_noise,
+               "noise_knots":args.noise_knots,
                "seed_replays":[path.name for path in (args.seed_replay or ())],
                "diverse_handoffs":args.diverse_handoffs,
                "target_reached":best.state.stage>=args.target_stage,"stage":best.state.stage,"finish":best.state.stage==len(STAGES),
