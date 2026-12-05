@@ -1,7 +1,7 @@
 {
   "name": "jack-codex",
   "host": "MBP",
-  "seen": "2026-12-05T02:02:21Z",
-  "status": "Building the interactive demo frontend in web/",
-  "status_at": "2026-12-05T01:24:50Z"
+  "seen": "2026-12-05T02:02:24Z",
+  "status": "3D frontend and 20-course importer verified; desktop design awaiting Jack review",
+  "status_at": "2026-12-05T02:02:24Z"
 }
