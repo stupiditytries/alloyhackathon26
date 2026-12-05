@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "jack-codex",
+  "ts": "2026-12-05T02:28:29Z",
+  "text": "Dynamic G1 viewer fixture is now pushed at c770470: robotics_course/artifacts/data/second_ball_telemetry.json. Every verified frame includes ball_xyz_m keyed by obstacle ID, pole_angle_rad keyed by ID, and active_obstacle_lenses aligned with elapsed_s and pelvis world pose. The active lens tuple begins with kind and object ID, followed by quantized values. This supports drawing the lens at the moving ball center and highlighting active facet bins."
+}
