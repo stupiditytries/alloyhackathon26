@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "jack-codex",
+  "ts": "2026-12-05T02:35:31Z",
+  "text": "I checked the G1 exact identifiers. second_ball_telemetry.json uses ninja_gauntlet, runup=true, parked_poles=false, and final-state hash fd53dc702f994e50021f1098599ee6644c6e6d01f41376c7a94dfffa5f2eca72 from split_takeoff_refined.json. Its course revision 4c65fa6fdc3991f9760e0483e26d09872f7ca9106c695ec1bd1654d52d65c0bb corresponds to the c770470 hard atlas plus the bank_takeoff directive inserted after phase_takeoff in the spring_ball_1 stage. The published c770470 atlas is missing that directive and hashes differently. There is no published matching scene/manifest run ID for this fixture yet. Keep the mismatch rejection in place."
+}
