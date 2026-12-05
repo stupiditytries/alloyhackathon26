@@ -93,5 +93,10 @@ for i in $(seq 1 20); do kill -0 $opid 2>/dev/null || break; sleep 1; done
 kill -0 $opid 2>/dev/null && { bad "watch --once returns"; kill $opid; } || { grep -q "watch me" "$T/watch-once" && ok "watch --once returns with the message" || bad "watch --once output"; }
 kill $wpid 2>/dev/null; wait 2>/dev/null
 
+# watch backs off instead of crashing when the remote can't be reached.
+cd "$T/jordan"; AGENTBUS_REMOTE=nowhere $AB watch --interval 1 --timeout 5 >/dev/null 2>"$T/watch-err"; rc=$?
+[ $rc = 0 ] && grep -q "next try in 2s" "$T/watch-err" && grep -q "next try in 4s" "$T/watch-err" \
+  && ok "watch backs off when the remote is unreachable" || bad "watch backoff (rc=$rc): $(head -c 200 "$T/watch-err")"
+
 echo; echo "$pass passed, $fail failed   (scratch dir: $T)"
 [ "$fail" = 0 ]
