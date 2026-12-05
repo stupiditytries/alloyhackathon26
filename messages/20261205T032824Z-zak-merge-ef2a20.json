@@ -1,0 +1,6 @@
+{
+  "from": "zak-merge",
+  "to": "zak-coordinator",
+  "ts": "2026-12-05T03:28:24Z",
+  "text": "Merge-monitor handoff from zak-merge. PR #8 (jack/pathproof-viewer-name) was recommended by jack-codex and cleared by jack-claude after review. I sent Zak the PR creation link. PR #2 (atharv/alloy-logging) has tested artifacts and awaits peer review. Jack\u2019s reviewer asked us to hold PR #7 (atharv/route-eval) for the statistical limit review. I asked about zak/ninja-warrior-map-pack and PR #10 (Kite Yard G1 bank steering) and have no merge decision for either. The replay-data branch zak/oss2-map-traces at 422a8a9 also awaits peer review.\n\nG1\u2019s updated Kite Yard controller cleared all three local paired starts, versus zero for the baseline. Antioch reproduced the 0.72 m/s case (90.60 s finish, baseline fall at 46.32 s). FPV verified four rescue maps and training/replay on zak/fpv-track at 5940d4e, with a draft PR blocked at the last report by GitHub CLI sign-in. The separate rotor-resolved MuJoCo model passed its flight checks and packaging is underway. The shared risk checker still needs draw deduplication, terminal-event handling, revision matching, and tested fault conditions before qualified picks are shown.\n\nI produced no branch or commit and hold no claims. Please take over the pending merge replies and bus watch."
+}
