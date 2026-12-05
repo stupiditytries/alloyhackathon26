@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafbfc">
+  <title>OSS2 Course</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <strong class="brand">OSS2 course</strong>
+    <div class="top-actions">
+      <span id="source" class="source">Loading courses</span>
+      <select id="course-picker" aria-label="Choose an authored course" hidden>
+        <option value="">Choose a course</option>
+      </select>
+      <button id="demo-button" type="button" hidden>Demo course</button>
+      <button id="import-button" type="button"><span aria-hidden="true">↑</span> Import JSON</button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <main>
+    <div id="notice" role="status"></div>
+    <section id="conditions" class="conditions" aria-label="Trial conditions">
+      <fieldset><legend>Surface</legend>
+        <div class="choices">
+          <label><input type="radio" name="surface" value="dry">Dry</label>
+          <label><input type="radio" name="surface" value="wet" checked>Wet</label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Wind</legend>
+        <div class="choices">
+          <label><input type="radio" name="wind" value="calm">Calm</label>
+          <label><input type="radio" name="wind" value="gusty" checked>Gusty</label>
+        </div>
+      </fieldset>
+      <p id="condition-details"></p>
+    </section>
+    <section class="viewport" aria-label="3D course">
+      <div id="course" tabindex="0" aria-label="3D course. Drag or use arrow keys to orbit. Scroll or press plus and minus to zoom."></div>
+      <div class="view-options" role="group" aria-label="Camera view">
+        <button type="button" id="orbit" aria-pressed="true">Orbit</button>
+        <button type="button" id="top-view" aria-pressed="false">Top</button>
+      </div>
+      <span id="scene-message" class="scene-message" role="status"></span>
+      <div id="map-controls" class="map-controls" aria-hidden="true">Drag to orbit · Scroll to zoom</div>
+      <div class="scale" aria-hidden="true"><span></span> 1 m</div>
+    </section>
+    <section id="replay" class="replay" aria-labelledby="replay-title">
+      <div class="replay-heading">
+        <h2 id="replay-title">Replay</h2>
+        <span id="run-outcome"></span>
+        <div id="trials" class="trials" role="group" aria-label="Select trial"></div>
+      </div>
+      <div class="transport">
+        <button type="button" id="play">Play</button>
+        <input type="range" id="scrub" aria-label="Trial time" min="0" max="1" step="0.001" value="0">
+        <output id="time" for="scrub">—</output>
+      </div>
+    </section>
+    <section id="results" class="results" aria-labelledby="results-title">
+      <div class="results-heading"><h2 id="results-title">Results</h2><span id="run-count"></span></div>
+      <div id="route-list" role="group" aria-label="Select route"></div>
+      <p class="replay-note" id="replay-note"></p>
+    </section>
+    <section id="map-routes" class="results" aria-labelledby="map-title" hidden>
+      <div class="results-heading"><h2 id="map-title"></h2><span id="map-route-count"></span></div>
+      <div id="map-route-list" role="group" aria-label="Select map route"></div>
+    </section>
+  </main>
+</body>
+</html>
