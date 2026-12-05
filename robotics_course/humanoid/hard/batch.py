@@ -32,6 +32,8 @@ def run_trial(seed, args):
         command.append("--coupled-noise")
     if args.sample_goals:
         command.append("--sample-goals")
+    if args.random_only:
+        command.append("--random-only")
     start = time.time()
     print(f"Started seed {seed} | {log}", flush=True)
     returncode = 0
@@ -73,6 +75,7 @@ def main():
     parser.add_argument("--coupled-noise", action="store_true")
     parser.add_argument("--noise-knots", type=int, default=0)
     parser.add_argument("--sample-goals", action="store_true")
+    parser.add_argument("--random-only", action="store_true")
     args = parser.parse_args()
     if min(args.trials,args.workers,args.seconds,args.expansions) <= 0 or args.population < 2:
         parser.error("trials, workers, search time, and expansions must be positive, and population at least 2")

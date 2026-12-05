@@ -133,6 +133,8 @@ def main(argv=None):
                         help="Amplitude knots per noise channel over the first 0.48 seconds.")
     parser.add_argument("--sample-goals", action="store_true",
                         help="Evolve ball approach and foot-placement targets within each obstacle.")
+    parser.add_argument("--random-only", action="store_true",
+                        help="Sample directives once per expansion without breeding elites.")
     parser.add_argument("--robot-facets", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--seed-replay", type=Path, action="append",
                         help="Seed the archive with a replay. May be repeated.")
@@ -258,7 +260,8 @@ def main(argv=None):
                                   mutation=book.mutate,reference_genes=None,stage_count=args.target_stage,
                                   frontier_rank=score,max_frames=1250,max_seconds=args.seconds,
                                   select=choose,progress=status,initialize=book.seed,seed_cells=anchors,
-                                  population_size=args.population,population_for_state=width)
+                                  population_size=args.population,population_for_state=width,
+                                  random_only=args.random_only)
     if not best.controls:
         raise RuntimeError("no verified progress from reset")
     milestones,digest = verify(Gauntlet(runup=args.runup, parked_poles=args.park_poles),best.controls)
@@ -269,6 +272,7 @@ def main(argv=None):
                "coupled_noise":args.coupled_noise,
                "noise_knots":args.noise_knots,
                "sample_goals":args.sample_goals,
+               "random_only":args.random_only,
                "seed_replays":[path.name for path in (args.seed_replay or ())],
                "diverse_handoffs":args.diverse_handoffs,
                "target_reached":best.state.stage>=args.target_stage,"stage":best.state.stage,"finish":best.state.stage==len(STAGES),

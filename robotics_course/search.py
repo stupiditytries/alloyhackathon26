@@ -17,7 +17,7 @@ class Cell:
 def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_genes,
            stage_count, seed_cells=(), frontier_rank=None, max_frames=2400,
            max_seconds=None, select=None, progress=None, initialize=None, population_size=6,
-           population_for_state=None):
+           population_for_state=None, random_only=False):
     if population_size < 2:
         raise ValueError("population must contain at least two candidates")
     rng = random.Random(seed)
@@ -54,7 +54,7 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
         population = ([initialize(rng, cell.state) for _ in range(width)] if initialize else
                       [reference_genes] + [mutation(rng, reference_genes) for _ in range(width-1)])
         improved = False
-        for _ in range(3):
+        for _ in range(1 if random_only else 3):
             ranked = []
             for genes in population:
                 if time.monotonic() >= deadline:
@@ -84,7 +84,7 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
                         frontier = new
                     if state.stage == stage_count and (incumbent is None or len(prefix) < len(incumbent.controls)):
                         incumbent = new
-            if len(ranked) < len(population):
+            if random_only or len(ranked) < len(population):
                 break
             elite = [genes for _, genes in sorted(ranked, reverse=True)[:2]]
             population = [mutation(rng, elite[i % len(elite)]) for i in range(width)]

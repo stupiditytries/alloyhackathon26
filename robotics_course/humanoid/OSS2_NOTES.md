@@ -266,3 +266,8 @@ current state and action history. It emits 29 joint targets and PD gains.
 A skill adapter must supply the reference trajectory and map exactly to
 the trained joint, quaternion, and control conventions. The load check
 does not establish motion tracking or ball transfers.
+
+Use `--random-only --sample-goals` to sample the current directive pool
+without breeding. The archive still records visited states and selects
+later expansion parents. Compare this option with the same total rollout
+count and environment seeds before attributing gains to breeding.

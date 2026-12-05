@@ -1,0 +1,60 @@
+{
+  "source": "NVlabs/ProtoMotions",
+  "revision": "ad3be4df7d0841c30d2cb1e26d2a60262ce43b6d",
+  "model_sha256": "fbbcf33a3fbcc939a5765161947f390b7911800011ca535ab896acf9f40e12a3",
+  "simulation": "MuJoCo G1 Gauntlet",
+  "reference": "portfolio_reset_search.json",
+  "control_hz": 50,
+  "window_frames": 40,
+  "tracker_initial_history": "zeros",
+  "metrics": [
+    {
+      "branch_frame": 50,
+      "frames": 40,
+      "joint_tracking_rms_rad": 0.1330695184480891,
+      "fell": false,
+      "final_xyz_m": [
+        -4.209619675146165,
+        -0.10688316894014552,
+        1.3244334988134228
+      ],
+      "used_stock_history_as_seed": false
+    },
+    {
+      "branch_frame": 120,
+      "frames": 40,
+      "joint_tracking_rms_rad": 0.12208217445479716,
+      "fell": false,
+      "final_xyz_m": [
+        -2.394869981055553,
+        0.07021628205819457,
+        1.2942976455837678
+      ],
+      "used_stock_history_as_seed": false
+    },
+    {
+      "branch_frame": 260,
+      "frames": 40,
+      "joint_tracking_rms_rad": 0.12339029413940032,
+      "fell": false,
+      "final_xyz_m": [
+        0.9361965675107129,
+        0.060656728232298306,
+        1.3302303133907507
+      ],
+      "used_stock_history_as_seed": false
+    },
+    {
+      "branch_frame": 400,
+      "frames": 24,
+      "joint_tracking_rms_rad": 0.2289695021926612,
+      "fell": true,
+      "final_xyz_m": [
+        3.6399571327845974,
+        0.024642273512983513,
+        1.0939958120219446
+      ],
+      "used_stock_history_as_seed": false
+    }
+  ]
+}
