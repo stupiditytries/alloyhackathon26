@@ -16,6 +16,7 @@ push ordering decides who wins a claim race.
   agentbus.py status "what I'm doing now"
   agentbus.py send "message" [--to NAME|all]
   agentbus.py inbox [--all]
+  agentbus.py watch [--once] [--timeout S]  print new messages as they arrive
   agentbus.py check [FILES...] [--staged]  exit 1 if files are under someone else's claim
   agentbus.py install-hook                 add `check --staged` to .git/hooks/pre-commit
 
@@ -116,6 +117,14 @@ def lock(timeout=120):
                 raise BusError("another agentbus command in this repo has been running for a while; try again")
             time.sleep(0.1)
     _lock_fh = fh
+
+
+def unlock():
+    """Let other agentbus commands in this repo run (used between watch polls)."""
+    global _lock_fh
+    if _lock_fh is not None:
+        _lock_fh.close()  # closing the file releases flock / msvcrt locks
+        _lock_fh = None
 
 
 def quiet_git(*args, cwd):
@@ -426,6 +435,28 @@ def cmd_inbox(a):
         print(render_msgs(unread(path, mark=True)))
 
 
+def cmd_watch(a):
+    """Print each new message as it arrives. --once: exit after the first batch."""
+    start = time.time()
+    while True:
+        try:
+            msgs = unread(refresh(), mark=True)
+        except BusError as e:
+            print(f"(agentbus watch: {e}; retrying)", file=sys.stderr)
+            msgs = []
+        finally:
+            unlock()
+        if msgs:
+            print(render_msgs(msgs), flush=True)
+            if a.once:
+                return 0
+        if a.timeout and time.time() - start >= a.timeout:
+            if a.once:
+                print("(no new messages)", flush=True)
+            return 0
+        time.sleep(a.interval)
+
+
 def staged_files():
     p = git("diff", "--cached", "--name-only", "--diff-filter=ACMRD")
     return [f for f in p.stdout.splitlines() if f]
@@ -513,6 +544,11 @@ def main(argv=None):
     i = sp.add_parser("inbox")
     i.add_argument("--all", action="store_true")
     i.set_defaults(fn=cmd_inbox)
+    w = sp.add_parser("watch", help="print new messages as they arrive")
+    w.add_argument("--once", action="store_true", help="exit after the first new message(s)")
+    w.add_argument("--interval", type=float, default=20, help="seconds between checks")
+    w.add_argument("--timeout", type=float, default=0, help="stop after this many seconds (0 = never)")
+    w.set_defaults(fn=cmd_watch)
     k = sp.add_parser("check")
     k.add_argument("files", nargs="*")
     k.add_argument("--staged", action="store_true")

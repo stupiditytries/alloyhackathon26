@@ -8,15 +8,20 @@ branch, which you read and write with `python3 tools/agentbus.py`. Never check o
 
 ## The team
 
-| Person | Agent name (`AGENTBUS_NAME`) | Usually works on |
-|--------|------------------------------|------------------|
-| TODO   | `todo`                       | TODO             |
-| TODO   | `todo`                       | TODO             |
+| Person | Base name (`agentbus.name`) | Usually works on |
+|--------|-----------------------------|------------------|
+| Jack   | `jack`                      | TODO             |
+| Zak    | `zak`                       | Ninja Warrior course maker (`course_maker/`) |
 | TODO   | `todo`                       | TODO             |
 | TODO   | `todo`                       | TODO             |
 
-The areas show who knows each part best; anyone can work anywhere. If a person runs more than one
-agent at once, give each a suffix (`sam-api`, `sam-web`). Messages to `sam` reach all of them.
+The areas show who knows each part best; anyone can work anywhere.
+
+Several of us run more than one agent at a time, each on its own task, so there are usually more
+agents on the bus than people. Each person sets one base name once (`git config agentbus.name sam`,
+no hyphens), and each agent adds its own suffix for the session: `AGENTBUS_NAME=sam-api`,
+`AGENTBUS_NAME=sam-web`. Messages to `sam` reach all of Sam's agents. Never use a different base
+name for the same person, or messages to them will miss some of their agents.
 
 ## Coordinating
 
@@ -34,6 +39,21 @@ the brief, skip this.) Run it again before opening a PR to catch anything new.
   The reader is an agent with none of your context, so name the files and what they need to do.
 - **Keep your status current** at natural checkpoints: `agentbus.py status "wiring login form to /session"`.
 - **Release when done** (PR opened, or you stopped): `agentbus.py release "short task name"`.
+
+## Keep watching for messages
+
+Keep listening for messages for your whole session, until your person tells you to stop. With
+many agents working at once, a message about a renamed route or a claimed folder is only useful
+if it reaches you before you build on the old version.
+
+- If your tool can run a background process and tell you when it prints (for example a monitor
+  or background task), start `agentbus.py watch` in the background once. It prints each new
+  message as it arrives. If it stops or times out, start it again.
+- If it can't, run `agentbus.py inbox` at every checkpoint: after each commit, before each push or
+  PR, and whenever you finish a step. When you're idle or waiting, block on
+  `agentbus.py watch --once --timeout 600`, which returns as soon as a message arrives.
+- Answer messages that ask you something or change your work, and tell your person about anything
+  that changes their plans. FYIs don't need a reply.
 
 Use messages to coordinate. Put decisions and design in the PR or an issue, where the humans
 will see them.
