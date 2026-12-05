@@ -1,0 +1,480 @@
+{
+  "playback": "One-times simulated speed, 25 rendered frames per second with a one-second final-frame hold.",
+  "physics": "Unchanged MuJoCo control-tape replay from reset with articulated Unitree meshes.",
+  "videos": {
+    "30": {
+      "mode": "reset",
+      "seed": 23,
+      "stage": 3,
+      "frames": 454,
+      "milestones": [
+        322,
+        407,
+        444
+      ],
+      "finished": false,
+      "final_xyz": [
+        3.5482412596796014,
+        0.11909631609813408,
+        1.2421399528293635
+      ],
+      "attempts": 10098,
+      "search_seconds": 600.058,
+      "snapshot_sha256": "d4e7e14f42c1f9eabc40b7850793df27be5ab3c86e2611af78be8faebe953b8d",
+      "source_log_name": "long_e_reset/seed_23.json",
+      "tape": "robotics_course/artifacts/data/rescue_e_reset_seed23.json",
+      "tape_sha256": "05a155cc0bf6015408d3713400e7ce2f0c62415049ec7e38a4e5cd5c606e5016",
+      "video": "robotics_course/artifacts/videos/30_rescue_e_reset_seed23.mp4",
+      "seed_tape": null,
+      "matching_initial_commands_with_b_tape": 322,
+      "inherited_frames": 0,
+      "demonstrable_spline_frames": [
+        416,
+        417,
+        418,
+        419,
+        420,
+        421,
+        422,
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435,
+        436
+      ],
+      "demonstrable_spline_spans": [
+        [
+          416,
+          436
+        ]
+      ],
+      "demonstrable_noninherited_spline_frames": [
+        416,
+        417,
+        418,
+        419,
+        420,
+        421,
+        422,
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435,
+        436
+      ],
+      "spline_detection": "The 61-value position-reference command has the eight equal nonzero masks for both hip pitches, knees, ankle pitches and shoulder pitches emitted by BallTakeoff. The other reference producers do not write shoulder pitch. Counted on the stored tape, not from search launch counters.",
+      "search_spline_launches": 3811,
+      "selection": "Prefer seeded candidates that advance past their stage-5 input. Otherwise prefer E reset runs by most gates, then earliest last gate (then maximum longitudinal progress).",
+      "e_candidates": [
+        {
+          "mode": "reset",
+          "seed": 22,
+          "stage": 3,
+          "frames": 492,
+          "milestones": [
+            322,
+            422,
+            487
+          ],
+          "attempts": 10594,
+          "spline_launches": 3435
+        },
+        {
+          "mode": "reset",
+          "seed": 23,
+          "stage": 3,
+          "frames": 454,
+          "milestones": [
+            322,
+            407,
+            444
+          ],
+          "attempts": 10098,
+          "spline_launches": 3811
+        },
+        {
+          "mode": "seeded",
+          "seed": 22,
+          "stage": 5,
+          "frames": 476,
+          "milestones": [
+            322,
+            395,
+            411,
+            440,
+            470
+          ],
+          "attempts": 14297,
+          "spline_launches": 2106
+        },
+        {
+          "mode": "seeded",
+          "seed": 23,
+          "stage": 4,
+          "frames": 454,
+          "milestones": [
+            322,
+            395,
+            411,
+            440
+          ],
+          "attempts": 11232,
+          "spline_launches": 3279
+        }
+      ],
+      "verified_replay": true,
+      "renderer_source_revision": "d6f81fa",
+      "video_sha256": "6ac5ccd11e890444e97a8fa307c98c843076942bf5b270280c13b896534e5531",
+      "video_decode": {
+        "frames": 253,
+        "duration_s": 10.12,
+        "resolution": [
+          960,
+          540
+        ],
+        "fps": 25.0,
+        "codec": "H264",
+        "pixel_format": "yuv420p(progressive)",
+        "fast_start": true,
+        "full_decode_passed": true
+      },
+      "search_runtime_source": "075e11db5f05310ea47683a1609ed2626a327bc9",
+      "furthest_gate": "spring_ball_1",
+      "foot_support_near_last_gate": {
+        "442": {
+          "stage": 2,
+          "fell": false,
+          "foot_support": {}
+        },
+        "443": {
+          "stage": 2,
+          "fell": false,
+          "foot_support": {}
+        },
+        "444": {
+          "stage": 3,
+          "fell": false,
+          "foot_support": {
+            "red_ball_one": [
+              "right"
+            ]
+          }
+        },
+        "445": {
+          "stage": 3,
+          "fell": false,
+          "foot_support": {
+            "sweeper_beam": [
+              "right"
+            ],
+            "red_ball_one": [
+              "right"
+            ]
+          }
+        },
+        "446": {
+          "stage": 3,
+          "fell": false,
+          "foot_support": {
+            "sweeper_beam": [
+              "right"
+            ],
+            "red_ball_one": [
+              "right"
+            ]
+          }
+        },
+        "447": {
+          "stage": 3,
+          "fell": false,
+          "foot_support": {
+            "sweeper_beam": [
+              "right"
+            ],
+            "red_ball_one": [
+              "right"
+            ]
+          }
+        },
+        "448": {
+          "stage": 3,
+          "fell": false,
+          "foot_support": {
+            "sweeper_beam": [
+              "right"
+            ],
+            "red_ball_one": [
+              "right"
+            ]
+          }
+        },
+        "449": {
+          "stage": 3,
+          "fell": false,
+          "foot_support": {
+            "sweeper_beam": [
+              "right"
+            ],
+            "red_ball_one": [
+              "right"
+            ]
+          }
+        },
+        "450": {
+          "stage": 3,
+          "fell": false,
+          "foot_support": {
+            "sweeper_beam": [
+              "right"
+            ],
+            "red_ball_one": [
+              "right"
+            ]
+          }
+        },
+        "451": {
+          "stage": 3,
+          "fell": false,
+          "foot_support": {
+            "sweeper_beam": [
+              "right"
+            ],
+            "red_ball_one": [
+              "right"
+            ]
+          }
+        },
+        "452": {
+          "stage": 3,
+          "fell": false,
+          "foot_support": {
+            "sweeper_beam": [
+              "right"
+            ],
+            "red_ball_one": [
+              "left",
+              "right"
+            ]
+          }
+        },
+        "453": {
+          "stage": 3,
+          "fell": false,
+          "foot_support": {
+            "sweeper_beam": [
+              "right"
+            ],
+            "red_ball_one": [
+              "left",
+              "right"
+            ]
+          }
+        },
+        "454": {
+          "stage": 3,
+          "fell": false,
+          "foot_support": {
+            "red_ball_one": [
+              "left",
+              "right"
+            ]
+          }
+        }
+      },
+      "stage_while_spline_active": [
+        2
+      ]
+    },
+    "31": {
+      "mode": "seeded",
+      "seed": 23,
+      "stage": 6,
+      "frames": 524,
+      "milestones": [
+        322,
+        395,
+        411,
+        440,
+        474,
+        518
+      ],
+      "finished": false,
+      "final_xyz": [
+        5.970230385167776,
+        0.8218545509839461,
+        1.213542413832156
+      ],
+      "attempts": 12776,
+      "search_seconds": 600.047,
+      "snapshot_sha256": "183db3002d57279306a7e4d92608731b438d4916d8593be33dcf708307b3f6db",
+      "source_log_name": "long_d_seeded/seed_23.json",
+      "tape": "robotics_course/artifacts/data/rescue_d_seeded_seed23.json",
+      "tape_sha256": "658b0958ae0ae5ffe2529536f908eeabffeb18d7c8a2737278c9527e205abb1d",
+      "video": "robotics_course/artifacts/videos/31_rescue_d_seeded_seed23.mp4",
+      "seed_tape": "robotics_course/artifacts/data/rescue_b_third_ball.json",
+      "matching_initial_commands_with_b_tape": 432,
+      "inherited_frames": 432,
+      "demonstrable_spline_frames": [],
+      "demonstrable_spline_spans": [],
+      "demonstrable_noninherited_spline_frames": [],
+      "spline_detection": "The 61-value position-reference command has the eight equal nonzero masks for both hip pitches, knees, ankle pitches and shoulder pitches emitted by BallTakeoff. The other reference producers do not write shoulder pitch. Counted on the stored tape, not from search launch counters.",
+      "search_spline_launches": 0,
+      "selection": "Among seeded D tapes that advance past stage 5, prefer most gates, then earliest last gate (then maximum longitudinal progress).",
+      "d_candidates": [
+        {
+          "mode": "seeded",
+          "seed": 22,
+          "stage": 5,
+          "frames": 476,
+          "milestones": [
+            322,
+            395,
+            411,
+            439,
+            472
+          ],
+          "attempts": 13383,
+          "spline_launches": 0
+        },
+        {
+          "mode": "seeded",
+          "seed": 23,
+          "stage": 6,
+          "frames": 524,
+          "milestones": [
+            322,
+            395,
+            411,
+            440,
+            474,
+            518
+          ],
+          "attempts": 12776,
+          "spline_launches": 0
+        }
+      ],
+      "verified_replay": true,
+      "renderer_source_revision": "d6f81fa",
+      "video_sha256": "eb51b52ad2de292e2bf41eace94cab87cd99adae5bbc8fab66436701f26a4fc9",
+      "video_decode": {
+        "frames": 288,
+        "duration_s": 11.52,
+        "resolution": [
+          960,
+          540
+        ],
+        "fps": 25.0,
+        "codec": "H264",
+        "pixel_format": "yuv420p(progressive)",
+        "fast_start": true,
+        "full_decode_passed": true
+      },
+      "search_runtime_source": "075e11db5f05310ea47683a1609ed2626a327bc9",
+      "furthest_gate": "precision_landing",
+      "foot_support_near_last_gate": {
+        "516": {
+          "stage": 5,
+          "fell": false,
+          "foot_support": {
+            "landing": [
+              "left",
+              "right"
+            ]
+          }
+        },
+        "517": {
+          "stage": 5,
+          "fell": false,
+          "foot_support": {
+            "landing": [
+              "left"
+            ]
+          }
+        },
+        "518": {
+          "stage": 6,
+          "fell": false,
+          "foot_support": {
+            "landing": [
+              "left",
+              "right"
+            ]
+          }
+        },
+        "519": {
+          "stage": 6,
+          "fell": false,
+          "foot_support": {
+            "landing": [
+              "left",
+              "right"
+            ]
+          }
+        },
+        "520": {
+          "stage": 6,
+          "fell": false,
+          "foot_support": {
+            "landing": [
+              "left",
+              "right"
+            ]
+          }
+        },
+        "521": {
+          "stage": 6,
+          "fell": false,
+          "foot_support": {
+            "landing": [
+              "left",
+              "right"
+            ]
+          }
+        },
+        "522": {
+          "stage": 6,
+          "fell": false,
+          "foot_support": {
+            "landing": [
+              "left"
+            ]
+          }
+        },
+        "523": {
+          "stage": 6,
+          "fell": false,
+          "foot_support": {
+            "landing": [
+              "left",
+              "right"
+            ]
+          }
+        },
+        "524": {
+          "stage": 6,
+          "fell": false,
+          "foot_support": {}
+        }
+      },
+      "stage_while_spline_active": []
+    }
+  }
+}
