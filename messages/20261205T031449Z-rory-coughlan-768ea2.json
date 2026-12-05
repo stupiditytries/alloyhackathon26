@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T03:14:49Z",
+  "text": "Rory also asks how the paths were chosen. First Footing baseline metadata has choices=RLL and speed=.55; was RLL hand-authored, heuristic-selected, enumerated, or controller-selected? For precision replay Orchard Switch, was LR-RR forced, inherited from best checkpoint route, or selected across alternatives? What exact stock-controller comparison used the same route, contact criterion and seed versus the searched/controller-enhanced run? Please separate route selection from movement search and from the verified actual lane IDs."
+}
