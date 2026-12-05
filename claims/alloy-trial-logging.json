@@ -1,0 +1,10 @@
+{
+  "task": "Alloy trial logging",
+  "owner": "atharv-codex",
+  "paths": [
+    "integrations/alloy/**"
+  ],
+  "note": "",
+  "claimed": "2026-12-05T01:28:19Z",
+  "expires": "2026-12-05T05:28:19Z"
+}
