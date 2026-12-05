@@ -38,6 +38,25 @@ class Ball:
 
 
 @dataclass(frozen=True)
+class SpringAxis:
+    low: float
+    high: float
+    stiffness: float
+    damping: float
+    rest: float = 0.0
+
+
+@dataclass(frozen=True)
+class SprungBall(Ball):
+    # Translation limits and compliance from humanoid/hard/course.py.
+    springs: tuple[SpringAxis, ...] = (
+        SpringAxis(-0.085, 0.085, 1700, 21),
+        SpringAxis(-0.12, 0.12, 1200, 17),
+        SpringAxis(-0.14, 0.09, 2200, 16, 0.035),
+    )
+
+
+@dataclass(frozen=True)
 class Region:
     id: str
     center: Vector
@@ -202,6 +221,7 @@ def render_platform(platform, material="Surface"):
 def render_ball(ball):
     extent = usd_vector((ball.radius,) * 3)
     negative_extent = usd_vector((-ball.radius,) * 3)
+    material = "SprungBall" if isinstance(ball, SprungBall) else "Ball"
     return f'''        def Sphere "{ball.id}" (
             prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
         )
@@ -214,7 +234,32 @@ def render_ball(ball):
             vector3f physics:velocity = {usd_vector(ball.velocity)}
             vector3f physics:angularVelocity = {usd_vector(ball.angular_velocity)}
             color3f[] primvars:displayColor = [(0.92, 0.27, 0.14)]
-            rel material:binding:physics = </Course/Materials/Ball>
+            rel material:binding:physics = </Course/Materials/{material}>
+        }}'''
+
+
+def render_spring_mount(ball):
+    schemas = []
+    properties = []
+    for axis, spring in zip("XYZ", ball.springs):
+        schemas.extend([f"PhysicsLimitAPI:trans{axis}", f"PhysicsDriveAPI:trans{axis}",
+                        f"PhysicsLimitAPI:rot{axis}"])
+        limit = f"limit:trans{axis}:physics"
+        drive = f"drive:trans{axis}:physics"
+        properties.extend([
+            f"float {limit}:low = {spring.low}", f"float {limit}:high = {spring.high}",
+            f"float {drive}:stiffness = {spring.stiffness}", f"float {drive}:damping = {spring.damping}",
+            f"float {drive}:targetPosition = {spring.rest}",
+            f"float limit:rot{axis}:physics:low = 1", f"float limit:rot{axis}:physics:high = -1",
+        ])
+    fields = "\n            ".join(properties)
+    return f'''        def PhysicsJoint "{ball.id}_mount" (
+            prepend apiSchemas = {json.dumps(schemas)}
+        )
+        {{
+            rel physics:body1 = </Course/Geometry/{ball.id}>
+            point3f physics:localPos0 = {usd_vector(ball.center)}
+            {fields}
         }}'''
 
 
@@ -243,11 +288,14 @@ def render_scene(course):
         render_material(name, value, friction_combine="min" if value < course.surface_friction else "max")
         for value, name in surface_names.items()
     )
-    if course.balls:
+    if any(not isinstance(ball, SprungBall) for ball in course.balls):
         materials.append(render_material("Ball", 0.55, ball=True))
+    if any(isinstance(ball, SprungBall) for ball in course.balls):
+        materials.append(render_material("SprungBall", 1.0))
     material_text = "\n\n".join(materials)
     platforms = [render_platform(p, surface_names.get(p.friction, "Surface")) for p in course.platforms]
-    geometry = "\n\n".join([*platforms, *(render_ball(ball) for ball in course.balls)])
+    mounts = [render_spring_mount(ball) for ball in course.balls if isinstance(ball, SprungBall)]
+    geometry = "\n\n".join([*platforms, *(render_ball(ball) for ball in course.balls), *mounts])
     return f'''#usda 1.0
 (
     defaultPrim = "Course"

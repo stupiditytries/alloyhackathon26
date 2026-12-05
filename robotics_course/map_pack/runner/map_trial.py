@@ -32,7 +32,7 @@ def terrain(metadata):
             "geom",
             name=platform["id"],
             type="box",
-            priority=str(priority),
+            priority=str(metadata.get("surface_contact_priorities", {}).get(platform["id"], priority)),
             pos=vector(platform["center"]),
             size=vector(size / 2 for size in platform["size"]),
             euler=vector(
@@ -43,14 +43,24 @@ def terrain(metadata):
         )
     for ball in metadata["geometry"]["balls"]:
         body = ET.SubElement(world, "body", name=ball["id"], pos=vector(ball["center"]))
-        ET.SubElement(body, "freejoint")
+        surface = {"friction": ".55 .01 .001"}
+        if "springs" in ball:
+            for axis, spring in zip(("1 0 0", "0 1 0", "0 0 1"), ball["springs"], strict=True):
+                ET.SubElement(body, "joint", type="slide", axis=axis, limited="true",
+                              range=vector((spring["low"], spring["high"])),
+                              stiffness=str(spring["stiffness"]), damping=str(spring["damping"]),
+                              springref=str(spring["rest"]))
+            surface = {"name": ball["id"], "friction": "1 .012 .001", "solref": ".018 .48",
+                       "rgba": ".91 .12 .16 1"}
+        else:
+            ET.SubElement(body, "freejoint")
         ET.SubElement(
             body,
             "geom",
             type="sphere",
             size=str(ball["radius"]),
             mass=str(ball["mass"]),
-            friction=".55 .01 .001",
+            **surface,
         )
     return "".join(ET.tostring(child, encoding="unicode") for child in world)
 
@@ -65,12 +75,17 @@ class MapTrial(Humanoid):
             self.model.geom(p["id"]).id: p["id"]
             for p in metadata["geometry"]["platforms"]
         }
+        for ball in metadata["geometry"]["balls"]:
+            if "springs" in ball:
+                self.platforms[self.model.geom(ball["id"]).id] = ball["id"]
 
     def begin(self):
         x, y, z = self.metadata["start"]["position"]
         self.reset(z)
         self.data.qpos[:2] = [x, y]
         for ball in self.metadata["geometry"]["balls"]:
+            if "springs" in ball:
+                continue  # reset() already zeroed the three compliant translation joints.
             body = self.model.body(ball["id"]).id
             joint = self.model.body_jntadr[body]
             start = self.model.jnt_dofadr[joint]
@@ -127,13 +142,15 @@ def replay(metadata, choices, speed, wind_gain, observe=None):
     target_points = []
     for route in routes:
         entry_node = nodes[route["from"]]
-        target_points.append((entry_node["center"][0], route["entry"][1], None))
+        target_points.append((entry_node["center"][0], route["entry"][1], None, ()))
         exit_node = nodes[route["to"]]
-        target_points.append((exit_node["center"][0], route["exit"][1], exit_node))
+        target_points.append((exit_node["center"][0], route["exit"][1], exit_node,
+                              route.get("required_contact_order", ())))
     frames = 0
     if observe:
         observe(frames, robot, gates)
-    for target_x, target_y, gate in target_points:
+    for target_x, target_y, gate, required_contacts in target_points:
+        contact_index = 0
         for _ in range(2500):
             x, y, z, w, qx, qy, qz = robot.data.qpos[:7]
             yaw = math.atan2(2 * (w * qz + qx * qy), 1 - 2 * (qy * qy + qz * qz))
@@ -141,6 +158,8 @@ def replay(metadata, choices, speed, wind_gain, observe=None):
             if z < metadata["fall_below_z"] or upright < 0.7:
                 return gates, frames, [x, y, z], "fall"
             dx, dy = target_x - x, target_y - y
+            if contact_index < len(required_contacts) and required_contacts[contact_index] in robot.grounds():
+                contact_index += 1
             if gate is None and abs(dx) < 0.27 and abs(dy) < 0.14:
                 break
             if (
@@ -149,6 +168,8 @@ def replay(metadata, choices, speed, wind_gain, observe=None):
                 and abs(dy) < 0.33
                 and gate["id"] in robot.grounds()
             ):
+                if contact_index < len(required_contacts):
+                    return gates, frames, [x, y, z], "missed route contact"
                 gates.append(gate["id"])
                 break
             forward = np.clip(dx * 1.8, -0.22, speed)

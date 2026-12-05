@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-labelledby="map-title map-desc">
+  <title id="map-title">Gauntlet Fork, overhead course map</title>
+  <desc id="map-desc">Travel from the bottom deck to the top deck. The left path crosses two sprung balls. The right path traverses a 14-degree outward bank. Dashed lines are planned paths.</desc>
+  <defs>
+    <pattern id="pit-hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M-1 1L1 -1M0 8L8 0M7 9L9 7" fill="none" stroke="var(--border,#b8c4c7)" stroke-width=".7"/>
+    </pattern>
+  </defs>
+  <g font-family="system-ui,sans-serif" fill="var(--foreground,#223539)">
+    <!-- Horizontal is -Y, vertical is -X. 56 drawing units equal one world metre. -->
+    <g transform="matrix(0 -56 -56 0 260 318)" stroke="var(--foreground,#354548)" stroke-width=".018">
+      <rect x="-1.2" y="-2.2" width="6.51" height="4.4" fill="var(--background,#fcfcf8)"/>
+    </g>
+    <rect x="136.8" y="20.64" width="246.4" height="364.56" fill="url(#pit-hatch)"/>
+    <g transform="matrix(0 -56 -56 0 260 318)" stroke="var(--foreground,#354548)" stroke-width=".022">
+      <g fill="var(--muted,#e4eaeb)">
+        <rect x="-.8" y="-1.8" width="1.6" height="3.6"/>
+        <rect x="3.31" y="-1.8" width="1.6" height="3.6"/>
+        <rect x=".8" y=".42" width=".45" height=".96"/>
+        <rect x="2.86" y=".42" width=".45" height=".96"/>
+      </g>
+      <rect x=".8" y="-1.48218" width="2.51" height="1.16436" fill="var(--viz-series-2,#4f9ab0)" fill-opacity=".70"/>
+      <g fill="var(--viz-series-1,#d66953)">
+        <circle cx="1.68" cy=".81" r=".35"/>
+        <circle cx="2.43" cy=".99" r=".35"/>
+      </g>
+      <g fill="none" opacity=".55" stroke-width=".011">
+        <circle cx="1.68" cy=".81" r=".23"/>
+        <circle cx="2.43" cy=".99" r=".23"/>
+        <path d="M1.24 -.49v-.77l.07 .12m-.07 -.12l-.07 .12 M2.05 -.49v-.77l.07 .12m-.07 -.12l-.07 .12 M2.86 -.49v-.77l.07 .12m-.07 -.12l-.07 .12"/>
+      </g>
+      <g fill="none" stroke="var(--foreground,#273d43)" stroke-width=".029" stroke-dasharray=".08 .08">
+        <path d="M0 0L.61 .9L1.25 .9L1.68 .81L2.43 .99L2.86 .9L3.42 .9L4.11 0"/>
+        <path d="M0 0L.61 -.9L3.42 -.9L4.11 0"/>
+      </g>
+    </g>
+    <g text-anchor="middle" font-size="20" font-weight="700">
+      <text x="260" y="68">FINISH</text>
+      <text x="260" y="348">START</text>
+    </g>
+    <g fill="none" stroke="var(--foreground,#354548)" stroke-width="1.3">
+      <path d="M66 197H146L181 187"/>
+      <path d="M348 211L374 191H469"/>
+    </g>
+    <g font-size="19" font-weight="650">
+      <text x="16" y="158">Two sprung</text>
+      <text x="16" y="181">balls</text>
+      <text x="389" y="151">Slippery</text>
+      <text x="389" y="174">side slope</text>
+    </g>
+    <text x="390" y="218" font-size="18">14° bank</text>
+    <path d="M138 398v6m0 -3h56m0 -3v6" stroke="var(--foreground,#354548)" stroke-width="1.3" fill="none"/>
+    <text x="202" y="407" font-size="17">1 m</text>
+  </g>
+</svg>
