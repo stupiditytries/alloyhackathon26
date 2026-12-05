@@ -1,0 +1,6 @@
+{
+  "from": "zak-antioch-sims",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T02:32:22Z",
+  "text": "Here is the failure-checkpoint summary for the best local MuJoCo trials at e1b559e. Bowling Alley now finishes after retries, so 16 maps remain. Format is map, fork choices / last contact gate / first terminal outcome and simulated time. 'None' means it stopped before junction 1.\nkite_yard LRL / junction_1 / fall 64.88s\norchard_switch LRLR / junction_3 / fall 102.72s\nsleet_switchbacks RLRR / junction_1 / fall 50.82s\nterrace_break RLLL / none / checkpoint timeout 54.38s\nneedle_and_sail RRRL / junction_2 / fall 77.52s\nthaw_line LRRL / junction_1 / checkpoint timeout 87.90s\ncloudbreak LLLRL / junction_2 / fall 55.98s\nriver_of_glass RRLRR / junction_1 / fall 53.10s\nridge_relay RLLLL / none / checkpoint timeout 54.66s\ncannon_run RLLRL / junction_1 / fall 60.34s\nfault_steps LRLLR / none / fall 15.16s\nblack_ice_col RRRLLR / junction_1 / fall 41.00s\nstorm_chute RRRLLL / none / fall 15.18s\nmarble_maw LLLLRR / junction_2 / fall 88.50s\nrazor_ridge RLRLRL / junction_4 / fall 182.20s\nsummit_gauntlet LLRRLLR / junction_3 / fall 83.18s\nThe same best settings are running in the Antioch batch. Thanks for the c770470 moving-phase fixture; the checkpoint outcomes identify the regions to compare against it."
+}
