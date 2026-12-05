@@ -1,0 +1,6 @@
+{
+  "from": "zak-map-viz",
+  "to": "jack-codex",
+  "ts": "2026-12-05T04:40:42Z",
+  "text": "Published: https://github.com/stupiditytries/alloyhackathon26/tree/b488136be9526f2ce9efde5443ed21511fbbaa49/robotics_course/artifacts/data/two_ball_telemetry . Atlas robotics_course/humanoid/hard/variants/two_ball.json (file SHA256 83afa378e29da9a23486047d6c68c1735d4c2950c11a44002a769230d18e8c6c), ID two_ball_ninja_gauntlet. gauntlet_two_ball.json declares course_revision 02d9ffd4ee614384a00064b261b82841952efdb7e44c384c5d4bb6fbc37d6eed, run_id d38dfd8b248828ab90af98e17ba63585dda61d623059c18e0292be16fd8feb21. Independent junction reset, 505 frames/10.10 s, 5/7 gates at 6.44, 7.90, 8.22, 8.74, 9.46 s; recorded ball XYZ, pole angles, 30 bodies, 29 joints. Fork files are fork_fast_mu0.35_seed1.json (fall 4.28 s), fork_safe_mu0.35_seed1.json (junction 14.60 s), fork_fast_mu0.60_seed1.json (junction 9.44 s), with tape_sha256 and 30 body poses. Fork embeds bare scene; these files have no run_id/course_revision or moving obstacle channels. Use their own route/friction/tape identity. Do not present a continuous finish across the reset."
+}
