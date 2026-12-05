@@ -53,6 +53,51 @@ function makeMesh(scene, geometry, color) {
   return mesh;
 }
 
+// Drive the finish effects from replay time so pause, seek and replay agree.
+function addVictoryBuzzer(scene, spec, pressedAt) {
+  const { x, y, base_z: base, pedestal_height: height, button_radius: radius } = spec;
+  const place = (geometry, color, dx, z) => {
+    const mesh = makeMesh(scene, geometry, color);
+    mesh.position.set(x + dx, z, -y);
+    return mesh;
+  };
+  const top = base + height;
+  place(new THREE.CylinderGeometry(.085, .085, height, 16), 0x404852, 0, base + height/2);
+  place(new THREE.BoxGeometry(.32,.06,.32), 0x535b65, 0, top);
+  const mast = spec.light_z - base;
+  place(new THREE.CylinderGeometry(.032,.032,mast,12), 0x535b65, .14, base + mast/2);
+  const button = place(new THREE.CylinderGeometry(radius,radius,.06,24), 0xd83537, 0, top + .065);
+  const light = place(new THREE.SphereGeometry(spec.light_radius,16,12), 0x731e22, .14, spec.light_z);
+  const confetti = new THREE.InstancedMesh(new THREE.BoxGeometry(.08,.14,.012),
+    new THREE.MeshBasicMaterial(), 110);
+  const pose = new THREE.Object3D();
+  const palette = [0xf9bc43,0x278b72,0xf16c4c,0x597ec9,0xb55ea4];
+  for (let i = 0; i < confetti.count; i++) confetti.setColorAt(i, new THREE.Color(palette[i % palette.length]));
+  confetti.frustumCulled = false;
+  scene.add(confetti);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  return time => {
+    const t = time - pressedAt;
+    const hit = t >= 0;
+    light.material.color.setHex(hit ? 0x36d76e : 0x731e22);
+    button.material.color.setHex(hit ? 0xeab332 : 0xd83537);
+    button.position.y = top + (hit ? .04 : .065);
+    confetti.visible = hit && t < 1.5 && !reducedMotion.matches;
+    if (!confetti.visible) return;
+    for (let i = 0; i < confetti.count; i++) {
+      const angle = i * 2.39996;
+      const speed = 1 + (i % 9) * .21;
+      pose.position.set(x + Math.cos(angle)*speed*t,
+        spec.light_z + (2.5 + (i % 13)*.16)*t - 3.8*t*t, -y + Math.sin(angle)*speed*t);
+      pose.rotation.set(angle + t*5, angle + t*7, t*4);
+      pose.scale.setScalar(Math.min(1,(1.5-t)*4));
+      pose.updateMatrix();
+      confetti.setMatrixAt(i,pose.matrix);
+    }
+    confetti.instanceMatrix.needsUpdate = true;
+  };
+}
+
 function makePoseMarker(scene) {
   const marker = new THREE.Group();
   scene.add(marker);
@@ -256,6 +301,8 @@ export function openTrajectory(data, run, container, {
     body.visible = false;
   }
   container.dataset.humanoid = articulation ? 'articulated' : 'pelvis-only';
+  const victory = Number.isFinite(data.buzzer_time_s) && data.gauntlet?.buzzer
+    ? addVictoryBuzzer(scene, data.gauntlet.buzzer, data.buzzer_time_s) : null;
   const trailGeometry = new THREE.BufferGeometry().setFromPoints(data.frames.map((frame) => world(frame.pelvis_xyz_m)));
   const trail = new THREE.Line(trailGeometry, new THREE.LineBasicMaterial({ color: markerColor, transparent: true, opacity: 0.62 }));
   scene.add(trail);
@@ -289,6 +336,7 @@ export function openTrajectory(data, run, container, {
 
   function draw(time) {
     elapsed = time;
+    victory?.(time);
     const { start, end, fraction, left, right, lastRecordedIndex } = span(data.frames, time);
     if (articulation) interpolateBodies(articulation, left, right, fraction);
     trailGeometry.setDrawRange(0, lastRecordedIndex + 1);
@@ -404,6 +452,16 @@ export function openTrajectory(data, run, container, {
     });
     return [marker];
   }));
+  if (victory) {
+    const marker = document.createElement('button');
+    marker.type = 'button';
+    marker.className = 'trajectory-marker trajectory-join';
+    marker.textContent = 'Buzzer';
+    marker.title = 'Recorded button press · ' + count(data.buzzer_time_s);
+    marker.style.left = data.buzzer_time_s / duration * 100 + '%';
+    marker.addEventListener('click', () => { pause(); draw(data.buzzer_time_s); });
+    markers.append(marker);
+  }
   if (Number.isFinite(data.splice?.elapsed_s)) {
     // Mark where the fork recording ends and the separately reset Gauntlet tape begins.
     const join = document.createElement('button');
@@ -448,6 +506,7 @@ export function openTrajectory(data, run, container, {
     }
     const materials = new Set();
     scene.traverse((object) => {
+      if (object.isInstancedMesh) object.dispose();
       object.geometry?.dispose();
       const items = Array.isArray(object.material) ? object.material : [object.material];
       for (const material of items) if (material) materials.add(material);
