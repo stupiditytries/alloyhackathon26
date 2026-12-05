@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ninja Steps Replay</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Ninja Steps</h1><p id="summary">Loading the verified replay…</p></div>
+    <label class="file">Open replay <input id="file" type="file" accept=".json,application/json"></label>
+  </header>
+  <p id="error" role="alert" hidden></p>
+  <div class="layout">
+    <section aria-label="Replay">
+      <div class="scene"><canvas id="scene" width="960" height="510" aria-label="Obstacle course and hopper trajectory"></canvas></div>
+      <div class="transport">
+        <button id="play" type="button" disabled>Play</button>
+        <button id="previous" type="button" aria-label="Previous frame">−1</button>
+        <button id="next" type="button" aria-label="Next frame">+1</button>
+        <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Replay frame">
+        <select id="speed" aria-label="Playback speed">
+          <option value=".25">0.25×</option><option value=".5">0.5×</option>
+          <option value="1" selected>1×</option><option value="2">2×</option>
+        </select>
+      </div>
+      <div class="footer"><output id="time"></output><a href="../artifacts/videos/01_ninja_steps.mp4">Download MP4</a></div>
+    </section>
+    <aside>
+      <h2>Course atlas</h2><ol id="stages"></ol>
+      <label class="toggle"><input id="cells" type="checkbox"> Show archive cells</label>
+      <label>Archive stage <select id="filter"><option value="all">All stages</option></select></label>
+      <p id="archiveStats"></p>
+      <h2>Frame telemetry</h2><pre id="telemetry"></pre>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,199 @@
+"""Run bounded OSS2 archive exploration and verify the best hard-course prefix."""
+from ...artifact_paths import DATA
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+
+from ...search import Cell, search
+from .course import ATLAS, STAGES, Gauntlet
+from .directives import Directives, eta
+from ..directives import Directive
+from .facets import facet
+
+SURFACE_BITS = {item["id"]: 1 << index
+                for index, item in enumerate((*ATLAS["surfaces"], *ATLAS["balls"]))}
+
+
+def rank(cell):
+    state = cell.state
+    if state.stage == len(STAGES):
+        return (state.stage,-len(cell.controls))
+    return (state.stage,-eta(state,state.stage),-len(cell.controls))
+
+
+def transfer_rank(cell):
+    state = cell.state
+    if not 3 <= state.stage <= 5:
+        return rank(cell)
+    return (state.stage, transfer_quality(state), -len(cell.controls))
+
+
+def transfer_quality(state):
+    vx, vy, vz = state.velocity
+    goal = STAGES[state.stage]
+    # Estimate the launch-speed deficit over the next gap. The nominal
+    # pelvis clearance allows the leading foot to land ahead of the hips.
+    if state.stage <= 4:
+        ball = ATLAS["balls"][state.stage-2]
+        target_top = ball["z"]+ball["radius"]
+    else:
+        target_top = next(pad["top"] for pad in ATLAS["surfaces"] if pad["id"] == goal["surface"])
+    flight = max(.06, (goal["gate_x"]-state.xyz[0])/max(.65,vx))
+    launch_deficit = max(0., (target_top+.63-state.xyz[2])/flight + 4.905*flight-vz)
+    cross_track = abs(goal["target_y"]-state.xyz[1]-flight*vy)
+    intended_contact = bool(state.support & SURFACE_BITS[goal["surface"]])
+    quality = (state.ball_support_normal + .22*state.support_ball_vz
+               - .55*launch_deficit - 1.4*cross_track - .6*abs(state.yaw)
+               - .45*abs(state.pitch) + .65*intended_contact)
+    return quality-.45*eta(state,state.stage)
+
+
+def select(rng, cells, frontier, score=rank):
+    if score is transfer_rank and 3 <= frontier.state.stage <= 5 and rng.random() < .30:
+        backtrack = 2 if frontier.state.stage >= 4 and rng.random() < .35 else 1
+        if frontier.state.stage == 4 and rng.random() < .15:
+            backtrack = 3
+        approach = [cell for cell in cells if cell.state.stage == frontier.state.stage-backtrack
+                    and eta(cell.state, cell.state.stage) < .95]
+        if approach:
+            return rng.choice(approach)
+    near = [cell for cell in cells
+            if cell.state.stage == frontier.state.stage and score(cell)[1] > score(frontier)[1]-.57]
+    if near and rng.random() < .78:
+        cells = near
+    candidates = rng.sample(cells,min(18,len(cells)))
+    return max(candidates,key=lambda c: rng.betavariate(1+c.successes,1+c.visits-c.successes)
+               + score(c)[0]*.22 + .04*score(c)[1])
+
+
+def snapshot_hash(snapshot):
+    (state,action,history), stage,dwell,fallen = snapshot
+    h = hashlib.sha256(state.tobytes()+action.tobytes()+bytes((stage,dwell,int(fallen))))
+    for term in history:
+        for sample in term:
+            h.update(sample.tobytes())
+    return h.hexdigest()
+
+
+def verify(sim, commands, on_frame=None):
+    milestones = []
+    sim.reset()
+    split = len(commands)//2
+    checkpoint = sim.snapshot()
+    for frame, command in enumerate(commands,1):
+        old = sim.stage
+        state = sim.step(command)
+        if on_frame:
+            on_frame(frame,state)
+        if state.fallen:
+            raise ValueError(f"prefix fell at frame {frame}")
+        if state.stage > old:
+            milestones.append(frame)
+        if frame == split:
+            checkpoint = sim.snapshot()
+    first = snapshot_hash(sim.snapshot())
+    sim.restore(checkpoint)
+    for command in commands[split:]:
+        sim.step(command)
+    if first != snapshot_hash(sim.snapshot()):
+        raise ValueError("hard-course snapshot replay diverged")
+    return milestones, first
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--expansions",type=int,default=140)
+    parser.add_argument("--seconds",type=float,default=120)
+    parser.add_argument("--seed",type=int,default=22)
+    parser.add_argument("--population", type=int, default=6, help="Candidates per genetic generation.")
+    parser.add_argument("--robot-facets", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--seed-replay", type=Path, action="append",
+                        help="Seed the archive with a replay. May be repeated.")
+    parser.add_argument("--target-stage",type=int,default=len(STAGES))
+    parser.add_argument("--runup", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--park-poles", action="store_true", help="Raise the poles clear for a sprung-ball practice run.")
+    parser.add_argument("--transfer-rank", action="store_true")
+    parser.add_argument("--output",type=Path,default=DATA / "gauntlet.json")
+    parser.add_argument("--verify", type=Path, help="Replay an artifact using its recorded course layout.")
+    args = parser.parse_args()
+    if args.verify:
+        artifact = json.loads(args.verify.read_text())
+        sim = Gauntlet(runup=artifact.get("runup", False), parked_poles=artifact.get("parked_poles", False))
+        milestones, digest = verify(sim, artifact["commands"])
+        if milestones != artifact["milestones"] or digest != artifact["final_state_sha256"]:
+            raise ValueError("replay milestones or final state differ from the artifact")
+        print(f"Verified {len(artifact['commands'])} frames and {len(milestones)}/{len(STAGES)} contact gates")
+        return
+    if not 1<=args.target_stage<=len(STAGES):
+        parser.error("target stage is outside the atlas")
+    if args.expansions < 1 or args.seconds <= 0:
+        parser.error("expansions and seconds must be positive")
+    if args.population < 2:
+        parser.error("population must contain at least two candidates")
+    sim = Gauntlet(use_robot_facets=args.robot_facets,runup=args.runup, parked_poles=args.park_poles)
+    book = Directives(transfer_quality if args.transfer_rank else None)
+    previous = (-1, -math.inf)
+
+    def status(expansion, frontier, incumbent, count):
+        nonlocal previous
+        result = (frontier.state.stage, round(frontier.state.xyz[0],1))
+        if result != previous or expansion % 10 == 0:
+            print(f"batch {expansion:3d} | stage {result[0]}/{len(STAGES)} | "
+                  f"x {result[1]:.1f} m | archive {count} | solved {bool(incumbent)}",flush=True)
+        previous = result
+
+    anchors = []
+    if args.seed_replay:
+        for path in args.seed_replay:
+            replay = json.loads(path.read_text())
+            if (bool(replay.get("runup")) != args.runup
+                    or bool(replay.get("parked_poles")) != args.park_poles):
+                raise ValueError(f"seed replay {path} and course differ on the course layout")
+            sim.reset()
+            for tick, command in enumerate(replay["commands"], 1):
+                previous_stage = sim.stage
+                state = sim.step(command)
+                if state.fallen:
+                    raise ValueError(f"seed prefix {path} fell at {tick}")
+                if tick%4==0 or sim.stage != previous_stage or tick==len(replay["commands"]):
+                    anchors.append(Cell(sim.snapshot(),tuple(replay["commands"][:tick]),state))
+    elif args.runup:
+        sim.reset()
+        controls=[]
+        for tick in range(600):
+            state=sim.read()
+            speed=1.30 if state.xyz[0] < .35 else .70
+            command=(0,0,0) if tick<28 else Directive("sprint",speed,2.0).command(sim,state,0,tick)
+            state=sim.step(command)
+            if state.fallen:
+                break
+            controls.append(command)
+            if tick%14==0 or state.stage:
+                anchors.append(Cell(sim.snapshot(),tuple(controls),state))
+            if state.stage:
+                break
+    score = transfer_rank if args.transfer_rank else rank
+    best, stats, archive = search(sim,None,args.seed,args.expansions,key=facet,rollout=book.rollout,
+                                  mutation=book.mutate,reference_genes=None,stage_count=args.target_stage,
+                                  frontier_rank=score,max_frames=1250,max_seconds=args.seconds,
+                                  select=lambda rng,cells,frontier: select(rng,cells,frontier,score),progress=status,initialize=book.seed,seed_cells=anchors,
+                                  population_size=args.population)
+    if not best.controls:
+        raise RuntimeError("no verified progress from reset")
+    milestones,digest = verify(Gauntlet(runup=args.runup, parked_poles=args.park_poles),best.controls)
+    payload = {"atlas":ATLAS,"runup":args.runup,"parked_poles":args.park_poles,"target_stage":args.target_stage,
+               "seed":args.seed,"population":args.population,
+               "seed_replays":[path.name for path in (args.seed_replay or ())],
+               "target_reached":best.state.stage>=args.target_stage,"stage":best.state.stage,"finish":best.state.stage==len(STAGES),
+               "final_xyz":best.state.xyz,"milestones":milestones,"frames":len(best.controls),
+               "stat":stats,"directives":book.report(),"final_state_sha256":digest,"commands":best.controls}
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    args.output.write_text(json.dumps(payload,separators=(",",":"))+"\n")
+    print(json.dumps({k:v for k,v in payload.items() if k not in {"atlas","commands"}},indent=2))
+
+
+if __name__ == "__main__":
+    main()

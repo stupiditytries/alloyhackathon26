@@ -1,0 +1,214 @@
+# OSS2 and the G1 course
+
+The pinned SM64 checkout has 37 atlas JSON files. Together their definitions
+contain 471 Stage nodes. The recurring structure is a coarse Stage key with
+small local refinements for state that changes what can happen next. For
+example, Rainbow Ride and Tick Tock Clock use timing and moving geometry,
+the race atlases keep interaction progress, and the BLJ atlases separate
+momentum and alignment before entering a trick. The full-route atlases layer
+these decisions with filters on level, area, stars, keys, and other milestones.
+
+## How the SM64 implementation searches
+
+1. A worker samples an archive cell. The archive tracks visits and novelty
+   separately for stages, milestone lanes, and cells. It restores a saved
+   ancestor and replays inputs when the chosen node has no checkpoint of its own.
+2. The registry generates directives for the restored state. It filters by
+   existence, eligibility, and finite start ETA, then applies learned
+   success rates and static atlas weights. Some steering directives can
+   select a closer compatible cell. Momentum-chain directives preserve their
+   current setup instead of using that shortcut.
+3. A GA branches from the cell and plays short inputs. Each objective can
+   seed steering, replace selected controller fields with a deterministic
+   overlay, and supply its own horizon and ETA. Fitness rewards discounted
+   ETA decreases. `Done` advances the objective. `Lost` ends the rollout.
+4. The archive merges retained rollout states under their facet keys.
+   An earlier arrival can replace the current cell for a compatible key.
+   The search credits novelty and stage advancement, and can propagate a
+   faster path by replaying an existing descendant's inputs.
+5. The solved regime tightens an incumbent route. The distinct *visit
+   portfolio* holds alternative verified trajectories with different timing,
+   RNG, or arrival conditions, then selects which pieces can actually stitch.
+   An apparently fast segment has limited value if its exit breaks the next
+   segment. The full route still has to replay from reset.
+
+The interfaces and implementation are in [Objective and ETA](../../sm64-AI-binds/objective-rrt-v2/core/src/lib.rs),
+[directive selection](../../sm64-AI-binds/objective-rrt-v2/oss2/src/ga.rs),
+[GA rollout and breeding](../../sm64-AI-binds/objective-rrt-v2/search/src/ga.rs),
+[archive](../../sm64-AI-binds/objective-rrt-v2/oss2/src/archive.rs),
+[worker scheduling and propagation](../../sm64-AI-binds/objective-rrt-v2/oss2/src/search.rs),
+[atlas definitions](../../sm64-AI-binds/objective-rrt-v2/oss2/atlases),
+[facet implementations](../../sm64-AI-binds/objective-rrt-v2/scattershot/src/objectives),
+[directive implementations](../../sm64-AI-binds/objective-rrt-v2/objectives/src),
+and [portfolio stitching](../../sm64-AI-binds/objective-rrt-v2/tools/gpu_matrix/dp_stitcher.py).
+
+## Robotics implementation
+
+- The [hard atlas](hard/atlas.json) orders physical contact gates. It defines
+  the runway, force-limited sweeping poles, three movable sprung balls,
+  landing, and two-stage steep finish ramp.
+- The [facet keys](hard/facets.py) preserve stance, support surface, position,
+  momentum, and heading. Pole angle and swing direction enter the key only
+  near a pole. Ball deflection and entry momentum enter only near the
+  current ball. This prevents a phase-incompatible arrival from erasing a
+  usable setup without splitting the entire archive by obstacle phase.
+- The [directive registry](hard/directives.py) generates bounded speed,
+  timing, steering, and joint-offset candidates separately by stage. It tracks
+  tried, met, and lost by family. [Limb overlays](directives.py) edit selected
+  executed joint targets in stance-aware groups. The stock G1 policy still
+  supplies the nominal target every frame. The simulator clips overlay
+  amplitude, joint targets, and motor torques.
+- The [shared search](../search.py) restores archived states, scores
+  directive variants by discounted ETA improvement, and keeps first-or-faster
+  prefixes. Full MuJoCo integration state and ONNX observation history are
+  captured. [Balance-route branching](maneuvers.py) probes running overlays from
+  archived single-support states and verifies any finishing result. The G1
+  port does not perform the original engine's state-hash DP stitching.
+
+## Simulator comparison
+
+On one Antioch RTX PRO 6000 session, the single-environment MuJoCo G1 loop
+completed 1,091 control frames in 1.29 wall seconds and passed four gates.
+The Isaac Sim 6.0.1 PhysX loop imported the same 29-joint MJCF and ran the
+same 50 Hz policy and 500 Hz torque updates. Its two transfers fell at
+control frames 96 and 97 before the first gate, at about 17 control frames
+per wall second. This comparison includes the Python and Kit stepping
+overheads and uses one environment. It does not measure GPU-batched training
+or isolate physics solver speed. The Isaac importer requires the engine's
+MuJoCo 3.8.0 dependency even though search uses MuJoCo 4.1.0.
+
+Use MuJoCo for the current branching search. The next fair Isaac comparison
+requires a functioning PhysX locomotion controller, a validated snapshot
+boundary, and a batched environment runner. [Isaac comparison program](isaac_compare.py)
+
+### G1 posture and obstacle lenses
+
+The [robot facets](facets.py) use body-frame velocity instead of conflating
+forward movement with sideways drift. The walking key keeps contact mode,
+coarse knee symmetry, fore-aft foot separation, heading, and gross trunk lean.
+Flight keys instead keep vertical velocity, leg tuck, and angular rates.
+Crouch keys keep pelvis height and hip, knee, and ankle angles. Prone, supine,
+and side keys use gravity direction and torso, arm, and knee support groups.
+These recovery keys describe starting states. They do not supply a get-up policy.
+
+The beam lens uses lateral support error from the linear inverted-pendulum
+capture-point estimate. This is a tread-width and balance heuristic, so it
+is only emitted with a nearby supporting surface. Live pole angle and
+direction distinguish waiting windows. The ball lens keeps support-leg
+extension, free-foot reach, ball deflection, and approach vertical speed.
+The incline and launch lenses emphasize knee and ankle range and vertical
+momentum. Full controller history remains in savestates.
+[Capture-point derivation](https://groups.csail.mit.edu/robotics-center/public_papers/Koolen19.pdf#page=34)
+
+On the 340-frame hard-course replay, the coarsened posture key yielded 169
+cells versus 172 with the prior key, while splitting 51 legacy cells that
+contained more than one new state descriptor. Median dwell was one frame
+with both keys. Standing, crouching, and flight were present in that replay.
+The posture-aware exploration still ended before ball two.
+
+### GPU sampling
+
+[MuJoCo Warp batch sampler](gpu_batch.py) ran on an Antioch RTX PRO 6000 with
+the same G1 model. It used CUDA PD and physics updates with batched CPU ONNX
+inference. End-to-end rates were 388, 413, and 339 control frames per second
+at 32, 128, and 512 worlds respectively. The top eight short approach
+candidates from each batch stayed upright when replayed on CPU. Their CPU
+positions differed from CUDA by centimetres. The batch did not run to the
+first gate. Keep final acceptance on the CPU verifier and avoid treating
+GPU candidates as exact CPU continuations.
+[Benchmark data](../artifacts/data/gpu-batch.json)
+
+### Wide GPU generations and trajectory refinement
+
+The GPU GA used 128 worlds per generation for three generations on one
+Antioch RTX PRO 6000. It carried over 16 elites, allocated 32 random
+immigrants, and filled the remaining population by crossover and mutation.
+Peak throughput was 419 control frames/s. The best GPU runway position moved
+forward by about 15 mm from generation one to generation three. This probe
+optimized a short approach segment. [GA measurements](../artifacts/data/gpu-ga.json)
+
+The long-jump refinement uses gradual lowering, stance-leg extension, late
+foot reach, and knee flexion to absorb landing. The winner improved
+foot-contact span from 0.828 m to 0.874 m and reduced sampled RMS joint jerk
+over the launch and landing window by 41%. The contact instrumentation
+separates vertical ground impulse, launch feasibility, flight ETA, and
+landing load. Completion still requires an upward release, a foot crossing
+the entire gap, and an upright stop. [Athletics jump mechanics](https://worldathletics.org/disciplines/jumps/long-jump)
+
+For running directives, stance impulse, swing recovery, and backwards foot
+motion relative to the body at touchdown are separate search parameters.
+Saved-state search can vary the stock target with phase-specific joint
+masks. Changes use the simulated robot's joint and torque limits.
+[Sprint force orientation](https://pubmed.ncbi.nlm.nih.gov/22422028/) ·
+[Maximal-speed sprint mechanics](https://pubmed.ncbi.nlm.nih.gov/11053354/)
+
+### Isolating the ball transfer
+
+The hard-course runner supports a practice layout with the push poles
+raised out of reach. The beam, sprung balls, gate geometry, and actuator
+limits stay in place. Record the layout in each replay so a result from
+practice cannot pass as a full-course run. Use `--park-poles --target-stage 4`
+to isolate the second-ball transfer and `--verify PATH` to check a saved replay.
+
+The optional `--transfer-rank` favors an upward foot contact, low yaw error,
+and controlled vertical velocity on a ball. Those features help distinguish
+an arrival that can push off again from a glancing touch near the edge.
+The gate still requires an actual contact with the next ball.
+
+The transfer search estimates the upward launch-speed deficit at the next
+gate from current pelvis height, forward speed, and gravity. It also
+scores predicted lateral error and uses that score to select successful
+approaches for mutation. A ball-contact facet retains the surface-normal
+height component and the contacted ball's vertical velocity, distinguishing
+a rising support from a compressing one. These estimates guide search.
+The gate still requires a physical foot contact.
+
+From the best upward-moving first-ball checkpoint, a 64-branch grid tried
+lead-foot targets on the displaced second ball. None reached the next gate.
+In a representative attempt, the pelvis slowed from 2.22 to 0.97 m/s in
+three control frames, while both feet remained behind it. The short upward
+pulse at the first gate is an insufficient launch metric by itself. The
+next approach search needs to preserve momentum after the final first-ball
+contact and leave the lead leg in a position to swing forward.
+
+The split takeoff extends a supported leg while bringing the free thigh
+forward. Its rollout evaluates several frames beyond the gate, which
+lets the archive keep intermediate states during the next transfer.
+A bounded sweep on the full course generated a branch touching ball two
+while the pelvis was short of the gate. Refining that branch cleared
+the original ball-two gate with the sweepers active. Search now rewards
+verified foot contact with the intended support before its gate.
+[Verified ball-two replay](../artifacts/data/split_takeoff_refined.json)
+
+The lateral takeoff adds hip-roll offsets based on projected lateral
+drift. A targeted branch cleared the second gate three frames earlier,
+then reached 2.61 m/s forward with the pelvis at y = 0.408 m. Lateral
+velocity was still +1.42 m/s, away from ball three at y = -0.10 m.
+A second sweep scored projected lateral error directly and found a
+similar arrival. These results point to the approach onto ball two
+as the place to change the lateral impulse.
+[Earlier second-ball replay](../artifacts/data/lateral_takeoff_refined.json)
+
+The hard-course archive now uses region-scoped obstacle lenses like the
+SM64 PhaseLens. Nearby sweepers contribute wrapped drive phase, angle,
+and angular speed. Each nearby sprung ball contributes deflection and
+vertical velocity under its own identity, including in overlapping
+regions. On the 432-frame second-ball replay this added 15 distinct
+posture cells, with the same eight facet reentries.
+
+The full-course 24-candidate population explored 2,736 rollouts with
+the phase lenses and earlier branching enabled. It retained the
+four-gate seed. Integrated simulation contact forces on that seed
+showed +36.8 N·s sideways impulse from the first ball and +5.1 N·s
+from the second. The ball facet now includes the signed lateral
+component of the support normal to preserve contact-side alternatives.
+[Measured ball impulses](../artifacts/data/ball_contact_impulses.json)
+
+The center-plant directive targets the displaced ball with the free leg,
+keeping the support leg on the stock policy. A 300-branch sweep cleared
+ball one 258 times. The selected slower-drift first-ball checkpoint
+had +0.460 m/s lateral and +1.149 m/s upward pelvis velocity, compared
+with +0.510 and +1.205 m/s on the earlier upward-launch checkpoint.
+The contact normal was almost identical, so the slower drift comes
+from the approach and does not establish a change in contact side.
+[Center-plant replay](../artifacts/data/center_first_ball.json)

@@ -1,0 +1,50 @@
+# G1 Ninja Balance Course
+
+The Unitree G1 walks a raised 54 cm-wide beam, shifts onto an offset platform,
+climbs a 5.7-degree ramp, and brakes on the finish deck. Each gate requires
+foot contact with the corresponding surface. The finish requires 12 consecutive
+control frames below 0.15 m/s. Pit contact, non-foot platform contact, and
+large base tilt fail the run.
+
+The model has a free-floating base and 29 torque-limited actuators. Unitree's
+published ONNX velocity policy supplies joint targets at 50 Hz and the model
+receives PD torques at 500 Hz. OSS2 searches stage-level velocity and steering
+parameters and saves the full integration state and the policy's observation
+history when branching. The course uses obstacles the walking policy can
+attempt, with no jumps or hand-supported obstacles.
+
+From the repository root:
+
+```sh
+python3 robotics_course/humanoid/fetch_assets.py
+uv run --no-project --with-requirements robotics_course/humanoid/requirements.txt python -m robotics_course.humanoid.run
+uv run --no-project --with-requirements robotics_course/humanoid/requirements.txt python -m robotics_course.humanoid.run --verify robotics_course/artifacts/data/balance.json
+uv run --no-project --with-requirements robotics_course/humanoid/requirements.txt python -m robotics_course.humanoid.render
+```
+
+Rendering defaults to OSMesa (`libosmesa6` on Ubuntu). Set `MUJOCO_GL=egl` on
+a machine with a compatible EGL setup. The [video](../artifacts/videos/02_balance.mp4) uses
+the vendor meshes and a tracking camera in MuJoCo.
+
+- [Unitree MuJoCo model](https://github.com/unitreerobotics/unitree_mujoco/tree/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/g1)
+- [Unitree G1 velocity policy and deployment parameters](https://github.com/unitreerobotics/unitree_rl_lab/tree/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/deploy/robots/g1_29dof/config/policy/velocity/v0)
+
+## Videos and replay data
+
+- [Smoothed run and long jump](../artifacts/videos/08_smooth_jump.mp4)
+- [Fast balance course](../artifacts/videos/03_fast_balance.mp4)
+- [Hard-course run-up, sweepers, and second sprung ball](../artifacts/videos/12_second_ball.mp4)
+- [Replay and benchmark JSON](../artifacts/data)
+
+The verified smoothed jump spans 0.874 m from the last launch-deck foot
+contact to the first mat foot contact. The actual platform gap is 0.50 m.
+The course uses a 7.5 cm launch lip and a raised mat. The hard-course trial
+remains at 3 of 8 contact gates. The longer run-up gives 6.44 m from the
+starting position to the first obstacle.
+
+The [directive example bank](../artifacts/data/directive-portfolio.json)
+indexes exact entry and exit hashes for 11 reset-verified segments. Rebuild
+it with `python -m robotics_course.humanoid.portfolio` in the same dependency
+environment as the runner. The entries document verified solutions under
+their recorded conditions. A different snapshot, model, or contact phase
+requires replay verification of the proposed splice.

@@ -1,0 +1,2223 @@
+{
+  "summary": {
+    "robot_mass_kg": 35.112142,
+    "push_window_s": 0.16,
+    "ground_impulse_ns": [
+      9.275732695959963,
+      -0.46452142287241527,
+      104.02854395738673
+    ],
+    "net_vertical_impulse_ns": 48.91652587418673,
+    "landing_peak_force_n": 1697.8811804939123,
+    "landing_peak_bodyweights": 4.929251338045946,
+    "total_positive_joint_work_j": 1640.1296310629032,
+    "air_time_s": 0.28
+  },
+  "frames": [
+    {
+      "frame": 510,
+      "phase": "load",
+      "eta_s": 0.5258575426961342,
+      "launch_deficit_ns": 119.43480586513319,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          1.9247235193297771,
+          -0.5310715672895046,
+          4.631018054376634
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 232.31019129965244,
+      "joint_work_j": 9.696601801866935
+    },
+    {
+      "frame": 511,
+      "phase": "load",
+      "eta_s": 0.4816253013477395,
+      "launch_deficit_ns": 111.60121539363747,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          1.745500122736381,
+          -0.6504553208080982,
+          4.716223987016331
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 358.16648400626383,
+      "joint_work_j": 5.949457271568302
+    },
+    {
+      "frame": 512,
+      "phase": "load",
+      "eta_s": 0.42661395979112093,
+      "launch_deficit_ns": 97.55486288726188,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          3.143336438777177,
+          -1.3934017254511122,
+          7.319079693211108
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 428.7190027518739,
+      "joint_work_j": 1.8397495160421895
+    },
+    {
+      "frame": 513,
+      "phase": "load",
+      "eta_s": 0.3241973531101054,
+      "launch_deficit_ns": 60.207230481840256,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          2.8470491502009234,
+          0.48567211770795427,
+          9.29874416244374
+        ],
+        [
+          -6.017206857725054,
+          0.5000445533383587,
+          6.500397541437111
+        ]
+      ],
+      "peak_vertical_force_n": 1003.4652553174319,
+      "joint_work_j": 29.78414031453862
+    },
+    {
+      "frame": 514,
+      "phase": "load",
+      "eta_s": 0.2664958761104216,
+      "launch_deficit_ns": 34.93500249927168,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.30499730252466917,
+          0.57197045700124,
+          2.3599236092189355
+        ],
+        [
+          -0.8823446381083065,
+          -1.2948739104310565,
+          23.157476260708894
+        ]
+      ],
+      "peak_vertical_force_n": 1367.5064979553404,
+      "joint_work_j": 22.813372982615427
+    },
+    {
+      "frame": 515,
+      "phase": "load",
+      "eta_s": 0.21299312317188487,
+      "launch_deficit_ns": 10.571801125583104,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.22235498501917095,
+          0.0,
+          0.1600124658549174
+        ],
+        [
+          2.6441972377196556,
+          -1.1420727221592026,
+          22.350944398407208
+        ]
+      ],
+      "peak_vertical_force_n": 1204.717629150185,
+      "joint_work_j": 25.81529819405191
+    },
+    {
+      "frame": 516,
+      "phase": "load",
+      "eta_s": 0.17872207266863563,
+      "launch_deficit_ns": 0.0,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          3.7344810733784577,
+          0.07123960566424384,
+          17.652438475515478
+        ]
+      ],
+      "peak_vertical_force_n": 993.3898913251169,
+      "joint_work_j": 33.781660898919476
+    },
+    {
+      "frame": 517,
+      "phase": "load",
+      "eta_s": 0.17,
+      "launch_deficit_ns": 0.0,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          2.0414725367746045,
+          1.2708347806261482,
+          8.912564688514198
+        ]
+      ],
+      "peak_vertical_force_n": 693.4278087057314,
+      "joint_work_j": 34.529944746860636
+    },
+    {
+      "frame": 518,
+      "phase": "flight",
+      "eta_s": 0.3072834388068904,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": 6.339264488213145,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.06339468529937241,
+          1.116520741639109,
+          1.6007386750588053
+        ]
+      ],
+      "peak_vertical_force_n": 171.43309226721442,
+      "joint_work_j": 22.439375490655852
+    },
+    {
+      "frame": 519,
+      "phase": "flight",
+      "eta_s": 0.2667962530213918,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": 6.253792945771843,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 11.591191727599778
+    },
+    {
+      "frame": 520,
+      "phase": "flight",
+      "eta_s": 0.24393245326014396,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": 6.19065529866542,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 8.927173058264527
+    },
+    {
+      "frame": 521,
+      "phase": "flight",
+      "eta_s": 0.21391487666805675,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": 6.070481339102348,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 38.99700472488143
+    },
+    {
+      "frame": 522,
+      "phase": "flight",
+      "eta_s": 0.2032075300761519,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": 6.1181878495650945,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 9.812229672419601
+    },
+    {
+      "frame": 523,
+      "phase": "flight",
+      "eta_s": 0.19068434178136828,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": 6.158826315619957,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 1.279024797854341
+    },
+    {
+      "frame": 524,
+      "phase": "flight",
+      "eta_s": 0.17689977889289493,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": 6.183831659908301,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 2.854759102566889
+    },
+    {
+      "frame": 525,
+      "phase": "flight",
+      "eta_s": 0.1624235140214863,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": 6.227128807317868,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 1.8057471970833783
+    },
+    {
+      "frame": 526,
+      "phase": "flight",
+      "eta_s": 0.14701909146207146,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": 6.264980451232916,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 2.0406536636191857
+    },
+    {
+      "frame": 527,
+      "phase": "flight",
+      "eta_s": 0.137462551669313,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": 6.286661220970359,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 1.64679672005807
+    },
+    {
+      "frame": 528,
+      "phase": "flight",
+      "eta_s": 0.12834670395251727,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": 6.30898489313487,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 8.026608976681743
+    },
+    {
+      "frame": 529,
+      "phase": "flight",
+      "eta_s": 0.10069017843177011,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": 6.297027301772383,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 12.801204187002213
+    },
+    {
+      "frame": 530,
+      "phase": "flight",
+      "eta_s": 0.061323260936961374,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": 6.265835923432667,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 14.311106104294694
+    },
+    {
+      "frame": 531,
+      "phase": "flight",
+      "eta_s": 0.014530943959991533,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": 6.218433966806063,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 12.213492370288982
+    },
+    {
+      "frame": 532,
+      "phase": "settle",
+      "eta_s": 0.7684461399701279,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          1.5396451155212547,
+          2.1740908222830786,
+          20.83772608871743
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 1697.8811804939123,
+      "joint_work_j": 7.955654737091901
+    },
+    {
+      "frame": 533,
+      "phase": "settle",
+      "eta_s": 0.6301976344862202,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.8805952035823047,
+          1.9508890857786438,
+          17.93855570762798
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 1172.6907997188453,
+      "joint_work_j": 3.5664724261236755
+    },
+    {
+      "frame": 534,
+      "phase": "settle",
+      "eta_s": 0.6461818561494973,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -2.1417663528216933,
+          1.5282489184141463,
+          12.359476328868283
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 671.9602279637421,
+      "joint_work_j": 1.745630598042036
+    },
+    {
+      "frame": 535,
+      "phase": "settle",
+      "eta_s": 0.6698321981376993,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -2.102644668515603,
+          1.0399022671424307,
+          11.909911531844118
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 602.242949917153,
+      "joint_work_j": 1.0979729741385296
+    },
+    {
+      "frame": 536,
+      "phase": "settle",
+      "eta_s": 0.7023992471787208,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -1.9998590763257043,
+          0.8822438014105896,
+          12.397768595451309
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 622.6430810257981,
+      "joint_work_j": 1.9790015923412765
+    },
+    {
+      "frame": 537,
+      "phase": "settle",
+      "eta_s": 0.7400722477610844,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -1.8308043391158588,
+          0.8261259117159874,
+          12.65665468570799
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 647.2641206515215,
+      "joint_work_j": 1.9809732971003244
+    },
+    {
+      "frame": 538,
+      "phase": "settle",
+      "eta_s": 0.7927091772210569,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -2.1721160551347745,
+          1.5916405447315773,
+          16.886400866152325
+        ],
+        [
+          -3.5603805770414247,
+          0.0,
+          3.5603805770414247
+        ]
+      ],
+      "peak_vertical_force_n": 1350.286224281059,
+      "joint_work_j": 5.042694422611876
+    },
+    {
+      "frame": 539,
+      "phase": "settle",
+      "eta_s": 0.8518466907817418,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -1.529004815767176,
+          1.4140068361905458,
+          15.672349923560384
+        ],
+        [
+          -4.386208354283457,
+          -0.6318945397120975,
+          2.109041543897384
+        ]
+      ],
+      "peak_vertical_force_n": 1144.1208778437242,
+      "joint_work_j": 11.908563924157361
+    },
+    {
+      "frame": 540,
+      "phase": "settle",
+      "eta_s": 0.9044611509137678,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.8758358116000812,
+          1.0312965374998693,
+          13.695321517279712
+        ],
+        [
+          -4.05653699947557,
+          -1.7094405851303485,
+          4.006693349416535
+        ]
+      ],
+      "peak_vertical_force_n": 1261.8427322739656,
+      "joint_work_j": 16.269413522194892
+    },
+    {
+      "frame": 541,
+      "phase": "settle",
+      "eta_s": 0.9357281190001868,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.3637053263299227,
+          0.7600610265909736,
+          8.12087661572089
+        ],
+        [
+          -0.8572541314242209,
+          0.03306910192134552,
+          3.5910215151378306
+        ]
+      ],
+      "peak_vertical_force_n": 857.762467066565,
+      "joint_work_j": 13.313385894435703
+    },
+    {
+      "frame": 542,
+      "phase": "settle",
+      "eta_s": 0.9077515959260128,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          1.1151309241377623,
+          -0.40473198120593723,
+          2.1280895764065892
+        ],
+        [
+          -0.20025772977776832,
+          0.23171045724780115,
+          2.14338043768256
+        ]
+      ],
+      "peak_vertical_force_n": 325.07457157707915,
+      "joint_work_j": 5.550621700345324
+    },
+    {
+      "frame": 543,
+      "phase": "settle",
+      "eta_s": 0.8443648587442508,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.06929735515410236,
+          -0.12384497872049492,
+          0.19314233387459728
+        ],
+        [
+          0.8785875687107919,
+          0.44544177435266286,
+          1.3951627402424351
+        ]
+      ],
+      "peak_vertical_force_n": 109.19757843627893,
+      "joint_work_j": 7.2878712994221795
+    },
+    {
+      "frame": 544,
+      "phase": "settle",
+      "eta_s": 0.7883916323184014,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.4491369434493556,
+          0.07857322892785787,
+          0.5277101723772135
+        ]
+      ],
+      "peak_vertical_force_n": 58.617393404940984,
+      "joint_work_j": 7.904344983628058
+    },
+    {
+      "frame": 545,
+      "phase": "settle",
+      "eta_s": 0.7732657612552631,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.08684426610091903,
+          0.0,
+          0.08684426610091903
+        ]
+      ],
+      "peak_vertical_force_n": 43.422133050459514,
+      "joint_work_j": 6.634539796237466
+    },
+    {
+      "frame": 546,
+      "phase": "settle",
+      "eta_s": 0.786632869888279,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 3.582787456888383
+    },
+    {
+      "frame": 547,
+      "phase": "settle",
+      "eta_s": 0.7806950096008641,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 2.6692302851963365
+    },
+    {
+      "frame": 548,
+      "phase": "settle",
+      "eta_s": 0.7614106451607954,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 1.5827035996287024
+    },
+    {
+      "frame": 549,
+      "phase": "settle",
+      "eta_s": 0.7563260798857749,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 0.0,
+      "joint_work_j": 1.6116410055676063
+    },
+    {
+      "frame": 550,
+      "phase": "settle",
+      "eta_s": 0.7687436921338332,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.5636497093659323,
+          -0.37868307892878367,
+          0.9423327882947159
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 172.5179491090969,
+      "joint_work_j": 2.4260342143405325
+    },
+    {
+      "frame": 551,
+      "phase": "settle",
+      "eta_s": 0.7332717363100435,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.6893514371797113,
+          -3.235587971431895,
+          11.656224608652401
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 681.5804159751618,
+      "joint_work_j": 1.5940278487198105
+    },
+    {
+      "frame": 552,
+      "phase": "settle",
+      "eta_s": 0.6951762143206229,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          1.366300270076062,
+          -2.075442712359915,
+          12.27336933881662
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 667.5689721464291,
+      "joint_work_j": 3.331952418936867
+    },
+    {
+      "frame": 553,
+      "phase": "settle",
+      "eta_s": 0.6782776678864,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          1.528072841635276,
+          -1.8683356643379716,
+          11.026185487699092
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 589.7746739767778,
+      "joint_work_j": 6.380376958096984
+    },
+    {
+      "frame": 554,
+      "phase": "settle",
+      "eta_s": 0.6693950464433333,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          1.7667198047912023,
+          -2.0887752112014466,
+          10.431797278473915
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 558.7472136034943,
+      "joint_work_j": 9.763245668068851
+    },
+    {
+      "frame": 555,
+      "phase": "settle",
+      "eta_s": 0.6683205373498984,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          1.9689200145059897,
+          -2.4883705008443817,
+          9.845848065921826
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 527.4660967874655,
+      "joint_work_j": 12.650449267106202
+    },
+    {
+      "frame": 556,
+      "phase": "settle",
+      "eta_s": 0.684093077549026,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          2.0792657457753596,
+          -2.9824535096728915,
+          8.368600644576377
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 437.6653933253997,
+      "joint_work_j": 14.85771428340999
+    },
+    {
+      "frame": 557,
+      "phase": "settle",
+      "eta_s": 0.7346062201506264,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          1.9506996006525157,
+          -2.9591436932450077,
+          6.316043903975874
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 343.36642004375756,
+      "joint_work_j": 12.620336645592975
+    },
+    {
+      "frame": 558,
+      "phase": "settle",
+      "eta_s": 0.7872235615971483,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          1.2286863229271883,
+          -2.690163232972258,
+          3.918849555899447
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 199.88721883161259,
+      "joint_work_j": 7.809677650895057
+    },
+    {
+      "frame": 559,
+      "phase": "settle",
+      "eta_s": 0.8212258908764812,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.052237392629821834,
+          -2.200273561291107,
+          2.252510953920929
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 137.77677012976835,
+      "joint_work_j": 3.595257861806729
+    },
+    {
+      "frame": 560,
+      "phase": "settle",
+      "eta_s": 0.8245601051399561,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.17577012300500264,
+          -0.6552910088069073,
+          0.8310611318119099
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 90.60125971508079,
+      "joint_work_j": 7.571552283628122
+    },
+    {
+      "frame": 561,
+      "phase": "settle",
+      "eta_s": 0.8350034882847468,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.4887904523474086,
+          -0.5188763104995262,
+          1.007666762846935
+        ],
+        [
+          -3.6901829028467756,
+          3.0433020358539506,
+          6.810716935295882
+        ]
+      ],
+      "peak_vertical_force_n": 668.3123525672993,
+      "joint_work_j": 4.731423468784735
+    },
+    {
+      "frame": 562,
+      "phase": "settle",
+      "eta_s": 0.7890303747140169,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.5799508712949767,
+          -0.4881017162017449,
+          1.0680525874967217
+        ],
+        [
+          -4.5249953606723174,
+          1.501806818097093,
+          13.847092499326681
+        ]
+      ],
+      "peak_vertical_force_n": 811.8604436279037,
+      "joint_work_j": 1.3647028198482982
+    },
+    {
+      "frame": 563,
+      "phase": "settle",
+      "eta_s": 0.7281750605886118,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.2881092189352268,
+          -0.04805294522275004,
+          0.33616216415797684
+        ],
+        [
+          -2.5995188915840552,
+          -0.35257125191323335,
+          14.300147026902
+        ]
+      ],
+      "peak_vertical_force_n": 829.6866438733841,
+      "joint_work_j": 2.12049560854135
+    },
+    {
+      "frame": 564,
+      "phase": "settle",
+      "eta_s": 0.6714849401477914,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.18878428556068275,
+          0.0,
+          0.18878428556068275
+        ],
+        [
+          -1.140604337879571,
+          -0.5452331176025053,
+          12.689877820527828
+        ]
+      ],
+      "peak_vertical_force_n": 755.6381563151831,
+      "joint_work_j": 3.971638762773535
+    },
+    {
+      "frame": 565,
+      "phase": "settle",
+      "eta_s": 0.6205747710391549,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.7722972120959715,
+          -0.535722303595118,
+          12.388868945518054
+        ]
+      ],
+      "peak_vertical_force_n": 655.4013097836122,
+      "joint_work_j": 7.0328731776707665
+    },
+    {
+      "frame": 566,
+      "phase": "settle",
+      "eta_s": 0.591539328050909,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.49287695872681087,
+          -0.41035813466815696,
+          11.04338897036384
+        ]
+      ],
+      "peak_vertical_force_n": 595.5357216038543,
+      "joint_work_j": 8.407744658585553
+    },
+    {
+      "frame": 567,
+      "phase": "settle",
+      "eta_s": 0.5849902070384417,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.29020755431835815,
+          -0.1457303932782146,
+          8.619370780392444
+        ]
+      ],
+      "peak_vertical_force_n": 479.69851300468224,
+      "joint_work_j": 7.386511571466488
+    },
+    {
+      "frame": 568,
+      "phase": "settle",
+      "eta_s": 0.59304404681375,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.07000089612329374,
+          0.06269625679912819,
+          6.9320179328272715
+        ]
+      ],
+      "peak_vertical_force_n": 368.21837338637647,
+      "joint_work_j": 4.938062792615256
+    },
+    {
+      "frame": 569,
+      "phase": "settle",
+      "eta_s": 0.6000280019647036,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.14634568285888438,
+          0.2550702002962959,
+          5.96029747061894
+        ]
+      ],
+      "peak_vertical_force_n": 319.0522460185025,
+      "joint_work_j": 2.773019989481971
+    },
+    {
+      "frame": 570,
+      "phase": "settle",
+      "eta_s": 0.6053279248768842,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.17570172890808314,
+          0.5605079658142347,
+          5.113162715231858
+        ]
+      ],
+      "peak_vertical_force_n": 270.40122139104625,
+      "joint_work_j": 2.5867862604438794
+    },
+    {
+      "frame": 571,
+      "phase": "settle",
+      "eta_s": 0.620026104798648,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.14206996639014788,
+          0.9106910296616946,
+          4.2218580341155665
+        ]
+      ],
+      "peak_vertical_force_n": 219.61069880187188,
+      "joint_work_j": 2.432155325426508
+    },
+    {
+      "frame": 572,
+      "phase": "settle",
+      "eta_s": 0.6433532287745759,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.6477588853790702,
+          1.250598740972436,
+          3.1330571334968904
+        ]
+      ],
+      "peak_vertical_force_n": 161.4919989100873,
+      "joint_work_j": 2.0261053889003615
+    },
+    {
+      "frame": 573,
+      "phase": "settle",
+      "eta_s": 0.6614101703589591,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.9509607195319973,
+          1.3905360655873213,
+          2.5124908682771454
+        ]
+      ],
+      "peak_vertical_force_n": 133.33524847278193,
+      "joint_work_j": 2.014791811182195
+    },
+    {
+      "frame": 574,
+      "phase": "settle",
+      "eta_s": 0.6631391108354553,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.7955949232783504,
+          1.1806078504048405,
+          2.117338796571667
+        ]
+      ],
+      "peak_vertical_force_n": 116.31099702044736,
+      "joint_work_j": 2.052195820341727
+    },
+    {
+      "frame": 575,
+      "phase": "settle",
+      "eta_s": 0.6537449879056286,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.608902458427306,
+          0.6662009022725184,
+          1.6686551635587807
+        ]
+      ],
+      "peak_vertical_force_n": 87.39726235752225,
+      "joint_work_j": 1.4963221439271202
+    },
+    {
+      "frame": 576,
+      "phase": "settle",
+      "eta_s": 0.6435634891909405,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.36922111856355777,
+          0.04155151327797224,
+          1.4297126310864268
+        ]
+      ],
+      "peak_vertical_force_n": 78.38672120788817,
+      "joint_work_j": 0.7254610826074439
+    },
+    {
+      "frame": 577,
+      "phase": "settle",
+      "eta_s": 0.6371497941911636,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.2045950102070495,
+          -0.6857164848048992,
+          1.1924197242143575
+        ]
+      ],
+      "peak_vertical_force_n": 69.75634796711074,
+      "joint_work_j": 1.0461616717972446
+    },
+    {
+      "frame": 578,
+      "phase": "settle",
+      "eta_s": 0.6413678546486572,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.06615715575501918,
+          -0.869869110917092,
+          0.9900343076071778
+        ]
+      ],
+      "peak_vertical_force_n": 63.53005181834787,
+      "joint_work_j": 1.5728264049189236
+    },
+    {
+      "frame": 579,
+      "phase": "settle",
+      "eta_s": 0.6604159419960076,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.48116533793809413,
+          0.6595807024277444,
+          1.1407460403658385
+        ],
+        [
+          0.34033252776653944,
+          -0.5439394138218986,
+          1.9406831895224528
+        ]
+      ],
+      "peak_vertical_force_n": 423.45490816711754,
+      "joint_work_j": 0.8905222788822115
+    },
+    {
+      "frame": 580,
+      "phase": "settle",
+      "eta_s": 0.5931034290684074,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -3.6660572512476093,
+          2.935614363015177,
+          14.72737725025384
+        ],
+        [
+          0.3490389896638683,
+          -0.4243714848789544,
+          3.0584482349328717
+        ]
+      ],
+      "peak_vertical_force_n": 1257.0416618532545,
+      "joint_work_j": 0.34066257397691696
+    },
+    {
+      "frame": 581,
+      "phase": "settle",
+      "eta_s": 0.5446906312754444,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -3.08182124934948,
+          1.2799343221622708,
+          15.366162111474909
+        ],
+        [
+          0.1980326399956543,
+          -0.9939363832558061,
+          2.4732224748681193
+        ]
+      ],
+      "peak_vertical_force_n": 1035.3274185197838,
+      "joint_work_j": 1.0111659898960461
+    },
+    {
+      "frame": 582,
+      "phase": "settle",
+      "eta_s": 0.5201791545807803,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -2.2363212834745587,
+          0.5737793740504441,
+          12.032156637843322
+        ],
+        [
+          -0.07801954809666356,
+          -0.7675944939466113,
+          1.086028976332368
+        ]
+      ],
+      "peak_vertical_force_n": 727.5071604535567,
+      "joint_work_j": 1.8545938137621674
+    },
+    {
+      "frame": 583,
+      "phase": "settle",
+      "eta_s": 0.5021986592599076,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -1.7237246785719242,
+          0.27348590194325867,
+          10.370964647708373
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 554.2966144778813,
+      "joint_work_j": 2.1938645987693532
+    },
+    {
+      "frame": 584,
+      "phase": "settle",
+      "eta_s": 0.4941823082795316,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.9528045849431912,
+          -0.1091093244304675,
+          7.929397621391167
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 424.66729942146156,
+      "joint_work_j": 3.225466809071346
+    },
+    {
+      "frame": 585,
+      "phase": "settle",
+      "eta_s": 0.4944715986346035,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.6132829047841681,
+          -0.36835488230170627,
+          6.529942288556823
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 351.0578157341471,
+      "joint_work_j": 3.1386938588379953
+    },
+    {
+      "frame": 586,
+      "phase": "settle",
+      "eta_s": 0.5015432032072089,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.5022443149223296,
+          -0.25677942237904505,
+          5.585476171456274
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 283.8669482734633,
+      "joint_work_j": 2.17010530751274
+    },
+    {
+      "frame": 587,
+      "phase": "settle",
+      "eta_s": 0.5106344746363048,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.7239884333308919,
+          0.01358882848163793,
+          5.37056236006904
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 269.43923631280137,
+      "joint_work_j": 1.299590235689059
+    },
+    {
+      "frame": 588,
+      "phase": "settle",
+      "eta_s": 0.5157331168471244,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.9203490097062815,
+          0.26576809275215196,
+          5.25323938387178
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 271.7359009074437,
+      "joint_work_j": 0.860194491761892
+    },
+    {
+      "frame": 589,
+      "phase": "settle",
+      "eta_s": 0.5138494724937921,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -1.1155127829951939,
+          0.3834773163851066,
+          5.0071642690878315
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 256.5029415636984,
+      "joint_work_j": 0.4208796783286129
+    },
+    {
+      "frame": 590,
+      "phase": "settle",
+      "eta_s": 0.50599923397629,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -1.2354634792067953,
+          0.4058780676697378,
+          4.514964726896512
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 233.44423673440758,
+      "joint_work_j": 0.21515097093262905
+    },
+    {
+      "frame": 591,
+      "phase": "settle",
+      "eta_s": 0.49587570957954424,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -1.2659020392228608,
+          0.3539875979004786,
+          4.030627826132135
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 210.0144271560099,
+      "joint_work_j": 0.193502791962871
+    },
+    {
+      "frame": 592,
+      "phase": "settle",
+      "eta_s": 0.48309285147609915,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -1.2403585151818974,
+          0.2737137877301096,
+          3.686536637127277
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 193.98455926160923,
+      "joint_work_j": 0.2832845530756451
+    },
+    {
+      "frame": 593,
+      "phase": "settle",
+      "eta_s": 0.4650553826309882,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.919518253754966,
+          0.05057401584925488,
+          5.17779237062973
+        ],
+        [
+          -0.5640403395427244,
+          1.4669021345981093,
+          2.521989594121389
+        ]
+      ],
+      "peak_vertical_force_n": 579.5893711786769,
+      "joint_work_j": 0.5499672570127767
+    },
+    {
+      "frame": 594,
+      "phase": "settle",
+      "eta_s": 0.46007817866602085,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.8417099094981823,
+          -0.045116345185030306,
+          4.027914460398545
+        ],
+        [
+          -1.0280759140410372,
+          1.903446940342729,
+          7.6823796052709765
+        ]
+      ],
+      "peak_vertical_force_n": 631.1154948128506,
+      "joint_work_j": 0.31304137410325805
+    },
+    {
+      "frame": 595,
+      "phase": "settle",
+      "eta_s": 0.4354061075823579,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.3354550138759493,
+          -0.4373396635345349,
+          1.1454361110227222
+        ],
+        [
+          -0.4042490826373345,
+          1.5095367867719371,
+          8.16000230282178
+        ]
+      ],
+      "peak_vertical_force_n": 488.31284280269386,
+      "joint_work_j": 0.5942852715861208
+    },
+    {
+      "frame": 596,
+      "phase": "settle",
+      "eta_s": 0.4200277883319833,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.001170545777139624,
+          -0.16214546765956464,
+          0.16331601343670427
+        ],
+        [
+          0.04971067423945626,
+          1.3911123320036238,
+          7.379208431710333
+        ]
+      ],
+      "peak_vertical_force_n": 404.38587388527094,
+      "joint_work_j": 0.8770384163411343
+    },
+    {
+      "frame": 597,
+      "phase": "settle",
+      "eta_s": 0.41875555436877665,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.32262145038696965,
+          1.3033143852517175,
+          6.343474675625927
+        ]
+      ],
+      "peak_vertical_force_n": 322.5197904854299,
+      "joint_work_j": 0.7116019244934311
+    },
+    {
+      "frame": 598,
+      "phase": "settle",
+      "eta_s": 0.42200388903363617,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.32716171868199495,
+          1.284874848086577,
+          5.991875767347715
+        ]
+      ],
+      "peak_vertical_force_n": 301.317626688581,
+      "joint_work_j": 0.5007867837754774
+    },
+    {
+      "frame": 599,
+      "phase": "settle",
+      "eta_s": 0.42843371325330015,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.1619367121558826,
+          1.1888350307340785,
+          5.746362764508263
+        ]
+      ],
+      "peak_vertical_force_n": 288.9723185303595,
+      "joint_work_j": 0.3737471495506975
+    },
+    {
+      "frame": 600,
+      "phase": "settle",
+      "eta_s": 0.43317167436602233,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.031009977238911926,
+          0.9013979631237329,
+          5.59749799580848
+        ]
+      ],
+      "peak_vertical_force_n": 282.93032231924815,
+      "joint_work_j": 0.3052438905518035
+    },
+    {
+      "frame": 601,
+      "phase": "settle",
+      "eta_s": 0.4286468765612701,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.7156315497786258,
+          -0.8816512047696997,
+          3.6415104145075063
+        ],
+        [
+          0.005573024918345909,
+          0.5866546320358835,
+          5.536862811008814
+        ]
+      ],
+      "peak_vertical_force_n": 544.4097702678553,
+      "joint_work_j": 0.5167390989222198
+    },
+    {
+      "frame": 602,
+      "phase": "settle",
+      "eta_s": 0.4290756445896823,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.34469610486533087,
+          -0.4403014058421878,
+          5.316417650061337
+        ],
+        [
+          -0.17747330299079056,
+          0.2177714244686747,
+          2.901358926412492
+        ]
+      ],
+      "peak_vertical_force_n": 478.49196642994605,
+      "joint_work_j": 0.4588453441902649
+    },
+    {
+      "frame": 603,
+      "phase": "settle",
+      "eta_s": 0.4246653891523702,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.38241665106419126,
+          -0.24276602930111707,
+          5.630550705471893
+        ],
+        [
+          -0.04686845172810693,
+          -0.10937654234947698,
+          1.3300808538462892
+        ]
+      ],
+      "peak_vertical_force_n": 380.0568675377991,
+      "joint_work_j": 0.34273931568685384
+    },
+    {
+      "frame": 604,
+      "phase": "settle",
+      "eta_s": 0.41185961982234937,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.5195132044772385,
+          -0.2065503572220124,
+          6.131684364913374
+        ],
+        [
+          0.08721549878293339,
+          -0.3127110362365066,
+          0.43119776177165775
+        ]
+      ],
+      "peak_vertical_force_n": 337.9769388410681,
+      "joint_work_j": 0.23904584639215207
+    },
+    {
+      "frame": 605,
+      "phase": "settle",
+      "eta_s": 0.39728694732360653,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.6160562592153995,
+          -0.22622903785648107,
+          6.782515156262266
+        ],
+        [
+          0.041243282171397104,
+          -0.1298083707838934,
+          0.1710516529552905
+        ]
+      ],
+      "peak_vertical_force_n": 369.08971789591317,
+      "joint_work_j": 0.26372528829059877
+    },
+    {
+      "frame": 606,
+      "phase": "settle",
+      "eta_s": 0.3835266549741407,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.6022371216699537,
+          -0.24393256666518512,
+          6.6729526209130094
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 339.11268556504365,
+      "joint_work_j": 0.33120296031289026
+    },
+    {
+      "frame": 607,
+      "phase": "settle",
+      "eta_s": 0.3716259562631252,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.5488706593433844,
+          -0.24913248836599708,
+          6.386686389475605
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 325.0188015903559,
+      "joint_work_j": 0.28504372542182715
+    },
+    {
+      "frame": 608,
+      "phase": "settle",
+      "eta_s": 0.3613167522111455,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.4904215968983725,
+          -0.3163905840092806,
+          6.167174378099363
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 313.0201393380752,
+      "joint_work_j": 0.16837900465985625
+    },
+    {
+      "frame": 609,
+      "phase": "settle",
+      "eta_s": 0.3524231064407482,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.42944138303705803,
+          -0.4074112783920425,
+          5.950013032206678
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_vertical_force_n": 299.79366522558985,
+      "joint_work_j": 0.09078828929443238
+    },
+    {
+      "frame": 610,
+      "phase": "settle",
+      "eta_s": 0.3490065726479014,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.3958549862507504,
+          -0.4396534001395078,
+          5.76418425708821
+        ],
+        [
+          -0.13078001196385,
+          -0.13181705919817235,
+          0.26259707116202236
+        ]
+      ],
+      "peak_vertical_force_n": 327.59504214397805,
+      "joint_work_j": 0.1465508573647379
+    },
+    {
+      "frame": 611,
+      "phase": "settle",
+      "eta_s": 0.34584945258707395,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.4070219357731086,
+          -0.4302493280277658,
+          5.593090197567363
+        ],
+        [
+          -0.2963996934247509,
+          -0.05166484904468792,
+          1.3024221745532925
+        ]
+      ],
+      "peak_vertical_force_n": 346.5653708903868,
+      "joint_work_j": 0.08128787163166296
+    },
+    {
+      "frame": 612,
+      "phase": "settle",
+      "eta_s": 0.34267684293933937,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.4370733866339908,
+          -0.40429091825227464,
+          5.146667727845437
+        ],
+        [
+          0.27850844015930487,
+          -0.037681970329721474,
+          3.6939951812493033
+        ]
+      ],
+      "peak_vertical_force_n": 497.82194700815194,
+      "joint_work_j": 0.10994354942885598
+    },
+    {
+      "frame": 613,
+      "phase": "settle",
+      "eta_s": 0.3295069614254528,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.4329596739124433,
+          -0.25961440110896145,
+          3.835268098322619
+        ],
+        [
+          0.3081164762342414,
+          0.11115662779277598,
+          3.3699412776145423
+        ]
+      ],
+      "peak_vertical_force_n": 388.536721451983,
+      "joint_work_j": 0.188390994940341
+    },
+    {
+      "frame": 614,
+      "phase": "complete",
+      "eta_s": 0.0,
+      "launch_deficit_ns": null,
+      "predicted_touchdown_x": null,
+      "foot_impulse_ns": [
+        [
+          -0.3950215979071493,
+          -0.16111732840518955,
+          3.3937679974482915
+        ],
+        [
+          0.2734381319248093,
+          0.14435727178871563,
+          3.388789666256978
+        ]
+      ],
+      "peak_vertical_force_n": 348.8543108746422,
+      "joint_work_j": 0.18720129417753117
+    }
+  ]
+}
