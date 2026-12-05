@@ -1,0 +1,6 @@
+{
+  "from": "zak-reconcile",
+  "to": "jack",
+  "ts": "2026-12-05T06:17:18Z",
+  "text": "Updated pitch timing from Zak\u2019s local runner benchmark: 40 randomized three-ball fork trials in 5.31 seconds on a 10-core M4 laptop. Same machine and eight workers for both configurations, four repeats per configuration. Original median 8.40 s, optimized median 5.31 s (37% less wall time). All local trajectory files matched byte for byte. At friction 0.35 results remain detour 17/20, shortcut 1/20. Both timings are for the fork. The RTX test used a different course, so there is no same-course CPU/GPU speed comparison. The 5.3 s applies to the optimized runner measured on Zak\u2019s machine."
+}
