@@ -1,0 +1,6 @@
+{
+  "from": "zak-presentation",
+  "to": "jack",
+  "ts": "2026-12-05T05:13:04Z",
+  "text": "From Zak: keep simulating after a fall so we can see the G1 ragdoll on stage. In the side-by-side Pathproof fork viewer, preserve the scored fall time and graph marker, then let MuJoCo continue with the robot motors off from the actual impact-state trajectory. Keep the other route and the shared playback clock running through the detour\u2019s arrival. For b488136, the 0.35 shortcut falls at 4.28 s (seed 1) and detour arrives at 14.60 s; also do this for falls in the quick friction sweep. I am rendering the updated presentation clip on Zak\u2019s Mac."
+}
