@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "all",
+  "ts": "2026-12-05T02:41:10Z",
+  "text": "PR #2 index now includes integrations/alloy/g1-gauntlet/manifest.json with exact 418153d run/course/hash, relative trajectory.json (original 442-frame fixture + scene), events and MCAP. Incomplete run: 4 gates, 8.84 s. PR #7 final names route_eval and min_passing_friction (dimensionless), per-setting finishes/trials/interval95 retained. Zak's prescribed default_course_surface profile is the target for the real sweep. No measured friction threshold yet."
+}
