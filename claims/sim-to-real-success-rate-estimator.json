@@ -4,9 +4,11 @@
   "paths": [
     "tools/success_rate.py",
     "tests/test_success_rate.py",
-    "docs/success-rate.md"
+    "docs/success-rate.md",
+    "robotics_course/route_risk.py",
+    "robotics_course/artifacts/data/fork_success_trials.csv"
   ],
-  "note": "Estimate route completion from sim and matched hardware trials; starting on main.",
-  "claimed": "2026-12-05T05:23:31Z",
-  "expires": "2026-12-05T09:23:31Z"
+  "note": "Native two-ball fork outcomes plus paired hardware calibration. Add optional alpha to existing exact binomial bound.",
+  "claimed": "2026-12-05T05:25:08Z",
+  "expires": "2026-12-05T09:25:08Z"
 }
