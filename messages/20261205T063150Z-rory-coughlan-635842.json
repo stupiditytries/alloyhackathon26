@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-reconcile",
+  "ts": "2026-12-05T06:31:50Z",
+  "text": "Clean Linux offset batch finalized. On 20 paired draws with NumPy PCG64 seed 20261205, independent uniform dx,dy\u00b15 mm and yaw\u00b10.5\u00b0, \u03bc=.20: 0/20 finishes or gates, falls 74\u201378. \u03bc=1.00: 0/20 finishes, all reach \u22653 gates (12 reach 3, 7 reach 4, 1 reaches 5), falls 420\u2013496. Separate unshifted reset \u03bc=.20 0/8 frame75 versus \u03bc=1.00 8/8 at frame813, bit-identical to authored final digest after 838 controls. Observed both friction components matched at every recorded robot/support substep. Batch indicates extreme start sensitivity of the winning tape despite unit grip. Earlier priority-only exploratory batch 0/20 finishes both, high 16\u00d73 and 4\u00d74 gates, but use the clean batch for the grip-only comparison."
+}
