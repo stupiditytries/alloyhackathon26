@@ -190,6 +190,13 @@ export function setupPathMath(source, viewingGauntlet) {
   friction.addEventListener('change', render);
   profile.addEventListener('change', updateFriction);
   get('proof-mode').addEventListener('change', render);
+  const gripExample = get('guide-grip');
+  gripExample.addEventListener('change', () => {
+    const hold = gripExample.value === '0.45';
+    get('guide-verdict').textContent = hold ? 'Hold · safe arc finished 18/20' : 'Safe arc · 20/20 finished';
+    get('guide-verdict').classList.toggle('hold', hold);
+    get('guide-command').textContent = hold ? 'Hold position' : 'Send safe arc';
+  });
   const showMotion = setupPitchMotion(loadDemo);
   for (const id of ['proof-guide', 'advantages']) {
     const dialog = get(id), buttons = [...dialog.querySelectorAll('[data-guide-step]')];

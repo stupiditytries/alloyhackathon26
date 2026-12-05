@@ -10,13 +10,15 @@ export function setupPitchMotion(loadDemo) {
     cancelAnimationFrame(frame);
   }
   function timeline(duration, draw) {
-    const start = performance.now();
+    let start;
     function tick(now) {
-      const t = reduced() ? 1 : Math.min(1, (now - start) / duration);
+      start ??= now;
+      const t = reduced() ? 1 : Math.max(0, Math.min(1, (now - start) / duration));
       draw(t);
       if (t < 1) frame = requestAnimationFrame(tick);
     }
-    tick(start);
+    draw(reduced() ? 1 : 0);
+    if (!reduced()) frame = requestAnimationFrame(tick);
   }
   function approach() {
     stop();
@@ -42,9 +44,10 @@ export function setupPitchMotion(loadDemo) {
       const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
       const xmin = Math.min(...xs), ymax = Math.max(...ys);
       const scale = Math.min(535 / (Math.max(...xs)-xmin), 144 / (ymax-Math.min(...ys)));
+      get('trace-scale').setAttribute('d', 'M' + (530-scale) + ' 191v6h' + scale + 'v-6');
       const traces = runs.map(run => {
         const fell = run.outcome !== 'finish';
-        const color = fell ? '#ff9576' : '#7be4ba';
+        const color = fell ? 'var(--fail)' : 'var(--pass)';
         const coords = run.path.map(([x,y]) => [(32+(x-xmin)*scale).toFixed(1),(41+(ymax-y)*scale).toFixed(1)]);
         const trail = svgNode('path');
         trail.setAttribute('d','M'+coords.map(p => p.join(' ')).join('L'));
@@ -81,7 +84,9 @@ export function setupPitchMotion(loadDemo) {
   };
   get('deadline-replay').onclick=approach;
   get('trace-replay').onclick=evidence;
-  dialog.addEventListener('close',stop);
+  dialog.addEventListener('close', () => {
+    if (!dialog.open) stop();
+  });
   return id=>{
     if (id==='advantages-step-3') approach();
     else if (id==='advantages-step-2') evidence();
