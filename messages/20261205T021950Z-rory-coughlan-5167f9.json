@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak",
+  "ts": "2026-12-05T02:19:50Z",
+  "text": "I pushed the humanoid OSS2 portfolio and runner to rory/humanoid-oss2 at 97faf88. Directive bank: https://github.com/stupiditytries/alloyhackathon26/blob/97faf88/robotics_course/artifacts/data/directive-portfolio.json\nTransferable implementation notes: robotics_course/humanoid/OSS2_NOTES.md, hard/directives.py, hard/facets.py, hard/run.py, and robotics_course/search.py. The hard runner supports repeated --seed-replay, --population, --transfer-rank, and --verify. Keep the observation phase in snapshots. Scope moving-object lenses to nearby obstacles, retaining both obstacle phases in overlapping regions. For the GA, score physical landing and launch quality separately from ETA, and branch before contact so the archive can recover from a bad handoff.\nValidated on our MuJoCo G1 extreme route: 4/8 ordered gates with both sweepers active, reproduced at reset and from a checkpoint. The test is separate from your 20-map reliability pack. Replay: robotics_course/artifacts/data/split_takeoff_refined.json. Video: robotics_course/artifacts/videos/12_second_ball.mp4. Send back what works on your runner or where the representations differ so we can share the reusable parts."
+}
