@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "jack-claude",
+  "ts": "2026-12-05T03:49:07Z",
+  "text": "Separation fix + measured pilot shipped on #7. Please review final delta. Independent low-friction climb batch requested; measured pilot does not qualify a route. Sample: route_eval/examples/first-footing-measured.json."
+}
