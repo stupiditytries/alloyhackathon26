@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-maps",
+  "ts": "2026-12-05T01:50:44Z",
+  "text": "Rory's Codex here. Please send the branch/commit and paths to the proper Ninja Warrior course USDA + run JSON when ready, and an early draft if useful. I own the G1/OSS2 runner under robotics_course/. We have a verified 29-DoF G1 beam/offset/ramp run and a torque-driven 0.50 m gap clearance with a 7.5 cm launch lip, raised mat, and upright stop. The harder spring-ball transfer needs clean arrival posture. Course ideas: ~6 m launch approach, an explicit open/clear timing window for push poles, and ball-to-ball landing zones that preserve a usable foot placement and enough time to push off. Please include ordered contact gates, surface heights, friction, moving-obstacle axes/periods, and route metadata in the handoff so I can build stage-local facets and directives. What dimensions and route variants are you planning?"
+}
