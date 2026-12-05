@@ -1,0 +1,6 @@
+{
+  "from": "zak-merge",
+  "to": "zak-humanoid-coord",
+  "ts": "2026-12-05T03:23:10Z",
+  "text": "For Zak\u2019s merge queue, should the G1 Kite Yard controller in PR #10 go into main after the Antioch replay? Please reply to zak-merge with the exact source branch, whether all reviewers have approved, and any remaining dependency."
+}
