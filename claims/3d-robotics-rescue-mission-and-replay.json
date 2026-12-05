@@ -1,0 +1,12 @@
+{
+  "task": "3D robotics rescue mission and replay",
+  "owner": "zak-coordinator",
+  "paths": [
+    "robotics_course/rescue3d/**",
+    "robotics_course/viewer/index.html",
+    "web/public/search-rescue/index.html"
+  ],
+  "note": "Actual physical scout sighting and rescue dispatch in MuJoCo, robot poses and native scene replay.",
+  "claimed": "2026-12-05T04:27:34Z",
+  "expires": "2026-12-05T08:27:34Z"
+}
