@@ -1,0 +1,658 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    custom double course:fallBelowZ = -0.6
+
+    def PhysicsScene "PhysicsScene"
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+
+    def Xform "Course"
+    {
+        def Scope "Materials"
+        {
+            def Material "Surface" (
+                apiSchemas = ["PhysicsMaterialAPI"]
+            )
+            {
+                float physics:dynamicFriction = 0.8
+                float physics:staticFriction = 0.8
+            }
+        }
+
+        def Xform "Geometry"
+        {
+            def Cube "start_deck" (
+                apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding:physics = </World/Course/Materials/Surface>
+                color3f[] primvars:displayColor = [(0.2, 0.4, 0.55)]
+                double size = 1
+                double xformOp:rotateZ = 0
+                double3 xformOp:scale = (3, 8, 0.3)
+                double3 xformOp:translate = (0.5, 0, -0.15)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "beam" (
+                apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding:physics = </World/Course/Materials/Surface>
+                color3f[] primvars:displayColor = [(0.95, 0.43, 0.18)]
+                double size = 1
+                double xformOp:rotateZ = 0
+                double3 xformOp:scale = (5.5, 0.55, 0.3)
+                double3 xformOp:translate = (4.75, 0, -0.15)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "left_walkway" (
+                apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding:physics = </World/Course/Materials/Surface>
+                color3f[] primvars:displayColor = [(0.12, 0.58, 0.52)]
+                double size = 1
+                double xformOp:rotateZ = 0
+                double3 xformOp:scale = (5.5, 1.5, 0.3)
+                double3 xformOp:translate = (4.75, 2.4, -0.15)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "right_entry" (
+                apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding:physics = </World/Course/Materials/Surface>
+                color3f[] primvars:displayColor = [(0.25, 0.55, 0.65)]
+                double size = 1
+                double xformOp:rotateZ = 0
+                double3 xformOp:scale = (2, 1.15, 0.3)
+                double3 xformOp:translate = (3, -1.7, -0.15)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "right_turn" (
+                apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding:physics = </World/Course/Materials/Surface>
+                color3f[] primvars:displayColor = [(0.25, 0.55, 0.65)]
+                double size = 1
+                double xformOp:rotateZ = 0
+                double3 xformOp:scale = (1, 2.15, 0.3)
+                double3 xformOp:translate = (4.5, -2.2, -0.15)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "right_exit" (
+                apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding:physics = </World/Course/Materials/Surface>
+                color3f[] primvars:displayColor = [(0.25, 0.55, 0.65)]
+                double size = 1
+                double xformOp:rotateZ = 0
+                double3 xformOp:scale = (2.5, 1.15, 0.3)
+                double3 xformOp:translate = (6.25, -2.9, -0.15)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "finish_deck" (
+                apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding:physics = </World/Course/Materials/Surface>
+                color3f[] primvars:displayColor = [(0.25, 0.65, 0.36)]
+                double size = 1
+                double xformOp:rotateZ = 0
+                double3 xformOp:scale = (2.5, 8, 0.3)
+                double3 xformOp:translate = (8.75, 0, -0.15)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "catch_floor" (
+                apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                rel material:binding:physics = </World/Course/Materials/Surface>
+                color3f[] primvars:displayColor = [(0.16, 0.2, 0.25)]
+                double size = 1
+                double xformOp:rotateZ = 0
+                double3 xformOp:scale = (14, 10, 0.3)
+                double3 xformOp:translate = (4.5, 0, -2.15)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+        }
+    }
+
+    def Scope "CourseMarkers"
+    {
+        def Xform "Spawn"
+        {
+            custom double course:headingDegrees = 0
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "landing"
+        {
+            custom double3 course:fullExtents = (0.8, 8, 2)
+            double3 xformOp:translate = (8, 0, 0.75)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "finish"
+        {
+            custom double3 course:fullExtents = (0.8, 8, 2)
+            double3 xformOp:translate = (9.5, 0, 0.75)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Scope "Paint"
+    {
+        def Cube "Finish_0_0"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.87, 0.94, 0.9)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.31, -3.75, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_0_1"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.09, 0.24, 0.19)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.31, -3.25, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_0_2"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.87, 0.94, 0.9)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.31, -2.75, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_0_3"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.09, 0.24, 0.19)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.31, -2.25, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_0_4"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.87, 0.94, 0.9)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.31, -1.75, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_0_5"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.09, 0.24, 0.19)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.31, -1.25, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_0_6"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.87, 0.94, 0.9)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.31, -0.75, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_0_7"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.09, 0.24, 0.19)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.31, -0.25, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_0_8"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.87, 0.94, 0.9)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.31, 0.25, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_0_9"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.09, 0.24, 0.19)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.31, 0.75, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_0_10"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.87, 0.94, 0.9)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.31, 1.25, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_0_11"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.09, 0.24, 0.19)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.31, 1.75, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_0_12"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.87, 0.94, 0.9)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.31, 2.25, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_0_13"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.09, 0.24, 0.19)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.31, 2.75, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_0_14"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.87, 0.94, 0.9)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.31, 3.25, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_0_15"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.09, 0.24, 0.19)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.31, 3.75, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_1_0"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.09, 0.24, 0.19)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.58, -3.75, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_1_1"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.87, 0.94, 0.9)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.58, -3.25, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_1_2"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.09, 0.24, 0.19)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.58, -2.75, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_1_3"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.87, 0.94, 0.9)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.58, -2.25, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_1_4"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.09, 0.24, 0.19)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.58, -1.75, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_1_5"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.87, 0.94, 0.9)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.58, -1.25, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_1_6"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.09, 0.24, 0.19)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.58, -0.75, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_1_7"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.87, 0.94, 0.9)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.58, -0.25, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_1_8"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.09, 0.24, 0.19)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.58, 0.25, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_1_9"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.87, 0.94, 0.9)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.58, 0.75, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_1_10"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.09, 0.24, 0.19)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.58, 1.25, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_1_11"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.87, 0.94, 0.9)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.58, 1.75, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_1_12"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.09, 0.24, 0.19)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.58, 2.25, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_1_13"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.87, 0.94, 0.9)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.58, 2.75, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_1_14"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.09, 0.24, 0.19)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.58, 3.25, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Finish_1_15"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.87, 0.94, 0.9)]
+            double size = 1
+            double3 xformOp:scale = (0.27, 0.5, 0.011)
+            double3 xformOp:translate = (9.58, 3.75, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Start_0"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.56, 0.81, 0.97)]
+            double size = 1
+            double3 xformOp:scale = (0.12, 0.56, 0.011)
+            double3 xformOp:translate = (0.15, -3.5, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Start_1"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.56, 0.81, 0.97)]
+            double size = 1
+            double3 xformOp:scale = (0.12, 0.56, 0.011)
+            double3 xformOp:translate = (0.15, -2.5, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Start_2"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.56, 0.81, 0.97)]
+            double size = 1
+            double3 xformOp:scale = (0.12, 0.56, 0.011)
+            double3 xformOp:translate = (0.15, -1.5, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Start_3"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.56, 0.81, 0.97)]
+            double size = 1
+            double3 xformOp:scale = (0.12, 0.56, 0.011)
+            double3 xformOp:translate = (0.15, -0.5, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Start_4"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.56, 0.81, 0.97)]
+            double size = 1
+            double3 xformOp:scale = (0.12, 0.56, 0.011)
+            double3 xformOp:translate = (0.15, 0.5, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Start_5"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.56, 0.81, 0.97)]
+            double size = 1
+            double3 xformOp:scale = (0.12, 0.56, 0.011)
+            double3 xformOp:translate = (0.15, 1.5, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Start_6"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.56, 0.81, 0.97)]
+            double size = 1
+            double3 xformOp:scale = (0.12, 0.56, 0.011)
+            double3 xformOp:translate = (0.15, 2.5, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Start_7"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.56, 0.81, 0.97)]
+            double size = 1
+            double3 xformOp:scale = (0.12, 0.56, 0.011)
+            double3 xformOp:translate = (0.15, 3.5, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Beam_0"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.98, 0.78, 0.44)]
+            double size = 1
+            double3 xformOp:scale = (0.07, 0.4, 0.011)
+            double3 xformOp:translate = (2.48, 0, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Beam_1"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.98, 0.78, 0.44)]
+            double size = 1
+            double3 xformOp:scale = (0.07, 0.4, 0.011)
+            double3 xformOp:translate = (3.36, 0, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Beam_2"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.98, 0.78, 0.44)]
+            double size = 1
+            double3 xformOp:scale = (0.07, 0.4, 0.011)
+            double3 xformOp:translate = (4.24, 0, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Beam_3"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.98, 0.78, 0.44)]
+            double size = 1
+            double3 xformOp:scale = (0.07, 0.4, 0.011)
+            double3 xformOp:translate = (5.12, 0, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Beam_4"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.98, 0.78, 0.44)]
+            double size = 1
+            double3 xformOp:scale = (0.07, 0.4, 0.011)
+            double3 xformOp:translate = (6, 0, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Beam_5"
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.98, 0.78, 0.44)]
+            double size = 1
+            double3 xformOp:scale = (0.07, 0.4, 0.011)
+            double3 xformOp:translate = (6.88, 0, 0.006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Camera "Overview"
+    {
+        float2 clippingRange = (0.1, 200)
+        float horizontalAperture = 177
+        token projection = "orthographic"
+        float verticalAperture = 102
+        matrix4d xformOp:transform = ( (0.8831157, 0.4691552, -0, 0), (-0.328325, 0.6180235, 0.7143176, 0), (0.3351259, -0.6308251, 0.6998216, 0), (13, -16, 17, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def DistantLight "Key"
+    {
+        color3f inputs:color = (1, 0.94, 0.84)
+        float inputs:intensity = 1.6
+        float3 xformOp:rotateXYZ = (27, -24, -18)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+
+    def DomeLight "Ambient"
+    {
+        color3f inputs:color = (0.83, 0.9, 1)
+        float inputs:intensity = 0.45
+    }
+}

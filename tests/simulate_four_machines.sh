@@ -78,5 +78,25 @@ cd "$T/jordan"; $AB inbox | grep -q "late clock" && ok "message with a skewed cl
 cd "$T/priya"; $AB claim "Web cleanup" --paths src/web >/dev/null
 cd "$T/jordan"; $AB check src/web/w.ts 2>/dev/null && bad "folder claim covers files" || ok "folder claim covers files"
 
+# watch: a background watcher must not block other bus commands in the same repo,
+# and --once returns as soon as a message arrives.
+cd "$T/alex"; AGENTBUS_NAME=alex-stream $AB inbox >/dev/null; AGENTBUS_NAME=alex-once $AB inbox >/dev/null
+AGENTBUS_NAME=alex-stream $AB watch --interval 1 --timeout 60 > "$T/watch-stream" 2>/dev/null & wpid=$!
+AGENTBUS_NAME=alex-once $AB watch --once --interval 1 --timeout 60 > "$T/watch-once" 2>/dev/null & opid=$!
+sleep 2
+s=$(date +%s); $AB status "busy while watching" >/dev/null; e=$(date +%s)
+[ $((e - s)) -lt 15 ] && ok "watcher doesn't block other commands in its repo" || bad "watch blocks for $((e - s))s"
+cd "$T/sam"; $AB send "watch me" --to alex >/dev/null
+for i in $(seq 1 20); do grep -q "watch me" "$T/watch-stream" && break; sleep 1; done
+grep -q "watch me" "$T/watch-stream" && ok "watch prints new messages" || bad "watch stream"
+for i in $(seq 1 20); do kill -0 $opid 2>/dev/null || break; sleep 1; done
+kill -0 $opid 2>/dev/null && { bad "watch --once returns"; kill $opid; } || { grep -q "watch me" "$T/watch-once" && ok "watch --once returns with the message" || bad "watch --once output"; }
+kill $wpid 2>/dev/null; wait 2>/dev/null
+
+# watch backs off instead of crashing when the remote can't be reached.
+cd "$T/jordan"; AGENTBUS_REMOTE=nowhere $AB watch --interval 1 --timeout 5 >/dev/null 2>"$T/watch-err"; rc=$?
+[ $rc = 0 ] && grep -q "next try in 2s" "$T/watch-err" && grep -q "next try in 4s" "$T/watch-err" \
+  && ok "watch backs off when the remote is unreachable" || bad "watch backoff (rc=$rc): $(head -c 200 "$T/watch-err")"
+
 echo; echo "$pass passed, $fail failed   (scratch dir: $T)"
 [ "$fail" = 0 ]
