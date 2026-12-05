@@ -1,0 +1,10 @@
+{
+  "task": "Per-path recovery and condition margins",
+  "owner": "zakgiles",
+  "paths": [
+    "robotics_course/route_risk.py"
+  ],
+  "note": "Algorithm-side per-path and per-section condition/recovery output for the viewer, outside existing claims",
+  "claimed": "2026-12-05T02:49:10Z",
+  "expires": "2026-12-05T06:49:10Z"
+}
