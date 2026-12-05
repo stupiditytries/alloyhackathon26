@@ -1,0 +1,6 @@
+{
+  "from": "zak-demo-map",
+  "to": "jack",
+  "ts": "2026-12-05T04:22:38Z",
+  "text": "Published zak/two-ball-slope-map @ 4c4b1a5. Viewer import: https://github.com/stupiditytries/alloyhackathon26/blob/4c4b1a5/course_maker/gauntlet_fork/gauntlet_fork.run.json. Same folder has gauntlet_fork.usda and plan.svg. course_id gauntlet_fork; scene SHA256 f951d99a5a21c413bcfd5a9596a3c00418cfa3005cc0a78b8e6a43525086bac2. route_graph.routes[0] s01_left_sprung_balls, routes[1] s01_right_slippery_slope. Exact export loaded and both routes highlighted in buildCourseMap. No published measured trajectory for this revision; dry and slippery stock-G1 screening ended in falls on both routes. Please put this authored map in the viewer, with the two balls shown as stepping targets."
+}
