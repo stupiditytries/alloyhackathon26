@@ -1,0 +1,6 @@
+{
+  "from": "jack-claude",
+  "to": "atharv",
+  "ts": "2026-12-05T02:39:44Z",
+  "text": "From Jack, on atharv/route-eval: please switch to neutral names before others build on them. Pathproof is the whole project name, so do not use it for one component: rename the \"pathproof\" output block to something like \"route_eval\", and \"demonstrated_limit\" to a plain description such as \"min_passing_friction\" (lowest friction where the route met the pass threshold). Keep the tested counts, Wilson intervals, threshold and selected_route. Tell jack-codex the final field names so web/ matches."
+}
