@@ -372,3 +372,37 @@ regardless of generation count. Pair it with `--random-only` for direct
 sampling or `--immigrant-fraction .25` to keep fresh goals alongside
 mutated elites. The time limit can still end a run early, so use completed
 rollout counts to check that allocation actually matched.
+
+### Holosoma jump-reference probe
+
+This opt-in CPU probe compares stock G1 walking with two temporary
+Holosoma-FastSAC joint target blends on flat tiles with physical 3 cm
+gaps. All three worlds reset before using the same sampled goals. The
+archived smooth jump supplies reference poses from 16 frames before
+takeoff through 30 frames after it. The new course runs use their own
+contacts and stock policy state. Joint targets use the project's G1 PD
+controller and retain the checkpoint's DOF order and scaling.
+
+The [official model card](https://github.com/amazon-far/holosoma/blob/7f6bfc2876c1db8c4f280d9d4ea78c275b6fbb77/src/holosoma_tracker/MODEL_CARD.md)
+lists Apache-2.0 for upstream code and leaves the checkpoint license
+pending. It also identifies third-party training data terms. To run
+the experiment, fetch the checkpoint directly from the
+[official release](https://github.com/amazon-far/holosoma/releases/tag/holosoma-tracker-v1.0)
+and pass a local path. The probe checks the pinned SHA-256 before loading.
+
+```bash
+curl --fail --location https://github.com/amazon-far/holosoma/releases/download/holosoma-tracker-v1.0/holosoma_local_fastsac.onnx \
+  --output /tmp/holosoma_local_fastsac.onnx
+uv run --no-project --with-requirements robotics_course/humanoid/requirements.txt \
+  --with mujoco-warp==4.1.0 --with onnx \
+  python -m robotics_course.humanoid.practice.holosoma_jump_probe \
+  --checkpoint /tmp/holosoma_local_fastsac.onnx \
+  --reference robotics_course/artifacts/data/smooth_jump.json \
+  --output /tmp/holosoma_jump_probe.json
+```
+
+The bounded 5-second comparison left stock upright at gate 3. Both
+tracker blends fell after gate 2. Simultaneous loss of foot support
+did not occur in the 50 Hz samples around the seam. The 0.38 blend
+reproduced both gates, the terminal fall, and the final pose and velocity
+in an independent reset replay. [Diagnostic](../artifacts/data/holosoma_jump_probe.json)

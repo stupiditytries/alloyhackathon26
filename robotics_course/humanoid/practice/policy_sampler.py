@@ -18,6 +18,26 @@ def heading(quaternion):
     return np.arctan2(2*(w*z + x*y), 1 - 2*(y*y + z*z))
 
 
+def landing_commands(obs, goals, speeds):
+    q, v = obs["qpos"], obs["qvel"]
+    rows = np.arange(len(q))
+    stage = np.minimum(obs["stage"], goals.shape[1]-1)
+    target = goals[rows, stage]
+    yaw = heading(q[:, 3:7])
+    dx, dy = (target - q[:, :2]).T
+    goal_heading = np.clip(np.arctan2(dy, np.maximum(.40, dx)), -.45, .45)
+    ending = stage == goals.shape[1]-1
+    vx = np.where(ending, np.clip(1.7*dx, -.16, speeds[:, 0]), speeds[:, 0])
+    vy = np.clip(2.1*dy - .32*v[:, 1], -.35, .35)
+    heading_error = (goal_heading - yaw + np.pi) % (2*np.pi) - np.pi
+    command = np.column_stack((
+        vx*np.cos(yaw) + vy*np.sin(yaw),
+        np.clip(-vx*np.sin(yaw) + vy*np.cos(yaw), -.32, .32),
+        np.clip(1.35*heading_error - .18*v[:, 5], -.48, .48),
+    ))
+    return command, dx, goal_heading, ending
+
+
 class LandingSampler:
     def __init__(self, course, policy_directory, reference, goals, weights):
         self.course = course
@@ -56,21 +76,7 @@ class LandingSampler:
 
     def __call__(self, obs, speeds, frame):
         q, v = obs["qpos"], obs["qvel"]
-        rows = np.arange(len(q))
-        stage = np.minimum(obs["stage"], self.goals.shape[1]-1)
-        target = self.goals[rows, stage]
-        yaw = heading(q[:, 3:7])
-        dx, dy = (target - q[:, :2]).T
-        goal_heading = np.clip(np.arctan2(dy, np.maximum(.40, dx)), -.45, .45)
-        ending = stage == self.goals.shape[1]-1
-        vx = np.where(ending, np.clip(1.7*dx, -.16, speeds[:, 0]), speeds[:, 0])
-        vy = np.clip(2.1*dy - .32*v[:, 1], -.35, .35)
-        heading_error = (goal_heading - yaw + np.pi) % (2*np.pi) - np.pi
-        command = np.column_stack((
-            vx*np.cos(yaw) + vy*np.sin(yaw),
-            np.clip(-vx*np.sin(yaw) + vy*np.cos(yaw), -.32, .32),
-            np.clip(1.35*heading_error - .18*v[:, 5], -.48, .48),
-        ))
+        command, dx, goal_heading, ending = landing_commands(obs, self.goals, speeds)
         joint_reference = np.zeros((len(q), self.course.model.nu))
         joint_weight = np.zeros_like(joint_reference)
         joints, joint_velocities, rotations, headings = self.frames
