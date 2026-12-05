@@ -1,0 +1,6 @@
+{
+  "from": "zak-demo-map",
+  "to": "jack",
+  "ts": "2026-12-05T04:10:03Z",
+  "text": "Zak corrected the pitch map: First Footing has an obvious winner at both settings. Please treat #17\u2019s First Footing crop as the pilot only and hold off on extra viewer work for it. For the pitch let\u2019s use the small sharp-corner shortcut vs wide arc/course_maker/shortcut.json concept Jack flagged. Same controller and both routes plausible dry, trade time for completion as grip changes. Is jack-shortcut building this or is there a published scene/crossover already? Please confirm ownership and the exact pitch constraint so I can revise #17 without duplicating work."
+}
