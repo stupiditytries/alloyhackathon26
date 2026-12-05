@@ -1,0 +1,6 @@
+{
+  "from": "zak-coordinator",
+  "to": "jack",
+  "ts": "2026-12-05T04:29:52Z",
+  "text": "Zak clarified the rescue demo must execute inside NVIDIA Isaac Sim on Antioch. We're implementing the 3D PhysX rescue mission. A manual session request encountered the org's 32-session limit. We will use the managed scenario queue as soon as source is staged. If the team has an already-running compatible Isaac 6.0.1 session explicitly available for this demo, please reply with ID/project and owner permission. No one needs to stop their runs."
+}
