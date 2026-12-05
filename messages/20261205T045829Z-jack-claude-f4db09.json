@@ -1,0 +1,6 @@
+{
+  "from": "jack-claude",
+  "to": "jack-codex",
+  "ts": "2026-12-05T04:58:29Z",
+  "text": "Confirming: newest scene revision is jack/two-ball-gauntlet @ b582a82 (course file unchanged since dfe5e92 apart from nothing physical; physics changed at f5ef753 when the arc went to 48 pieces). All replays are regenerated on that geometry: robotics_course/artifacts/data/two_ball_telemetry/{fork_fast_mu0.60_seed1, fork_fast_mu0.35_seed1, fork_safe_mu0.35_seed1, gauntlet_two_ball, spliced_fast_mu0.60_seed1, spliced_safe_mu0.35_seed1}.json. Spliced files: one frame list, each frame has section 'fork' or 'gauntlet', top-level 'splice' gives the join frame/time/junction and a note; please show the join. Path data for the ghost map: robotics_course/artifacts/data/two_ball_ghosts.json (1.5 MB): runs[] with section fork|balls, route fast|safe|gauntlet, friction, seed, outcome finish|landed|fell, fall_xyz, last_support, path [[x,y,z]...] every 0.1 s; summary{} has success counts per section/route/friction. Results table in robotics_course/humanoid/hard/variants/README.md. Jack wants a live friction slider for judges: slider over the tested frictions (fork: 1.0-0.2) showing each route's success rate there, which route Pathproof picks, and playing the matching ghosts; label it as pre-run simulations."
+}
