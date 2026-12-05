@@ -1,0 +1,40 @@
+<mujoco model="interior">
+  <option timestep="0.01" gravity="0 0 -9.81"/>
+  <visual><headlight ambient=".48 .48 .48" diffuse=".55 .55 .55"/></visual>
+  <default><geom rgba=".47 .43 .39 1"/></default>
+  <worldbody>
+    <light pos="1 0 3.05" dir="1 0 -1"/>
+    <geom name="floor" type="box" pos="6.5 0 -0.1" size="7.5 4 0.1" rgba=".26 .29 .32 1"/>
+    <geom name="ceiling" type="box" pos="6.5 0 3.25" size="7.5 4 0.1"/>
+    <geom name="rear_wall" type="box" pos="-1.1 0 1.575" size="0.1 4 1.575"/>
+    <geom name="front_wall" type="box" pos="14.1 0 1.575" size="0.1 4 1.575"/>
+    <geom name="south_wall" type="box" pos="6.5 -4.1 1.575" size="7.5 0.1 1.575"/>
+    <geom name="north_wall" type="box" pos="6.5 4.1 1.575" size="7.5 0.1 1.575"/>
+    <geom name="partition_a" type="box" pos="3 -1.2 1.58" size="0.16 2.8 1.58"/>
+    <geom name="blind_end" type="box" pos="2 -2.6 0.75" size="0.75 0.9 0.75" euler="0 0 -10"/>
+    <geom name="spine" type="box" pos="6.65 0.45 1.58" size="2.65 0.16 1.58"/>
+    <geom name="alcove_end" type="box" pos="8.2 2.6 1.58" size="0.18 1.4 1.58"/>
+    <geom name="fallen_cabinet" type="box" pos="5.75 -2.65 0.95" size="0.75 1 0.92" euler="0 -6 3"/>
+    <geom name="crosswall" type="box" pos="10.25 -2.6 1.58" size="0.19 1.4 1.58"/>
+    <geom name="final_partition" type="box" pos="11.8 1.9 1.58" size="0.16 2.1 1.58"/>
+    <geom name="low_duct" type="box" pos="12.7 -1.9 2.6" size="1.2 0.48 0.24"/>
+    <site name="wp_01" pos="0 0 1.25" size=".04" rgba="0 0 0 0"/>
+    <site name="wp_02" pos="0.65 -1.45 1.3" size=".04" rgba="0 0 0 0"/>
+    <site name="wp_03" pos="0.65 2.5 1.3" size=".04" rgba="0 0 0 0"/>
+    <site name="wp_04" pos="3.65 2.5 1.3" size=".04" rgba="0 0 0 0"/>
+    <site name="wp_05" pos="6.15 2.5 1.35" size=".04" rgba="0 0 0 0"/>
+    <site name="wp_06" pos="3.62 2.15 1.3" size=".04" rgba="0 0 0 0"/>
+    <site name="wp_07" pos="3.62 -0.7 1.3" size=".04" rgba="0 0 0 0"/>
+    <site name="wp_08" pos="6.4 -0.75 1.35" size=".04" rgba="0 0 0 0"/>
+    <site name="wp_09" pos="8.55 -1.8 1.3" size=".04" rgba="0 0 0 0"/>
+    <site name="wp_10" pos="9.55 -0.6 1.3" size=".04" rgba="0 0 0 0"/>
+    <site name="wp_11" pos="11 -0.72 1.35" size=".04" rgba="0 0 0 0"/>
+    <site name="wp_12" pos="12.95 -0.72 1.35" size=".04" rgba="0 0 0 0"/>
+    <site name="wp_13" pos="12.95 1.8 1.35" size=".04" rgba="0 0 0 0"/>
+    <site name="survivor_alcove" pos="7.8 2.5 1.25" size=".14" rgba=".05 .93 .78 1"/>
+    <site name="decoy_coat" pos="9.85 -1.8 1.3" size=".14" rgba=".95 .67 .12 1"/>
+    <site name="survivor_inner" pos="13.82 1.85 1.25" size=".14" rgba=".05 .93 .78 1"/>
+    <include file="airframe.xml"/>
+  </worldbody>
+  <include file="propulsion.xml"/>
+</mujoco>

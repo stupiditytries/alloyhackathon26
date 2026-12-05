@@ -1,0 +1,10 @@
+<mujoco model="Hummingbird FPV">
+  <option timestep=".01"/>
+  <statistic center="0 0 .12" extent=".52"/>
+  <worldbody>
+    <light pos=".3 -.5 1.8" dir="-.2 .3 -1"/>
+    <geom name="floor" type="plane" size="2 2 .05" rgba=".45 .53 .55 1"/>
+    <include file="airframe.xml"/>
+  </worldbody>
+  <include file="propulsion.xml"/>
+</mujoco>

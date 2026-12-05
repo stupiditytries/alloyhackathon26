@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "run_id": "2ad53334d5b04588aec68d81ced2fccf",
+  "events": [
+    {
+      "type": "trial_end",
+      "time_s": 0.0,
+      "finished": false,
+      "outcome": "search_exhausted"
+    }
+  ]
+}

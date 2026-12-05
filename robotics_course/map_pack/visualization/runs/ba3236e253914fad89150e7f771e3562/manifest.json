@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "runs": [
+    {
+      "run_id": "ba3236e253914fad89150e7f771e3562",
+      "course_id": "river_of_glass",
+      "course_revision": "fb9dca4316354bafcf57383b7bf3171a817b3632da30360ccdda014cb967c2e1",
+      "map_source_revision": "e1b559efc5cc160825674bca7f24476887f62b32",
+      "source_revision": "97faf88470ee5658802f1a820dca09ecb746196c",
+      "policy_source_revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+      "engine": "MuJoCo 4.1.0 on Antioch",
+      "antioch_revision": "rev-86e68e3fcc7f4621bfd31144c518ccd2a770c714da04fdd18ce1f6c01e166b7e",
+      "antioch_source_bundle": "src-1b45bc149f7aff206c0319cc83e14ef8416941cf7d0c8416751a18bb67208679",
+      "cohort": "baseline",
+      "finished": false,
+      "outcome": "fall",
+      "time_s": 53.1,
+      "seed": null,
+      "conditions": null,
+      "planned_route_ids": [
+        "s01_right_ice",
+        "s02_right_precision",
+        "s03_left_ice",
+        "s04_right_climb",
+        "s05_right_ice"
+      ],
+      "actual_route_ids": null,
+      "route_ids": null,
+      "source_url": "https://console.antioch.com/scenarios/ba3236e253914fad89150e7f771e3562?org_id=org_HnzN6KJUhcYpReO2",
+      "trajectory": "trajectory.json",
+      "events": "events.json",
+      "scene_metadata": "../../scenes/fb9dca4316354bafcf57383b7bf3171a817b3632da30360ccdda014cb967c2e1.run.json",
+      "mission_url": null,
+      "video_url": null,
+      "mcap": null,
+      "last_contact_gate": "junction_1"
+    }
+  ]
+}

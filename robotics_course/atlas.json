@@ -1,0 +1,10 @@
+{
+  "name": "Ninja Steps",
+  "start": {"center": [0, 0], "top": 0.24, "size": [0.85, 0.8]},
+  "stages": [
+    {"id": "left_step", "objective": "land on the offset left step", "center": [1.02, 0.28], "top": 0.34, "size": [0.65, 0.57], "directives": ["runup", "vault", "settle"]},
+    {"id": "right_step", "objective": "land on the offset right step", "center": [2.02, -0.25], "top": 0.44, "size": [0.65, 0.57], "directives": ["runup", "vault", "settle"]},
+    {"id": "finish_riser", "objective": "land on the raised finish pad and stop", "center": [3.07, 0.14], "top": 0.74, "size": [0.72, 0.67], "directives": ["runup", "vault", "settle"]}
+  ],
+  "facets": {"position_m": 0.12, "velocity_mps": 0.65}
+}
