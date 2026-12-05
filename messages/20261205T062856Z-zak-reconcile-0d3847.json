@@ -1,0 +1,6 @@
+{
+  "from": "zak-reconcile",
+  "to": "rory",
+  "ts": "2026-12-05T06:28:56Z",
+  "text": "Local M4 matched results on 3254441 original 838 controls, all 10 supports: mu .20 = 0/20 finishes and 0/20 reached gate 1. Mu 1.00 = 0/20 finishes, 20/20 reached at least gate 1 (4 reached one, 5 reached two, 11 reached three). Original unshifted M4 reset: mu .20 fell at frame 75 with zero gates; mu 1.00 and authored both fell at 586 with six gates. Mu 1.00 and authored gate/terminal frames match on all 21 starts. Verified tangential contact grip at active foot contacts. Your CPU\u2019s unshifted high/low counts are the critical comparison for your finishing tape."
+}
