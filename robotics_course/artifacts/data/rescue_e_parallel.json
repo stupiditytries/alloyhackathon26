@@ -1,0 +1,424 @@
+{
+  "course": "Ninja Gauntlet with run-up, moving sweepers, three compliant balls, eight ordered gates",
+  "code_revision": "075e11d",
+  "unchanged_course_geometry": true,
+  "backend": "native MuJoCo 4.1.0 CPU",
+  "physics_hz": 500,
+  "control_hz": 50,
+  "wall_seconds_per_worker": 600,
+  "generations": 8,
+  "population": 8,
+  "approach_population": 6,
+  "seeds": [
+    22,
+    23
+  ],
+  "parallel_workers": 6,
+  "seeded_prefix_file": "rescue_b_third_ball.json",
+  "seeded_prefix_gates": [
+    322,
+    395,
+    411,
+    440,
+    470
+  ],
+  "seeded_prefix_sha256": "479545e7acfe06f6e67331061e218839053dcc65e1df079a1300367233c24da8",
+  "protocol": {
+    "transfer_rank": true,
+    "diverse_handoffs": true,
+    "sample_goals": true,
+    "pink_noise_rad": 0.055,
+    "coupled_noise": true,
+    "noise_knots": 5,
+    "immigrant_fraction": 0.2,
+    "evaluation_budget": "fixed elapsed search time; attempt counts vary"
+  },
+  "cohorts": {
+    "long_d_seeded": {
+      "runs": [
+        {
+          "seed": 22,
+          "attempts": 13383,
+          "falls": 7903,
+          "control_frames": 138778,
+          "fall_rate": 0.5905252932825226,
+          "frames_per_attempt": 10.369722782634685,
+          "archive_cells_by_stage": {
+            "0": 29,
+            "1": 15,
+            "2": 5,
+            "3": 36,
+            "4": 249,
+            "5": 25
+          },
+          "dead_cells": 14,
+          "search_wall_s": 600.022,
+          "verified_prefix_gates": 5,
+          "verified_prefix_length": 476,
+          "gate_frames": [
+            322,
+            395,
+            411,
+            439,
+            472
+          ],
+          "archived_peak_gates": 5,
+          "finished": false,
+          "final_state_sha256": "9e839244b1f60e7394c53d64b8cae7793087a53cf6236755aed48bb9a7762585",
+          "spline_uses": 0,
+          "warm_starts": 845,
+          "max_stage_cells": 249,
+          "attempts_per_next_obstacle": {
+            "spring_ball_2": {
+              "tried": 5319,
+              "met": 4722,
+              "lost": 597,
+              "spline_launches": 0
+            },
+            "spring_ball_3": {
+              "tried": 1792,
+              "met": 758,
+              "lost": 1034,
+              "spline_launches": 0
+            },
+            "precision_landing": {
+              "tried": 6272,
+              "met": 0,
+              "lost": 6272,
+              "spline_launches": 0
+            }
+          },
+          "verified_final_pelvis_xyz_m": [
+            4.986109594602973,
+            0.15370570257789412,
+            1.3035831638686413
+          ],
+          "controls_in_common_with_seed": 432
+        },
+        {
+          "seed": 23,
+          "attempts": 12776,
+          "falls": 9204,
+          "control_frames": 135315,
+          "fall_rate": 0.7204132748904195,
+          "frames_per_attempt": 10.591343143393864,
+          "archive_cells_by_stage": {
+            "0": 29,
+            "1": 15,
+            "2": 5,
+            "3": 36,
+            "4": 184,
+            "5": 51,
+            "6": 7
+          },
+          "dead_cells": 15,
+          "search_wall_s": 600.047,
+          "verified_prefix_gates": 6,
+          "verified_prefix_length": 524,
+          "gate_frames": [
+            322,
+            395,
+            411,
+            440,
+            474,
+            518
+          ],
+          "archived_peak_gates": 6,
+          "finished": false,
+          "final_state_sha256": "183db3002d57279306a7e4d92608731b438d4916d8593be33dcf708307b3f6db",
+          "spline_uses": 0,
+          "warm_starts": 575,
+          "max_stage_cells": 184,
+          "attempts_per_next_obstacle": {
+            "spring_ball_2": {
+              "tried": 3072,
+              "met": 3018,
+              "lost": 54,
+              "spline_launches": 0
+            },
+            "spring_ball_3": {
+              "tried": 2048,
+              "met": 482,
+              "lost": 1566,
+              "spline_launches": 0
+            },
+            "precision_landing": {
+              "tried": 6656,
+              "met": 72,
+              "lost": 6584,
+              "spline_launches": 0
+            },
+            "warped_wall": {
+              "tried": 1000,
+              "met": 0,
+              "lost": 1000,
+              "spline_launches": 0
+            }
+          },
+          "verified_final_pelvis_xyz_m": [
+            5.970230385167776,
+            0.8218545509839461,
+            1.213542413832156
+          ],
+          "controls_in_common_with_seed": 432
+        }
+      ],
+      "total_attempts": 26159,
+      "pooled_frames_per_attempt": 10.477961695783478,
+      "pooled_fall_rate": 0.6539623074276539
+    },
+    "long_e_seeded": {
+      "runs": [
+        {
+          "seed": 22,
+          "attempts": 14297,
+          "falls": 9820,
+          "control_frames": 133487,
+          "fall_rate": 0.6868573826676925,
+          "frames_per_attempt": 9.336713995943205,
+          "archive_cells_by_stage": {
+            "0": 29,
+            "1": 22,
+            "2": 14,
+            "3": 37,
+            "4": 126,
+            "5": 20
+          },
+          "dead_cells": 18,
+          "search_wall_s": 600.021,
+          "verified_prefix_gates": 5,
+          "verified_prefix_length": 476,
+          "gate_frames": [
+            322,
+            395,
+            411,
+            440,
+            470
+          ],
+          "archived_peak_gates": 5,
+          "finished": false,
+          "final_state_sha256": "81254af6b54a687dab07b4e675ee789b75cd5967c9bf56a200be26f5475e1a6f",
+          "spline_uses": 2106,
+          "warm_starts": 732,
+          "max_stage_cells": 126,
+          "attempts_per_next_obstacle": {
+            "timed_push_poles": {
+              "tried": 48,
+              "met": 48,
+              "lost": 0,
+              "spline_launches": 0
+            },
+            "spring_ball_2": {
+              "tried": 4393,
+              "met": 4164,
+              "lost": 229,
+              "spline_launches": 0
+            },
+            "spring_ball_3": {
+              "tried": 2688,
+              "met": 265,
+              "lost": 2423,
+              "spline_launches": 1777
+            },
+            "precision_landing": {
+              "tried": 7168,
+              "met": 0,
+              "lost": 7168,
+              "spline_launches": 329
+            }
+          },
+          "verified_final_pelvis_xyz_m": [
+            4.986219325904778,
+            0.13810146725824063,
+            1.1277335030214717
+          ],
+          "controls_in_common_with_seed": 432
+        },
+        {
+          "seed": 23,
+          "attempts": 11232,
+          "falls": 8072,
+          "control_frames": 125505,
+          "fall_rate": 0.7186609686609686,
+          "frames_per_attempt": 11.173878205128204,
+          "archive_cells_by_stage": {
+            "0": 29,
+            "1": 15,
+            "2": 52,
+            "3": 76,
+            "4": 160,
+            "5": 13
+          },
+          "dead_cells": 13,
+          "search_wall_s": 600.025,
+          "verified_prefix_gates": 4,
+          "verified_prefix_length": 454,
+          "gate_frames": [
+            322,
+            395,
+            411,
+            440
+          ],
+          "archived_peak_gates": 5,
+          "finished": false,
+          "final_state_sha256": "c286ebcd304da05c86ef76e532790dce8489fa3c5e74d1ab631c70e295cfa332",
+          "spline_uses": 3279,
+          "warm_starts": 607,
+          "max_stage_cells": 160,
+          "attempts_per_next_obstacle": {
+            "spring_ball_1": {
+              "tried": 288,
+              "met": 271,
+              "lost": 17,
+              "spline_launches": 10
+            },
+            "spring_ball_2": {
+              "tried": 3072,
+              "met": 2591,
+              "lost": 481,
+              "spline_launches": 0
+            },
+            "spring_ball_3": {
+              "tried": 2880,
+              "met": 298,
+              "lost": 2582,
+              "spline_launches": 1479
+            },
+            "precision_landing": {
+              "tried": 4992,
+              "met": 0,
+              "lost": 4992,
+              "spline_launches": 1790
+            }
+          },
+          "verified_final_pelvis_xyz_m": [
+            4.394454600099068,
+            0.18850127146989953,
+            1.3913617814172814
+          ],
+          "controls_in_common_with_seed": 440
+        }
+      ],
+      "total_attempts": 25529,
+      "pooled_frames_per_attempt": 10.145011555485919,
+      "pooled_fall_rate": 0.7008500137098985
+    },
+    "long_e_reset": {
+      "runs": [
+        {
+          "seed": 22,
+          "attempts": 10594,
+          "falls": 8434,
+          "control_frames": 131398,
+          "fall_rate": 0.7961110062299415,
+          "frames_per_attempt": 12.40305833490655,
+          "archive_cells_by_stage": {
+            "0": 17,
+            "1": 275,
+            "2": 251,
+            "3": 48
+          },
+          "dead_cells": 11,
+          "search_wall_s": 600.028,
+          "verified_prefix_gates": 3,
+          "verified_prefix_length": 492,
+          "gate_frames": [
+            322,
+            422,
+            487
+          ],
+          "archived_peak_gates": 3,
+          "finished": false,
+          "final_state_sha256": "d5df9bf398d60a7622c53d3f0daf7f38e0d471207703439e32029749e561e096",
+          "spline_uses": 3435,
+          "warm_starts": 424,
+          "max_stage_cells": 275,
+          "attempts_per_next_obstacle": {
+            "timed_push_poles": {
+              "tried": 3090,
+              "met": 2003,
+              "lost": 1045,
+              "spline_launches": 0
+            },
+            "spring_ball_1": {
+              "tried": 1488,
+              "met": 115,
+              "lost": 1373,
+              "spline_launches": 1008
+            },
+            "spring_ball_2": {
+              "tried": 6016,
+              "met": 0,
+              "lost": 6016,
+              "spline_launches": 2427
+            }
+          },
+          "verified_final_pelvis_xyz_m": [
+            3.3980787356447135,
+            -0.18355510944377587,
+            1.126266012597853
+          ],
+          "controls_in_common_with_seed": null
+        },
+        {
+          "seed": 23,
+          "attempts": 10098,
+          "falls": 6972,
+          "control_frames": 139855,
+          "fall_rate": 0.6904337492572786,
+          "frames_per_attempt": 13.849772232125174,
+          "archive_cells_by_stage": {
+            "0": 17,
+            "1": 371,
+            "2": 232,
+            "3": 167
+          },
+          "dead_cells": 0,
+          "search_wall_s": 600.058,
+          "verified_prefix_gates": 3,
+          "verified_prefix_length": 454,
+          "gate_frames": [
+            322,
+            407,
+            444
+          ],
+          "archived_peak_gates": 3,
+          "finished": false,
+          "final_state_sha256": "d4e7e14f42c1f9eabc40b7850793df27be5ab3c86e2611af78be8faebe953b8d",
+          "spline_uses": 3811,
+          "warm_starts": 477,
+          "max_stage_cells": 371,
+          "attempts_per_next_obstacle": {
+            "timed_push_poles": {
+              "tried": 1968,
+              "met": 1151,
+              "lost": 592,
+              "spline_launches": 0
+            },
+            "spring_ball_1": {
+              "tried": 2754,
+              "met": 1750,
+              "lost": 1004,
+              "spline_launches": 344
+            },
+            "spring_ball_2": {
+              "tried": 5376,
+              "met": 0,
+              "lost": 5376,
+              "spline_launches": 3467
+            }
+          },
+          "verified_final_pelvis_xyz_m": [
+            3.5482412596796014,
+            0.11909631609813408,
+            1.2421399528293635
+          ],
+          "controls_in_common_with_seed": null
+        }
+      ],
+      "total_attempts": 20692,
+      "pooled_frames_per_attempt": 13.10907597138991,
+      "pooled_fall_rate": 0.7445389522520781
+    }
+  }
+}
