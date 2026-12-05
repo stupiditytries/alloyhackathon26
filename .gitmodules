@@ -1,0 +1,3 @@
+[submodule "sm64-AI-binds"]
+	path = sm64-AI-binds
+	url = https://github.com/Gumbo64/sm64-AI-binds.git
