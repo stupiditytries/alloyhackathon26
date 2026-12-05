@@ -1,0 +1,8 @@
+{
+  "task": "Research faster fork success estimates",
+  "owner": "zak-path-research",
+  "paths": [],
+  "note": "Read-only analysis of fa284862 and 0639482. No code changes or new rollouts.",
+  "claimed": "2026-12-05T06:05:14Z",
+  "expires": "2026-12-05T10:05:14Z"
+}
