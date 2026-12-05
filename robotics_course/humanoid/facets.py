@@ -102,6 +102,23 @@ def universal(state, robot):
                    *bins(robot.hips,.43),*bins(robot.knees,.43))
 
 
+def ball_landing_facet(stance, robot, ankle_offsets):
+    """Distinguish landing geometry by foot and by actual contact mode."""
+    if not ankle_offsets:
+        return ()
+    if stance in (1, 2):
+        support = stance - 1
+        swing = 1 - support
+        return ("landing", "single", *bins(ankle_offsets[swing], .14),
+                *bins(ankle_offsets[support], .23),
+                *bins((robot.knees[support], robot.ankles[support]), .27))
+    left, right = ankle_offsets
+    if stance == 0:
+        return ("landing", "flight", *bins(left, .18), *bins(right, .18))
+    return ("landing", "double", *bins(left, .18), *bins(right, .18),
+            *bins(robot.knees, .32), *bins(robot.ankles, .32))
+
+
 def local_locomotion(name, state, robot, target_x):
     """Use limb-specific details only where the current move makes them predictive."""
     if name in ("balance_beam","timed_push_poles") and abs(state.xyz[0]-target_x)<.85:
@@ -109,11 +126,6 @@ def local_locomotion(name, state, robot, target_x):
         risk = abs(dcm_y) > .14 or abs(robot.gravity[1]) > .16
         return ("balance",*bins((dcm_y,),.17),
                 *(bins(robot.local_omega[:1],.8) if risk else (0,)))
-    if name.startswith("spring_ball") and abs(state.xyz[0]-target_x)<.62:
-        stance = 0 if state.stance==1 else 1
-        swing = 1-stance
-        return ("landing",*bins(robot.feet[swing][:1],.16),*bins(robot.feet[swing][2:],.14),
-                *bins((robot.knees[stance],robot.ankles[stance]),.27))
     if name in ("incline","warped_wall","long_jump"):
         if name=="incline" or abs(state.xyz[0]-target_x)<.9:
             stance_leg = 0 if state.stance&1 else 1

@@ -1,0 +1,48 @@
+{
+  "comparison": "Legacy pelvis-local foot projection and fabricated right support vs live intended ball-cap ankle offsets with explicit stance roles",
+  "approach_region": "Intended ball stage, pelvis x within 0.62 m of the gate",
+  "replay_verified": true,
+  "paired_metrics_order": ["old", "new"],
+  "replays": [
+    {
+      "replay": "portfolio_reset_search.json",
+      "frames_verified": 442,
+      "landing_regions": {
+        "red_ball_one": {"frames": 16, "stance_frames": {"left": 5, "double": 2, "right": 3, "flight": 6}, "prior_cells_split": 0, "new_cells_merging_prior": 0, "cells": [16, 16], "median_dwell_frames": [1.0, 1.0], "max_dwell_frames": [1, 1], "reentries": [0, 0]},
+        "red_ball_two": {"frames": 24, "stance_frames": {"left": 7, "flight": 3, "right": 14}, "prior_cells_split": 2, "new_cells_merging_prior": 1, "cells": [22, 23], "median_dwell_frames": [1.0, 1], "max_dwell_frames": [2, 2], "reentries": [0, 0]},
+        "red_ball_three": {"frames": 1, "stance_frames": {"right": 1}, "prior_cells_split": 0, "new_cells_merging_prior": 0, "cells": [1, 1], "median_dwell_frames": [1, 1], "max_dwell_frames": [1, 1], "reentries": [0, 0]}
+      }
+    },
+    {
+      "replay": "split_takeoff_refined.json",
+      "frames_verified": 432,
+      "landing_regions": {
+        "red_ball_one": {"frames": 26, "stance_frames": {"left": 4, "right": 9, "double": 2, "flight": 11}, "prior_cells_split": 0, "new_cells_merging_prior": 0, "cells": [26, 26], "median_dwell_frames": [1.0, 1.0], "max_dwell_frames": [1, 1], "reentries": [0, 0]},
+        "red_ball_two": {"frames": 13, "stance_frames": {"left": 3, "right": 6, "flight": 4}, "prior_cells_split": 0, "new_cells_merging_prior": 0, "cells": [13, 13], "median_dwell_frames": [1, 1], "max_dwell_frames": [1, 1], "reentries": [0, 0]}
+      }
+    },
+    {
+      "replay": "pretrained_tracker_blend.json",
+      "frames_verified": 443,
+      "landing_regions": {
+        "red_ball_one": {"frames": 15, "stance_frames": {"left": 5, "double": 2, "right": 3, "flight": 5}, "prior_cells_split": 0, "new_cells_merging_prior": 0, "cells": [15, 15], "median_dwell_frames": [1, 1], "max_dwell_frames": [1, 1], "reentries": [0, 0]},
+        "red_ball_two": {"frames": 25, "stance_frames": {"left": 5, "flight": 4, "right": 15, "double": 1}, "prior_cells_split": 0, "new_cells_merging_prior": 0, "cells": [24, 24], "median_dwell_frames": [1.0, 1.0], "max_dwell_frames": [2, 2], "reentries": [0, 0]}
+      }
+    },
+    {
+      "replay": "whole_body_low_drift.json",
+      "frames_verified": 450,
+      "landing_regions": {
+        "red_ball_one": {"frames": 19, "stance_frames": {"double": 4, "right": 13, "left": 2}, "prior_cells_split": 0, "new_cells_merging_prior": 1, "cells": [17, 16], "median_dwell_frames": [1, 1.0], "max_dwell_frames": [2, 2], "reentries": [0, 0]},
+        "red_ball_two": {"frames": 22, "stance_frames": {"right": 15, "flight": 6, "left": 1}, "prior_cells_split": 1, "new_cells_merging_prior": 0, "cells": [21, 22], "median_dwell_frames": [1, 1.0], "max_dwell_frames": [2, 1], "reentries": [0, 0]}
+      }
+    },
+    {
+      "replay": "ball_transfer_support_rank.json",
+      "frames_verified": 418,
+      "landing_regions": {
+        "red_ball_one": {"frames": 15, "stance_frames": {"double": 5, "right": 10}, "prior_cells_split": 3, "new_cells_merging_prior": 0, "cells": [10, 14], "median_dwell_frames": [1.0, 1.0], "max_dwell_frames": [4, 2], "reentries": [0, 0]}
+      }
+    }
+  ]
+}

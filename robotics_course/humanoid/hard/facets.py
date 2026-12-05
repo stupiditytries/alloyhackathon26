@@ -1,7 +1,7 @@
 """Compact keys with obstacle-local phase and compliance lenses."""
 import math
 
-from ..facets import local_locomotion, universal
+from ..facets import ball_landing_facet, local_locomotion, universal
 from .course import ATLAS, BALLS_BY_ID, STAGES
 
 
@@ -28,8 +28,10 @@ def facet(s, *, phase_lenses=True):
         key = universal(s,s.robot)
         if s.stage < len(STAGES):
             stage = STAGES[s.stage]
-            lens = "spring_ball" if stage["surface"] in BALLS_BY_ID else stage["id"]
-            key += local_locomotion(lens,s,s.robot,stage["gate_x"])
+            if stage["surface"] in BALLS_BY_ID:
+                key += ball_landing_facet(s.stance, s.robot, s.ball_landing_offsets)
+            else:
+                key += local_locomotion(stage["id"],s,s.robot,stage["gate_x"])
     if phase_lenses:
         key += obstacle_lenses(s)
     if s.ball_support_normal > 0:

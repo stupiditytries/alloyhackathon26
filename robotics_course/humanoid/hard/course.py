@@ -1,5 +1,5 @@
 """A physical obstacle course with compliant balls and force-limited sweepers."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 import math
 from pathlib import Path
@@ -14,6 +14,7 @@ ATLAS = json.loads((ROOT / "atlas.json").read_text())
 STAGES = ATLAS["stages"]
 BALLS_BY_ID = {ball["id"]: ball for ball in ATLAS["balls"]}
 SURFACES_BY_ID = {surface["id"]: surface for surface in ATLAS["surfaces"]}
+BALL_LANDING_HALF_WIDTH = .62
 
 
 def is_ball_transfer(stage):
@@ -76,6 +77,7 @@ class State:
     obstacle_time: float = 0.0
     nearby_balls: tuple = ()
     intended_contact: bool = False
+    ball_landing_offsets: tuple = ()
 
 
 class Gauntlet(Humanoid):
@@ -91,7 +93,8 @@ class Gauntlet(Humanoid):
         self.supports = {self.model.geom(item["id"]).id: i
                          for i,item in enumerate([*ATLAS["surfaces"], *ATLAS["balls"]])}
         self.stage_mask = [1 << self.supports[self.model.geom(item["surface"]).id] for item in STAGES]
-        self.foot_mask = {body: 1 << i for i, body in enumerate(sorted(self.foot_bodies))}
+        self.ordered_feet = tuple(self.model.body(f"{side}_ankle_roll_link").id for side in ("left", "right"))
+        self.foot_mask = {body: 1 << i for i, body in enumerate(self.ordered_feet)}
         self.poles = [self.model.joint(pole["id"]+"_joint").id for pole in ATLAS["poles"]]
         self.pole_q = self.model.jnt_qposadr[self.poles]
         self.pole_v = self.model.jnt_dofadr[self.poles]
@@ -173,8 +176,14 @@ class Gauntlet(Humanoid):
                       obstacle_time=float(self.data.time), nearby_balls=tuple(nearby_balls),
                       intended_contact=target is not None and bool(support & self.stage_mask[self.stage]))
         if self.robot_facets:
-            from dataclasses import replace
-            return replace(state,robot=self.robot_facets.observe(self,state,support_contacts))
+            landing_offsets = ()
+            ball = BALLS_BY_ID.get(target)
+            if ball is not None and abs(x - STAGES[self.stage]["gate_x"]) < BALL_LANDING_HALF_WIDTH:
+                cap = self.data.geom(target).xpos.copy()
+                cap[2] += ball["radius"]
+                landing_offsets = tuple(tuple(self.data.xpos[foot] - cap) for foot in self.ordered_feet)
+            return replace(state, robot=self.robot_facets.observe(self,state,support_contacts),
+                           ball_landing_offsets=landing_offsets)
         return state
 
     def step(self, command):
