@@ -1,0 +1,212 @@
+#usda 1.0
+(
+    defaultPrim = "Course"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Course"
+{
+    def Scope "Materials"
+    {
+        def Material "Surface" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:staticFriction = 0.8
+            float physics:dynamicFriction = 0.8
+        }
+
+        def Material "Traction_1" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:staticFriction = 0.28
+            float physics:dynamicFriction = 0.28
+            uniform token physxMaterial:frictionCombineMode = "min"
+        }
+
+        def Material "SprungBall" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:staticFriction = 1.0
+            float physics:dynamicFriction = 1.0
+        }
+    }
+
+    def Xform "Geometry"
+    {
+        def Cube "start" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.0, 0.0, -0.1)
+            double xformOp:rotateZ = 0.0
+            double3 xformOp:scale = (1.6, 3.6, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.26, 0.4, 0.47)]
+            rel material:binding:physics = </Course/Materials/Surface>
+        }
+
+        def Cube "takeoff" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.025, 0.9, -0.1)
+            double xformOp:rotateZ = 0.0
+            double3 xformOp:scale = (0.45, 0.96, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.26, 0.4, 0.47)]
+            rel material:binding:physics = </Course/Materials/Surface>
+        }
+
+        def Cube "landing" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (3.085, 0.9, -0.1)
+            double xformOp:rotateZ = 0.0
+            double3 xformOp:scale = (0.45, 0.96, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.26, 0.4, 0.47)]
+            rel material:binding:physics = </Course/Materials/Surface>
+        }
+
+        def Cube "side_slope" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (2.055, -0.87581, -0.09703)
+            double3 xformOp:rotateXYZ = (14, -0.0, 0.0)
+            double3 xformOp:scale = (2.51, 1.2, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.26, 0.64, 0.77)]
+            rel material:binding:physics = </Course/Materials/Traction_1>
+        }
+
+        def Cube "finish" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (4.11, 0.0, -0.1)
+            double xformOp:rotateZ = 0.0
+            double3 xformOp:scale = (1.6, 3.6, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.23, 0.55, 0.43)]
+            rel material:binding:physics = </Course/Materials/Surface>
+        }
+
+        def Cube "catch_floor" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (2.055, 0.0, -1.75)
+            double xformOp:rotateZ = 0.0
+            double3 xformOp:scale = (6.51, 4.4, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.13, 0.17, 0.2)]
+            rel material:binding:physics = </Course/Materials/Surface>
+        }
+
+        def Sphere "red_ball_one" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+        )
+        {
+            double radius = 0.35
+            float3[] extent = [(-0.35, -0.35, -0.35), (0.35, 0.35, 0.35)]
+            double3 xformOp:translate = (1.68, 0.81, -0.29)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            float physics:mass = 7
+            vector3f physics:velocity = (0, 0, 0)
+            vector3f physics:angularVelocity = (0, 0, 0)
+            color3f[] primvars:displayColor = [(0.92, 0.27, 0.14)]
+            rel material:binding:physics = </Course/Materials/SprungBall>
+        }
+
+        def Sphere "red_ball_two" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+        )
+        {
+            double radius = 0.35
+            float3[] extent = [(-0.35, -0.35, -0.35), (0.35, 0.35, 0.35)]
+            double3 xformOp:translate = (2.43, 0.99, -0.27)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            float physics:mass = 7
+            vector3f physics:velocity = (0, 0, 0)
+            vector3f physics:angularVelocity = (0, 0, 0)
+            color3f[] primvars:displayColor = [(0.92, 0.27, 0.14)]
+            rel material:binding:physics = </Course/Materials/SprungBall>
+        }
+
+        def PhysicsJoint "red_ball_one_mount" (
+            prepend apiSchemas = ["PhysicsLimitAPI:transX", "PhysicsDriveAPI:transX", "PhysicsLimitAPI:rotX", "PhysicsLimitAPI:transY", "PhysicsDriveAPI:transY", "PhysicsLimitAPI:rotY", "PhysicsLimitAPI:transZ", "PhysicsDriveAPI:transZ", "PhysicsLimitAPI:rotZ"]
+        )
+        {
+            rel physics:body1 = </Course/Geometry/red_ball_one>
+            point3f physics:localPos0 = (1.68, 0.81, -0.29)
+            float limit:transX:physics:low = -0.085
+            float limit:transX:physics:high = 0.085
+            float drive:transX:physics:stiffness = 1700
+            float drive:transX:physics:damping = 21
+            float drive:transX:physics:targetPosition = 0.0
+            float limit:rotX:physics:low = 1
+            float limit:rotX:physics:high = -1
+            float limit:transY:physics:low = -0.12
+            float limit:transY:physics:high = 0.12
+            float drive:transY:physics:stiffness = 1200
+            float drive:transY:physics:damping = 17
+            float drive:transY:physics:targetPosition = 0.0
+            float limit:rotY:physics:low = 1
+            float limit:rotY:physics:high = -1
+            float limit:transZ:physics:low = -0.14
+            float limit:transZ:physics:high = 0.09
+            float drive:transZ:physics:stiffness = 2200
+            float drive:transZ:physics:damping = 16
+            float drive:transZ:physics:targetPosition = 0.035
+            float limit:rotZ:physics:low = 1
+            float limit:rotZ:physics:high = -1
+        }
+
+        def PhysicsJoint "red_ball_two_mount" (
+            prepend apiSchemas = ["PhysicsLimitAPI:transX", "PhysicsDriveAPI:transX", "PhysicsLimitAPI:rotX", "PhysicsLimitAPI:transY", "PhysicsDriveAPI:transY", "PhysicsLimitAPI:rotY", "PhysicsLimitAPI:transZ", "PhysicsDriveAPI:transZ", "PhysicsLimitAPI:rotZ"]
+        )
+        {
+            rel physics:body1 = </Course/Geometry/red_ball_two>
+            point3f physics:localPos0 = (2.43, 0.99, -0.27)
+            float limit:transX:physics:low = -0.085
+            float limit:transX:physics:high = 0.085
+            float drive:transX:physics:stiffness = 1700
+            float drive:transX:physics:damping = 21
+            float drive:transX:physics:targetPosition = 0.0
+            float limit:rotX:physics:low = 1
+            float limit:rotX:physics:high = -1
+            float limit:transY:physics:low = -0.12
+            float limit:transY:physics:high = 0.12
+            float drive:transY:physics:stiffness = 1200
+            float drive:transY:physics:damping = 17
+            float drive:transY:physics:targetPosition = 0.0
+            float limit:rotY:physics:low = 1
+            float limit:rotY:physics:high = -1
+            float limit:transZ:physics:low = -0.14
+            float limit:transZ:physics:high = 0.09
+            float drive:transZ:physics:stiffness = 2200
+            float drive:transZ:physics:damping = 16
+            float drive:transZ:physics:targetPosition = 0.035
+            float limit:rotZ:physics:low = 1
+            float limit:rotZ:physics:high = -1
+        }
+    }
+}

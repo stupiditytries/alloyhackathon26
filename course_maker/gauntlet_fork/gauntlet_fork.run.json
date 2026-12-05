@@ -1,0 +1,356 @@
+{
+  "title": "Gauntlet Fork",
+  "description": "Two sprung balls on the left or a continuous, outward-banked slope on the right.",
+  "route_graph": {
+    "nodes": [
+      {
+        "id": "start",
+        "center": [
+          0,
+          0,
+          0.8
+        ],
+        "size": [
+          0.6,
+          3.6,
+          2
+        ]
+      },
+      {
+        "id": "finish",
+        "center": [
+          4.11,
+          0,
+          0.8
+        ],
+        "size": [
+          0.6,
+          3.6,
+          2
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "id": "s01_left_sprung_balls",
+        "from": "start",
+        "to": "finish",
+        "choice": "left",
+        "obstacle": "sprung_balls",
+        "entry": [
+          0.8,
+          0.9,
+          0
+        ],
+        "exit": [
+          3.31,
+          0.9,
+          0
+        ],
+        "platforms": [
+          "takeoff",
+          "landing"
+        ],
+        "balls": [
+          "red_ball_one",
+          "red_ball_two"
+        ],
+        "wind_zones": [],
+        "gap_lengths_m": [
+          0.08,
+          0.0713,
+          0.08
+        ],
+        "required_contact_order": [
+          "takeoff",
+          "red_ball_one",
+          "red_ball_two",
+          "landing",
+          "finish"
+        ]
+      },
+      {
+        "id": "s01_right_slippery_slope",
+        "from": "start",
+        "to": "finish",
+        "choice": "right",
+        "obstacle": "slippery_slope",
+        "entry": [
+          0.8,
+          -0.9,
+          0
+        ],
+        "exit": [
+          3.31,
+          -0.9,
+          0
+        ],
+        "platforms": [
+          "side_slope"
+        ],
+        "balls": [],
+        "wind_zones": [],
+        "gap_lengths_m": [],
+        "required_contact_order": [
+          "side_slope",
+          "finish"
+        ]
+      }
+    ]
+  },
+  "geometry": {
+    "platforms": [
+      {
+        "id": "start",
+        "center": [
+          0.0,
+          0.0,
+          -0.1
+        ],
+        "size": [
+          1.6,
+          3.6,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.26,
+          0.4,
+          0.47
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "takeoff",
+        "center": [
+          1.025,
+          0.9,
+          -0.1
+        ],
+        "size": [
+          0.45,
+          0.96,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.26,
+          0.4,
+          0.47
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "landing",
+        "center": [
+          3.085,
+          0.9,
+          -0.1
+        ],
+        "size": [
+          0.45,
+          0.96,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.26,
+          0.4,
+          0.47
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "side_slope",
+        "center": [
+          2.055,
+          -0.87581,
+          -0.09703
+        ],
+        "size": [
+          2.51,
+          1.2,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.26,
+          0.64,
+          0.77
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 14,
+        "friction": 0.28
+      },
+      {
+        "id": "finish",
+        "center": [
+          4.11,
+          0.0,
+          -0.1
+        ],
+        "size": [
+          1.6,
+          3.6,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.23,
+          0.55,
+          0.43
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "catch_floor",
+        "center": [
+          2.055,
+          0.0,
+          -1.75
+        ],
+        "size": [
+          6.51,
+          4.4,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.13,
+          0.17,
+          0.2
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      }
+    ],
+    "balls": [
+      {
+        "id": "red_ball_one",
+        "center": [
+          1.68,
+          0.81,
+          -0.29
+        ],
+        "radius": 0.35,
+        "mass": 7,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "angular_velocity": [
+          0,
+          0,
+          0
+        ],
+        "springs": [
+          {
+            "low": -0.085,
+            "high": 0.085,
+            "stiffness": 1700,
+            "damping": 21,
+            "rest": 0.0
+          },
+          {
+            "low": -0.12,
+            "high": 0.12,
+            "stiffness": 1200,
+            "damping": 17,
+            "rest": 0.0
+          },
+          {
+            "low": -0.14,
+            "high": 0.09,
+            "stiffness": 2200,
+            "damping": 16,
+            "rest": 0.035
+          }
+        ]
+      },
+      {
+        "id": "red_ball_two",
+        "center": [
+          2.43,
+          0.99,
+          -0.27
+        ],
+        "radius": 0.35,
+        "mass": 7,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "angular_velocity": [
+          0,
+          0,
+          0
+        ],
+        "springs": [
+          {
+            "low": -0.085,
+            "high": 0.085,
+            "stiffness": 1700,
+            "damping": 21,
+            "rest": 0.0
+          },
+          {
+            "low": -0.12,
+            "high": 0.12,
+            "stiffness": 1200,
+            "damping": 17,
+            "rest": 0.0
+          },
+          {
+            "low": -0.14,
+            "high": 0.09,
+            "stiffness": 2200,
+            "damping": 16,
+            "rest": 0.035
+          }
+        ]
+      }
+    ]
+  },
+  "surface_contact_priorities": {
+    "side_slope": 2
+  },
+  "wind_zones": [],
+  "course_id": "gauntlet_fork",
+  "scene": "gauntlet_fork.usda",
+  "scene_sha256": "f951d99a5a21c413bcfd5a9596a3c00418cfa3005cc0a78b8e6a43525086bac2",
+  "surface_friction": 0.8,
+  "start": {
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "heading_degrees": 0
+  },
+  "checkpoints": [],
+  "finish": {
+    "id": "finish",
+    "center": [
+      4.11,
+      0,
+      0.8
+    ],
+    "size": [
+      0.6,
+      3.6,
+      2
+    ]
+  },
+  "fall_below_z": -0.8
+}
