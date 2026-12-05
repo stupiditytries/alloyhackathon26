@@ -16,6 +16,13 @@ def _foot_quaternions(xquat: wp.array2d(dtype=wp.quat), bodies: wp.array(dtype=i
     quats[world, side] = xquat[world, bodies[side]]
 
 
+@wp.kernel
+def _foot_positions(xpos: wp.array2d(dtype=wp.vec3), bodies: wp.array(dtype=int),
+                    positions: wp.array2d(dtype=wp.vec3)):
+    world, side = wp.tid()
+    positions[world, side] = xpos[world, bodies[side]]
+
+
 def _gate_contacts(stages, masks, gate_frames, foot_contacts):
     """Report the first sampled target contact in each ordered leg and the gate contact."""
     def feet(frame, target):
@@ -50,7 +57,7 @@ def _target_codec(course, desired, commands):
 
 
 def _run(course, population, max_frames, controller, *, device, sample_every, source,
-         track_foot_quat, policy_adapter, selected_world=None):
+         track_foot_quat, policy_adapter, selected_world=None, track_foot_pos=False):
     worlds = len(population)
     if worlds < 1 or max_frames < 1 or sample_every < 0:
         raise ValueError("positive world count and horizon required; sample_every cannot be negative")
@@ -83,11 +90,15 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
         stage = np.zeros(worlds, dtype=np.int32)
         support = np.zeros(worlds, dtype=np.int32)
         foot_support = np.zeros((worlds, 2), dtype=np.int32)
-        if track_foot_quat:
+        if track_foot_quat or track_foot_pos:
             bodies = [course.model.body(f"{name}_ankle_roll_link").id for name in ("left", "right")]
-            foot_quat = np.broadcast_to(course.data.xquat[bodies], (worlds, 2, 4)).astype(np.float32)
             foot_bodies = wp.array(bodies, dtype=int)
+        if track_foot_quat:
+            foot_quat = np.broadcast_to(course.data.xquat[bodies], (worlds, 2, 4)).astype(np.float32)
             device_quats = wp.empty((worlds, 2), dtype=wp.quat)
+        if track_foot_pos:
+            foot_pos = np.broadcast_to(course.data.xpos[bodies], (worlds, 2, 3)).astype(np.float32)
+            device_foot_pos = wp.empty((worlds, 2), dtype=wp.vec3)
         dwell = np.zeros(worlds, dtype=np.int32)
         alive = np.ones(worlds, dtype=bool)
         finished = np.zeros(worlds, dtype=bool)
@@ -114,6 +125,8 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
             }
             if track_foot_quat:
                 observations["foot_quat"] = foot_quat
+            if track_foot_pos:
+                observations["foot_pos"] = foot_pos
             commands = np.array(controller(observations, population, frame), dtype=np.float64)
             widths = (3, 3 + course.model.nu, 3 + 2 * course.model.nu)
             if commands.ndim != 2 or commands.shape[0] != worlds or commands.shape[1] not in widths:
@@ -140,6 +153,10 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
                 wp.launch(_foot_quaternions, dim=(worlds, 2),
                           inputs=[data.xquat, foot_bodies, device_quats])
                 foot_quat = device_quats.numpy()
+            if track_foot_pos:
+                wp.launch(_foot_positions, dim=(worlds, 2),
+                          inputs=[data.xpos, foot_bodies, device_foot_pos])
+                foot_pos = device_foot_pos.numpy()
             upright = 1. - 2. * np.sum(qpos[:, 4:6] ** 2, axis=1)
             finite = np.isfinite(qpos).all(axis=1) & np.isfinite(qvel).all(axis=1)
             valid = (qpos[:, 2] >= course.minimum_z) & (upright >= course.minimum_upright)
@@ -224,11 +241,12 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
 
 
 def run_practice(course, population, max_frames, controller, *, device="cuda:0",
-                 sample_every=0, source="closed_loop", track_foot_quat=False, policy_adapter=None):
-    """Evaluate controllers with 50 Hz left/right support masks and optional WXYZ foot orientations."""
+                 sample_every=0, source="closed_loop", track_foot_quat=False,
+                 track_foot_pos=False, policy_adapter=None):
+    """Evaluate at 50 Hz with support masks and optional ankle link WXYZ orientations and XYZ."""
     return _run(course, population, max_frames, controller, device=device,
                 sample_every=sample_every, source=source, track_foot_quat=track_foot_quat,
-                policy_adapter=policy_adapter)
+                policy_adapter=policy_adapter, track_foot_pos=track_foot_pos)
 
 
 def replay_practice(course, tape, *, device="cuda:0", sample_every=0, worlds=2, policy_adapter=None,
