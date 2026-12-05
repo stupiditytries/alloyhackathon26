@@ -1,6 +1,7 @@
 """Stage-local named directive portfolio and ETA for dynamic obstacles."""
 from collections import Counter
 import math
+import mujoco as mj
 import numpy as np
 
 from ..directives import Directive
@@ -25,6 +26,9 @@ PORTFOLIO = {
     "split_takeoff": (1.15,2.35,12,.60),
     "lateral_takeoff": (1.15,2.35,12,.60),
     "phase_takeoff": (1.10,2.4,9,.68),
+    "bank_takeoff": (1.10,2.5,8,.68),
+    "ankle_reach": (1.05,2.4,8,.50),
+    "adaptive_bound": (.95,2.45,9,.58),
     "reorient": (.20,.73,0,0.0),
     "wall_drive": (.80,1.48,22,.23),
     "brake": (.38,.94,0,0.0),
@@ -33,7 +37,8 @@ PORTFOLIO = {
 
 BALL_DIRECTIVES = ("bound", "rebound", "parkour_transfer", "spring_release", "split_takeoff",
                    "center_plant", "lateral_takeoff", "phase_takeoff", "target_ball",
-                   "plant", "reorient", "sprint")
+                   "bank_takeoff", "ankle_reach", "adaptive_bound", "plant", "reorient", "sprint")
+TAKEOFF_DIRECTIVES = {"split_takeoff", "lateral_takeoff", "phase_takeoff", "bank_takeoff", "adaptive_bound"}
 
 
 def directive_names(goal):
@@ -77,7 +82,7 @@ def sweeper_control(state, speed, phase_bias):
 
 
 def split_takeoff(sim, state, speed, y, tick, gain, lead, *, lateral_gain=0.0,
-                  load_stance=False):
+                  load_stance=False, bank_gain=0.0):
     base = Directive("sprint", speed, 2.2).command(sim, state, y, tick)
     overlay = np.zeros(sim.model.nu)
     for index, side in enumerate(("left", "right")):
@@ -95,7 +100,29 @@ def split_takeoff(sim, state, speed, y, tick, gain, lead, *, lateral_gain=0.0,
             if state.stance & (1 << index):
                 roll *= -.55
             overlay[sim.joint_index[f"{side}_hip_roll_joint"]] = roll
+        if bank_gain and state.stance & (1 << index):
+            drift = y-state.xyz[1]-.26*state.velocity[1]
+            bank = max(-.30,min(.30,bank_gain*drift))
+            overlay[sim.joint_index[f"{side}_hip_roll_joint"]] += bank
+            overlay[sim.joint_index[f"{side}_ankle_roll_joint"]] -= bank
     return (*base, *map(float, overlay))
+
+
+def ankle_reference(sim, base, side, target, blend):
+    """Aim one swing ankle while leaving the support leg on the policy."""
+    body = sim.model.body(f"{side}_ankle_roll_link").id
+    joints = [sim.joint_index[f"{side}_{joint}_joint"]
+              for joint in ("hip_pitch", "hip_roll", "hip_yaw", "knee", "ankle_pitch")]
+    jacobian = np.zeros((3,sim.model.nv))
+    mj.mj_jacBody(sim.model,sim.data,jacobian,None,body)
+    leg = jacobian[:,sim.qvel_ids[joints]]
+    error = np.clip(target-sim.data.xpos[body],-.23,.23)
+    correction = leg.T @ np.linalg.solve(leg @ leg.T+.025*np.eye(3),error)
+    reference = np.zeros(sim.model.nu)
+    mask = np.zeros(sim.model.nu)
+    reference[joints] = sim.data.qpos[sim.qpos_ids[joints]]+np.clip(correction,-.50,.50)
+    mask[joints] = blend
+    return (*base,*map(float,reference),*map(float,mask))
 
 
 class Directives:
@@ -142,6 +169,8 @@ class Directives:
         self.tried[tag] += 1
         trace, score, best = [], 0.0, 0.0
         remaining = eta(state,stage)
+        score_transfer = self.transfer_quality if is_ball_transfer(stage) else None
+        initial_transfer = score_transfer(state) if score_transfer else 0.
         horizon = 80 if name != "time_sweeper" else 96
         airborne=0
         crossed_at = None
@@ -161,7 +190,28 @@ class Directives:
             if name == "time_sweeper" and not sim.parked_poles:
                 controlled_speed,y = sweeper_control(state,speed, .11*(genes[2]-.5))
                 directive = Directive("arm_brace",controlled_speed,2.3,overlay=.17*genes[3])
-            if name in ("split_takeoff", "lateral_takeoff", "phase_takeoff"):
+            if name == "adaptive_bound":
+                active_goal = STAGES[state.stage]
+                active_ball = BALLS_BY_ID.get(active_goal["surface"])
+                next_goal = STAGES[min(state.stage+1,len(STAGES)-1)]
+                if state.ball_support_normal > .18:
+                    # Redirect only after the foot makes contact with the intended ball.
+                    target_y = next_goal["target_y"] if state.intended_contact else active_goal["target_y"]
+                    load = (state.support_ball_vz < -.06 and state.ball_support_normal > .55
+                            and loading_frames < min(timing, 3))
+                    loading_frames += int(load)
+                    command = split_takeoff(sim,state,speed,target_y,tick,.65+modifier,
+                                            int(genes[2]>.5),lateral_gain=1.5,
+                                            load_stance=load,bank_gain=.8+genes[3])
+                elif active_ball and not state.stance:
+                    center = sim.data.geom(active_ball["id"]).xpos
+                    base = Directive("sprint",speed,2.4).command(sim,state,float(center[1]),tick)
+                    side = "left" if genes[2] < .5 else "right"
+                    target = center+np.array((-.11,.12*(genes[3]-.5),active_ball["radius"]+.065))
+                    command = ankle_reference(sim,base,side,target,.74)
+                else:
+                    command = Directive("ball_bound",speed,2.6,overlay=modifier).command(sim,state,y,tick)
+            elif name in TAKEOFF_DIRECTIVES:
                 next_goal = STAGES[min(stage+1,len(STAGES)-1)]
                 if state.stage > stage or state.ball_support_normal > .10 or tick >= timing:
                     load = (name == "phase_takeoff" and state.ball_support_normal > .35
@@ -170,9 +220,21 @@ class Directives:
                     command = split_takeoff(sim,state,speed,next_goal["target_y"],tick,
                                             .60+modifier,int(genes[2] >= .5),
                                             lateral_gain=1.3 if name != "split_takeoff" else 0.,
-                                            load_stance=load)
+                                            load_stance=load,
+                                            bank_gain=3.2*(genes[3]-.5) if name == "bank_takeoff" else 0.)
                 else:
                     command = directive.command(sim,state,y,tick)
+            elif name == "ankle_reach":
+                ball = BALLS_BY_ID[goal["surface"]]
+                center = sim.data.geom(ball["id"]).xpos
+                base = Directive("sprint",speed,2.6).command(sim,state,float(center[1]),tick)
+                if state.stance == 3 and tick < timing:
+                    command = launch_input(sim,state,0,speed,0,7,0,.86,target_y=float(center[1]))
+                else:
+                    lead = 1 if state.stance == 1 else 0 if state.stance == 2 else int(genes[2]>.5)
+                    side = ("left","right")[lead]
+                    target = center+np.array((-.14,.14*(genes[3]-.5),ball["radius"]+.065))
+                    command = ankle_reference(sim,base,side,target,.5+modifier)
             elif name in ("target_ball", "center_plant"):
                 ball = BALLS_BY_ID[goal["surface"]]
                 bx, by, bz = (ball[axis]+deflection for axis,deflection
@@ -231,14 +293,18 @@ class Directives:
                 self.lost[tag] += 1
                 return (False,best-.20),trace,True
             score += .99**tick*(remaining-current)
-            best = max(best,score)
+            improvement = score
+            if score_transfer and state.stage == stage:
+                improvement += .35*(score_transfer(state)-initial_transfer)
+            best = max(best,improvement)
             remaining = current
             trace.append((command,sim.snapshot(),state))
             if state.stage > stage:
                 if crossed_at is None:
                     self.met[tag] += 1
                     crossed_at = tick
-                if name in ("split_takeoff", "lateral_takeoff", "phase_takeoff") and state.stage == stage+1 and tick-crossed_at < 7:
+                if (name in TAKEOFF_DIRECTIVES and state.stage == stage+1
+                        and state.stage < len(STAGES) and tick-crossed_at < 7):
                     continue
                 if self.transfer_quality and is_ball_transfer(state.stage):
                     score += self.transfer_quality(state)

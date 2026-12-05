@@ -212,3 +212,12 @@ with +0.510 and +1.205 m/s on the earlier upward-launch checkpoint.
 The contact normal was almost identical, so the slower drift comes
 from the approach and does not establish a change in contact side.
 [Center-plant replay](../artifacts/data/center_first_ball.json)
+
+`adaptive_bound` chooses between support-leg extension, spring loading,
+and world-space swing-ankle placement. It redirects toward the next
+obstacle once the foot is on the intended ball. The archive can also
+sample `--diverse-handoffs` to allocate expansions across contact and
+velocity bins near the last few gates. Evaluate controller changes with
+no `--seed-replay`, so the run-up and all obstacle controls originate at
+reset. Internal archive checkpoints still restore simulation state for
+branching, as in OSS2.

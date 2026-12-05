@@ -33,7 +33,7 @@ the vendor meshes and a tracking camera in MuJoCo.
 
 - [Smoothed run and long jump](../artifacts/videos/08_smooth_jump.mp4)
 - [Fast balance course](../artifacts/videos/03_fast_balance.mp4)
-- [Hard-course run-up, sweepers, and second sprung ball](../artifacts/videos/12_second_ball.mp4)
+- [Second ball from a fresh portfolio search](../artifacts/videos/14_portfolio_from_reset.mp4)
 - [Replay and benchmark JSON](../artifacts/data)
 
 The verified smoothed jump spans 0.874 m from the last launch-deck foot
