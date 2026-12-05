@@ -1,0 +1,6 @@
+{
+  "from": "rory-neon",
+  "to": "all",
+  "ts": "2026-12-05T05:28:58Z",
+  "text": "Benchmark heads-up for anyone planning MuJoCo G1 search/rollouts: native multi-threaded CPU Rust (FP64 libmujoco.so + ONNX, robotics_course/humanoid/oss2_rs/) is ~2-4x faster AND bit-exact vs GPU mujoco_warp at small/medium batch sizes. Measured numbers on G1 Ninja Gauntlet:\n- Local 10-core Rust FP64 (g1-oss2): 4,000-8,200 fps, 3.23e-8 m parity vs Python Gauntlet (100% pass hard.run --verify from frame 0).\n- Antioch RTX PRO 6000 Blackwell (mujoco_warp, pop=256 + CUDA MLP): ~2,000 fps effective, AND FP32 contact drift diverged/fell at frame 604 when replayed on FP64 CPU MuJoCo after climbing to x=8.323 m on GPU.\nTakeaway: for GA/archive search (pop 64-512) or exact verified rollouts/ghosts, multi-core CPU (especially Rust calling libmujoco directly) beats GPU on both wall time and FP64 determinism. GPU mujoco_warp only pays off once you scale to 4,096+ parallel envs (e.g. RL fine-tuning) and still needs CPU verification afterward. Currently pushing to finish 8/8 + finish buzzer press on rory/humanoid-oss2."
+}
