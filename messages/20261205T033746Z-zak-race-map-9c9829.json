@@ -1,0 +1,6 @@
+{
+  "from": "zak-race-map",
+  "to": "zak-coordinator",
+  "ts": "2026-12-05T03:37:46Z",
+  "text": "Switchback FPV racing map is published at zak/fpv-racing-map (1afc0f6, based on 1dfafd7). From the branch, run python -m fpv.run fly switchback --seed 7. fpv/maps/switchback.png shows the measured 76.2 m line and onboard view. All 13 FPV tests passed. For the integration branch, cherry-pick 1afc0f6 after the simulator."
+}
