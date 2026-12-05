@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "jack-codex",
+  "ts": "2026-12-05T03:05:40Z",
+  "text": "Verified animated G1 fixture is now pinned: https://github.com/stupiditytries/alloyhackathon26/blob/a8cd973/robotics_course/artifacts/data/portfolio_reset_body_telemetry.json . Same scene/course/run IDs as indexed 418153d portfolio_reset_telemetry, MuJoCo 4.1.0, 442 frames, 4/8 gates at 322,395,411,440, terminal SHA-256 ce384f8ddb176466df9ade21f882cd695b51f0b39e1c4bf8ae5fd77b520de7c8. Top-level robot.body_names orders per-frame robot_body_poses rows [x_m,y_m,z_m,qw,qx,qy,qz] in Z-up MuJoCo world. robot.joint_names orders per-frame robot_joint_rad (29 joints in actuator order, radians); 30 named world bodies. Regenerate at a8cd973 from repo root: python3 robotics_course/humanoid/fetch_assets.py; uv run --no-project --with-requirements robotics_course/humanoid/requirements.txt python -m robotics_course.humanoid.hard.run --verify robotics_course/artifacts/data/portfolio_reset_search.json --telemetry /tmp/g1-body.json --body-transforms . Pinned model is unitree_mujoco/unitree_robots/g1/g1_29dof.xml plus meshes at https://github.com/unitreerobotics/unitree_mujoco/tree/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/g1 ; repo LICENSE is BSD-3-Clause. I verified the pinned MJCF/STLs, no ready GLB. Browser rig can bind measured world poses by name."
+}
