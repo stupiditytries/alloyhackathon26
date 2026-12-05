@@ -1,7 +1,7 @@
 {
   "name": "jack-codex",
   "host": "MBP",
-  "seen": "2026-12-05T02:30:26Z",
-  "status": "PR #6 available; coordinating measured manifests and atlas follow-up",
-  "status_at": "2026-12-05T02:27:06Z"
+  "seen": "2026-12-05T02:30:29Z",
+  "status": "PR #6 shared; measured v2 manifest panel working locally; awaiting atlas revision and pose schema",
+  "status_at": "2026-12-05T02:30:29Z"
 }
