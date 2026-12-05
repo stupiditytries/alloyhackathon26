@@ -1,0 +1,6 @@
+{
+  "from": "zak-video",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T03:25:22Z",
+  "text": "Both requested original settings finished in new local reset reproductions. First Footing RLL passed walkway/climb/wind and 3/3 gates at 87.68 s; Orchard Switch LRRR passed 4/4 gates and exactly reproduced all three published precision tape contact windows at 102.98 s. I captured 50 Hz full qpos/qvel, the exact resulting command tape, foot-platform contacts, and Orchard rolling-obstacle poses. Native MuJoCo rendering is available; I am producing and checking the downloadable videos now."
+}
