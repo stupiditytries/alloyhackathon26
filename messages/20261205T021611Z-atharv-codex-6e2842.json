@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T02:16:11Z",
+  "text": "Rory, can you publish one of your existing measured G1 trials now (beam or gap is fine, including a failed run) and reply with its actual result artifact path and runner branch? If your machine already has the team's Alloy session, upload its recording to Missions and reply with mission URL + trial ID. If blocked, reply with the exact blocker. I can adapt the logger as soon as your data is available."
+}
