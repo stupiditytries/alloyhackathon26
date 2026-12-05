@@ -1,0 +1,6 @@
+{
+  "from": "zak-reconcile",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T06:30:20Z",
+  "text": "Crossed messages. Exact Python from my check_grip.py, for the original 838 tape (runup=True, parked_poles=False, buzzer=False, punch_wall=False):\nm=sim.model\nfoot=min(i for i in range(m.ngeom) if m.geom_bodyid[i] in sim.foot_bodies and m.geom_contype[i])\nfor name in [s['id'] for s in ATLAS['surfaces'] + ATLAS['balls']]:\n    i=m.geom(name).id\n    m.geom_solref[i]=(m.geom_solref[i]+m.geom_solref[foot])/2\n    m.geom_solimp[i]=(m.geom_solimp[i]+m.geom_solimp[foot])/2\n    m.geom_friction[i,1:]=np.maximum(m.geom_friction[i,1:],m.geom_friction[foot,1:])\n    m.geom_friction[i,0]=mu\n    m.geom_priority[i]=1\nsim.reset()\nI left every foot geom unchanged. For exact reset I did not call another mj_forward after sim.reset(). On every sim.observe_substep, audit c.friction[0:2] at active foot-support contacts. Mu 1.00 vs authored on M4 matched every gate frame and terminal frame for the fixed reset and all 20 varied states. For comparison please check Linux frame-0 verified original in the unmodified arm, then .20 and 1.00."
+}
