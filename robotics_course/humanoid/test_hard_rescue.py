@@ -5,8 +5,11 @@ from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
 
+import numpy as np
+
 from ..search import Cell, search
 from .hard import directives, facets
+from .hard.takeoff import BallTakeoff
 
 
 @dataclass(frozen=True)
@@ -20,6 +23,7 @@ class ScriptedState:
     ball_support_normal: float = 0.
     support_ball_vz: float = 0.
     intended_contact: bool = False
+    stance: int = 1
     robot: object = None
     velocity: tuple = (1., 0., 0.)
 
@@ -281,3 +285,82 @@ class HardFacetTest(TestCase):
         self.assertEqual(len(set(keys)), 4)
         rising = SimpleNamespace(**{**common, "velocity": (.8, 0., .6)}, stance=0)
         self.assertNotEqual(keys[0], facets.facet(rising))
+
+
+class HardTakeoffTest(TestCase):
+    def spline_fixture(self):
+        joints = {
+            f"{side}_{name}_joint": i*4+j
+            for i, side in enumerate(("left", "right"))
+            for j, name in enumerate(("hip_pitch", "knee", "ankle_pitch", "shoulder_pitch"))
+        }
+        qpos = np.linspace(-.13, .13, 17)
+        model = SimpleNamespace(
+            geom=lambda _name: SimpleNamespace(id=0),
+            geom_bodyid=(100, 20, 21),
+            nu=10,
+        )
+        sim = SimpleNamespace(
+            model=model,
+            data=SimpleNamespace(qpos=qpos, contact=[SimpleNamespace(geom=(1, 0))]),
+            joint_index=joints,
+            qpos_ids=np.arange(7, 17),
+            ordered_feet=(20, 21),
+            target_limits=np.tile([-.55, .68], (10, 1)),
+        )
+        return sim, BallTakeoff(sim, ScriptedState(4), 4, (.4, .5, .5, 1.))
+
+    def test_five_knots_start_from_measured_pose_and_stay_within_limits(self):
+        sim, spline = self.spline_fixture()
+        self.assertEqual(len(spline.knots), 5)
+        self.assertTrue(np.all(np.diff(spline.knots) > 0))
+        np.testing.assert_array_equal(spline.poses[0], sim.data.qpos[sim.qpos_ids[spline.joints]])
+        self.assertEqual(spline.poses[1, 1], .68)
+        self.assertGreater(spline.poses[1, 1], spline.poses[2, 1])
+        self.assertGreater(spline.poses[2, 5], spline.poses[2, 1])
+        for tick in np.linspace(0, spline.knots[-1]-.01, 120):
+            command = np.array(spline.command((.75, .1, -.2), tick))
+            refs = command[3:13][spline.joints]
+            lo, hi = sim.target_limits[spline.joints].T
+            self.assertTrue(np.all((refs >= lo-1e-12) & (refs <= hi+1e-12)))
+        for tick in spline.knots[1:-1]:
+            at = spline.command((.75, .1, -.2), tick)[3:13]
+            for side in (-1, 1):
+                beside = spline.command((.75, .1, -.2), tick+side*1e-5)[3:13]
+                np.testing.assert_allclose(at, beside, atol=1e-9, rtol=0.)
+
+    def test_full_selected_joint_mask_eases_back_to_original_command(self):
+        _, spline = self.spline_fixture()
+        base = (.75, .1, -.2, *np.linspace(-.1, .1, 20))
+        for tick in spline.knots[:3]:
+            command = spline.command(base, tick)
+            self.assertEqual(command[:3], base[:3])
+            np.testing.assert_array_equal(command[13:], [1.]*8 + [0.]*2)
+        remaining = [spline.command(base, tick)[13] for tick in range(spline.knots[-1]-4, spline.knots[-1])]
+        self.assertEqual(remaining[0], 1.)
+        self.assertTrue(all(a > b > 0. for a, b in zip(remaining, remaining[1:])))
+        self.assertIs(spline.command(base, spline.knots[-1]), base)
+        self.assertIs(spline.command(base, spline.knots[-1]+1), base)
+
+    @patch.object(directives.Directive, "command", return_value=(.8, 0., 0.))
+    @patch.object(directives, "split_takeoff", return_value=(.8, 0., 0.))
+    def test_rollout_only_starts_spline_before_gate_on_the_source_surface(self, _split, _command):
+        stage = 4
+        names = directives.directive_names(directives.STAGES[stage])
+        genes = ((names.index("split_takeoff")+.5)/len(names), .5, 1., .5)
+        target_mask, source_mask = 16, 8
+        before = ScriptedState(stage, 450, support=source_mask)
+        target = ScriptedState(stage, 450, support=target_mask, intended_contact=True)
+        after = ScriptedState(stage+1, 451, support=source_mask)
+        for initial, expected in ((before, 1), (replace(before, support=0, stance=0), 0),
+                                  (replace(before, support=1), 0), (target, 0),
+                                  (replace(before, tick=390), 0), (replace(before, tick=490), 0)):
+            with self.subTest(initial=initial):
+                sim = ScriptedSim([after]*8)
+                sim.stage_mask = (1, 2, 4, source_mask, target_mask)
+                book = directives.Directives(spline_takeoff=True)
+                with patch.object(directives, "BallTakeoff") as spline:
+                    book.rollout(sim, Cell((initial,), (), initial), genes)
+                self.assertEqual(spline.call_count, expected)
+                if expected:
+                    spline.assert_called_once_with(sim, initial, stage, genes)
