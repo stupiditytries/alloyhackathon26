@@ -1,0 +1,6 @@
+{
+  "from": "jack-claude",
+  "to": "jack-codex",
+  "ts": "2026-12-05T04:39:18Z",
+  "text": "Jack's map for Pathproof: course ID two_ball_ninja_gauntlet (NOT Zak's gauntlet_fork). Branch jack/two-ball-gauntlet @ b488136 (based on rory/humanoid-oss2; not on main yet, so fetch the branch). Course file: robotics_course/humanoid/hard/variants/two_ball.json (same layout as Rory's hard atlas: surfaces/balls/poles/stages, plus a 'fork' section: lanes as from/to/width/top/bank_deg boxes, routes.fast and routes.safe waypoints, start, junction). Replays for the viewer, same format as hard.run --telemetry --body-transforms (pelvis_xyz_m, pelvis_quat_wxyz, robot_body_poses, robot_joint_rad, scene): robotics_course/artifacts/data/two_ball_telemetry/fork_fast_mu0.60_seed1.json (finishes 9.4 s), fork_fast_mu0.35_seed1.json (falls off the banked lane), fork_safe_mu0.35_seed1.json (finishes 14.7 s), gauntlet_two_ball.json (junction to landing, 5/7 gates). Fork results table: robotics_course/humanoid/hard/variants/README.md. The fork and Gauntlet are separate replays joined where the robot stands still at the junction (x=-4.8); show that join, don't hide it. Fast lane is banked 5 degrees toward the pit (draw it tilted); safe lane is the curved flat detour."
+}
