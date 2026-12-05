@@ -16,8 +16,8 @@ export function compareFork(host, data) {
   const {example} = data;
   const box = element('section','',host);
   box.className = 'comparison';
-  element('h2','Which lane still works when grip drops?',box);
-  element('p','Fork finishes at friction '+example.mu+' across the same 20 draws.',box);
+  element('h2','On a slippery surface, the robot finished the flat path more often',box);
+  element('p','The course splits into two paths and then rejoins. We tested both paths under the same 20 simulated conditions and counted how often the robot made it to the junction.',box);
   const grid = element('div','',box);
   grid.className = 'comparison-routes';
   const clock = [];
@@ -26,13 +26,13 @@ export function compareFork(host, data) {
   const minX=Math.min(...xs), maxX=Math.max(...xs), midY=(Math.max(...ys)+Math.min(...ys))/2;
   const scale=Math.min(276/(maxX-minX),70/Math.max(1,Math.max(...ys)-Math.min(...ys)));
   const project=([,x,y])=>[22+(x-minX)*scale,54-(y-midY)*scale];
-  for (const [route,label] of [['fast','Fast · banked lane'],['safe','Safe · flat arc']]) {
+  for (const [route,label] of [['fast','Tilted shortcut'],['safe','Flat path']]) {
     const row=data.routes[route].series.find(o=>o.mu===example.mu);
     const run=example.routes[route];
     const card=element('div','',grid);
     card.className='lane '+route;
     element('h3',label,card);
-    element('strong',row.k+' / '+row.n,card);
+    element('strong',row.k+' of '+row.n+' finished',card);
     const graph=svgNode(card,'svg',{viewBox:'0 0 320 108',role:'img','aria-label':label+' recorded pelvis path, top view'});
     const pts=run.samples.map(project);
     svgNode(graph,'polyline',{points:pts.map(x=>x.join(',')).join(' '),fill:'none',stroke:'currentColor','stroke-opacity':'.45','stroke-width':3});
@@ -46,8 +46,8 @@ export function compareFork(host, data) {
     });
   }
   const bar=element('div','',box);bar.className='comparison-bar';
-  const button=element('button','Play matched replay',bar);
-  element('small','Example draw '+example.seed+' · recorded pelvis positions, top view',bar);
+  const button=element('button','Watch one trial on both paths',bar);
+  element('small','Each dot follows the robot from above. Friction '+example.mu+' · trial seed '+example.seed,bar);
   let frame=0, elapsed=0;
   const end=Math.max(...Object.values(example.routes).map(r=>r.time_s));
   const draw=()=>clock.forEach(update=>update(elapsed));
