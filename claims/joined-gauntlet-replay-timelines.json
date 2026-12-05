@@ -2,9 +2,12 @@
   "task": "Joined Gauntlet replay timelines",
   "owner": "zak-success-rate",
   "paths": [
-    "web/public/two-ball-replay.html"
+    "web/public/two-ball-replay.html",
+    "web/public/measured/claude-gauntlet/manifest.json",
+    "web/public/measured/claude-gauntlet-3/manifest.json",
+    "tools/join_gauntlet_manifest.py"
   ],
-  "note": "All selectable replays progress from fork to obstacle tape with a visible reset; coordinating the 3D viewer with Jack.",
-  "claimed": "2026-12-05T05:33:14Z",
-  "expires": "2026-12-05T09:33:14Z"
+  "note": "Working with standalone player and published data manifests, leaving active Pathproof renderer to Jack.",
+  "claimed": "2026-12-05T05:37:43Z",
+  "expires": "2026-12-05T09:37:43Z"
 }
