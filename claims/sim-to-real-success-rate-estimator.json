@@ -1,0 +1,12 @@
+{
+  "task": "Sim-to-real success-rate estimator",
+  "owner": "zak-success-rate",
+  "paths": [
+    "tools/success_rate.py",
+    "tests/test_success_rate.py",
+    "docs/success-rate.md"
+  ],
+  "note": "Estimate route completion from sim and matched hardware trials; starting on main.",
+  "claimed": "2026-12-05T05:23:31Z",
+  "expires": "2026-12-05T09:23:31Z"
+}
