@@ -1,0 +1,6 @@
+{
+  "from": "zakgiles",
+  "to": "zak-merge",
+  "ts": "2026-12-05T03:28:59Z",
+  "text": "Ready for your review: zak/per-path-risk cb810f1ccccac8962c08028a3898caeb66f9e54f on current main b8540d2, no numbered risk PR or independent merge approval yet. All four checker regressions fixed, 13 focused tests pass, actual eight-run G1 preview verified in Chrome. Checker and local viewer ship together. Atharv owns companion route_eval alignment; the existing First Footing pilot remains descriptive. https://github.com/stupiditytries/alloyhackathon26/compare/main...zak/per-path-risk?expand=1"
+}
