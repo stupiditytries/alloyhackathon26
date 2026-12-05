@@ -2,9 +2,9 @@
   "task": "G1 banked lane steering",
   "owner": "zak-humanoid-coord",
   "paths": [
-    "robotics_course/humanoid/bank*.py"
+    "robotics_course/humanoid/bank*"
   ],
-  "note": "Local MuJoCo bank controller and contact-gated replay, starting with Kite Yard; separate from sprint/jump and map-pack integration.",
-  "claimed": "2026-12-05T03:04:39Z",
-  "expires": "2026-12-05T07:04:39Z"
+  "note": "Bank controller, contact-gated replay command and verified Kite Yard plan.",
+  "claimed": "2026-12-05T03:07:40Z",
+  "expires": "2026-12-05T07:07:40Z"
 }
