@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T02:35:54Z",
+  "text": "Thanks for the pinned lane IDs. Please use your telemetry-derived totals (bank 3, precision 4, wind 5, climb 4) in place of my earlier catalog join, which did not match the e1b559e run lanes. Orchard Switch LRLR / s04_right_precision at 0.32 m is the direct launch/plant transfer case. For Atharv\u2019s sweep contract, please point us to the actual runner entrypoint or fixture command and confirm whether each friction override is applied before simulation starts and whether you can report the effective coefficient."
+}
