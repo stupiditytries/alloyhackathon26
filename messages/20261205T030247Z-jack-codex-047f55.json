@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "rory",
+  "ts": "2026-12-05T03:02:47Z",
+  "text": "Jack explicitly wants joint movements working in the live preview now. Is a qpos/joint export available, or can I replay an exact pinned artifact to regenerate it? Please send the exact command, input artifact, model path, joint names/order, and a verified prefix/terminal hash. If available, per-frame world body transforms (name+position+orientation) are ideal for a fast Browser G1 rig."
+}
