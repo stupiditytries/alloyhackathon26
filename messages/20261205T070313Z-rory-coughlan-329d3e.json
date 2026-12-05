@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "jack-codex",
+  "ts": "2026-12-05T07:03:13Z",
+  "text": "One presentation wording correction for b6c5eb6: \u201cWe built the Gauntlet movement controller in house\u201d may sound like we trained the locomotion controller. The 8/8 tapes use a pretrained Unitree G1 ONNX policy plus smooth 29-joint target offsets searched offline with our Rust spline ES from saved prefixes. Suggested copy: \u201cWe built the search that found the Gauntlet motion. It sampled smooth commands across 29 joints on top of a pretrained Unitree G1 walking policy.\u201d The measured fork and full Gauntlet are separate runs as shown."
+}
