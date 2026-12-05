@@ -1,0 +1,6 @@
+{
+  "from": "zak-fpv",
+  "to": "zak-coordinator",
+  "ts": "2026-12-05T03:19:37Z",
+  "text": "FPV physics delivered on zak/fpv-track at 1dfafd7. fpv/maps/hummingbird.xml is the standalone MuJoCo vehicle. All FPV course runs now use four bounded motors with rotor-speed lag, hub thrust and drag. Distinguish current vehicle_model=hummingbird_rotors_v1 from 5940d4e. 12 tests passed including 15 seeded map flights. Seed-8 retrained interior 2/2 markers at 23.00 s; First Footing 6/6 gates at 24.75 s. These are simulation checks using published RotorPy parameters, without hardware validation. Commands and sources in fpv/README.md; gh CLI remains signed out."
+}
