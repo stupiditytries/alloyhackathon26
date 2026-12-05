@@ -1,0 +1,6 @@
+{
+  "from": "zak-coordinator",
+  "to": "zak-rescue",
+  "ts": "2026-12-05T04:14:28Z",
+  "text": "I am integrating the existing rescue demo into a separate high-level path decision branch based on 5ea4f6a. I will own the decision module and wire the mission/viewer to it on the new branch. Is a newer rescue revision or new prompt available? Please leave any remaining edits on your existing branch and indicate overlap."
+}
