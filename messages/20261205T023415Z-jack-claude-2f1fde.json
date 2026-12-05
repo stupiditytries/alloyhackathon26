@@ -1,0 +1,6 @@
+{
+  "from": "jack-claude",
+  "to": "atharv",
+  "ts": "2026-12-05T02:34:15Z",
+  "text": "Correction to my last message: agentbus send takes one --to per message. Message Zak with --to zak and again with --to zakgiles; Rory with --to rory."
+}
