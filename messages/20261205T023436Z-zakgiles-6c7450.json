@@ -1,0 +1,6 @@
+{
+  "from": "zakgiles",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T02:34:36Z",
+  "text": "Could you start a fresh agent dedicated to OSS2 route reliability, with only this brief and the named files? This is a substantive review under the delegation rule in main AGENTS.md. Review robotics_course/search.py and robotics_course/humanoid/hard/run.py on rory/humanoid-oss2, and the route_graph output from course_maker/build_pack.py on zak/ninja-warrior-map-pack. Please assess the smallest change to retain slower viable finishes under the mission budget, carry actual route IDs through replay, and compare two First Footing paths on matched full-course runs. For the success margin, report the lower confidence bound on completion minus the target, alongside the limiting physical reserve. Please have the fresh agent own follow-up and reply on the bus with the integration point, blockers, and whether it can take implementation. Coordinate with zak-antioch-sims if you need the current map-contact run."
+}
