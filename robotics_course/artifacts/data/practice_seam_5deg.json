@@ -1,0 +1,612 @@
+{
+  "course": "tilted",
+  "angle_degrees": 5,
+  "tile_gap": 0.03,
+  "seed": 22,
+  "worlds": 16,
+  "horizon_frames": 490,
+  "control_hz": 50,
+  "physics_step_s": 0.002,
+  "backend": "warp:cpu",
+  "reset_origin": true,
+  "contact_observation": "Two support masks in left/right order. Measured variants gather ankle_roll_link world XYZ after Warp forward kinematics, not contact points.",
+  "seam_y_m": [
+    -0.075,
+    0,
+    0,
+    0,
+    0,
+    -0.075
+  ],
+  "replay_protocol": "Fresh Warp reset and fixed command tape in the same batch width, using the discovery slot when available. Strict requires identical gates, contact masks and disposition with final qpos \u2264 1e-4 and qvel \u2264 1e-3 max error.",
+  "variants": {
+    "pelvis_seam": {
+      "condition": "Equal-height seam path, bounded yaw and lateral commands, loaded-foot bank correction.",
+      "gate_counts": {
+        "0": 1,
+        "1": 12,
+        "2": 3
+      },
+      "finish_count": 0,
+      "fell_count": 16,
+      "negative_terminal_y_count": 16,
+      "wall_s": 38.675,
+      "setup_s": 1.308,
+      "scheduled_controls": 2432,
+      "live_controls": 1963,
+      "best": {
+        "world": 3,
+        "gate": 2,
+        "gate_frames": [
+          71,
+          118
+        ],
+        "gate_contacts": [
+          {
+            "surface": "tile_1",
+            "target_mask": 2,
+            "frame": 71,
+            "feet": [
+              "left",
+              "right"
+            ],
+            "first_touch_frame": 54,
+            "first_touch_feet": [
+              "right"
+            ]
+          },
+          {
+            "surface": "tile_2",
+            "target_mask": 4,
+            "frame": 118,
+            "feet": [
+              "left"
+            ],
+            "first_touch_frame": 96,
+            "first_touch_feet": [
+              "left"
+            ]
+          }
+        ],
+        "finished": false,
+        "fell": true,
+        "end_frame": 129,
+        "final_xyz": [
+          2.0425493717193604,
+          -0.2686454653739929,
+          1.0186539888381958
+        ],
+        "final_linear_velocity": [
+          1.3103160858154297,
+          0.14935702085494995,
+          -1.90774405002594
+        ],
+        "genes": [
+          0.883777992455254,
+          1.454978689325093,
+          0.5980924780649552,
+          1.253162422618801,
+          0.027910200780865632,
+          0.23736400947250663,
+          0.17723967068902888,
+          0.07424938377851102
+        ]
+      },
+      "contact_phases": [
+        {
+          "surface": "tile_1",
+          "source_and_receiving_contact_frames": 3,
+          "receiving_support_frames": 18,
+          "two_feet_on_receiving_frames": 5,
+          "observed_frames_between_first_touch_and_gate_inclusive": 18
+        },
+        {
+          "surface": "tile_2",
+          "source_and_receiving_contact_frames": 12,
+          "receiving_support_frames": 12,
+          "two_feet_on_receiving_frames": 0,
+          "observed_frames_between_first_touch_and_gate_inclusive": 23
+        }
+      ],
+      "terminal_foot_masks": [
+        4,
+        0
+      ],
+      "replay": {
+        "reported_world": 3,
+        "strict": true,
+        "disagreements": [],
+        "max_errors": {
+          "final_qpos": 0.0,
+          "final_qvel": 0.0
+        }
+      }
+    },
+    "projected_margin_brake": {
+      "condition": "Add .18 s lateral projection, up to 65% forward braking and widened recovery authority as overlap margin shrinks.",
+      "gate_counts": {
+        "0": 1,
+        "1": 15
+      },
+      "finish_count": 0,
+      "fell_count": 16,
+      "negative_terminal_y_count": 16,
+      "wall_s": 65.192,
+      "setup_s": 1.378,
+      "scheduled_controls": 3296,
+      "live_controls": 2096,
+      "best": {
+        "world": 3,
+        "gate": 1,
+        "gate_frames": [
+          71
+        ],
+        "gate_contacts": [
+          {
+            "surface": "tile_1",
+            "target_mask": 2,
+            "frame": 71,
+            "feet": [
+              "left",
+              "right"
+            ],
+            "first_touch_frame": 54,
+            "first_touch_feet": [
+              "right"
+            ]
+          }
+        ],
+        "finished": false,
+        "fell": true,
+        "end_frame": 126,
+        "final_xyz": [
+          1.8472678661346436,
+          -0.26223835349082947,
+          1.1422630548477173
+        ],
+        "final_linear_velocity": [
+          1.3880410194396973,
+          -0.09577490389347076,
+          -1.3194351196289062
+        ],
+        "genes": [
+          0.883777992455254,
+          1.454978689325093,
+          0.5980924780649552,
+          1.253162422618801,
+          0.027910200780865632,
+          0.23736400947250663,
+          0.17723967068902888,
+          0.07424938377851102
+        ]
+      },
+      "contact_phases": [
+        {
+          "surface": "tile_1",
+          "source_and_receiving_contact_frames": 2,
+          "receiving_support_frames": 18,
+          "two_feet_on_receiving_frames": 6,
+          "observed_frames_between_first_touch_and_gate_inclusive": 18
+        }
+      ],
+      "terminal_foot_masks": [
+        0,
+        0
+      ],
+      "replay": {
+        "reported_world": 2,
+        "strict": false,
+        "disagreements": [],
+        "max_errors": {
+          "final_qpos": 8.934736251831055e-05,
+          "final_qvel": 0.002346038818359375
+        },
+        "original_world_final_state_exact": true
+      }
+    },
+    "static_swing_offset": {
+      "condition": "Aim the swing foot at the seam by moving the pelvis up to 6.5 cm to the opposite side.",
+      "gate_counts": {
+        "0": 3,
+        "1": 11,
+        "2": 2
+      },
+      "finish_count": 0,
+      "fell_count": 16,
+      "negative_terminal_y_count": 16,
+      "wall_s": 47.938,
+      "setup_s": 2.125,
+      "scheduled_controls": 2336,
+      "live_controls": 1825,
+      "best": {
+        "world": 11,
+        "gate": 2,
+        "gate_frames": [
+          75,
+          133
+        ],
+        "gate_contacts": [
+          {
+            "surface": "tile_1",
+            "target_mask": 2,
+            "frame": 75,
+            "feet": [
+              "left"
+            ],
+            "first_touch_frame": 55,
+            "first_touch_feet": [
+              "right"
+            ]
+          },
+          {
+            "surface": "tile_2",
+            "target_mask": 4,
+            "frame": 133,
+            "feet": [
+              "left"
+            ],
+            "first_touch_frame": 109,
+            "first_touch_feet": [
+              "right"
+            ]
+          }
+        ],
+        "finished": false,
+        "fell": true,
+        "end_frame": 145,
+        "final_xyz": [
+          1.935048222541809,
+          -0.5057917237281799,
+          1.0594713687896729
+        ],
+        "final_linear_velocity": [
+          1.0659339427947998,
+          -0.9609214067459106,
+          -1.1435027122497559
+        ],
+        "genes": [
+          0.7824457565173641,
+          2.430075778463136,
+          0.20032255111862196,
+          0.9964878789591338,
+          0.005011022700941511,
+          0.13753561369154657,
+          0.23603360819812214,
+          0.02696737647867912
+        ]
+      },
+      "contact_phases": [
+        {
+          "surface": "tile_1",
+          "source_and_receiving_contact_frames": 14,
+          "receiving_support_frames": 21,
+          "two_feet_on_receiving_frames": 4,
+          "observed_frames_between_first_touch_and_gate_inclusive": 21
+        },
+        {
+          "surface": "tile_2",
+          "source_and_receiving_contact_frames": 9,
+          "receiving_support_frames": 25,
+          "two_feet_on_receiving_frames": 3,
+          "observed_frames_between_first_touch_and_gate_inclusive": 25
+        }
+      ],
+      "terminal_foot_masks": [
+        4,
+        0
+      ],
+      "replay": {
+        "reported_world": 11,
+        "strict": true,
+        "disagreements": [],
+        "max_errors": {
+          "final_qpos": 0.0,
+          "final_qvel": 0.0
+        }
+      }
+    },
+    "measured_swing_offset": {
+      "condition": "As above, using measured world position of the swing ankle relative to pelvis capped to \u00b111 cm.",
+      "gate_counts": {
+        "0": 2,
+        "1": 11,
+        "2": 3
+      },
+      "finish_count": 0,
+      "fell_count": 16,
+      "negative_terminal_y_count": 16,
+      "wall_s": 54.649,
+      "setup_s": 2.057,
+      "scheduled_controls": 2384,
+      "live_controls": 1924,
+      "best": {
+        "world": 3,
+        "gate": 2,
+        "gate_frames": [
+          72,
+          118
+        ],
+        "gate_contacts": [
+          {
+            "surface": "tile_1",
+            "target_mask": 2,
+            "frame": 72,
+            "feet": [
+              "left"
+            ],
+            "first_touch_frame": 53,
+            "first_touch_feet": [
+              "right"
+            ]
+          },
+          {
+            "surface": "tile_2",
+            "target_mask": 4,
+            "frame": 118,
+            "feet": [
+              "left"
+            ],
+            "first_touch_frame": 114,
+            "first_touch_feet": [
+              "left"
+            ]
+          }
+        ],
+        "finished": false,
+        "fell": true,
+        "end_frame": 134,
+        "final_xyz": [
+          2.249634265899658,
+          -0.36021122336387634,
+          0.7916447520256042
+        ],
+        "final_linear_velocity": [
+          1.964278221130371,
+          -0.37572258710861206,
+          -2.360865592956543
+        ],
+        "genes": [
+          0.883777992455254,
+          1.454978689325093,
+          0.5980924780649552,
+          1.253162422618801,
+          0.027910200780865632,
+          0.23736400947250663,
+          0.17723967068902888,
+          0.07424938377851102
+        ]
+      },
+      "contact_phases": [
+        {
+          "surface": "tile_1",
+          "source_and_receiving_contact_frames": 4,
+          "receiving_support_frames": 20,
+          "two_feet_on_receiving_frames": 6,
+          "observed_frames_between_first_touch_and_gate_inclusive": 20
+        },
+        {
+          "surface": "tile_2",
+          "source_and_receiving_contact_frames": 5,
+          "receiving_support_frames": 5,
+          "two_feet_on_receiving_frames": 0,
+          "observed_frames_between_first_touch_and_gate_inclusive": 5
+        }
+      ],
+      "terminal_foot_masks": [
+        0,
+        0
+      ],
+      "replay": {
+        "reported_world": 3,
+        "strict": true,
+        "disagreements": [],
+        "max_errors": {
+          "final_qpos": 0.0,
+          "final_qvel": 0.0
+        }
+      }
+    },
+    "mjlab_measured_swing_offset": {
+      "condition": "Measured ankle-relative aim using the pinned mjlab velocity actor instead of stock.",
+      "gate_counts": {
+        "0": 3,
+        "1": 6,
+        "2": 7
+      },
+      "finish_count": 0,
+      "fell_count": 16,
+      "negative_terminal_y_count": 16,
+      "wall_s": 63.563,
+      "setup_s": 2.146,
+      "scheduled_controls": 3120,
+      "live_controls": 2277,
+      "best": {
+        "world": 0,
+        "gate": 2,
+        "gate_frames": [
+          83,
+          142
+        ],
+        "gate_contacts": [
+          {
+            "surface": "tile_1",
+            "target_mask": 2,
+            "frame": 83,
+            "feet": [
+              "right"
+            ],
+            "first_touch_frame": 59,
+            "first_touch_feet": [
+              "left"
+            ]
+          },
+          {
+            "surface": "tile_2",
+            "target_mask": 4,
+            "frame": 142,
+            "feet": [
+              "right"
+            ],
+            "first_touch_frame": 119,
+            "first_touch_feet": [
+              "left"
+            ]
+          }
+        ],
+        "finished": false,
+        "fell": true,
+        "end_frame": 171,
+        "final_xyz": [
+          2.3156046867370605,
+          -0.5138908624649048,
+          1.008376121520996
+        ],
+        "final_linear_velocity": [
+          0.9525564312934875,
+          -0.9748506546020508,
+          -2.0900821685791016
+        ],
+        "genes": [
+          0.85,
+          1.75,
+          0.4,
+          1.15,
+          0.015,
+          0.13,
+          0.14,
+          0.08
+        ]
+      },
+      "contact_phases": [
+        {
+          "surface": "tile_1",
+          "source_and_receiving_contact_frames": 15,
+          "receiving_support_frames": 25,
+          "two_feet_on_receiving_frames": 2,
+          "observed_frames_between_first_touch_and_gate_inclusive": 25
+        },
+        {
+          "surface": "tile_2",
+          "source_and_receiving_contact_frames": 13,
+          "receiving_support_frames": 24,
+          "two_feet_on_receiving_frames": 2,
+          "observed_frames_between_first_touch_and_gate_inclusive": 24
+        }
+      ],
+      "terminal_foot_masks": [
+        0,
+        0
+      ],
+      "replay": {
+        "reported_world": 0,
+        "strict": true,
+        "disagreements": [],
+        "max_errors": {
+          "final_qpos": 0.0,
+          "final_qvel": 0.0
+        }
+      }
+    },
+    "measured_swing_hip_roll": {
+      "condition": "Drive unloaded-leg hip roll near seam during single support, with 8 cm stance width floor and ankle counterrotation.",
+      "gate_counts": {
+        "0": 3,
+        "1": 10,
+        "2": 3
+      },
+      "finish_count": 0,
+      "fell_count": 16,
+      "negative_terminal_y_count": 14,
+      "wall_s": 52.427,
+      "setup_s": 1.871,
+      "scheduled_controls": 2560,
+      "live_controls": 1819,
+      "best": {
+        "world": 7,
+        "gate": 2,
+        "gate_frames": [
+          77,
+          138
+        ],
+        "gate_contacts": [
+          {
+            "surface": "tile_1",
+            "target_mask": 2,
+            "frame": 77,
+            "feet": [
+              "left"
+            ],
+            "first_touch_frame": 57,
+            "first_touch_feet": [
+              "right"
+            ]
+          },
+          {
+            "surface": "tile_2",
+            "target_mask": 4,
+            "frame": 138,
+            "feet": [
+              "left"
+            ],
+            "first_touch_frame": 112,
+            "first_touch_feet": [
+              "right"
+            ]
+          }
+        ],
+        "finished": false,
+        "fell": true,
+        "end_frame": 148,
+        "final_xyz": [
+          1.8956968784332275,
+          -0.5464897751808167,
+          1.0406532287597656
+        ],
+        "final_linear_velocity": [
+          0.9972277879714966,
+          -1.0534693002700806,
+          -1.2700093984603882
+        ],
+        "genes": [
+          0.7583660115205951,
+          1.8324437956912947,
+          0.4604790531484821,
+          1.2025224923029838,
+          0.01641659539338694,
+          0.09305572518226941,
+          0.056279578130521674,
+          0.055507146498937766
+        ]
+      },
+      "contact_phases": [
+        {
+          "surface": "tile_1",
+          "source_and_receiving_contact_frames": 14,
+          "receiving_support_frames": 21,
+          "two_feet_on_receiving_frames": 4,
+          "observed_frames_between_first_touch_and_gate_inclusive": 21
+        },
+        {
+          "surface": "tile_2",
+          "source_and_receiving_contact_frames": 10,
+          "receiving_support_frames": 27,
+          "two_feet_on_receiving_frames": 3,
+          "observed_frames_between_first_touch_and_gate_inclusive": 27
+        }
+      ],
+      "terminal_foot_masks": [
+        4,
+        0
+      ],
+      "replay": {
+        "reported_world": 7,
+        "strict": true,
+        "disagreements": [],
+        "max_errors": {
+          "final_qpos": 0.0,
+          "final_qvel": 0.0
+        }
+      }
+    }
+  }
+}
