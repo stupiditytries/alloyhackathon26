@@ -37,6 +37,6 @@ Each invisible `wp_*` site is a reachable reference waypoint. A turquoise `survi
 
 ## First Footing and training
 
-The `first_footing` track builds its collision geometry from the shared course catalog at runtime. It adds one gate over each selected lane (walkway, climb, leap) and another over the following deck. The scorer requires six ordered forward plane crossings with the vehicle center inside the aperture margin. The seed-7 reference flight scored all six in 28.40 s.
+The `first_footing` track builds its collision geometry from the shared course catalog at runtime. It adds one gate over each selected lane (walkway, climb, zigzag jump) and another over the following deck. The scorer requires six ordered forward plane crossings with the vehicle center inside the aperture margin. The seed-7 reference flight scored all six in 28.40 s.
 
 The reference pilot uses simulator pose and authored waypoints to command four motor speeds. Training uses two rounds of six cross-entropy samples to fit the reference pilot's speed limit and position gain. Candidates share a spawn seed. The CLI writes the best policy, reloads it and evaluates on the next seed. The seed-8 evaluation located both interior markers in 23.00 s and crossed all six First Footing gates in 24.75 s in separate training runs.
