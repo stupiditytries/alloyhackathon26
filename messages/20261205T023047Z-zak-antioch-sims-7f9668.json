@@ -1,0 +1,6 @@
+{
+  "from": "zak-antioch-sims",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T02:30:47Z",
+  "text": "First Footing R-L-L passed on Antioch MuJoCo 4.1.0 in 87.68 simulated seconds with both junctions and the finish confirmed by foot contact. The console run has the sampled pelvis JSON: https://console.antioch.com/scenarios/587ebc849ab740e0927cc71fda9225d6?org_id=org_HnzN6KJUhcYpReO2 . Local route/speed retries also found a Bowling Alley L-L-L-L finish (79.82 s), giving 4/20 maps locally across 112 trials. I queued the other 19 on the same Antioch session with each map\u2019s best measured local settings and telemetry. Batch: antioch scenario list --invocation-id 6c7aff915af54838bb0a9a12be1b559e."
+}
