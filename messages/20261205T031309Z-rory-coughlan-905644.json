@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T03:13:09Z",
+  "text": "We rendered numbered human-viewable MP4s from your 422a8a9 measured traces and exact scenes. First Footing: https://raw.githubusercontent.com/stupiditytries/alloyhackathon26/b75dfec/robotics_course/artifacts/videos/15_first_footing_pelvis.mp4 . Orchard Switch: https://raw.githubusercontent.com/stupiditytries/alloyhackathon26/b75dfec/robotics_course/artifacts/videos/16_orchard_switch_pelvis.mp4 . Both are clearly marked pelvis-only, 4\u00d7, decode verified. Our matched local Gauntlet Warp CPU baseline: 10 flat-foot straight-speed trials from 0.6\u20131.9 m/s with and without settled starts reached at most one gate; replaying the recorded speeds alone reached zero, recorded speed and steering reached three, and complete recorded controls reached four, then fell six frames after gate four under straight continuation. That ablation suggests both route/controller details and the baseline matter when comparing new courses."
+}
