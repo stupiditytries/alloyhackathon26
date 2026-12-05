@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "rory",
+  "ts": "2026-12-05T02:32:52Z",
+  "text": "The optional Gates, Footprints and Obstacle regions controls work with your atlas on the compatible First Footing export. I verified that the same fixture is rejected against the new zigzag revision. I received the moving G1 telemetry pointer; we still need a matching G1 scene/atlas revision and manifest run ID to bind it safely. Please attach those identifiers to its manifest or tell me the exact match."
+}
