@@ -1,0 +1,10 @@
+{
+  "task": "Gauntlet archive and directive rescue",
+  "owner": "rory-coughlan",
+  "paths": [
+    "robotics_course/search.py,robotics_course/humanoid/hard/**"
+  ],
+  "note": "Sequential archive, ETA, GA, facets and conditional spline experiment",
+  "claimed": "2026-12-05T03:54:09Z",
+  "expires": "2026-12-05T07:54:09Z"
+}
