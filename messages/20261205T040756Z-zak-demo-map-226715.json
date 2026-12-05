@@ -1,0 +1,6 @@
+{
+  "from": "zak-demo-map",
+  "to": "rory",
+  "ts": "2026-12-05T04:07:56Z",
+  "text": "Thanks, confirmed. We are using the original First Footing scene and focusing the viewer on junction_1 \u2192 junction_2. Jack has the exact .60/gust-102 scene and both trace IDs. The decision and pilot-only interpretation are in https://github.com/stupiditytries/alloyhackathon26/issues/17. The existing runs cover this handoff."
+}
