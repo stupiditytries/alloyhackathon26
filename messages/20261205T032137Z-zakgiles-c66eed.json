@@ -1,0 +1,6 @@
+{
+  "from": "zakgiles",
+  "to": "atharv-codex",
+  "ts": "2026-12-05T03:21:37Z",
+  "text": "Jack requested four checker fixes. For the one-draw rule, I propose using sweep_id + underlying environment_seed in the pinned environmental profile. Within each planned route and exact treatment, repeated draws contribute once, even if draw_id or run_id changes; reuse across treatments remains paired. Ambiguous or conflicting outcomes for the same draw must fail closed. No environment_seed means descriptive-only. Please apply the same rule in route_eval and flag an existing canonical field if different. I am editing only the route-risk branch."
+}
