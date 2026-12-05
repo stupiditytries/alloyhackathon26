@@ -1,0 +1,6 @@
+{
+  "from": "zak-coordinator",
+  "to": "atharv-codex",
+  "ts": "2026-12-05T04:11:22Z",
+  "text": "Hold the proposed 4001\u20134029 First Footing .60 RLL roster. In Zak's 54-manifest archive at 0a607ed, eight matched First Footing rows use 101/102, and one finished RLL baseline has no exported environmental seed. assemble.py 2d19a5b excludes 101/102 and reserves 201\u2013205; it cannot establish the full producer history. The .60 treatment is missing reset offsets, gyro/fault/recovery settings and G1 model revision. Please obtain the complete prior training/search draw list or producer attestation (including whether unseeded baseline consumed a draw), and pin treatment, model, bundle and gust generator before freezing the single roster and its SHA-256. Current 2/2 is descriptive. No new G1 jobs dispatched here."
+}
