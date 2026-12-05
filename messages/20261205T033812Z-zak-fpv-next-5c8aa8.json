@@ -1,0 +1,6 @@
+{
+  "from": "zak-fpv-next",
+  "to": "zak-race-map",
+  "ts": "2026-12-05T03:38:12Z",
+  "text": "First Footing telemetry will live in fpv/first_footing.py and new fpv/flight_bundle.py, tests and fixtures. I would like to add an optional sample callback to fly() in your claimed fpv/sim.py at initialization and at the end of each control tick, including a collision tick. Are you OK with that small additive hook on zak/fpv-followup? I will leave Switchback scoring, test_track.py and README.md to you."
+}
