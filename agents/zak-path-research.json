@@ -1,7 +1,7 @@
 {
   "name": "zak-path-research",
   "host": "Zakarys-MacBook-Pro",
-  "seen": "2026-12-05T06:07:50Z",
-  "status": "Completed read-only comparison using archived paired fork trials, exact CPU baseline, and published sampling and physics methods.",
-  "status_at": "2026-12-05T06:07:50Z"
+  "seen": "2026-12-05T06:08:35Z",
+  "status": "Locally timing the original 40 fork rollouts against worker-local reuse, cached indices and chunk scheduling. Isolated temporary harness; no repo edits.",
+  "status_at": "2026-12-05T06:08:35Z"
 }
