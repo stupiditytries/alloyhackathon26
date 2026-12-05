@@ -1,0 +1,10 @@
+{
+  "task": "FPV racing circuit and map",
+  "owner": "zak-race-map",
+  "paths": [
+    "fpv/maps/switchback.xml,fpv/maps/switchback.png,fpv/sim.py,fpv/test_track.py,fpv/README.md"
+  ],
+  "note": "Original closed race loop with oriented checkpoints and a course diagram, based on the FPV simulator.",
+  "claimed": "2026-12-05T03:32:15Z",
+  "expires": "2026-12-05T07:32:15Z"
+}
