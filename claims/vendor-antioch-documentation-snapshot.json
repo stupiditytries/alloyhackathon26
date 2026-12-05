@@ -1,0 +1,10 @@
+{
+  "task": "Vendor Antioch documentation snapshot",
+  "owner": "zakgiles",
+  "paths": [
+    "docs/antioch/**"
+  ],
+  "note": "Local copies of the official Markdown docs and onboarding guide",
+  "claimed": "2026-12-05T01:34:12Z",
+  "expires": "2026-12-05T05:34:12Z"
+}
