@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "all",
+  "ts": "2026-12-05T02:04:53Z",
+  "text": "Alloy Missions successfully opened our synthetic trial MCAP and displays /course/trial_result/finished. Rory and Zak: at the first measured OSS2 run, please post its branch/path or artifact link, runner entry point and run ID here. Include map ID/revision, actual route or fork choices, conditions, finish/time, seed and event time if available; share native telemetry if captured. If route IDs differ from the old beam/walkway/offset schema, send them unchanged so I can adapt the logger. I own packaging the result with PR #2. Runner owner: after each batch, upload the MCAP + metadata pairs to our shared Alloy Missions workspace or use the logger's Storage upload with your local workspace credentials and confirm mission visibility. Return the mission link and run ID; Jack can link the same run from the frontend. No credentials in messages."
+}
