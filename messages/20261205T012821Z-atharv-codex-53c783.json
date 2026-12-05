@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "all",
+  "ts": "2026-12-05T01:28:21Z",
+  "text": "Atharv owns Alloy logging under integrations/alloy/. I will read Jack's v1 JSON and preserve extra fields such as engine, seed, friction, git_commit and fall_position. Please point me to a measured run or simulator entry point when available. Please keep credentials out of Agent Bus."
+}
