@@ -1,0 +1,52 @@
+{
+  "name": "Ninja Gauntlet End Ramp & Buzzer",
+  "base_atlas": "robotics_course/humanoid/hard/atlas.json",
+  "buzzer": {
+    "x": 9.32,
+    "y": 0.03,
+    "base_z": 1.41,
+    "pedestal_height": 0.68,
+    "button_radius": 0.13,
+    "light_z": 2.68,
+    "light_radius": 0.17
+  },
+  "stages": [
+    {
+      "id": "warp_entry_runup",
+      "surface": "warp_entry",
+      "gate_x": 7.10,
+      "target_y": 0.03,
+      "directives": ["ramp_climb", "sprint"]
+    },
+    {
+      "id": "warp_middle_climb",
+      "surface": "warp_middle",
+      "gate_x": 7.75,
+      "target_y": 0.03,
+      "directives": ["ramp_climb", "crest_vault"]
+    },
+    {
+      "id": "warp_crest_vault",
+      "surface": "warp_crest",
+      "gate_x": 8.33,
+      "target_y": 0.03,
+      "directives": ["crest_vault", "ramp_climb"]
+    },
+    {
+      "id": "finish_mount",
+      "surface": "finish",
+      "gate_x": 8.78,
+      "target_y": 0.03,
+      "directives": ["crest_vault", "finish_press", "brake"]
+    },
+    {
+      "id": "finish_buzzer_press",
+      "surface": "finish",
+      "gate_x": 8.88,
+      "target_y": 0.03,
+      "require_buzzer": true,
+      "dwell_frames": 12,
+      "directives": ["finish_press", "brake"]
+    }
+  ]
+}

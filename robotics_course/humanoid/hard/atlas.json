@@ -28,7 +28,25 @@
     {"id": "spring_ball_2", "surface": "red_ball_two", "gate_x": 4.03, "target_y": 0.13},
     {"id": "spring_ball_3", "surface": "red_ball_three", "gate_x": 4.81, "target_y": -0.10},
     {"id": "precision_landing", "surface": "landing", "gate_x": 5.90, "target_y": 0.03, "directives": ["bound", "plant"]},
-    {"id": "warped_wall", "surface": "warp_crest", "gate_x": 8.33, "target_y": 0.03, "directives": ["wall_drive", "sprint"]},
-    {"id": "finish_hold", "surface": "finish", "gate_x": 8.88, "target_y": 0.03, "directives": ["brake", "plant"]}
-  ]
+    {"id": "warped_wall", "surface": "warp_crest", "gate_x": 8.33, "target_y": 0.03, "directives": ["ramp_climb", "crest_vault", "wall_drive", "sprint"]},
+    {"id": "finish_hold", "surface": "finish", "gate_x": 8.88, "target_y": 0.03, "directives": ["finish_press", "brake", "plant"]}
+  ],
+  "buzzer": {
+    "x": 9.32,
+    "y": 0.03,
+    "base_z": 1.41,
+    "pedestal_height": 0.68,
+    "button_radius": 0.13,
+    "light_z": 2.68,
+    "light_radius": 0.17
+  },
+  "punch_wall": {
+    "wall_y": -0.68,
+    "wall_x": [6.36, 7.17],
+    "wall_z": [0.57, 2.25],
+    "rams": [
+      {"id": "punch_ram_1", "x": 6.58, "z": 1.32, "period": 1.45, "phase": 0.35, "stroke": 0.64},
+      {"id": "punch_ram_2", "x": 6.96, "z": 1.42, "period": 1.72, "phase": 2.75, "stroke": 0.64}
+    ]
+  }
 }

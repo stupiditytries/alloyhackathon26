@@ -43,6 +43,19 @@ def sweeper_pd(q: wp.array2d(dtype=float), v: wp.array2d(dtype=float),
 
 
 @wp.kernel
+def punch_ram_pd(q: wp.array2d(dtype=float), v: wp.array2d(dtype=float),
+                 clock: wp.array(dtype=float), q_indices: wp.array(dtype=int),
+                 v_indices: wp.array(dtype=int), periods: wp.array(dtype=float),
+                 phases: wp.array(dtype=float), strokes: wp.array(dtype=float),
+                 forces: wp.array2d(dtype=float)):
+    world, ram = wp.tid()
+    wave = 0.5 * (1.0 + wp.sin(6.283185307179586 * clock[world] / periods[ram] + phases[ram]))
+    target = strokes[ram] * wave * wave * wave
+    forces[world, v_indices[ram]] = wp.clamp(420.0 * (target - q[world, q_indices[ram]])
+                                             - 28.0 * v[world, v_indices[ram]], -260.0, 260.0)
+
+
+@wp.kernel
 def mark_contacts(geom: wp.array(dtype=wp.vec2i), worlds: wp.array(dtype=int),
                   count: wp.array(dtype=int), robot: wp.array(dtype=int),
                   feet: wp.array(dtype=int), mask: wp.array(dtype=int), pit: int,
@@ -260,14 +273,16 @@ def generation(sim, d, target, launch, policy, baseline, population, frames, pro
 
 def build_execution(sim, worlds, hard, *, track_contacts=False, track_feet=False, load_stock=True):
     m=mjw.put_model(sim.model)
-    m.opt.deterministic=int(mjw.DeterminismType.ALL)
-    d=mjw.put_data(sim.model,sim.data,nworld=worlds,nconmax=104,njmax=256)
+    if hasattr(mjw, "DeterminismType"):
+        m.opt.deterministic=int(mjw.DeterminismType.ALL)
+    d=mjw.put_data(sim.model,sim.data,nworld=worlds,nconmax=128,njmax=384)
     policy=batch_policy() if load_stock else None
     target=wp.array(np.broadcast_to(sim.nominal,(worlds,sim.model.nu)).astype(np.float32),ndim=2)
     kernel=[d.qpos,d.qvel,target,wp.array(sim.qpos_ids.astype(np.int32)),
             wp.array(sim.qvel_ids.astype(np.int32)),wp.array(sim.kp.astype(np.float32)),
             wp.array(sim.kd.astype(np.float32)),wp.array(sim.model.actuator_ctrlrange.astype(np.float32),ndim=2),d.ctrl]
     pole_args=None
+    ram_args=None
     probe=None
     if hard:
         poles=HARD_ATLAS["poles"]
@@ -275,6 +290,14 @@ def build_execution(sim, worlds, hard, *, track_contacts=False, track_feet=False
                    wp.array(sim.pole_v.astype(np.int32)),
                    wp.array(np.array([pole["period"] for pole in poles],dtype=np.float32)),
                    wp.array(np.array([pole["phase"] for pole in poles],dtype=np.float32)),d.qfrc_applied]
+        if getattr(sim, "punch_wall", False) and getattr(sim, "rams", ()):
+            rams = HARD_ATLAS["punch_wall"]["rams"]
+            ram_args = [d.qpos, d.qvel, d.time, wp.array(sim.ram_q.astype(np.int32)),
+                        wp.array(sim.ram_v.astype(np.int32)),
+                        wp.array(np.array([r["period"] for r in rams], dtype=np.float32)),
+                        wp.array(np.array([r["phase"] for r in rams], dtype=np.float32)),
+                        wp.array(np.array([r["stroke"] for r in rams], dtype=np.float32)),
+                        d.qfrc_applied]
     if hard or track_contacts or track_feet:
         robot=wp.array(np.isin(sim.model.geom_bodyid,list(sim.robot_bodies)).astype(np.int32))
         feet=np.isin(sim.model.geom_bodyid,list(sim.foot_bodies)).astype(np.int32)
@@ -302,6 +325,8 @@ def build_execution(sim, worlds, hard, *, track_contacts=False, track_feet=False
     def substep():
         if pole_args:
             wp.launch(sweeper_pd,dim=(worlds,len(HARD_ATLAS["poles"])),inputs=pole_args)
+        if ram_args:
+            wp.launch(punch_ram_pd,dim=(worlds,len(HARD_ATLAS["punch_wall"]["rams"])),inputs=ram_args)
         wp.launch(pd_targets,dim=(worlds,sim.model.nu),inputs=kernel)
         mjw.step(m,d)
 
@@ -324,7 +349,7 @@ def build_execution(sim, worlds, hard, *, track_contacts=False, track_feet=False
             wp.capture_launch(capture.graph)
         # CUDA graph nodes hold device pointers. Keep the original launch
         # operands and the MuJoCo model's mesh owners alive through replay.
-        launch.graph_inputs = (m, kernel, pole_args)
+        launch.graph_inputs = (m, kernel, pole_args, ram_args)
     else:
         launch=control_step
     wp.synchronize()

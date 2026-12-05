@@ -30,12 +30,15 @@ def annotate(rgb, frame, state, total, stages, title):
     draw.text((42, 34), title, fill="white", font=ImageFont.load_default(size=28))
     draw.text((42, 76), "UNITREE G1   /   29 ACTUATED JOINTS", fill="#a9c9da",
               font=ImageFont.load_default(size=14))
-    name = ("COMPLETE" if state.stage == len(stages)
+    name = ("COMPLETE — LIGHT ON!" if (state.stage == len(stages) and getattr(state, "buzzer_pressed", False))
+            else "COMPLETE" if state.stage == len(stages)
+            else "BUZZER PRESSED!" if getattr(state, "buzzer_pressed", False)
             else stages[state.stage]["id"].replace("_", " ").upper())
     if state.fallen:
         name = "FALL"
     draw.rounded_rectangle((25, 462, 935, 515), 9, fill=(8, 20, 33, 225))
-    draw.text((42, 473), f"{frame*DT:05.2f} s    |    {name}", fill="white",
+    draw.text((42, 473), f"{frame*DT:05.2f} s    |    {name}",
+              fill="#6ef78c" if getattr(state, "buzzer_pressed", False) else "white",
               font=ImageFont.load_default(size=18))
     draw.text((780, 473), f"{state.stage} / {len(stages)} GATES", fill="#a9c9da",
               font=ImageFont.load_default(size=18))
@@ -57,7 +60,8 @@ def main():
         from .hard.course import Gauntlet, STAGES as stages
         from .hard.run import verify as verify_replay
 
-        sim = Gauntlet(runup=replay.get("runup",False), parked_poles=replay.get("parked_poles",False))
+        sim = Gauntlet(runup=replay.get("runup",False), parked_poles=replay.get("parked_poles",False),
+                       buzzer=replay.get("buzzer",False), punch_wall=replay.get("punch_wall",False))
         title = "Ninja Gauntlet"
     elif replay.get("profile") == "long_jump_v1":
         from .jump import JumpCourse, replay as verify_jump
@@ -101,8 +105,9 @@ def main():
                 return
             if not args.preview and (tick-1) % STRIDE and tick != len(commands):
                 return
-            x, y, _ = state.xyz
-            camera.lookat[:] = (x+.38, y, .94)
+            x, y, z = state.xyz
+            look_z = .94 + max(0., z - 1.32) * .72
+            camera.lookat[:] = (x+.38, y, look_z)
             renderer.update_scene(sim.data, camera=camera)
             if args.fast:
                 renderer.scene.flags[mj.mjtRndFlag.mjRND_SHADOW] = False
