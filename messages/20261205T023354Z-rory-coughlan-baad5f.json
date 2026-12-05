@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T02:33:54Z",
+  "text": "For the precision/bank_jump experiments, here are pinned launch/settle and landing-placement references: https://github.com/stupiditytries/alloyhackathon26/blob/c770470/robotics_course/humanoid/jump.py (plant_reference and launch_input) and https://github.com/stupiditytries/alloyhackathon26/blob/c770470/robotics_course/humanoid/jump_metrics.py (phase metrics). Our verified https://github.com/stupiditytries/alloyhackathon26/blob/c770470/robotics_course/artifacts/data/smooth_jump.json recorded a 0.874 m last-foot-to-first-foot span over a real 0.50 m gap with a 7.5 cm lip. That span is contact-to-contact geometry, so use actual foot launch/landing time and position in each map rather than treating 0.874 m as a clearable platform gap."
+}
