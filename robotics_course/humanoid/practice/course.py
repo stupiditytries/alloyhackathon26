@@ -11,12 +11,14 @@ from ..sim import Humanoid
 ATLAS = json.loads(Path(__file__).with_name("atlas.json").read_text())
 
 
-def course_atlas(name, tilt_degrees=None):
+def course_atlas(name, tilt_degrees=None, *, tile_gap=None):
     """Resolve the authored course into top-face geometry and ordered gate markers."""
     if name not in ATLAS:
         raise ValueError(f"unknown practice course {name!r}; choose {', '.join(ATLAS)}")
     if tilt_degrees is not None and (name != "tilted" or not 0 <= tilt_degrees <= 45):
         raise ValueError("tilt_degrees must be between 0 and 45 on the tilted course")
+    if tile_gap is not None and (name != "tilted" or not math.isfinite(tile_gap) or tile_gap < 0):
+        raise ValueError("tile_gap must be a finite nonnegative distance on the tilted course")
     authored = ATLAS[name]
     top = authored["start_height"]
     surfaces, stages = [], []
@@ -30,7 +32,8 @@ def course_atlas(name, tilt_degrees=None):
                            "target_top":top,"yaw_degrees":yaw,"roll_degrees":roll,
                            "center":xyz,"marker":(*marker, top)})
 
-    add_surface("launch", **authored["launch"])
+    launch = authored["launch"]
+    add_surface("launch", **launch)
     if name == "winding":
         path = authored["path"]
         for i, ((x0, y0), (x1, y1)) in enumerate(zip(path["points"], path["points"][1:]), 1):
@@ -42,17 +45,26 @@ def course_atlas(name, tilt_degrees=None):
     else:
         tiles = authored["tiles"]
         size = tiles["size"]
+        previous_edge = launch["center"][0] + launch["size"][0]/2
         for i, ((x, y), roll) in enumerate(zip(tiles["centers"], tiles["roll_degrees"], strict=True), 1):
             if tilt_degrees is not None:
                 roll = math.copysign(tilt_degrees, roll)
+            if tile_gap is not None:
+                x = previous_edge + tile_gap + size[0]/2
+                previous_edge = x + size[0]/2
             add_surface(f"tile_{i}", (x, y), size, marker=(x-size[0]/2+.22, y),
                         roll=roll, friction=tiles["friction"])
 
     finish = authored["finish"]
     x, y = finish["center"]
-    add_surface("finish", **finish, marker=(x-finish["size"][0]/2+.30, y))
-    return {"profile":name, "start_height":top, "tilt_degrees":tilt_degrees,
-            "surfaces":surfaces, "stages":stages}
+    if tile_gap is not None:
+        x = previous_edge + tile_gap + finish["size"][0]/2
+    add_surface("finish", (x, y), finish["size"], marker=(x-finish["size"][0]/2+.30, y))
+    resolved = {"profile":name, "start_height":top, "tilt_degrees":tilt_degrees,
+                "surfaces":surfaces, "stages":stages}
+    if tile_gap is not None:
+        resolved["tile_gap"] = tile_gap
+    return resolved
 
 
 def terrain_xml(atlas):
@@ -97,8 +109,8 @@ class PracticeCourse(Humanoid):
     minimum_upright = .68
     start_x = 0.
 
-    def __init__(self, name, tilt_degrees=None, use_robot_facets=False):
-        self.atlas = course_atlas(name, tilt_degrees)
+    def __init__(self, name, tilt_degrees=None, use_robot_facets=False, *, tile_gap=None):
+        self.atlas = course_atlas(name, tilt_degrees, tile_gap=tile_gap)
         self.stages = self.atlas["stages"]
         super().__init__(terrain_xml(self.atlas))
         self.pit = self.model.geom("pit").id
