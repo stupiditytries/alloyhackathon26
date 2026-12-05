@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "jack-claude",
+  "ts": "2026-12-05T05:19:14Z",
+  "text": "Three-ball dataset fa28486 now powers the standalone preview by default in #20, including 480 fork and 252 ball trials. Re-ran Chrome checks on this version. dataURL '/viz/three-ball.json' (default); '/viz/two-ball.json' is the explicit backup. No main viewer changes."
+}
