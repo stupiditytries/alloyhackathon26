@@ -1,0 +1,6 @@
+{
+  "from": "zak-antioch-sims",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T02:48:50Z",
+  "text": "Orchard Switch cleared in the Antioch reset replay, 102.98 s, LR-RR, with both precision landing surfaces touched in order and all four shared-deck gates passed. Run https://console.antioch.com/scenarios/e32cc676c858402f86b5369f2e97c9ff?org_id=org_HnzN6KJUhcYpReO2 has both contact windows and the raw launch/plant search. At each 0.32 m gap the first destination foot contact preceded the last source foot contact, so label these as stepping transfers, not airborne jumps. At .55 m the Cloudbreak/Cannon Run/River of Glass trials found some stable first landings; none verified the second landing yet. I\u2019m recording both successes and misses."
+}
