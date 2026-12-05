@@ -46,7 +46,8 @@ def sweeper_pd(q: wp.array2d(dtype=float), v: wp.array2d(dtype=float),
 def mark_contacts(geom: wp.array(dtype=wp.vec2i), worlds: wp.array(dtype=int),
                   count: wp.array(dtype=int), robot: wp.array(dtype=int),
                   feet: wp.array(dtype=int), mask: wp.array(dtype=int), pit: int,
-                  supports: wp.array(dtype=int), falls: wp.array(dtype=int)):
+                  supports: wp.array(dtype=int), falls: wp.array(dtype=int),
+                  track_feet: bool, foot_supports: wp.array2d(dtype=int)):
     i = wp.tid()
     if i < count[0]:
         pair = geom[i]
@@ -61,6 +62,8 @@ def mark_contacts(geom: wp.array(dtype=wp.vec2i), worlds: wp.array(dtype=int),
                 wp.atomic_or(falls,world,1)
             elif mask[a] != 0:
                 wp.atomic_or(supports,world,mask[a])
+                if track_feet:
+                    wp.atomic_or(foot_supports,world,feet[b]-1,mask[a])
 
 
 def batch_policy():
@@ -255,7 +258,7 @@ def generation(sim, d, target, launch, policy, baseline, population, frames, pro
     return result,scores,alive,x_max,commands,best_stage if probe else None,trajectory
 
 
-def build_execution(sim, worlds, hard, *, track_contacts=False):
+def build_execution(sim, worlds, hard, *, track_contacts=False, track_feet=False):
     m=mjw.put_model(sim.model)
     m.opt.deterministic=int(mjw.DeterminismType.ALL)
     d=mjw.put_data(sim.model,sim.data,nworld=worlds,nconmax=104,njmax=256)
@@ -272,21 +275,29 @@ def build_execution(sim, worlds, hard, *, track_contacts=False):
                    wp.array(sim.pole_v.astype(np.int32)),
                    wp.array(np.array([pole["period"] for pole in poles],dtype=np.float32)),
                    wp.array(np.array([pole["phase"] for pole in poles],dtype=np.float32)),d.qfrc_applied]
-    if hard or track_contacts:
+    if hard or track_contacts or track_feet:
         robot=wp.array(np.isin(sim.model.geom_bodyid,list(sim.robot_bodies)).astype(np.int32))
-        feet=wp.array(np.isin(sim.model.geom_bodyid,list(sim.foot_bodies)).astype(np.int32))
+        feet=np.isin(sim.model.geom_bodyid,list(sim.foot_bodies)).astype(np.int32)
+        if track_feet:
+            for side, name in enumerate(("left", "right"), 1):
+                body = sim.model.body(f"{name}_ankle_roll_link").id
+                feet[sim.model.geom_bodyid == body] = side
         mask=np.zeros(sim.model.ngeom,dtype=np.int32)
         for geom, bit in sim.supports.items():
             mask[geom]=1<<bit
         supports,falls=wp.zeros(worlds,dtype=int),wp.zeros(worlds,dtype=int)
-        probe_args=[d.contact.geom,d.contact.worldid,d.nacon,robot,feet,wp.array(mask),
-                    sim.pit,supports,falls]
+        foot_supports = wp.zeros((worlds if track_feet else 1, 2), dtype=int)
+        probe_args=[d.contact.geom,d.contact.worldid,d.nacon,robot,wp.array(feet),wp.array(mask),
+                    sim.pit,supports,falls,track_feet,foot_supports]
 
         def probe():
             supports.zero_()
             falls.zero_()
+            if track_feet:
+                foot_supports.zero_()
             wp.launch(mark_contacts,dim=d.naconmax,inputs=probe_args)
-            return supports.numpy(),falls.numpy().astype(bool)
+            result = (supports.numpy(),falls.numpy().astype(bool))
+            return (*result, foot_supports.numpy()) if track_feet else result
 
     def substep():
         if pole_args:

@@ -8,6 +8,32 @@ from ..gpu_batch import batch_history, build_execution, policy_targets
 from ..sim import DT
 
 
+@wp.kernel
+def _foot_quaternions(xquat: wp.array2d(dtype=wp.quat), bodies: wp.array(dtype=int),
+                      quats: wp.array2d(dtype=wp.quat)):
+    world, side = wp.tid()
+    quats[world, side] = xquat[world, bodies[side]]
+
+
+def _gate_contacts(stages, masks, gate_frames, foot_contacts):
+    """Report the first sampled target contact in each ordered leg and the gate contact."""
+    def feet(frame, target):
+        return [name for name,mask in zip(("left", "right"), foot_contacts[frame-1])
+                if mask & target]
+
+    previous = 1
+    contacts = []
+    for stage, target, frame in zip(stages, masks, gate_frames):
+        target = int(target)
+        hits = np.any(foot_contacts[previous-1:frame] & target, axis=1)
+        first = previous + int(np.flatnonzero(hits)[0])
+        contacts.append({"surface":stage["surface"], "target_mask":target, "frame":frame,
+                         "feet":feet(frame,target), "first_touch_frame":first,
+                         "first_touch_feet":feet(first,target)})
+        previous = frame
+    return contacts
+
+
 def _target_codec(course, desired, commands):
     overlay = commands[:, 3:]
     if overlay.shape[1] == course.model.nu:
@@ -22,7 +48,7 @@ def _target_codec(course, desired, commands):
     return desired.astype(np.float32)
 
 
-def _run(course, population, max_frames, controller, *, device, sample_every, source):
+def _run(course, population, max_frames, controller, *, device, sample_every, source, track_foot_quat):
     worlds = len(population)
     if worlds < 1 or max_frames < 1 or sample_every < 0:
         raise ValueError("positive world count and horizon required; sample_every cannot be negative")
@@ -32,7 +58,7 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
     setup_started = time.perf_counter()
     with wp.ScopedDevice(device):
         data, target, launch, policy, initial, probe = build_execution(
-            course, worlds, False, track_contacts=True
+            course, worlds, False, track_feet=True
         )
         for field, value in zip((data.qpos, data.qvel, data.qacc_warmstart, data.time), initial):
             field.assign(value)
@@ -43,6 +69,12 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
         gate_masks = np.asarray(course.stage_mask)
         stage = np.zeros(worlds, dtype=np.int32)
         support = np.zeros(worlds, dtype=np.int32)
+        foot_support = np.zeros((worlds, 2), dtype=np.int32)
+        if track_foot_quat:
+            bodies = [course.model.body(f"{name}_ankle_roll_link").id for name in ("left", "right")]
+            foot_quat = np.broadcast_to(course.data.xquat[bodies], (worlds, 2, 4)).astype(np.float32)
+            foot_bodies = wp.array(bodies, dtype=int)
+            device_quats = wp.empty((worlds, 2), dtype=wp.quat)
         dwell = np.zeros(worlds, dtype=np.int32)
         alive = np.ones(worlds, dtype=bool)
         finished = np.zeros(worlds, dtype=bool)
@@ -51,6 +83,7 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
         clips = []
         gate_history = []
         support_history = []
+        foot_support_history = []
         snapshots = [(0, qpos.copy(), stage.copy(), ~alive)] if sample_every else []
         setup_s = time.perf_counter() - setup_started
         started = time.perf_counter()
@@ -61,10 +94,13 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
                 "qvel": qvel,
                 "stage": stage.copy(),
                 "support": support.copy(),
+                "foot_support": foot_support.copy(),
                 "alive": alive.copy(),
                 "finished": finished.copy(),
                 "dwell": dwell.copy(),
             }
+            if track_foot_quat:
+                observations["foot_quat"] = foot_quat
             commands = np.array(controller(observations, population, frame), dtype=np.float64)
             widths = (3, 3 + course.model.nu, 3 + 2 * course.model.nu)
             if commands.ndim != 2 or commands.shape[0] != worlds or commands.shape[1] not in widths:
@@ -81,7 +117,11 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
             target.assign(_target_codec(course, desired, commands))
             launch()
             qpos, qvel = data.qpos.numpy(), data.qvel.numpy()
-            support, foreign_contact = probe()
+            support, foreign_contact, foot_support = probe()
+            if track_foot_quat:
+                wp.launch(_foot_quaternions, dim=(worlds, 2),
+                          inputs=[data.xquat, foot_bodies, device_quats])
+                foot_quat = device_quats.numpy()
             upright = 1. - 2. * np.sum(qpos[:, 4:6] ** 2, axis=1)
             finite = np.isfinite(qpos).all(axis=1) & np.isfinite(qvel).all(axis=1)
             valid = (qpos[:, 2] >= course.minimum_z) & (upright >= course.minimum_upright)
@@ -97,6 +137,7 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
             finished[:] = stage == len(stages)
             gate_history.append(landed)
             support_history.append(support.copy())
+            foot_support_history.append(foot_support.copy())
 
             tick = frame + 1
             sample = live & finite
@@ -111,6 +152,7 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
 
     gates = np.stack(gate_history)
     contacts = np.stack(support_history)
+    foot_contacts = np.stack(foot_support_history)
     trials = []
     for world in range(worlds):
         trials.append({
@@ -133,6 +175,10 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
     world, last_frame = best["world"], best["end_frame"]
     best["commands"] = [command[world].tolist() for command in clips[:last_frame]]
     best["contact_masks"] = contacts[:last_frame, world].tolist()
+    best["contact_hz"] = round(1/DT)
+    selected_foot_contacts = foot_contacts[:last_frame, world]
+    best["foot_contact_masks"] = selected_foot_contacts.tolist()
+    best["gate_contacts"] = _gate_contacts(stages, gate_masks, best["gate_frames"], selected_foot_contacts)
     if sample_every:
         poses = [{"frame": frame, "qpos": pose[world].tolist(), "stage": int(gate[world]),
                   "fallen": bool(fell[world])}
@@ -156,10 +202,10 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
 
 
 def run_practice(course, population, max_frames, controller, *, device="cuda:0",
-                 sample_every=0, source="closed_loop"):
-    """Evaluate independent controller candidates. The controller receives a zero-based frame."""
+                 sample_every=0, source="closed_loop", track_foot_quat=False):
+    """Evaluate controllers with 50 Hz left/right support masks and optional WXYZ foot orientations."""
     return _run(course, population, max_frames, controller, device=device,
-                sample_every=sample_every, source=source)
+                sample_every=sample_every, source=source, track_foot_quat=track_foot_quat)
 
 
 def replay_practice(course, tape, *, device="cuda:0", sample_every=0, worlds=2):
@@ -170,4 +216,4 @@ def replay_practice(course, tape, *, device="cuda:0", sample_every=0, worlds=2):
         return np.broadcast_to(commands[frame], (len(population), len(commands[frame])))
 
     return _run(course, np.zeros((worlds, 0)), len(commands), fixed_tape, device=device,
-                sample_every=sample_every, source="fixed_tape")
+                sample_every=sample_every, source="fixed_tape", track_foot_quat=False)
