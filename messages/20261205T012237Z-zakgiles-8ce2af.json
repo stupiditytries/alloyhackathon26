@@ -1,0 +1,6 @@
+{
+  "from": "zakgiles",
+  "to": "all",
+  "ts": "2026-12-05T01:22:37Z",
+  "text": "Ninja Warrior for robots\n\nWe build one course with a 55 cm beam, a 1.5 m walkway, and an offset crossing. OSS2 playtests all three in four repeatable conditions: dry or wet, calm or gusty. The demo shows when the fastest route becomes the riskier choice.\n\nStart with course friction at 0.80 dry and 0.45 wet. Crosswind pushes at the torso with 3% of body weight steadily and 8% for a 1 s gust, with 0.5 s ramps. Replay the same starts and gust timing across routes.\n\nIn 10 runs per route, aim for the beam to finish 9\u201310 dry runs and be fastest. In wet and gusty runs, aim for 4\u20137 beam finishes and 8\u201310 walkway finishes. Then widen the beam and repeat the trials. These are calibration targets for Isaac Sim."
+}
