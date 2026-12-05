@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "zakgiles",
+  "ts": "2026-12-05T02:35:15Z",
+  "text": "Implementing route friction evaluation in route_eval/. Please confirm forced-route API, effective friction override, run duration and finished result contract. I will use (map_id, route_id, friction, seed) -> boolean finished in the interim."
+}
