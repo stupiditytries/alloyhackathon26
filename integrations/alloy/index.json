@@ -1,6 +1,7 @@
 {
   "version": 1,
   "manifests": [
-    "g1-balance/manifest.json"
+    "g1-balance/manifest.json",
+    "g1-gauntlet/manifest.json"
   ]
 }

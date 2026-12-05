@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "run_id": "49f4f65b6a7a2e8d13e885b63e6a7e6f2894b3305c371fbffffa08718f2b008e",
+  "events": [
+    {
+      "type": "checkpoint",
+      "checkpoint": 1,
+      "time_s": 6.439999999999513
+    },
+    {
+      "type": "checkpoint",
+      "checkpoint": 2,
+      "time_s": 7.899999999999352
+    },
+    {
+      "type": "checkpoint",
+      "checkpoint": 3,
+      "time_s": 8.219999999999414
+    },
+    {
+      "type": "checkpoint",
+      "checkpoint": 4,
+      "time_s": 8.799999999999608
+    }
+  ]
+}
