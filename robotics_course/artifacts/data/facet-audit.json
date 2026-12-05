@@ -1,0 +1,1013 @@
+[
+  {
+    "name": "balance.json",
+    "frames": 1091,
+    "modes": {
+      "stance": 1091
+    },
+    "legacy": {
+      "keys": 344,
+      "runs": 415,
+      "reentry_events": 71,
+      "mean_dwell": 2.63,
+      "median_dwell": 2,
+      "max_dwell": 39,
+      "dwell_histogram": {
+        "1": 159,
+        "2": 94,
+        "3": 58,
+        "4": 42,
+        "5": 20,
+        "6": 25,
+        "7": 15,
+        "8": 1,
+        "39": 1
+      },
+      "longest_reentries": [
+        {
+          "previous": [
+            458,
+            464
+          ],
+          "current": [
+            513,
+            513
+          ],
+          "intervening_frames": 48,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.02,
+          "knee_change_rad": 0.045
+        },
+        {
+          "previous": [
+            469,
+            470
+          ],
+          "current": [
+            504,
+            504
+          ],
+          "intervening_frames": 33,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.013,
+          "knee_change_rad": 0.061
+        },
+        {
+          "previous": [
+            566,
+            566
+          ],
+          "current": [
+            596,
+            596
+          ],
+          "intervening_frames": 29,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.007,
+          "knee_change_rad": 0.066
+        },
+        {
+          "previous": [
+            623,
+            623
+          ],
+          "current": [
+            653,
+            653
+          ],
+          "intervening_frames": 29,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.005,
+          "knee_change_rad": 0.071
+        },
+        {
+          "previous": [
+            582,
+            582
+          ],
+          "current": [
+            611,
+            612
+          ],
+          "intervening_frames": 28,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.002,
+          "knee_change_rad": 0.021
+        },
+        {
+          "previous": [
+            768,
+            768
+          ],
+          "current": [
+            797,
+            803
+          ],
+          "intervening_frames": 28,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.004,
+          "knee_change_rad": 0.022
+        },
+        {
+          "previous": [
+            825,
+            825
+          ],
+          "current": [
+            854,
+            860
+          ],
+          "intervening_frames": 28,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.004,
+          "knee_change_rad": 0.022
+        },
+        {
+          "previous": [
+            881,
+            881
+          ],
+          "current": [
+            910,
+            910
+          ],
+          "intervening_frames": 28,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.003,
+          "knee_change_rad": 0.025
+        }
+      ]
+    },
+    "posture": {
+      "keys": 513,
+      "runs": 563,
+      "reentry_events": 50,
+      "mean_dwell": 1.94,
+      "median_dwell": 2,
+      "max_dwell": 43,
+      "dwell_histogram": {
+        "1": 279,
+        "2": 159,
+        "3": 86,
+        "4": 23,
+        "5": 10,
+        "6": 1,
+        "7": 2,
+        "11": 1,
+        "20": 1,
+        "43": 1
+      },
+      "longest_reentries": [
+        {
+          "previous": [
+            488,
+            488
+          ],
+          "current": [
+            517,
+            518
+          ],
+          "intervening_frames": 28,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.002,
+          "knee_change_rad": 0.049
+        },
+        {
+          "previous": [
+            978,
+            980
+          ],
+          "current": [
+            1009,
+            1010
+          ],
+          "intervening_frames": 28,
+          "stage": 3,
+          "stance_changed": false,
+          "yaw_change_rad": 0.009,
+          "knee_change_rad": 0.034
+        },
+        {
+          "previous": [
+            601,
+            601
+          ],
+          "current": [
+            629,
+            629
+          ],
+          "intervening_frames": 27,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.003,
+          "knee_change_rad": 0.065
+        },
+        {
+          "previous": [
+            602,
+            603
+          ],
+          "current": [
+            630,
+            630
+          ],
+          "intervening_frames": 26,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.002,
+          "knee_change_rad": 0.046
+        },
+        {
+          "previous": [
+            462,
+            462
+          ],
+          "current": [
+            487,
+            487
+          ],
+          "intervening_frames": 24,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.021,
+          "knee_change_rad": 0.104
+        },
+        {
+          "previous": [
+            519,
+            519
+          ],
+          "current": [
+            544,
+            544
+          ],
+          "intervening_frames": 24,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.007,
+          "knee_change_rad": 0.053
+        },
+        {
+          "previous": [
+            460,
+            461
+          ],
+          "current": [
+            485,
+            486
+          ],
+          "intervening_frames": 23,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.025,
+          "knee_change_rad": 0.075
+        },
+        {
+          "previous": [
+            243,
+            243
+          ],
+          "current": [
+            264,
+            266
+          ],
+          "intervening_frames": 20,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.005,
+          "knee_change_rad": 0.127
+        }
+      ]
+    }
+  },
+  {
+    "name": "fast_balance.json",
+    "frames": 510,
+    "modes": {
+      "stance": 509,
+      "flight": 1
+    },
+    "legacy": {
+      "keys": 239,
+      "runs": 246,
+      "reentry_events": 7,
+      "mean_dwell": 2.07,
+      "median_dwell": 2.0,
+      "max_dwell": 15,
+      "dwell_histogram": {
+        "1": 117,
+        "2": 65,
+        "3": 35,
+        "4": 17,
+        "5": 3,
+        "6": 3,
+        "7": 4,
+        "14": 1,
+        "15": 1
+      },
+      "longest_reentries": [
+        {
+          "previous": [
+            2,
+            2
+          ],
+          "current": [
+            18,
+            31
+          ],
+          "intervening_frames": 15,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.005,
+          "knee_change_rad": 0.13
+        },
+        {
+          "previous": [
+            493,
+            494
+          ],
+          "current": [
+            499,
+            502
+          ],
+          "intervening_frames": 4,
+          "stage": 3,
+          "stance_changed": false,
+          "yaw_change_rad": 0.001,
+          "knee_change_rad": 0.095
+        },
+        {
+          "previous": [
+            356,
+            356
+          ],
+          "current": [
+            359,
+            362
+          ],
+          "intervening_frames": 2,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.007,
+          "knee_change_rad": 0.098
+        },
+        {
+          "previous": [
+            1,
+            1
+          ],
+          "current": [
+            3,
+            17
+          ],
+          "intervening_frames": 1,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.002,
+          "knee_change_rad": 0.039
+        },
+        {
+          "previous": [
+            74,
+            74
+          ],
+          "current": [
+            76,
+            76
+          ],
+          "intervening_frames": 1,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.029,
+          "knee_change_rad": 0.216
+        },
+        {
+          "previous": [
+            154,
+            154
+          ],
+          "current": [
+            156,
+            156
+          ],
+          "intervening_frames": 1,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.005,
+          "knee_change_rad": 0.121
+        },
+        {
+          "previous": [
+            351,
+            353
+          ],
+          "current": [
+            355,
+            355
+          ],
+          "intervening_frames": 1,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.003,
+          "knee_change_rad": 0.283
+        }
+      ]
+    },
+    "posture": {
+      "keys": 251,
+      "runs": 257,
+      "reentry_events": 6,
+      "mean_dwell": 1.98,
+      "median_dwell": 1,
+      "max_dwell": 31,
+      "dwell_histogram": {
+        "1": 144,
+        "2": 57,
+        "3": 26,
+        "4": 21,
+        "5": 5,
+        "6": 1,
+        "8": 1,
+        "20": 1,
+        "31": 1
+      },
+      "longest_reentries": [
+        {
+          "previous": [
+            475,
+            475
+          ],
+          "current": [
+            489,
+            489
+          ],
+          "intervening_frames": 13,
+          "stage": 3,
+          "stance_changed": false,
+          "yaw_change_rad": 0.01,
+          "knee_change_rad": 0.054
+        },
+        {
+          "previous": [
+            434,
+            435
+          ],
+          "current": [
+            441,
+            443
+          ],
+          "intervening_frames": 5,
+          "stage": 3,
+          "stance_changed": false,
+          "yaw_change_rad": 0.006,
+          "knee_change_rad": 0.069
+        },
+        {
+          "previous": [
+            42,
+            45
+          ],
+          "current": [
+            50,
+            51
+          ],
+          "intervening_frames": 4,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.012,
+          "knee_change_rad": 0.087
+        },
+        {
+          "previous": [
+            481,
+            481
+          ],
+          "current": [
+            486,
+            487
+          ],
+          "intervening_frames": 4,
+          "stage": 3,
+          "stance_changed": false,
+          "yaw_change_rad": 0.01,
+          "knee_change_rad": 0.129
+        },
+        {
+          "previous": [
+            110,
+            110
+          ],
+          "current": [
+            112,
+            112
+          ],
+          "intervening_frames": 1,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.03,
+          "knee_change_rad": 0.156
+        },
+        {
+          "previous": [
+            154,
+            154
+          ],
+          "current": [
+            156,
+            156
+          ],
+          "intervening_frames": 1,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.005,
+          "knee_change_rad": 0.121
+        }
+      ]
+    }
+  },
+  {
+    "name": "running_balance.json",
+    "frames": 538,
+    "modes": {
+      "stance": 536,
+      "flight": 2
+    },
+    "legacy": {
+      "keys": 244,
+      "runs": 249,
+      "reentry_events": 5,
+      "mean_dwell": 2.16,
+      "median_dwell": 2,
+      "max_dwell": 15,
+      "dwell_histogram": {
+        "1": 115,
+        "2": 64,
+        "3": 31,
+        "4": 23,
+        "5": 7,
+        "6": 3,
+        "7": 4,
+        "14": 1,
+        "15": 1
+      },
+      "longest_reentries": [
+        {
+          "previous": [
+            2,
+            2
+          ],
+          "current": [
+            18,
+            31
+          ],
+          "intervening_frames": 15,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.005,
+          "knee_change_rad": 0.13
+        },
+        {
+          "previous": [
+            520,
+            522
+          ],
+          "current": [
+            527,
+            530
+          ],
+          "intervening_frames": 4,
+          "stage": 3,
+          "stance_changed": false,
+          "yaw_change_rad": 0.001,
+          "knee_change_rad": 0.084
+        },
+        {
+          "previous": [
+            1,
+            1
+          ],
+          "current": [
+            3,
+            17
+          ],
+          "intervening_frames": 1,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.002,
+          "knee_change_rad": 0.039
+        },
+        {
+          "previous": [
+            104,
+            104
+          ],
+          "current": [
+            106,
+            106
+          ],
+          "intervening_frames": 1,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.002,
+          "knee_change_rad": 0.184
+        },
+        {
+          "previous": [
+            173,
+            173
+          ],
+          "current": [
+            175,
+            175
+          ],
+          "intervening_frames": 1,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.003,
+          "knee_change_rad": 0.167
+        }
+      ]
+    },
+    "posture": {
+      "keys": 258,
+      "runs": 264,
+      "reentry_events": 6,
+      "mean_dwell": 2.04,
+      "median_dwell": 1.0,
+      "max_dwell": 31,
+      "dwell_histogram": {
+        "1": 138,
+        "2": 63,
+        "3": 34,
+        "4": 18,
+        "5": 7,
+        "6": 1,
+        "8": 1,
+        "20": 1,
+        "31": 1
+      },
+      "longest_reentries": [
+        {
+          "previous": [
+            464,
+            464
+          ],
+          "current": [
+            470,
+            472
+          ],
+          "intervening_frames": 5,
+          "stage": 3,
+          "stance_changed": false,
+          "yaw_change_rad": 0.005,
+          "knee_change_rad": 0.079
+        },
+        {
+          "previous": [
+            42,
+            45
+          ],
+          "current": [
+            50,
+            51
+          ],
+          "intervening_frames": 4,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.012,
+          "knee_change_rad": 0.087
+        },
+        {
+          "previous": [
+            341,
+            343
+          ],
+          "current": [
+            347,
+            347
+          ],
+          "intervening_frames": 3,
+          "stage": 1,
+          "stance_changed": false,
+          "yaw_change_rad": 0.003,
+          "knee_change_rad": 0.194
+        },
+        {
+          "previous": [
+            483,
+            484
+          ],
+          "current": [
+            488,
+            488
+          ],
+          "intervening_frames": 3,
+          "stage": 3,
+          "stance_changed": false,
+          "yaw_change_rad": 0.003,
+          "knee_change_rad": 0.174
+        },
+        {
+          "previous": [
+            496,
+            496
+          ],
+          "current": [
+            500,
+            501
+          ],
+          "intervening_frames": 3,
+          "stage": 3,
+          "stance_changed": false,
+          "yaw_change_rad": 0.004,
+          "knee_change_rad": 0.11
+        },
+        {
+          "previous": [
+            334,
+            334
+          ],
+          "current": [
+            336,
+            337
+          ],
+          "intervening_frames": 1,
+          "stage": 1,
+          "stance_changed": false,
+          "yaw_change_rad": 0.001,
+          "knee_change_rad": 0.09
+        }
+      ]
+    }
+  },
+  {
+    "name": "long_jump.json",
+    "frames": 613,
+    "modes": {
+      "stance": 593,
+      "flight": 20
+    },
+    "legacy": {
+      "keys": 304,
+      "runs": 315,
+      "reentry_events": 11,
+      "mean_dwell": 1.95,
+      "median_dwell": 1,
+      "max_dwell": 15,
+      "dwell_histogram": {
+        "1": 171,
+        "2": 67,
+        "3": 42,
+        "4": 21,
+        "5": 7,
+        "6": 2,
+        "7": 2,
+        "8": 1,
+        "14": 1,
+        "15": 1
+      },
+      "longest_reentries": [
+        {
+          "previous": [
+            2,
+            2
+          ],
+          "current": [
+            18,
+            31
+          ],
+          "intervening_frames": 15,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.005,
+          "knee_change_rad": 0.13
+        },
+        {
+          "previous": [
+            592,
+            594
+          ],
+          "current": [
+            600,
+            603
+          ],
+          "intervening_frames": 5,
+          "stage": 4,
+          "stance_changed": false,
+          "yaw_change_rad": 0.013,
+          "knee_change_rad": 0.025
+        },
+        {
+          "previous": [
+            356,
+            356
+          ],
+          "current": [
+            359,
+            362
+          ],
+          "intervening_frames": 2,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.007,
+          "knee_change_rad": 0.098
+        },
+        {
+          "previous": [
+            569,
+            569
+          ],
+          "current": [
+            572,
+            576
+          ],
+          "intervening_frames": 2,
+          "stage": 4,
+          "stance_changed": false,
+          "yaw_change_rad": 0.011,
+          "knee_change_rad": 0.161
+        },
+        {
+          "previous": [
+            1,
+            1
+          ],
+          "current": [
+            3,
+            17
+          ],
+          "intervening_frames": 1,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.002,
+          "knee_change_rad": 0.039
+        },
+        {
+          "previous": [
+            74,
+            74
+          ],
+          "current": [
+            76,
+            76
+          ],
+          "intervening_frames": 1,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.029,
+          "knee_change_rad": 0.216
+        },
+        {
+          "previous": [
+            154,
+            154
+          ],
+          "current": [
+            156,
+            156
+          ],
+          "intervening_frames": 1,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.005,
+          "knee_change_rad": 0.121
+        },
+        {
+          "previous": [
+            351,
+            353
+          ],
+          "current": [
+            355,
+            355
+          ],
+          "intervening_frames": 1,
+          "stage": 2,
+          "stance_changed": false,
+          "yaw_change_rad": 0.003,
+          "knee_change_rad": 0.283
+        }
+      ]
+    },
+    "posture": {
+      "keys": 334,
+      "runs": 340,
+      "reentry_events": 6,
+      "mean_dwell": 1.8,
+      "median_dwell": 1.0,
+      "max_dwell": 31,
+      "dwell_histogram": {
+        "1": 216,
+        "2": 63,
+        "3": 25,
+        "4": 23,
+        "5": 5,
+        "6": 5,
+        "8": 1,
+        "10": 1,
+        "31": 1
+      },
+      "longest_reentries": [
+        {
+          "previous": [
+            592,
+            594
+          ],
+          "current": [
+            600,
+            603
+          ],
+          "intervening_frames": 5,
+          "stage": 4,
+          "stance_changed": false,
+          "yaw_change_rad": 0.013,
+          "knee_change_rad": 0.025
+        },
+        {
+          "previous": [
+            42,
+            45
+          ],
+          "current": [
+            50,
+            51
+          ],
+          "intervening_frames": 4,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.012,
+          "knee_change_rad": 0.087
+        },
+        {
+          "previous": [
+            570,
+            570
+          ],
+          "current": [
+            573,
+            576
+          ],
+          "intervening_frames": 2,
+          "stage": 4,
+          "stance_changed": false,
+          "yaw_change_rad": 0.008,
+          "knee_change_rad": 0.081
+        },
+        {
+          "previous": [
+            110,
+            110
+          ],
+          "current": [
+            112,
+            112
+          ],
+          "intervening_frames": 1,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.03,
+          "knee_change_rad": 0.156
+        },
+        {
+          "previous": [
+            154,
+            154
+          ],
+          "current": [
+            156,
+            156
+          ],
+          "intervening_frames": 1,
+          "stage": 0,
+          "stance_changed": false,
+          "yaw_change_rad": 0.005,
+          "knee_change_rad": 0.121
+        },
+        {
+          "previous": [
+            569,
+            569
+          ],
+          "current": [
+            571,
+            572
+          ],
+          "intervening_frames": 1,
+          "stage": 4,
+          "stance_changed": false,
+          "yaw_change_rad": 0.009,
+          "knee_change_rad": 0.137
+        }
+      ]
+    }
+  }
+]

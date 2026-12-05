@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "commands_between_checkpoints": "from_frame is the starting state; through_frame includes the final control",
+  "examples": [
+    {
+      "name": "balance_beam",
+      "replay": "balance.json",
+      "from_frame": 0,
+      "through_frame": 278,
+      "entry": {
+        "state_sha256": "b859aba7f2b53d41d7d618aa05df9b72ce901ad175d8a5c320df06c9c56ef7f4",
+        "x_m": 0.0,
+        "stance": 0
+      },
+      "exit": {
+        "state_sha256": "65dfa43fe87d37a8501fa46a0181fa708bcaff2dc54999b2b0d2f4444af104b8",
+        "x_m": 2.124269948077337,
+        "stance": 3
+      },
+      "status": "verified"
+    },
+    {
+      "name": "offset_platform",
+      "replay": "balance.json",
+      "from_frame": 278,
+      "through_frame": 395,
+      "entry": {
+        "state_sha256": "65dfa43fe87d37a8501fa46a0181fa708bcaff2dc54999b2b0d2f4444af104b8",
+        "x_m": 2.124269948077337,
+        "stance": 3
+      },
+      "exit": {
+        "state_sha256": "72be95c430330044db7eae873ec2aad72ffa05f6baad23c3454d20a3296a9ff9",
+        "x_m": 3.2051037440001897,
+        "stance": 1
+      },
+      "status": "verified"
+    },
+    {
+      "name": "incline",
+      "replay": "balance.json",
+      "from_frame": 395,
+      "through_frame": 973,
+      "entry": {
+        "state_sha256": "72be95c430330044db7eae873ec2aad72ffa05f6baad23c3454d20a3296a9ff9",
+        "x_m": 3.2051037440001897,
+        "stance": 1
+      },
+      "exit": {
+        "state_sha256": "10aa5b3dc907bc098ffbae46646b4bb4df76865f462e926ab7ab065dc8c86295",
+        "x_m": 4.561073081596172,
+        "stance": 2
+      },
+      "status": "verified"
+    },
+    {
+      "name": "finish",
+      "replay": "balance.json",
+      "from_frame": 973,
+      "through_frame": 1091,
+      "entry": {
+        "state_sha256": "10aa5b3dc907bc098ffbae46646b4bb4df76865f462e926ab7ab065dc8c86295",
+        "x_m": 4.561073081596172,
+        "stance": 2
+      },
+      "exit": {
+        "state_sha256": "f1e9c49b757d7065229bb59a8c5caefc0142abd7c667830bf019b15f8728a28d",
+        "x_m": 5.267825717704205,
+        "stance": 3
+      },
+      "status": "verified"
+    },
+    {
+      "name": "runup_push_off",
+      "replay": "running_balance.json",
+      "from_frame": 72,
+      "through_frame": 117,
+      "entry": {
+        "state_sha256": "b1d8b2f2490bb5d258d9a37980a8789310afbd9acb45b878474fc5d9509908c3",
+        "x_m": -3.0629166863704826,
+        "stance": 1
+      },
+      "exit": {
+        "state_sha256": "969b91717f29a0f4b131e5e220b923899eb72d7f0ad968bba4d2462224710eb4",
+        "x_m": -1.73613699872313,
+        "stance": 1
+      },
+      "status": "verified"
+    },
+    {
+      "name": "jump_load_and_drive",
+      "replay": "smooth_jump.json",
+      "from_frame": 511,
+      "through_frame": 519,
+      "entry": {
+        "state_sha256": "98f3b07387725f522a5e54f19b416f4d377fc03f06a22503f6b6cc2e4109dcfa",
+        "x_m": 5.538437429980359,
+        "stance": 1
+      },
+      "exit": {
+        "state_sha256": "73d3c0a0ff669ca8fd693093f788bb7bddf3679f8365d495528e1064283bf3f1",
+        "x_m": 5.814779482813811,
+        "stance": 0
+      },
+      "status": "verified"
+    },
+    {
+      "name": "flight_reach",
+      "replay": "smooth_jump.json",
+      "from_frame": 519,
+      "through_frame": 532,
+      "entry": {
+        "state_sha256": "73d3c0a0ff669ca8fd693093f788bb7bddf3679f8365d495528e1064283bf3f1",
+        "x_m": 5.814779482813811,
+        "stance": 0
+      },
+      "exit": {
+        "state_sha256": "b22bbaf229dcc8732e40e3f05f85b2a6ea215b69ed40ea48f43aa69d6547e557",
+        "x_m": 6.223658134476453,
+        "stance": 1
+      },
+      "status": "verified"
+    },
+    {
+      "name": "landing_and_stop",
+      "replay": "smooth_jump.json",
+      "from_frame": 532,
+      "through_frame": 601,
+      "entry": {
+        "state_sha256": "b22bbaf229dcc8732e40e3f05f85b2a6ea215b69ed40ea48f43aa69d6547e557",
+        "x_m": 6.223658134476453,
+        "stance": 1
+      },
+      "exit": {
+        "state_sha256": "d034af1960cf1cc53cc054659564113792461eae87d635b67c8ee5ac773baf4f",
+        "x_m": 7.1342977037462,
+        "stance": 3
+      },
+      "status": "verified"
+    },
+    {
+      "name": "sprint_approach",
+      "replay": "gauntlet_runup.json",
+      "from_frame": 0,
+      "through_frame": 322,
+      "entry": {
+        "state_sha256": "899f663d18ac831ad14ee5831583bde26493fc4a2e5d43eec84bc4b206a44a95",
+        "x_m": -4.8,
+        "stance": 0
+      },
+      "exit": {
+        "state_sha256": "3ad220ec5afaaa792c363609ce623c647e34f67a5ff7157a56cf1a7f390c3938",
+        "x_m": 1.2060715721659638,
+        "stance": 2
+      },
+      "status": "verified"
+    },
+    {
+      "name": "timed_push_poles",
+      "replay": "gauntlet_runup.json",
+      "from_frame": 322,
+      "through_frame": 393,
+      "entry": {
+        "state_sha256": "3ad220ec5afaaa792c363609ce623c647e34f67a5ff7157a56cf1a7f390c3938",
+        "x_m": 1.2060715721659638,
+        "stance": 2
+      },
+      "exit": {
+        "state_sha256": "a5dfee336c04d027f2110887bdc39cf80922f0df8970e63b303aa8affd128b79",
+        "x_m": 2.8976086020089813,
+        "stance": 1
+      },
+      "status": "verified"
+    },
+    {
+      "name": "spring_ball_1",
+      "replay": "gauntlet_runup.json",
+      "from_frame": 393,
+      "through_frame": 407,
+      "entry": {
+        "state_sha256": "a5dfee336c04d027f2110887bdc39cf80922f0df8970e63b303aa8affd128b79",
+        "x_m": 2.8976086020089813,
+        "stance": 1
+      },
+      "exit": {
+        "state_sha256": "97bf171fd12c13b30c0a714f2093f6dbcdcdaa7d8ab7ce61cdaa89cf4acccac1",
+        "x_m": 3.308513257693304,
+        "stance": 3
+      },
+      "status": "verified"
+    }
+  ],
+  "open_directives": [
+    {
+      "name": "ball_to_ball_transfer",
+      "gates_reached": 3,
+      "target_gate": 4
+    }
+  ]
+}
