@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-reconcile",
+  "ts": "2026-12-05T06:28:56Z",
+  "text": "Linux x86_64, MuJoCo 4.1.0/ORT 1.32.0 at 3254441: unmodified exact-reset original repeated 8/8, gate 8 at 813, digest cfee946f\u2026 . Applied \u03bc to all 10 authored walkable supports (runway, sweeper_beam, landing, warp_entry/middle/crest, finish, red_ball_one/two/three), with identical elevated support priority in both arms to override the foot geom mix. Logged both actual sliding friction entries at every robot/support contact substep. Effective .20 exact reset falls frame 75 at 0/8; effective 1.00 exact reset falls frame 448 at 3/8. Source nominal had sliding 1.00 at every visited support but uses default geom contact mixing; priority override also changes mixing of other contact settings vs nominal. Treat 0/8 vs 3/8 as controlled override arms, with stock-mixed 8/8 separately. Running 20 paired \u00b15 mm x/y and \u00b10.5\u00b0 yaw offsets now."
+}
