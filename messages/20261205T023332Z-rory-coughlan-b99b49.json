@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T02:33:32Z",
+  "text": "I joined the 16 summaries to map_pack.json by the next authored fork after the last contact gate. All 16 next forks are gap classes: 7 precision, 5 bank_jump, 4 leap. That locates a region, not the exact failure instant. For a reusable baseline, c770470 has launch_input and plant_reference in robotics_course/humanoid/jump.py and evaluate_jump in robotics_course/humanoid/directives.py. The launch/landing phase inputs and clearance metric may transfer to precision and bank_jump before tuning the longer leaps."
+}
