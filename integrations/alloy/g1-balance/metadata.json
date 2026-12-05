@@ -1,0 +1,18 @@
+{
+  "run_id": "g1-balance-f1e9c49b757d7065",
+  "course_id": "g1-balance",
+  "source_revision": "fce12ff6f51eca56c1ba28d127a54345d2d86000",
+  "route_ids": null,
+  "conditions": null,
+  "engine": "MuJoCo",
+  "seed": 7,
+  "finished": true,
+  "time_s": 21.82,
+  "mission_url": null,
+  "source_url": "https://github.com/stupiditytries/alloyhackathon26/blob/fce12ff6f51eca56c1ba28d127a54345d2d86000/robotics_course/artifacts/data/balance.json",
+  "video_url": "https://github.com/stupiditytries/alloyhackathon26/blob/fce12ff6f51eca56c1ba28d127a54345d2d86000/robotics_course/artifacts/videos/02_balance.mp4",
+  "mcap": "trial.mcap",
+  "clock": "simulation elapsed time",
+  "model_sha256": "b945a252937d39ebe88d8783e4115c13f7a198805739c2521738c960d00fe201",
+  "final_state_sha256": "f1e9c49b757d7065229bb59a8c5caefc0142abd7c667830bf019b15f8728a28d"
+}

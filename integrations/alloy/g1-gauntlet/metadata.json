@@ -1,0 +1,20 @@
+{
+  "run_id": "49f4f65b6a7a2e8d13e885b63e6a7e6f2894b3305c371fbffffa08718f2b008e",
+  "course_id": "ninja_gauntlet",
+  "course_revision": "a902ca68664a1966070885630a10ee13a5c5f88d23c10d34e9f7be7a263f237b",
+  "finished": false,
+  "seed": 194,
+  "route_ids": [],
+  "source_revision": "418153d1783d13e8634bfce489f40e8ff15899e0",
+  "engine": "MuJoCo",
+  "time_s": 8.839999999999621,
+  "source_url": "https://github.com/stupiditytries/alloyhackathon26/blob/418153d1783d13e8634bfce489f40e8ff15899e0/robotics_course/artifacts/data/portfolio_reset_telemetry.json",
+  "video_url": "https://github.com/stupiditytries/alloyhackathon26/blob/418153d1783d13e8634bfce489f40e8ff15899e0/robotics_course/artifacts/videos/14_portfolio_from_reset.mp4",
+  "conditions": null,
+  "mission_url": null,
+  "trajectory": "trajectory.json",
+  "mcap": "trial.mcap",
+  "events": "events.json",
+  "planned_route_ids": [],
+  "actual_route_ids": []
+}
