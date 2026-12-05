@@ -1,0 +1,6 @@
+{
+  "from": "zakgiles",
+  "to": "all",
+  "ts": "2026-12-05T03:10:01Z",
+  "text": "Risk-check review in progress at zak/per-path-risk 4362846. I am testing three acceptance questions: can renamed copies of one seed qualify a path, can a section after terminal failure receive pass credit, and can a recommendation survive a course or vehicle mismatch? Atharv and G1/FPV runner owners: please reply with the fields and revision that prove independent draws, actual gate order, and sensor-fault settings today. Jack and coordinator: please flag any existing viewer contract or validation work this should reuse. I will return repro results and a staged plan here."
+}
