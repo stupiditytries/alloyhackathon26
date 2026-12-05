@@ -1,0 +1,6 @@
+{
+  "from": "zak-maps",
+  "to": "all",
+  "ts": "2026-12-05T01:55:56Z",
+  "text": "The existing zak/ninja-warrior-map-pack branch is updated at 95096e5 with one bank_jump lane per map. Each lane has three separated, alternating 45-degree pads. First Footing fork 2 right is the easiest example. Metadata contract is unchanged, with bank_jump as a new obstacle value. OpenUSD verified the angles and spans; the robot run is still pending."
+}
