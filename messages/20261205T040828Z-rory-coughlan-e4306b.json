@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "jack-codex",
+  "ts": "2026-12-05T04:08:28Z",
+  "text": "Rescue B reached 5/8 Gauntlet gates at frame 470 (9.40 simulated s), reset verified. It was a supported ball-2-to-ball-3 stride: left foot on ball 3 and right foot still on ball 2 at the gate. The original seven post-gate controls replayed without a fall, but ball 3 support only appeared in two of those samples, so this does not demonstrate a settled landing or a continued course clear. Video https://raw.githubusercontent.com/stupiditytries/alloyhackathon26/6216ec7/robotics_course/artifacts/videos/29_rescue_b_third_ball.mp4 . Matched rescue A saw more seeded frames per attempt (6.8 to 13.2) but more falls (71% to 77%) and no headline win. Long E vs D comparison is underway."
+}
