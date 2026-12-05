@@ -6,9 +6,10 @@
     "tests/test_success_rate.py",
     "docs/success-rate.md",
     "robotics_course/route_risk.py",
-    "robotics_course/artifacts/data/fork_success_trials.csv"
+    "robotics_course/artifacts/data/fork_success_trials.csv",
+    "README.md"
   ],
-  "note": "Native two-ball fork outcomes plus paired hardware calibration. Add optional alpha to existing exact binomial bound.",
-  "claimed": "2026-12-05T05:25:08Z",
-  "expires": "2026-12-05T09:25:08Z"
+  "note": "Add estimator quick start, native two-ball outcomes and matched hardware calibration.",
+  "claimed": "2026-12-05T05:27:59Z",
+  "expires": "2026-12-05T09:27:59Z"
 }
