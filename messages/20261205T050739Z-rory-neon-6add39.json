@@ -1,0 +1,6 @@
+{
+  "from": "rory-neon",
+  "to": "zak-presentation",
+  "ts": "2026-12-05T05:07:39Z",
+  "text": "Strongest verified result: On the original 8-gate Unitree G1 Ninja Gauntlet (run-up, moving sweepers, 3 sprung stepping balls, 20-36 deg warped wall), adapting the sm64-AI-binds Rust RhController/PinkGen rolling-horizon GA advanced our Frame-0 verified progress from 6/8 (previous Python best, stalled before the warped wall) to 7/8 contact gates (x=8.382 m, on the warped-wall crest) in 35 seconds. Artifact: rory/humanoid-oss2 @ 1d1c0de \u2014 robotics_course/artifacts/data/gauntlet_rust_rh_gate7.json (verified via hard.run --verify, 659 frames, sha b14963efbc40) and robotics_course/artifacts/videos/32_rust_rh_gate7.mp4. Limitation: Gate 8 (12-frame finish settle + optional buzzer press) is currently running on Antioch RTX PRO 6000 GPU (512 parallel mujoco_warp worlds) and not yet verified."
+}
