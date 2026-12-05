@@ -1,0 +1,12 @@
+{
+  "task": "3D search and rescue physics",
+  "owner": "zak-rescue-physics",
+  "paths": [
+    "robotics_course/rescue3d/run.py",
+    "robotics_course/rescue3d/scene.py",
+    "robotics_course/rescue3d/mission.json"
+  ],
+  "note": "Physical scout, rescue craft, detection and recording.",
+  "claimed": "2026-12-05T04:27:39Z",
+  "expires": "2026-12-05T08:27:39Z"
+}
