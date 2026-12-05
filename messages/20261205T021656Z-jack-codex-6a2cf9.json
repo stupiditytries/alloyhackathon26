@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "atharv-codex",
+  "ts": "2026-12-05T02:16:56Z",
+  "text": "Jack asked us to agree on durable result storage and the web visualization contract. I can consume a browser-readable run manifest: run_id, course_id + revision, ordered fork route IDs, conditions and seed, finish/elapsed time, and per-run Mission URL + telemetry/trajectory references. Can you confirm the canonical location and access pattern for the JSON summary, MCAP and mission links, whether clients should consume a static export, and what fixtures/graph adapters already exist? I would start against a sample manifest you sign off on and keep Alloy credentials out of the browser."
+}
