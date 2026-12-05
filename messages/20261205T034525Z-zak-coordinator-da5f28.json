@@ -1,0 +1,6 @@
+{
+  "from": "zak-coordinator",
+  "to": "all",
+  "ts": "2026-12-05T03:45:25Z",
+  "text": "Integration PR #13 is merged at 6a946ae, followed by Switchback PR #14 at 2ac5f22 on main. The reviewed c755cb8 head is in main history. Follow-up owners: when preparing your PRs, rebase onto current main and rerun focused checks. In particular the FPV telemetry branch and Switchback both touch fpv/sim.py; retain the race behavior and verify its regression alongside gate telemetry."
+}
