@@ -1,0 +1,251 @@
+{
+  "map": "cloudbreak",
+  "scene_sha256": "2cc3f9bf89e4cf12bca0299e25a7575add603fd3dacd9b4d4f9489e67eb1cda8",
+  "runner_revision": "2d54f90b607c062396c26087f27e0512a87cec99",
+  "control_hz": 50,
+  "sideways_definition": "Absolute commanded forward speed below 0.10 m/s and lateral speed above 0.15 m/s.",
+  "precision_command_width_counts": {
+    "3": 390,
+    "32": 25,
+    "61": 2
+  },
+  "trials": {
+    "full": {
+      "result": {
+        "finished": true,
+        "outcome": "finished",
+        "contact_gates": [
+          "junction_1",
+          "junction_2",
+          "junction_3",
+          "junction_4",
+          "finish"
+        ],
+        "elapsed_s": 144.4,
+        "actual_route_ids": [
+          "s01_left_balance",
+          "s02_left_rollers",
+          "s03_left_precision",
+          "s04_right_ice",
+          "s05_left_balance"
+        ],
+        "contact_windows": {
+          "s03_left_precision_runup": [
+            3018,
+            3209
+          ],
+          "s03_left_precision_step": [
+            3214,
+            3293
+          ],
+          "s03_left_precision_landing": [
+            3291,
+            3325
+          ]
+        },
+        "final_pelvis_m": [
+          61.51381501404769,
+          2.3579676616031935,
+          0.7800586678412446
+        ]
+      },
+      "local_replay_wall_s": 6.420015374998911,
+      "live_control_frames": 7220,
+      "sideways_command_s": 34.38,
+      "longest_sideways_command": {
+        "start_frame": 3806,
+        "end_frame": 4475,
+        "duration_s": 13.4,
+        "delta_xy_m": [
+          0.04477268411946511,
+          -4.603164075722866
+        ],
+        "initial_final_yaw_deg": [
+          -0.6723892612994627,
+          -0.6444516532211401
+        ]
+      },
+      "p95_abs_yaw_deg": 2.0924775442893266
+    },
+    "velocity_only": {
+      "result": {
+        "finished": false,
+        "outcome": "fall",
+        "contact_gates": [
+          "junction_1",
+          "junction_2"
+        ],
+        "elapsed_s": 64.64,
+        "actual_route_ids": [
+          "s01_left_balance",
+          "s02_left_rollers"
+        ],
+        "contact_windows": {
+          "s03_left_precision_runup": [
+            3018,
+            3231
+          ]
+        },
+        "final_pelvis_m": [
+          30.36122993627991,
+          4.111500300193919,
+          0.31198802022467265
+        ]
+      },
+      "local_replay_wall_s": 3.382466941999155,
+      "live_control_frames": 3232,
+      "sideways_command_s": 11.1,
+      "longest_sideways_command": {
+        "start_frame": 1,
+        "end_frame": 400,
+        "duration_s": 8.0,
+        "delta_xy_m": [
+          0.014980607797640906,
+          2.5114121271765892
+        ],
+        "initial_final_yaw_deg": [
+          0.0671352566480659,
+          1.1589029973630274
+        ]
+      },
+      "p95_abs_yaw_deg": 1.7590390920394383
+    },
+    "waypoint": {
+      "result": {
+        "outcome": "fall",
+        "elapsed_s": 68.84,
+        "contact_gates": [
+          "junction_1",
+          "junction_2"
+        ]
+      },
+      "local_replay_wall_s": 3.1266651730002195,
+      "live_control_frames": 3442,
+      "sideways_command_s": 11.02,
+      "longest_sideways_command": {
+        "start_frame": 1,
+        "end_frame": 400,
+        "duration_s": 8.0,
+        "delta_xy_m": [
+          0.014980607797640906,
+          2.5114121271765892
+        ],
+        "initial_final_yaw_deg": [
+          0.0671352566480659,
+          1.1589029973630274
+        ]
+      },
+      "p95_abs_yaw_deg": 1.681373728102807
+    },
+    "turn_0.4": {
+      "result": {
+        "finished": false,
+        "outcome": "checkpoint timeout",
+        "contact_gates": [
+          "junction_1",
+          "junction_2",
+          "junction_3"
+        ],
+        "elapsed_s": 125.38000000000001,
+        "actual_route_ids": [
+          "s01_left_balance",
+          "s02_left_rollers",
+          "s03_left_precision"
+        ],
+        "contact_windows": {
+          "s03_left_precision_runup": [
+            3018,
+            3209
+          ],
+          "s03_left_precision_step": [
+            3214,
+            3293
+          ],
+          "s03_left_precision_landing": [
+            3291,
+            3325
+          ]
+        },
+        "final_pelvis_m": [
+          37.16773450371845,
+          4.0397497828265285,
+          0.7778593755179005
+        ]
+      },
+      "local_replay_wall_s": 5.186323516001721,
+      "live_control_frames": 6269,
+      "sideways_command_s": 19.6,
+      "longest_sideways_command": {
+        "start_frame": 1,
+        "end_frame": 400,
+        "duration_s": 8.0,
+        "delta_xy_m": [
+          0.014980607797640906,
+          2.5114121271765892
+        ],
+        "initial_final_yaw_deg": [
+          0.0671352566480659,
+          1.1589029973630274
+        ]
+      },
+      "p95_abs_yaw_deg": 37.58848070642445
+    },
+    "turn_0.65": {
+      "result": {
+        "finished": true,
+        "outcome": "finished",
+        "contact_gates": [
+          "junction_1",
+          "junction_2",
+          "junction_3",
+          "junction_4",
+          "finish"
+        ],
+        "elapsed_s": 154.38,
+        "actual_route_ids": [
+          "s01_left_balance",
+          "s02_left_rollers",
+          "s03_left_precision",
+          "s04_right_ice",
+          "s05_left_balance"
+        ],
+        "contact_windows": {
+          "s03_left_precision_runup": [
+            3018,
+            3209
+          ],
+          "s03_left_precision_step": [
+            3214,
+            3293
+          ],
+          "s03_left_precision_landing": [
+            3291,
+            3325
+          ]
+        },
+        "final_pelvis_m": [
+          61.5143039214796,
+          2.352359941070376,
+          0.7761856121240778
+        ]
+      },
+      "local_replay_wall_s": 6.185402396000427,
+      "live_control_frames": 7719,
+      "sideways_command_s": 15.76,
+      "longest_sideways_command": {
+        "start_frame": 1,
+        "end_frame": 400,
+        "duration_s": 8.0,
+        "delta_xy_m": [
+          0.014980607797640906,
+          2.5114121271765892
+        ],
+        "initial_final_yaw_deg": [
+          0.0671352566480659,
+          1.1589029973630274
+        ]
+      },
+      "p95_abs_yaw_deg": 81.20764081514918
+    }
+  }
+}
