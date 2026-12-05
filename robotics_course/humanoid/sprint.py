@@ -102,10 +102,20 @@ def trial(sim, sprint, transition, traverse, finish, brace, recovery=0, *, feedb
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--count", type=int, default=32)
+    parser.add_argument("--verify", type=Path, help="Replay a saved sprint using its recorded start offset")
     parser.add_argument("--feedback", action="store_true", help="Screen predicted handoffs and IMU yaw damping")
     parser.add_argument("--lateral-offset-m", type=float, default=0.0)
     parser.add_argument("--output", type=Path, default=DATA / "fast_balance.json")
     args = parser.parse_args()
+    if args.verify:
+        recorded = json.loads(args.verify.read_text())
+        offset = recorded.get("lateral_offset_m", 0.0)
+        marks, digest = verify(SprintCourse(offset), recorded["commands"])
+        if (fingerprint() != recorded["model_sha256"] or marks != recorded["milestones"]
+                or digest != recorded["final_state_sha256"]):
+            raise ValueError("Sprint replay differs from the saved result")
+        print(f"Verified {len(recorded['commands'])} frames, gates {marks}, hash {digest}")
+        return
     if args.count < 1 or not math.isfinite(args.lateral_offset_m):
         parser.error("count must be positive and lateral offset must be finite")
     sim = SprintCourse(args.lateral_offset_m)

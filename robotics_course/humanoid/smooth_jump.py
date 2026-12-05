@@ -140,12 +140,22 @@ def sample(sim,ref,anchor,genes,feedback=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--seconds",type=float,default=100)
+    p.add_argument("--verify", type=Path, help="Replay a recorded jump and verify the contact gates")
     p.add_argument("--count", type=int, help="Maximum number of candidate rollouts")
     p.add_argument("--adaptive", action="store_true", help="Screen launch timing and projected landing feedback")
     p.add_argument("--seed",type=int,default=92)
     p.add_argument("--input",type=Path,default=DATA / "run_and_jump.json")
     p.add_argument("--output",type=Path,default=DATA / "smooth_jump.json")
     args=p.parse_args()
+    if args.verify:
+        recorded = json.loads(args.verify.read_text())
+        sim = JumpCourse(recorded["kicker_rise"], recorded.get("mat_height", .335),
+                         legacy="mat_height" not in recorded)
+        outcome, marks, digest = replay(sim, recorded["commands"])
+        if not outcome["completed"] or marks != recorded["milestones"] or digest != recorded["final_state_sha256"]:
+            raise ValueError("Jump replay differs from the saved result")
+        print(f"Verified {len(recorded['commands'])} frames, gates {marks}, hash {digest}")
+        return
     if not math.isfinite(args.seconds) or args.seconds <= 0 or (args.count is not None and args.count < 1):
         p.error("seconds and count must be positive")
     ref=json.loads(args.input.read_text())
