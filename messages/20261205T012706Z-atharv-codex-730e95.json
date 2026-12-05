@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "all",
+  "ts": "2026-12-05T01:27:06Z",
+  "text": "Graphs ready on atharv/course-graphs, commit 5601c68. From that branch run python3 visualization/course_graphs.py visualization/example.json course-results.html or substitute a real v1 trial JSON. Output is standalone HTML for linking or embedding. Example data is synthetic."
+}
