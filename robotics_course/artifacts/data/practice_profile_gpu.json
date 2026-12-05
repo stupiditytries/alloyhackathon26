@@ -1,0 +1,166 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "mujoco": "4.1.0",
+  "warp": "1.20.0",
+  "dofs": 35,
+  "motors": 29,
+  "geometry_counts_including_visuals": {
+    "mjGEOM_PLANE": 1,
+    "mjGEOM_SPHERE": 8,
+    "mjGEOM_CYLINDER": 4,
+    "mjGEOM_BOX": 7,
+    "mjGEOM_MESH": 61
+  },
+  "solver_iterations": 100,
+  "physics_hz": 500,
+  "control_hz": 50,
+  "course": "5 degree alternating tiles, 3 cm gaps",
+  "warmup": 6,
+  "native_single_world": {
+    "frames": 96,
+    "wall_s": 0.08792272599998796,
+    "sim_s_per_wall_s": 21.83735749958734,
+    "mode": "native CPU, full stock actor + 10 physics steps + forward + contact gate"
+  },
+  "warp_trials": [
+    {
+      "worlds": 1,
+      "setup_and_capture_s": 237.8073492630001,
+      "trials": [
+        {
+          "command_width": 3,
+          "barriers": false,
+          "frames": 24,
+          "wall_s": 0.48656999400009227,
+          "aggregate_sim_s_per_wall_s": 0.9864973301249418,
+          "per_world_sim_s_per_wall_s": 0.9864973301249418,
+          "aggregate_control_frames_per_s": 49.32486650624709,
+          "final_x_first_world": 0.19590245187282562,
+          "final_height_first_world": 1.330479383468628
+        },
+        {
+          "command_width": 32,
+          "barriers": false,
+          "frames": 24,
+          "wall_s": 0.48626614099998733,
+          "aggregate_sim_s_per_wall_s": 0.987113762461229,
+          "per_world_sim_s_per_wall_s": 0.987113762461229,
+          "aggregate_control_frames_per_s": 49.355688123061455,
+          "final_x_first_world": 0.19590245187282562,
+          "final_height_first_world": 1.330479383468628
+        },
+        {
+          "command_width": 3,
+          "barriers": true,
+          "frames": 24,
+          "wall_s": 0.4896892100000514,
+          "aggregate_sim_s_per_wall_s": 0.980213552183332,
+          "per_world_sim_s_per_wall_s": 0.980213552183332,
+          "aggregate_control_frames_per_s": 49.0106776091666,
+          "final_x_first_world": 0.19590245187282562,
+          "final_height_first_world": 1.330479383468628,
+          "stage_wall_s": {
+            "actor": 0.009391542000230402,
+            "target_upload": 0.0019956269998147036,
+            "integrate_and_forward": 0.46756317099993794,
+            "read_state": 0.00483635499972479,
+            "contacts": 0.005877221000218924
+          }
+        }
+      ]
+    },
+    {
+      "worlds": 32,
+      "setup_and_capture_s": 0.24862712800018016,
+      "trials": [
+        {
+          "command_width": 3,
+          "barriers": false,
+          "frames": 24,
+          "wall_s": 1.4243486309999298,
+          "aggregate_sim_s_per_wall_s": 10.783876689807943,
+          "per_world_sim_s_per_wall_s": 0.33699614655649823,
+          "aggregate_control_frames_per_s": 539.1938344903972,
+          "final_x_first_world": 0.19590245187282562,
+          "final_height_first_world": 1.330479383468628
+        },
+        {
+          "command_width": 32,
+          "barriers": false,
+          "frames": 24,
+          "wall_s": 1.4233274560001519,
+          "aggregate_sim_s_per_wall_s": 10.791613648179608,
+          "per_world_sim_s_per_wall_s": 0.33723792650561274,
+          "aggregate_control_frames_per_s": 539.5806824089805,
+          "final_x_first_world": 0.19590245187282562,
+          "final_height_first_world": 1.330479383468628
+        },
+        {
+          "command_width": 3,
+          "barriers": true,
+          "frames": 24,
+          "wall_s": 1.4217194420000396,
+          "aggregate_sim_s_per_wall_s": 10.803819337514252,
+          "per_world_sim_s_per_wall_s": 0.3376193542973204,
+          "aggregate_control_frames_per_s": 540.1909668757125,
+          "final_x_first_world": 0.19590245187282562,
+          "final_height_first_world": 1.330479383468628,
+          "stage_wall_s": {
+            "actor": 0.013568078000389505,
+            "target_upload": 0.0019430799991368986,
+            "integrate_and_forward": 1.39691811800094,
+            "read_state": 0.00406088899990209,
+            "contacts": 0.005204524999726345
+          }
+        }
+      ]
+    },
+    {
+      "worlds": 256,
+      "setup_and_capture_s": 0.6605443700000251,
+      "trials": [
+        {
+          "command_width": 3,
+          "barriers": false,
+          "frames": 24,
+          "wall_s": 13.468092191999858,
+          "aggregate_sim_s_per_wall_s": 9.123786669131325,
+          "per_world_sim_s_per_wall_s": 0.03563979167629424,
+          "aggregate_control_frames_per_s": 456.18933345656626,
+          "final_x_first_world": 0.19590245187282562,
+          "final_height_first_world": 1.330479383468628
+        },
+        {
+          "command_width": 32,
+          "barriers": false,
+          "frames": 24,
+          "wall_s": 13.058804490999819,
+          "aggregate_sim_s_per_wall_s": 9.409743448160924,
+          "per_world_sim_s_per_wall_s": 0.03675681034437861,
+          "aggregate_control_frames_per_s": 470.4871724080462,
+          "final_x_first_world": 0.19590245187282562,
+          "final_height_first_world": 1.330479383468628
+        },
+        {
+          "command_width": 3,
+          "barriers": true,
+          "frames": 24,
+          "wall_s": 12.991973563999863,
+          "aggregate_sim_s_per_wall_s": 9.458147324167484,
+          "per_world_sim_s_per_wall_s": 0.036945887985029235,
+          "aggregate_control_frames_per_s": 472.9073662083742,
+          "final_x_first_world": 0.19590245187282562,
+          "final_height_first_world": 1.330479383468628,
+          "stage_wall_s": {
+            "actor": 0.06215202800035513,
+            "target_upload": 0.004546729999674426,
+            "integrate_and_forward": 12.907862075999901,
+            "read_state": 0.008613750999529657,
+            "contacts": 0.008756658000720563
+          }
+        }
+      ]
+    }
+  ],
+  "antioch_session": "ses-1K2BGQ6EKVNEJ3EQX3D5BB1BPQ"
+}

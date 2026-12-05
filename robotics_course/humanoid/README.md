@@ -31,6 +31,30 @@ the vendor meshes and a tracking camera in MuJoCo.
 
 ## Videos and replay data
 
+### Pretrained actors on the practice courses
+
+The practice search accepts `--policy stock`, `--policy mjlab`, and
+`--policy zealot-v28`. It downloads the selected external actor at a pinned
+revision, checks the SHA-256, maps its named joints onto the simulated G1,
+and uses the same actor and gains for the independent replay.
+[MJLab checkpoint](https://huggingface.co/kramp/unitree-g1-29dof-velocity-mjlab/tree/5f79b5520040d193b3e8471188cc8e54ccd64942)
+and [Zealot checkpoint](https://huggingface.co/haixuantao/unitree-g1-velocity-v28/tree/9571d2de4aba2f423f7d732397ce695fd6a0bb35/velocity_v28_iter44000).
+
+```sh
+uv run --no-project --with-requirements robotics_course/humanoid/requirements.txt \
+  --with mujoco-warp==4.1.0 --with onnx python -m robotics_course.humanoid.practice.run \
+  tilted --angle 5 --gap .03 --policy mjlab --bank-step --plant-turn \
+  --mode fresh --population 8 --generations 1 --frames 650 --seed 21 \
+  --device cpu --output /tmp/g1-mjlab-5deg.json
+```
+
+The stock and MJLab actors control 29 joints. Zealot controls the 12 leg
+joints and holds the upper body. For reference-motion experiments, see the
+[matched Unitree/ProtoMotions goal sampler](practice/policy_sampler.py) and
+the [Holosoma jump-reference probe](OSS2_NOTES.md#holosoma-jump-reference-probe).
+
+### Recordings
+
 - [Smoothed run and long jump](../artifacts/videos/08_smooth_jump.mp4)
 - [Fast balance course](../artifacts/videos/03_fast_balance.mp4)
 - [Second ball from a fresh portfolio search](../artifacts/videos/14_portfolio_from_reset.mp4)
