@@ -1,0 +1,102 @@
+{
+  "controller_revision": "5eec199cdd4764fb19fbe677b5d3539d901eccd83a602bc3b25d137716a2cea8",
+  "evidence_source": "simulation",
+  "independent_holdout": false,
+  "runs": [
+    {
+      "actual_route_ids": [
+        "s01_right_walkway",
+        "s02_left_climb"
+      ],
+      "conditions": {
+        "friction_coefficient": null,
+        "friction_profile": null,
+        "gyro_fault": null,
+        "imu_recovery_enabled": null,
+        "lateral_offset_m": null,
+        "wind_profile_id": null,
+        "yaw_offset_deg": null
+      },
+      "controller_revision": "5eec199cdd4764fb19fbe677b5d3539d901eccd83a602bc3b25d137716a2cea8",
+      "course_id": "first_footing",
+      "course_metadata_sha256": "d10afec76d4e0991b4f06e22d25f6533aaf58b18c47c5c63b7215badf127add1",
+      "course_revision": "4e49888f5ae23232688b6cd0f6d1b49438be75859f1485d9214a6cbb6d85fcb6",
+      "draw_id": "spawn-7",
+      "engine": {
+        "mujoco": "4.1.0",
+        "numpy": "2.5.5"
+      },
+      "environment_realization": {
+        "spawn_lateral_offset_m": 0.025019093320933397
+      },
+      "environment_seed": 7,
+      "events": [
+        {
+          "altitude_error_m": -0.0632705,
+          "direction": "forward",
+          "flight_gate_id": "gate_01",
+          "gate_id": "gate_01",
+          "lane_id": "s01_right_walkway",
+          "lateral_error_m": -0.023505,
+          "plane_crossing_time_s": 2.1515628,
+          "time_s": 2.2,
+          "type": "gate_entry"
+        },
+        {
+          "altitude_error_m": -0.0827346,
+          "direction": "forward",
+          "flight_gate_id": "gate_02",
+          "gate_id": "junction_1",
+          "lane_id": "s01_right_walkway",
+          "lateral_error_m": -0.275639,
+          "plane_crossing_time_s": 3.4294664,
+          "time_s": 3.45,
+          "type": "gate_exit"
+        },
+        {
+          "altitude_error_m": -0.0820936,
+          "direction": "forward",
+          "flight_gate_id": "gate_03",
+          "gate_id": "gate_03",
+          "lane_id": "s02_left_climb",
+          "lateral_error_m": -0.0087881,
+          "plane_crossing_time_s": 4.725639,
+          "time_s": 4.75,
+          "type": "gate_entry"
+        },
+        {
+          "finished": false,
+          "outcome": "collision",
+          "time_s": 7.38,
+          "type": "trial_end"
+        }
+      ],
+      "finished": false,
+      "outcome": "collision",
+      "planned_route_ids": [
+        "s01_right_walkway",
+        "s02_left_climb",
+        "s03_right_zigzag_jump"
+      ],
+      "policy": {
+        "position_gain": 4.0,
+        "speed_m_s": 7.0
+      },
+      "run_id": "first_footing-86ee6ccaa82cbdb85c298e0ba9cfadf1d7f50c4724ed30eb96467d074d213049-spawn-7",
+      "scene": "first_footing.xml",
+      "scene_metadata": "course.run.json",
+      "seed": 7,
+      "source_revision": "f187246718070a64c12e74408c03df7aaa6dd338",
+      "sweep_id": "first_footing-86ee6ccaa82cbdb85c298e0ba9cfadf1d7f50c4724ed30eb96467d074d213049",
+      "time_s": 7.38,
+      "trajectory": "trajectory.npz",
+      "vehicle_id": "hummingbird_rotors_v1",
+      "vehicle_revision": "f236ebe53b4532709c72f2dc1c83bcd66749d547d19af246e7fe3f1114d186e8"
+    }
+  ],
+  "simulated_deadline_s": 120.0,
+  "sweep_id": "first_footing-86ee6ccaa82cbdb85c298e0ba9cfadf1d7f50c4724ed30eb96467d074d213049",
+  "vehicle_id": "hummingbird_rotors_v1",
+  "vehicle_revision": "f236ebe53b4532709c72f2dc1c83bcd66749d547d19af246e7fe3f1114d186e8",
+  "version": 2
+}

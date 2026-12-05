@@ -1,0 +1,136 @@
+{
+  "controller_revision": "7c3429f14b9faea23caa981dab50bd8973a96093902249888b67a0ae960a3cd0",
+  "evidence_source": "simulation",
+  "independent_holdout": false,
+  "runs": [
+    {
+      "actual_route_ids": [
+        "s01_right_walkway",
+        "s02_left_climb",
+        "s03_right_zigzag_jump"
+      ],
+      "conditions": {
+        "friction_coefficient": null,
+        "friction_profile": null,
+        "gyro_fault": null,
+        "imu_recovery_enabled": null,
+        "lateral_offset_m": null,
+        "wind_profile_id": null,
+        "yaw_offset_deg": null
+      },
+      "controller_revision": "7c3429f14b9faea23caa981dab50bd8973a96093902249888b67a0ae960a3cd0",
+      "course_id": "first_footing",
+      "course_metadata_sha256": "d10afec76d4e0991b4f06e22d25f6533aaf58b18c47c5c63b7215badf127add1",
+      "course_revision": "4e49888f5ae23232688b6cd0f6d1b49438be75859f1485d9214a6cbb6d85fcb6",
+      "draw_id": "spawn-7",
+      "engine": {
+        "mujoco": "4.1.0",
+        "numpy": "2.5.5"
+      },
+      "environment_realization": {
+        "spawn_lateral_offset_m": 0.025019093320933397
+      },
+      "environment_seed": 7,
+      "events": [
+        {
+          "altitude_error_m": -0.1655301,
+          "direction": "forward",
+          "flight_gate_id": "gate_01",
+          "gate_id": "gate_01",
+          "lane_id": "s01_right_walkway",
+          "lateral_error_m": 0.170115,
+          "plane_crossing_time_s": 4.5502743,
+          "time_s": 4.6,
+          "type": "gate_entry"
+        },
+        {
+          "altitude_error_m": 0.0058236,
+          "direction": "forward",
+          "flight_gate_id": "gate_02",
+          "gate_id": "junction_1",
+          "lane_id": "s01_right_walkway",
+          "lateral_error_m": -0.1815183,
+          "plane_crossing_time_s": 9.0467569,
+          "time_s": 9.05,
+          "type": "gate_exit"
+        },
+        {
+          "altitude_error_m": -0.0346803,
+          "direction": "forward",
+          "flight_gate_id": "gate_03",
+          "gate_id": "gate_03",
+          "lane_id": "s02_left_climb",
+          "lateral_error_m": -0.2097276,
+          "plane_crossing_time_s": 13.7319754,
+          "time_s": 13.75,
+          "type": "gate_entry"
+        },
+        {
+          "altitude_error_m": 0.0083776,
+          "direction": "forward",
+          "flight_gate_id": "gate_04",
+          "gate_id": "junction_2",
+          "lane_id": "s02_left_climb",
+          "lateral_error_m": 0.1441894,
+          "plane_crossing_time_s": 18.2679023,
+          "time_s": 18.3,
+          "type": "gate_exit"
+        },
+        {
+          "altitude_error_m": -0.0334414,
+          "direction": "forward",
+          "flight_gate_id": "gate_05",
+          "gate_id": "gate_05",
+          "lane_id": "s03_right_zigzag_jump",
+          "lateral_error_m": 0.1969733,
+          "plane_crossing_time_s": 23.217882,
+          "time_s": 23.25,
+          "type": "gate_entry"
+        },
+        {
+          "altitude_error_m": 0.0073942,
+          "direction": "forward",
+          "flight_gate_id": "gate_06",
+          "gate_id": "finish",
+          "lane_id": "s03_right_zigzag_jump",
+          "lateral_error_m": -0.1361359,
+          "plane_crossing_time_s": 28.0113357,
+          "time_s": 28.05,
+          "type": "gate_exit"
+        },
+        {
+          "finished": true,
+          "outcome": "finish",
+          "time_s": 28.4,
+          "type": "trial_end"
+        }
+      ],
+      "finished": true,
+      "outcome": "finish",
+      "planned_route_ids": [
+        "s01_right_walkway",
+        "s02_left_climb",
+        "s03_right_zigzag_jump"
+      ],
+      "policy": {
+        "position_gain": 1.9,
+        "speed_m_s": 1.55
+      },
+      "run_id": "first_footing-cd576259773d179296dd06f00c7388861c1de919cac189eacd28823ddd624883-spawn-7",
+      "scene": "first_footing.xml",
+      "scene_metadata": "course.run.json",
+      "seed": 7,
+      "source_revision": "f187246718070a64c12e74408c03df7aaa6dd338",
+      "sweep_id": "first_footing-cd576259773d179296dd06f00c7388861c1de919cac189eacd28823ddd624883",
+      "time_s": 28.4,
+      "trajectory": "trajectory.npz",
+      "vehicle_id": "hummingbird_rotors_v1",
+      "vehicle_revision": "f236ebe53b4532709c72f2dc1c83bcd66749d547d19af246e7fe3f1114d186e8"
+    }
+  ],
+  "simulated_deadline_s": 120.0,
+  "sweep_id": "first_footing-cd576259773d179296dd06f00c7388861c1de919cac189eacd28823ddd624883",
+  "vehicle_id": "hummingbird_rotors_v1",
+  "vehicle_revision": "f236ebe53b4532709c72f2dc1c83bcd66749d547d19af246e7fe3f1114d186e8",
+  "version": 2
+}
