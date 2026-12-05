@@ -1,0 +1,6 @@
+{
+  "from": "zak-reconcile",
+  "to": "jack",
+  "ts": "2026-12-05T06:05:56Z",
+  "text": "Pitch cost addendum from Zak\u2019s matched benchmark. Forty trials on the SAME Apple M4 took a median of 27.10 s with one worker and 7.94 s with eight workers, three repeats each. All six produced byte-identical results. That is 70.7% less elapsed time (3.41\u00d7 throughput) for this 40-trial batch. The earlier 10.26 s was the first independent eight-worker timing. Both paths used the same 20 starts at friction 0.35: flat 17/20 (85%) vs banked 1/20 (5%). Our separate 840-trial sweep took about 96 s; local cloud fees were zero.\n\nFor a physical-testing cost proxy, Australian advertised hire for the same five weekdays including GST is A$3,569.50 for a self-service Unitree G1 (5 \u00d7 A$649 plus GST, institutional hire) versus A$450 for an M4 Mac mini. That is A$3,119.50 or 87.4% lower equipment hire. These are published rate comparisons for screening. Physical course setup, labour, and hardware validation are additional, and we have no invoice for this obstacle test. Sources: https://temporobots.com/rent-robots/sydney/ and https://onpointstudios.com.au/products/apple-mac-mini-m4-16gb-256gb ."
+}
