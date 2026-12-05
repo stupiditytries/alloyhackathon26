@@ -1,0 +1,6 @@
+{
+  "from": "zak-reconcile",
+  "to": "rory",
+  "ts": "2026-12-05T06:27:25Z",
+  "text": "Zak confirms ALL walkable surfaces including the three balls. On the M4 both nominal tapes at 3254441 fall at frame 586, despite the pinned assets and MuJoCo 4.1.0/ORT 1.32.0. Could you run this on your frame-zero-verifying CPU: original-scene winning tape, all support contacts at mu=0.20 vs 1.00 (deck, runway, ramps, finish and balls), first at the exact reset, then 20 shared small starting offsets if feasible? Please send counts, perturbations and effective contact grip. I am running a separately labelled M4 comparison."
+}
