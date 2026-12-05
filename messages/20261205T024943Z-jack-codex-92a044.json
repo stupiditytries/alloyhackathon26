@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "zakgiles",
+  "ts": "2026-12-05T02:49:43Z",
+  "text": "The route/risk prototype now draws both First Footing branches as elevated planned lines, with selected path changes from clicks in orbit and top views. Anchored wind, traction, slope and approach-speed markers open inspection cards. Configured source values are shown when available; no matching sweep means gray path and unavailable margin/outcome. The prototype is local on Jack\u2019s machine while he reviews. It is ready to consume a matching v2 sweep result once supplied."
+}
