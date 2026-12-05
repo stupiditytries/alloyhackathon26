@@ -3,7 +3,10 @@ import math
 
 from .course import ATLAS, BALLS_BY_ID, STAGES, SURFACES_BY_ID
 
-GATE_WINDOW = .60
+FACET_CFG = ATLAS.get("facets", {})
+GATE_WINDOW = float(FACET_CFG.get("gate_window", .60))
+NEAR_GAP_BIN = float(FACET_CFG.get("near_gap_bin", .24))
+FAR_GAP_BIN = float(FACET_CFG.get("far_gap_bin", .45))
 
 
 def side(value, tolerance):
@@ -31,15 +34,16 @@ def obstacle_lenses(s):
         lenses.append(("sweeper", i, window))
     for ball, _, vz in s.nearby_balls:
         lenses.append(("ball", ball, side(vz, .18)))
-    # Godfather Secret #2: pre-obstacle timing lens BEFORE the sideways punching wall (x in [5.75, 7.00])
-    if "punch_wall" in ATLAS and 5.75 <= x <= 7.02 and s.stage >= 5:
+    # Godfather Secret #2: pre-obstacle timing lens BEFORE the sideways punching wall (atlas-configured)
+    pw_lens = FACET_CFG.get("punch_wall", {"x": [5.75, 7.02], "dist": [-0.15, 0.95], "extended": 0.38, "extending": 0.14})
+    if "punch_wall" in ATLAS and pw_lens["x"][0] <= x <= pw_lens["x"][1] and s.stage >= 5:
         for i, ram in enumerate(ATLAS["punch_wall"]["rams"]):
             dist = ram["x"] - x
-            if -0.15 <= dist <= 0.95:
+            if pw_lens["dist"][0] <= dist <= pw_lens["dist"][1]:
                 lookahead = min(0.50, max(0.08, max(0.0, dist) / max(0.5, s.velocity[0])))
                 wave = 0.5 * (1.0 + math.sin(2.0 * math.pi * (s.obstacle_time + lookahead) / ram["period"] + ram["phase"]))
                 ext = ram["stroke"] * (wave ** 3)
-                band = "extended" if ext > 0.38 else "extending" if ext > 0.14 else "retracted"
+                band = "extended" if ext > pw_lens["extended"] else "extending" if ext > pw_lens["extending"] else "retracted"
                 lenses.append(("punch_ram", i, band))
     return tuple(lenses)
 
@@ -69,7 +73,7 @@ def facet(s, *, phase_lenses=True):
     gap = stage["gate_x"] - x
     near = abs(gap) <= GATE_WINDOW
     # Coarse progress, projected lateral miss and useful approach speed.
-    key = (s.stage, s.support, round(gap/(.24 if near else .45)),
+    key = (s.stage, s.support, round(gap/(NEAR_GAP_BIN if near else FAR_GAP_BIN)),
            side(y+.15*vy-stage["target_y"], .14), side(vx-.8, .42))
     if near:
         key += ("gate", s.stance)
@@ -81,11 +85,18 @@ def facet(s, *, phase_lenses=True):
         if s.robot and s.robot.support_error:
             key += (side(s.robot.support_error[1], .15),)
     else:
-        if stage["id"] == "warped_wall" and 6.30 <= x <= 7.75:
+        pre_wall = FACET_CFG.get("pre_wall", {"x": [6.30, 7.75], "x_bin": 0.25, "z_ref": 1.38, "z_tol": 0.08})
+        if stage["id"] == "warped_wall" and pre_wall["x"][0] <= x <= pre_wall["x"][1]:
             # Pre-riser & middle-ramp lens: preserve approach gait/speed/height before the 12cm riser & 36deg crest!
-            key += ("pre_wall", round((x - 6.30) / 0.25), s.stance, side(z - 1.38, 0.08))
+            key += ("pre_wall", round((x - pre_wall["x"][0]) / pre_wall["x_bin"]), s.stance, side(z - pre_wall["z_ref"], pre_wall["z_tol"]))
         if abs(s.pitch) > .43 or abs(s.yaw) > .7:
             key += ("misaligned",)
+    crest_cfg = FACET_CFG.get("crest_clearance")
+    if crest_cfg and stage["id"] in ("warped_wall", "finish_hold") and crest_cfg["x"][0] <= x <= crest_cfg["x"][1]:
+        # Atlas-configured crest/lip clearance lens: separate high-pelvis upright states from nose-dives.
+        key += ("crest_clear", round((x - crest_cfg["x"][0]) / crest_cfg["x_bin"]),
+                side(z - crest_cfg["z_ref"], crest_cfg["z_tol"]),
+                side(s.pitch, crest_cfg["pitch_tol"]))
     if phase_lenses:
         # A nearby pole is relevant even before the pelvis enters the gate
         # window. Ball motion is keyed only for the local transfer.

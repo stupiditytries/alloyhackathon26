@@ -28,9 +28,24 @@
     {"id": "spring_ball_2", "surface": "red_ball_two", "gate_x": 4.03, "target_y": 0.13},
     {"id": "spring_ball_3", "surface": "red_ball_three", "gate_x": 4.81, "target_y": -0.10},
     {"id": "precision_landing", "surface": "landing", "gate_x": 5.90, "target_y": 0.03, "directives": ["bound", "plant"]},
-    {"id": "warped_wall", "surface": "warp_crest", "gate_x": 8.33, "target_y": 0.03, "directives": ["ramp_climb", "crest_vault", "dodge_punch_wall", "wall_drive", "sprint"]},
-    {"id": "finish_hold", "surface": "finish", "gate_x": 8.88, "target_y": 0.03, "directives": ["finish_press", "brake", "plant"]}
+    {"id": "warped_wall", "surface": "warp_crest", "gate_x": 8.33, "target_y": 0.03, "directives": ["whole_body_spline", "ramp_climb", "crest_vault", "dodge_punch_wall", "wall_drive", "sprint"]},
+    {"id": "finish_hold", "surface": "finish", "gate_x": 8.88, "target_y": 0.03, "directives": ["finish_press", "whole_body_spline", "brake", "plant"]}
   ],
+  "spline_overlay": {
+    "knots": 7,
+    "horizon": 96,
+    "overlay_limit": 0.62,
+    "vel_bounds": [[-0.60, 2.45], [-0.55, 0.55], [-0.85, 0.85]],
+    "full_dof": true
+  },
+  "facets": {
+    "gate_window": 0.60,
+    "near_gap_bin": 0.24,
+    "far_gap_bin": 0.45,
+    "pre_wall": {"x": [6.30, 7.75], "x_bin": 0.25, "z_ref": 1.38, "z_tol": 0.08},
+    "crest_clearance": {"x": [7.75, 8.88], "x_bin": 0.18, "z_ref": 1.85, "z_tol": 0.10, "pitch_tol": 0.30},
+    "punch_wall": {"x": [5.75, 7.02], "dist": [-0.15, 0.95], "extended": 0.38, "extending": 0.14}
+  },
   "buzzer": {
     "x": 9.20,
     "y": 0.03,

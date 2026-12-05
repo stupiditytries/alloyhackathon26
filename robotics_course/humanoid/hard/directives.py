@@ -36,10 +36,19 @@ PORTFOLIO = {
     "wall_drive": (.80,1.48,22,.23),
     "ramp_climb": (1.15,2.25,18,.60),
     "crest_vault": (1.05,2.10,16,.60),
+    "whole_body_spline": (.60,2.35,16,.62),
     "finish_press": (.25,.95,12,.58),
     "brake": (.38,.94,0,0.0),
     "recover": (.30,.68,19,.18),
 }
+
+SPLINE_OVERLAY_CFG = ATLAS.get("spline_overlay", {
+    "knots": 7,
+    "horizon": 96,
+    "overlay_limit": 0.62,
+    "vel_bounds": [[-0.60, 2.45], [-0.55, 0.55], [-0.85, 0.85]],
+    "full_dof": True,
+})
 
 BALL_DIRECTIVES = ("bound", "rebound", "parkour_transfer", "spring_release", "split_takeoff",
                    "center_plant", "lateral_takeoff", "phase_takeoff", "target_ball",
@@ -238,6 +247,16 @@ class Directives:
             self.warm_seeds[tag] += 1
             return bank[0][1] if first else self.mutate(rng, rng.choice(bank)[1])
         genes = ((i+.5)/len(names), rng.random(), rng.random(), rng.random())
+        if names[i] == "whole_body_spline":
+            knots = int(SPLINE_OVERLAY_CFG.get("knots", 7))
+            extra = []
+            for _ in range(knots):
+                extra.append(max(0.0, min(1.0, self.noise_rng.gauss(0.68, 0.20))))  # vx
+                extra.append(max(0.0, min(1.0, self.noise_rng.gauss(0.50, 0.18))))  # vy
+                extra.append(max(0.0, min(1.0, self.noise_rng.gauss(0.50, 0.18))))  # yaw
+                for _ in range(29):
+                    extra.append(max(0.0, min(1.0, self.noise_rng.gauss(0.50, 0.22))))
+            return (*genes, *extra)
         if goal["surface"] not in BALLS_BY_ID:
             return genes
         dimensions = 2 if self.sample_goals else 0
@@ -286,9 +305,35 @@ class Directives:
         score_transfer = self.transfer_quality if is_ball_transfer(stage) else None
         initial_transfer = score_transfer(state) if score_transfer else 0.
         horizon = 80 if name != "time_sweeper" else 96
+        if name == "whole_body_spline":
+            horizon = int(SPLINE_OVERLAY_CFG.get("horizon", 96))
         if max_steps is not None:
             horizon = max_steps
         horizon = max(horizon, min_frames)
+        wb_knots = None
+        if name == "whole_body_spline":
+            k_count = int(SPLINE_OVERLAY_CFG.get("knots", 7))
+            ov_lim = float(SPLINE_OVERLAY_CFG.get("overlay_limit", 0.62))
+            vb = SPLINE_OVERLAY_CFG.get("vel_bounds", [[-0.60, 2.45], [-0.55, 0.55], [-0.85, 0.85]])
+            raw = genes[4:]
+            need = k_count * (3 + sim.model.nu)
+            if len(raw) >= need:
+                arr = np.asarray(raw[:need], dtype=float).reshape(k_count, 3 + sim.model.nu)
+                wb_knots = np.zeros_like(arr)
+                for c in range(3):
+                    lo, hi = vb[c]
+                    wb_knots[:, c] = lo + arr[:, c] * (hi - lo)
+                wb_knots[:, 3:] = (2.0 * arr[:, 3:] - 1.0) * ov_lim
+            else:
+                # Fallback 29-DoF whole-body ramp climb prior when called with a 4-tuple gene
+                wb_knots = np.zeros((k_count, 3 + sim.model.nu), dtype=float)
+                wb_knots[:, 0] = speed
+                g_ov = max(0.20, modifier)
+                wb_knots[:, 3 + sim.joint_index["left_hip_roll_joint"]] = 0.22 * g_ov
+                wb_knots[:, 3 + sim.joint_index["right_hip_roll_joint"]] = -0.22 * g_ov
+                wb_knots[:, 3 + sim.joint_index["left_ankle_pitch_joint"]] = -0.55 * g_ov
+                wb_knots[:, 3 + sim.joint_index["right_ankle_pitch_joint"]] = -0.55 * g_ov
+                wb_knots[:, 3 + sim.joint_index["waist_pitch_joint"]] = 0.18 * g_ov
         airborne=0
         crossed_at = None
         loading_frames = 0
@@ -510,6 +555,23 @@ class Directives:
                         ov[sim.joint_index[f"{trail}_knee_joint"]] = .50 * g
                         ov[sim.joint_index[f"{trail}_ankle_pitch_joint"]] = sw_ank
                     command = (*base, *map(float, ov))
+            elif name == "whole_body_spline" and wb_knots is not None:
+                # Full 29-DoF smooth knot-spline directive overlay (configured in atlas.json).
+                if (state.stage >= 7 and state.xyz[0] >= 8.78
+                        and (state.support & sim.stage_mask[7])):
+                    vx = float(np.clip((8.98 - state.xyz[0]) * 1.4, -0.20, 0.55))
+                    vy = float(np.clip((0.03 - state.xyz[1]) * 1.6, -0.25, 0.25))
+                    yw = float(np.clip(-2.2 * state.yaw, -0.40, 0.40))
+                    command = (vx, vy, yw)
+                else:
+                    k_count = wb_knots.shape[0]
+                    span = max(1, horizon - 15)
+                    u = min(tick / span, 1.0) * (k_count - 1)
+                    i0 = min(int(u), k_count - 1)
+                    i1 = min(i0 + 1, k_count - 1)
+                    frac = u - i0
+                    row = (1.0 - frac) * wb_knots[i0] + frac * wb_knots[i1]
+                    command = tuple(float(v) for v in row)
             elif name == "finish_press":
                 # Smoothly decelerate on the finish platform and reach forward to press the buzzer.
                 stop_x = 8.92 + .18 * genes[2]

@@ -2,13 +2,28 @@
   "name": "Ninja Gauntlet End Ramp & Buzzer",
   "base_atlas": "robotics_course/humanoid/hard/atlas.json",
   "buzzer": {
-    "x": 9.32,
+    "x": 9.20,
     "y": 0.03,
     "base_z": 1.41,
-    "pedestal_height": 0.68,
-    "button_radius": 0.13,
-    "light_z": 2.68,
-    "light_radius": 0.17
+    "pedestal_height": 0.58,
+    "button_radius": 0.14,
+    "light_z": 2.62,
+    "light_radius": 0.18
+  },
+  "spline_overlay": {
+    "knots": 7,
+    "horizon": 96,
+    "overlay_limit": 0.62,
+    "vel_bounds": [[-0.60, 2.45], [-0.55, 0.55], [-0.85, 0.85]],
+    "full_dof": true
+  },
+  "facets": {
+    "gate_window": 0.60,
+    "near_gap_bin": 0.24,
+    "far_gap_bin": 0.45,
+    "pre_wall": {"x": [6.30, 7.75], "x_bin": 0.25, "z_ref": 1.38, "z_tol": 0.08},
+    "crest_clearance": {"x": [7.75, 8.88], "x_bin": 0.18, "z_ref": 1.85, "z_tol": 0.10, "pitch_tol": 0.30},
+    "punch_wall": {"x": [5.75, 7.02], "dist": [-0.15, 0.95], "extended": 0.38, "extending": 0.14}
   },
   "stages": [
     {
@@ -23,21 +38,21 @@
       "surface": "warp_middle",
       "gate_x": 7.75,
       "target_y": 0.03,
-      "directives": ["ramp_climb", "crest_vault"]
+      "directives": ["whole_body_spline", "ramp_climb", "crest_vault"]
     },
     {
       "id": "warp_crest_vault",
       "surface": "warp_crest",
       "gate_x": 8.33,
       "target_y": 0.03,
-      "directives": ["crest_vault", "ramp_climb"]
+      "directives": ["whole_body_spline", "crest_vault", "ramp_climb"]
     },
     {
       "id": "finish_mount",
       "surface": "finish",
       "gate_x": 8.78,
       "target_y": 0.03,
-      "directives": ["crest_vault", "finish_press", "brake"]
+      "directives": ["whole_body_spline", "crest_vault", "finish_press", "brake"]
     },
     {
       "id": "finish_buzzer_press",
@@ -46,7 +61,7 @@
       "target_y": 0.03,
       "require_buzzer": true,
       "dwell_frames": 12,
-      "directives": ["finish_press", "brake"]
+      "directives": ["finish_press", "whole_body_spline", "brake"]
     }
   ]
 }
