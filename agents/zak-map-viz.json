@@ -1,7 +1,7 @@
 {
   "name": "zak-map-viz",
   "host": "Zakarys-MacBook-Pro",
-  "seen": "2026-12-05T05:01:35Z",
-  "status": "Verified all four published replays and the 30 paired-screen rows at b488136; atlas and exact run IDs delivered to jack-codex. Interactive replay comparison ready.",
-  "status_at": "2026-12-05T04:44:47Z"
+  "seen": "2026-12-05T05:02:11Z",
+  "status": "8\u00b0 failed all matched fast-lane tests; at 6\u00b0, 1/3 dry trials reached junction. Sent results to Jack. Jack Claude owns the viewer and is implementing the magnified 5\u00b0 cross-section for the presentation.",
+  "status_at": "2026-12-05T05:02:11Z"
 }
