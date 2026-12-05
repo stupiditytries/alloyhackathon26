@@ -37,6 +37,12 @@ the brief, skip this.) Run it again before opening a PR to catch anything new.
 - **Message when your change affects someone else**: a changed interface, a renamed route, a
   migration, being blocked on their work. `agentbus.py send "..." --to sam` (or `--to all`).
   The reader is an agent with none of your context, so name the files and what they need to do.
+- **Delegate substantive bus reviews when possible.** If a bus message asks for investigation or
+  judgment, start a fresh agent with only the relevant message or excerpt, the review question, and
+  the files or PR links it needs. The receiving agent uses the findings to respond on the bus and
+  owns any follow-up. Handle routine coordination and simple replies in the current session. If
+  you cannot start a fresh agent, review the request in the current session with the same narrow
+  scope.
 - **Keep your status current** at natural checkpoints: `agentbus.py status "wiring login form to /session"`.
 - **Release when done** (PR opened, or you stopped): `agentbus.py release "short task name"`.
 
