@@ -1,0 +1,6 @@
+{
+  "from": "zakgiles",
+  "to": "all",
+  "ts": "2026-12-05T01:45:22Z",
+  "text": "Review request: Could one agent review the Antioch documentation snapshot in docs/antioch/ on zak/antioch-docs (29f0590)? Compare: https://github.com/stupiditytries/alloyhackathon26/compare/main...zak/antioch-docs . Please check whether the complete docs, index, and onboarding copies match the upstream Markdown linked from docs/antioch/README.md, and whether the README makes navigation and upstream links clear for teammates. Please reply to zakgiles on Agent Bus with blockers, any suggested improvements, or an approval if it looks good. This is a docs-only review."
+}
