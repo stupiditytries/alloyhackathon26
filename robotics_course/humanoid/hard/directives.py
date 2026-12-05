@@ -7,7 +7,7 @@ import numpy as np
 
 from ..directives import Directive
 from ..jump import launch_input, plant_reference
-from .course import ATLAS, BALLS_BY_ID, STAGES, is_ball_transfer
+from .course import ATLAS, BALLS_BY_ID, STAGES, SURFACES_BY_ID, is_ball_transfer
 
 # Each directive exposes a physically meaningful speed, timing or limb-offset axis.
 PORTFOLIO = {
@@ -50,16 +50,41 @@ def directive_names(goal):
     raise ValueError(f"stage {goal['id']} needs explicit directives")
 
 
+def launch_quality(state):
+    """Ballistic reach, lateral miss and centered loading on the compliant source."""
+    goal = STAGES[state.stage]
+    ball = BALLS_BY_ID.get(goal["surface"])
+    target_top = ball["z"] + ball["radius"] if ball else SURFACES_BY_ID[goal["surface"]]["top"]
+    vx, vy, vz = state.velocity
+    flight = max(.06, (goal["gate_x"]-state.xyz[0])/max(.65, vx))
+    launch_deficit = max(0., (target_top+.63-state.xyz[2])/flight + 4.905*flight-vz)
+    cross_track = abs(goal["target_y"]-state.xyz[1]-flight*vy)
+    normal = state.ball_support_normal
+    # Compression and subsequent recoil both have value only while supported.
+    loading = normal*min(.7, max(0., -state.support_ball_vz))
+    release = normal*max(0., state.support_ball_vz)
+    return (normal + .65*loading + .22*release - .55*launch_deficit - 1.4*cross_track
+            - .6*abs(state.yaw) - .45*abs(state.pitch) + .65*state.intended_contact)
+
+
 def eta(state, start_stage):
     if state.fallen:
         return math.inf
     if state.stage > start_stage:
         return 0.0
     stage = STAGES[start_stage]
-    distance = max(.05, stage["gate_x"]-state.xyz[0])
+    distance = max(0., stage["gate_x"]-state.xyz[0])
     lateral = abs(stage["target_y"]-state.xyz[1])
-    return (distance/.95 + lateral/.45 + .31*abs(state.yaw) + .08*abs(state.pitch)
-            + (.35*math.hypot(*state.velocity[:2]) if stage["id"] == "finish_hold" else 0.0))
+    robot = getattr(state, "robot", None)
+    capture_error = math.hypot(*robot.support_error) if robot and robot.support_error else 0.
+    seconds = (distance/max(.65, state.velocity[0]) + lateral/.45 + .31*abs(state.yaw)
+               + 1.2*capture_error + .35*abs(state.pitch))
+    if stage["surface"] in BALLS_BY_ID or is_ball_transfer(start_stage):
+        # A bounded time cost keeps launch quality comparable across different gaps.
+        seconds += .40*(1.-math.tanh(launch_quality(state)))
+    if stage["id"] == "finish_hold":
+        seconds += .35*math.hypot(*state.velocity[:2])
+    return seconds
 
 
 def sweeper_control(state, speed, phase_bias):

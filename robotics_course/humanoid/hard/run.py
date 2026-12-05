@@ -9,8 +9,8 @@ import math
 from pathlib import Path
 
 from ...search import Cell, search
-from .course import ATLAS, BALLS_BY_ID, STAGES, SURFACES_BY_ID, Gauntlet, is_ball_transfer
-from .directives import Directives, eta
+from .course import ATLAS, BALLS_BY_ID, STAGES, Gauntlet, is_ball_transfer
+from .directives import Directives, eta, launch_quality
 from ..directives import Directive
 from ..fetch_assets import REPOSITORIES
 from .facets import facet, obstacle_lenses
@@ -31,22 +31,7 @@ def transfer_rank(cell):
 
 
 def transfer_quality(state):
-    vx, vy, vz = state.velocity
-    goal = STAGES[state.stage]
-    # Estimate the launch-speed deficit over the next gap. The nominal
-    # pelvis clearance allows the leading foot to land ahead of the hips.
-    ball = BALLS_BY_ID.get(goal["surface"])
-    if ball:
-        target_top = ball["z"]+ball["radius"]
-    else:
-        target_top = SURFACES_BY_ID[goal["surface"]]["top"]
-    flight = max(.06, (goal["gate_x"]-state.xyz[0])/max(.65,vx))
-    launch_deficit = max(0., (target_top+.63-state.xyz[2])/flight + 4.905*flight-vz)
-    cross_track = abs(goal["target_y"]-state.xyz[1]-flight*vy)
-    quality = (state.ball_support_normal + .22*state.support_ball_vz
-               - .55*launch_deficit - 1.4*cross_track - .6*abs(state.yaw)
-               - .45*abs(state.pitch) + .65*state.intended_contact)
-    return quality-.45*eta(state,state.stage)
+    return launch_quality(state) - .45*eta(state,state.stage)
 
 
 def select(rng, cells, frontier, score=rank, diverse_handoffs=False):
