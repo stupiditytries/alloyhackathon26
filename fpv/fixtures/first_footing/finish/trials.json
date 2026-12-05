@@ -1,5 +1,5 @@
 {
-  "controller_revision": "7c3429f14b9faea23caa981dab50bd8973a96093902249888b67a0ae960a3cd0",
+  "controller_revision": "3221456cd7e002e7070d63710802eba5493444823c338656b7c0e292d0d1026d",
   "evidence_source": "simulation",
   "independent_holdout": false,
   "runs": [
@@ -18,7 +18,7 @@
         "wind_profile_id": null,
         "yaw_offset_deg": null
       },
-      "controller_revision": "7c3429f14b9faea23caa981dab50bd8973a96093902249888b67a0ae960a3cd0",
+      "controller_revision": "3221456cd7e002e7070d63710802eba5493444823c338656b7c0e292d0d1026d",
       "course_id": "first_footing",
       "course_metadata_sha256": "d10afec76d4e0991b4f06e22d25f6533aaf58b18c47c5c63b7215badf127add1",
       "course_revision": "4e49888f5ae23232688b6cd0f6d1b49438be75859f1485d9214a6cbb6d85fcb6",
@@ -116,20 +116,20 @@
         "position_gain": 1.9,
         "speed_m_s": 1.55
       },
-      "run_id": "first_footing-cd576259773d179296dd06f00c7388861c1de919cac189eacd28823ddd624883-spawn-7",
+      "run_id": "first_footing-86ee9ed55ca07f329354211ef5205f3c6f550c3628b0debdb2844f586bbcef61-spawn-7",
       "scene": "first_footing.xml",
       "scene_metadata": "course.run.json",
       "seed": 7,
-      "source_revision": "f187246718070a64c12e74408c03df7aaa6dd338",
-      "sweep_id": "first_footing-cd576259773d179296dd06f00c7388861c1de919cac189eacd28823ddd624883",
+      "source_revision": "a1b89d1c0eb76379243ee7e2f2cc2a9fbbc3effc",
+      "sweep_id": "first_footing-86ee9ed55ca07f329354211ef5205f3c6f550c3628b0debdb2844f586bbcef61",
       "time_s": 28.4,
       "trajectory": "trajectory.npz",
       "vehicle_id": "hummingbird_rotors_v1",
       "vehicle_revision": "f236ebe53b4532709c72f2dc1c83bcd66749d547d19af246e7fe3f1114d186e8"
     }
   ],
-  "simulated_deadline_s": 120.0,
-  "sweep_id": "first_footing-cd576259773d179296dd06f00c7388861c1de919cac189eacd28823ddd624883",
+  "simulated_deadline_s": 120,
+  "sweep_id": "first_footing-86ee9ed55ca07f329354211ef5205f3c6f550c3628b0debdb2844f586bbcef61",
   "vehicle_id": "hummingbird_rotors_v1",
   "vehicle_revision": "f236ebe53b4532709c72f2dc1c83bcd66749d547d19af246e7fe3f1114d186e8",
   "version": 2

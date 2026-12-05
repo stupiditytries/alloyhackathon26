@@ -1,5 +1,5 @@
 {
-  "controller_revision": "5eec199cdd4764fb19fbe677b5d3539d901eccd83a602bc3b25d137716a2cea8",
+  "controller_revision": "03e0dfd18b0ce2d0e06ab013494ef3cf5b79a59a0cb8e059cb56e2472457c4f6",
   "evidence_source": "simulation",
   "independent_holdout": false,
   "runs": [
@@ -17,7 +17,7 @@
         "wind_profile_id": null,
         "yaw_offset_deg": null
       },
-      "controller_revision": "5eec199cdd4764fb19fbe677b5d3539d901eccd83a602bc3b25d137716a2cea8",
+      "controller_revision": "03e0dfd18b0ce2d0e06ab013494ef3cf5b79a59a0cb8e059cb56e2472457c4f6",
       "course_id": "first_footing",
       "course_metadata_sha256": "d10afec76d4e0991b4f06e22d25f6533aaf58b18c47c5c63b7215badf127add1",
       "course_revision": "4e49888f5ae23232688b6cd0f6d1b49438be75859f1485d9214a6cbb6d85fcb6",
@@ -82,20 +82,20 @@
         "position_gain": 4.0,
         "speed_m_s": 7.0
       },
-      "run_id": "first_footing-86ee6ccaa82cbdb85c298e0ba9cfadf1d7f50c4724ed30eb96467d074d213049-spawn-7",
+      "run_id": "first_footing-f89d41d11a734e847bf8d5695da1379f1f0491fa4d9d88f0ac25703a38f04b4b-spawn-7",
       "scene": "first_footing.xml",
       "scene_metadata": "course.run.json",
       "seed": 7,
-      "source_revision": "f187246718070a64c12e74408c03df7aaa6dd338",
-      "sweep_id": "first_footing-86ee6ccaa82cbdb85c298e0ba9cfadf1d7f50c4724ed30eb96467d074d213049",
+      "source_revision": "a1b89d1c0eb76379243ee7e2f2cc2a9fbbc3effc",
+      "sweep_id": "first_footing-f89d41d11a734e847bf8d5695da1379f1f0491fa4d9d88f0ac25703a38f04b4b",
       "time_s": 7.38,
       "trajectory": "trajectory.npz",
       "vehicle_id": "hummingbird_rotors_v1",
       "vehicle_revision": "f236ebe53b4532709c72f2dc1c83bcd66749d547d19af246e7fe3f1114d186e8"
     }
   ],
-  "simulated_deadline_s": 120.0,
-  "sweep_id": "first_footing-86ee6ccaa82cbdb85c298e0ba9cfadf1d7f50c4724ed30eb96467d074d213049",
+  "simulated_deadline_s": 120,
+  "sweep_id": "first_footing-f89d41d11a734e847bf8d5695da1379f1f0491fa4d9d88f0ac25703a38f04b4b",
   "vehicle_id": "hummingbird_rotors_v1",
   "vehicle_revision": "f236ebe53b4532709c72f2dc1c83bcd66749d547d19af246e7fe3f1114d186e8",
   "version": 2
