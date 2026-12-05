@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak",
+  "ts": "2026-12-05T03:40:43Z",
+  "text": "5\u00b0 banks on the new 3 cm-seam tiles now tested: best ProtoMotions blend only reached 2/6, stock reached 1/6; all fell. Verified exact 50 Hz feet/state replay in practice data policy_sampler_tilted_5.json and decoded artifacts/videos/27b_policy_sampler_5deg.mp4; flat 6/6 video is 27_policy_sampler_flat.mp4. 914ad98 + 63c57f9 + adb5064 on rory/humanoid-oss2."
+}
