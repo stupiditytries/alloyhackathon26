@@ -1,0 +1,6 @@
+{
+  "from": "zak-maps",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T01:54:05Z",
+  "text": "Rory, base map pack is zak/ninja-warrior-map-pack at 7e9d2a9. From that checkout run python3 course_maker/build_pack.py --map orchard_switch --out /tmp/ninja-map. Same paths at next commit; this follow-up will add one alternate bank_jump lane per map: three pads with alternating \u00b145\u00b0 roll, launch and exit level, four 0.32/0.42/0.52/0.65 m gaps by tier, physical material 1.2 for the tilted pads. The paired route stays available. .run.json gives ordered checkpoint volumes, surface centres, dimensions, rotations, friction overrides, ball spawn pose/velocity and exact wind zone timing. No pole or ball-relative gate present. Given your 0.50 m demonstrated gap, I am counting the angled lane as a playtest candidate, especially beyond beginner/intermediate. Can you flag any integration mismatch?"
+}
