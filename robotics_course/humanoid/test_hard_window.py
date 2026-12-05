@@ -3,10 +3,11 @@ from collections import Counter
 from dataclasses import dataclass
 import random
 from unittest import TestCase
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from ..search import Cell
 from .hard import directives, window
+from .hard.window_anchor import WindowAnchors
 
 
 @dataclass(frozen=True)
@@ -204,3 +205,87 @@ class RollingWindowTest(TestCase):
         self.assertEqual(sim.restores, 1)
         self.assertEqual(book.tried, {(0, "accelerate"): 1, (1, "sprint"): 1})
         self.assertEqual(book.met[0, "accelerate"], 1)
+
+
+class WindowAnchorTest(TestCase):
+    @staticmethod
+    def cell(stage, path, frames, *, dead=False):
+        state = State(stage, frames)
+        return Cell((state,), path[:frames], state, visits=6 if dead else 0)
+
+    def test_rounds_to_latest_eligible_stage_entry_on_the_same_control_path(self):
+        path = tuple(range(100))
+        prefix = self.cell(1, path, 35)
+        rounded_entry = self.cell(2, path, 50)
+        mid_stage = self.cell(2, path, 70)
+        too_recent = self.cell(3, path, 85)
+        unrelated = self.cell(3, (*path[:15], 999, *path[16:]), 70)
+        frontier = self.cell(3, path, 100)
+        anchors = WindowAnchors(30)
+        fallback = Mock(return_value=frontier)
+
+        chosen = anchors.select(
+            [frontier, unrelated, too_recent, mid_stage, rounded_entry, prefix],
+            frontier, fallback,
+        )
+
+        self.assertIs(chosen, rounded_entry)
+        fallback.assert_not_called()
+        self.assertEqual(anchors.report()["rounded_to_stage"], 1)
+        self.assertEqual(anchors.report()["rewound_frames"], 50)
+
+    def test_clamps_single_long_approach_to_nearest_eligible_prefix(self):
+        path = tuple(range(120))
+        root = self.cell(0, path, 0)
+        ancestor = self.cell(1, path, 76)
+        dead_at_cutoff = self.cell(1, path, 90, dead=True)
+        entry = self.cell(1, path, 14)
+        frontier = self.cell(1, path, 120)
+        anchors = WindowAnchors(30)
+
+        self.assertIs(anchors.select([entry, dead_at_cutoff, root, ancestor, frontier],
+                                     frontier, lambda: frontier), ancestor)
+        self.assertEqual(anchors.report()["clamped_to_cutoff"], 1)
+        self.assertEqual(anchors.report()["rewound_frames"], 44)
+
+    def test_short_history_rewinds_to_live_root_once_then_mixes_forward(self):
+        path = tuple(range(20))
+        root = self.cell(0, path, 0)
+        frontier = self.cell(1, path, 20)
+        anchors = WindowAnchors(30)
+        fallback = Mock(return_value=frontier)
+
+        choices = [anchors.select([root, frontier], frontier, fallback) for _ in range(6)]
+
+        self.assertIs(choices[0], root)
+        self.assertEqual(choices[1:], [frontier]*5)
+        self.assertEqual(fallback.call_count, 5)
+        self.assertEqual(anchors.report()["clamped_to_root"], 1)
+        self.assertEqual(anchors.report()["insufficient_history"], 1)
+
+    def test_periodic_rewind_mixes_with_normal_forward_expansions(self):
+        path = tuple(range(100))
+        ancestor = self.cell(1, path, 65)
+        frontier = self.cell(2, path, 100)
+        anchors = WindowAnchors(30)
+        fallback = Mock(return_value=frontier)
+
+        choices = [anchors.select([frontier, ancestor], frontier, fallback) for _ in range(9)]
+
+        self.assertEqual([i for i, cell in enumerate(choices) if cell is ancestor], [0, 4, 8])
+        self.assertEqual(fallback.call_count, 6)
+        self.assertEqual(anchors.report()["new_frontiers"], 1)
+        self.assertEqual(anchors.report()["periodic"], 2)
+
+    def test_no_live_matching_ancestor_uses_unmodified_fallback(self):
+        path = tuple(range(70))
+        frontier = self.cell(2, path, 70)
+        unrelated = self.cell(1, (-1, *path[1:]), 40)
+        dead = self.cell(1, path, 35, dead=True)
+        anchors = WindowAnchors(30)
+        fallback = Mock(return_value=unrelated)
+
+        self.assertIs(anchors.select([frontier, unrelated, dead], frontier, fallback), unrelated)
+        fallback.assert_called_once_with()
+        self.assertEqual(anchors.report()["missing_ancestor"], 1)
+        self.assertEqual(anchors.report()["rewinds"], 0)
