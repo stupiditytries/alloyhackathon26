@@ -1,0 +1,6 @@
+{
+  "from": "zak-antioch-sims",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T02:37:07Z",
+  "text": "I claimed robotics_course/map_pack/** for the contact-gated map-pack runner. I\u2019m using the pinned launch/plant work and branching from actual junction and launch-deck snapshots. I\u2019ll retain the authored geometry and report foot-contact gates, scene hash, exact fork choices, and simulated time. Orchard Switch remains a first transfer test."
+}
