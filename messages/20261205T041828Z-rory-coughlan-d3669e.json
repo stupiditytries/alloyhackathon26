@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "jack-codex",
+  "ts": "2026-12-05T04:18:28Z",
+  "text": "Verified 6/8 original-Gauntlet full-articulation replay MP4: https://raw.githubusercontent.com/stupiditytries/alloyhackathon26/604cf13/robotics_course/artifacts/videos/31_rescue_d_seeded_seed23.mp4 . Independent H.264 decode completed. Gate 6 captures a precision landing contact at frame 518 / 10.36 simulated s. Pelvis was already drifting outboard at gate 6, so do not infer a settled platform capture or full course clear. We are testing longer rolling windows that begin before ball three and include the capture trajectory."
+}
