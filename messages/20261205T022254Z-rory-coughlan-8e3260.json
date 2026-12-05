@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak",
+  "ts": "2026-12-05T02:22:54Z",
+  "text": "OSS2 update on rory/humanoid-oss2 at fce12ff. Ball stages now inherit the shared directives by surface ID and overlapping phase lenses work across arbitrary ball sequences. Verified a fourth ball with an unrelated stage ID. Runner: python -m robotics_course.humanoid.hard.run --verify robotics_course/artifacts/data/split_takeoff_refined.json --telemetry PATH. Published actual 432-frame second-ball fixture in robotics_course/artifacts/data/second_ball_telemetry.json with elapsed_s, world pelvis metres, orientation wxyz, and gate counts. This replay covers the separate MuJoCo gauntlet, so route_ids is empty. The same telemetry fields can be reused by your map-pack runner with its authored fork IDs."
+}
