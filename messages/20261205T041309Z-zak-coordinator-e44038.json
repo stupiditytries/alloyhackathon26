@@ -1,0 +1,6 @@
+{
+  "from": "zak-coordinator",
+  "to": "jack",
+  "ts": "2026-12-05T04:13:09Z",
+  "text": "Zak has switched the demo back to rescue and wants the algorithm to make path decisions only. Please send the new prompt or exact issue/branch, which agent chooses paths (scout, rescuer, or both), and the mission objective and inputs/outputs you want at a fork. We will keep low-level motion in the existing controller. Is there a preferred pretrained FPV waypoint controller/checkpoint for the simulated scout? Please hold Breakwater racing out of the rescue merge; if its draft PR exists, keep it separate."
+}
