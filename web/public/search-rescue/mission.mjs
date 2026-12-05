@@ -1,12 +1,11 @@
-// A cell is 5 m across. Scouts sample along four unobstructed rays after each move.
-export const CELL_METRES = 5;
+import {
+  GRID_DIRECTIONS, decidePath, modelReferencePath, neighbours, travelTime, traversable,
+} from './path-decision.mjs';
+
+export { CELL_METRES } from './path-decision.mjs';
+
+// Scouts observe the four cardinal rays, stopping at the first obstruction.
 const SENSOR_RANGE = 3;
-const DIRECTIONS = [
-  [1, 0],
-  [0, -1],
-  [0, 1],
-  [-1, 0],
-];
 
 export const scenarios = [
   {
@@ -71,21 +70,6 @@ export const scenarios = [
   },
 ];
 
-function neighbours(cell, width, height) {
-  const x = cell % width;
-  const y = Math.floor(cell / width);
-  const result = [];
-  for (const [dx, dy] of DIRECTIONS) {
-    const nx = x + dx;
-    const ny = y + dy;
-    if (nx >= 0 && nx < width && ny >= 0 && ny < height) result.push(ny * width + nx);
-  }
-  return result;
-}
-
-const traversable = (terrain) => terrain === '.' || terrain === '~';
-const travelTime = (terrain, dustDelay) => 1 + (terrain === '~' ? dustDelay : 0);
-
 // All moves have equal cost, so the first visit records a shortest path on the observed map.
 function searchTree(start, known, adjacent) {
   const parent = Array(known.length).fill(-1);
@@ -108,51 +92,13 @@ function pathTo(parent, end) {
   return path.reverse();
 }
 
-// Dijkstra uses only the shared observations. Unknown and blocked cells have no edges.
-function bestRoute(base, target, known, adjacent, dustDelay, byDistance) {
-  const compare = byDistance
-    ? (a, b) => a.steps - b.steps || a.seconds - b.seconds
-    : (a, b) => a.seconds - b.seconds || a.steps - b.steps;
-  const parent = Array(known.length).fill(-1);
-  const costs = Array(known.length);
-  const pending = new Set([base]);
-  parent[base] = base;
-  costs[base] = { steps: 0, seconds: 0 };
-  while (pending.size) {
-    let current;
-    for (const cell of pending) {
-      if (current === undefined || compare(costs[cell], costs[current]) < 0) current = cell;
-    }
-    if (current === target) break;
-    pending.delete(current);
-    for (const next of adjacent[current]) {
-      if (!traversable(known[next])) continue;
-      const cost = {
-        steps: costs[current].steps + 1,
-        seconds: costs[current].seconds + travelTime(known[next], dustDelay),
-      };
-      if (costs[next] && compare(cost, costs[next]) >= 0) continue;
-      costs[next] = cost;
-      parent[next] = current;
-      pending.add(next);
-    }
-  }
-  return { cells: pathTo(parent, target), time: costs[target].seconds };
-}
-
-function rescuePlan(base, target, known, adjacent, dustDelay) {
-  const fastest = bestRoute(base, target, known, adjacent, dustDelay, false);
-  const shortest = bestRoute(base, target, known, adjacent, dustDelay, true);
-  return { route: fastest.cells, time: fastest.time, shortest: shortest.cells, shortestTime: shortest.time };
-}
-
 function scan(rows, cell, known) {
   const width = rows[0].length;
   const x = cell % width;
   const y = Math.floor(cell / width);
   let sighting = null;
   known[cell] = rows[y][x] === '~' ? '~' : '.';
-  for (const [dx, dy] of DIRECTIONS) {
+  for (const [dx, dy] of GRID_DIRECTIONS) {
     for (let step = 1; step <= SENSOR_RANGE; step++) {
       const nx = x + step * dx;
       const ny = y + step * dy;
@@ -183,7 +129,9 @@ function planScouts(scouts, paths, known, adjacent) {
   }
 }
 
-export function simulate(rows, dustDelay = 3) {
+// The original two-argument replay remains the deterministic modeled reference.
+// Supplying controller options always requires matching confirmation data.
+export function simulate(rows, dustDelay = 3, options = null) {
   const height = rows.length;
   const width = rows[0]?.length;
   const terrain = rows.join('');
@@ -209,9 +157,12 @@ export function simulate(rows, dustDelay = 3) {
   let target = null;
   let detector = null;
   let plan = null;
+  const choosePath = options === null ? modelReferencePath : decidePath;
+  const choose = () => choosePath({ ...options, known, width, start: base, target, dustDelay });
+  let decision = choose();
   let progress = 0;
   function record() {
-    frames.push({ phase, known: known.join(''), scouts: [...scouts], target, detector, plan, progress });
+    frames.push({ phase, known: known.join(''), scouts: [...scouts], target, detector, decision, plan, progress });
   }
   function observe() {
     for (const [i, cell] of scouts.entries()) {
@@ -222,7 +173,16 @@ export function simulate(rows, dustDelay = 3) {
       }
     }
     if (target !== null) {
-      plan = rescuePlan(base, target, known, adjacent, dustDelay);
+      decision = choose();
+      if (decision.action === 'hold') {
+        phase = 'hold';
+        return;
+      }
+      const { selected, shortest } = decision;
+      plan = {
+        route: selected.waypoints, time: selected.seconds,
+        shortest: shortest.waypoints, shortestTime: shortest.seconds,
+      };
       phase = 'dispatch';
     }
   }
