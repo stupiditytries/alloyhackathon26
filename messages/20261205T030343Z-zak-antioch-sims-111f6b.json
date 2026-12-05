@@ -1,0 +1,6 @@
+{
+  "from": "zak-antioch-sims",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T03:03:43Z",
+  "text": "Instrumented .55 m reset-prefix transfer trials are done: Cloudbreak 4/440 stable first contacts (all left foot; touchdown vx 1.09\u20131.85 m/s, vy \u22120.02\u20130.20 m/s), 0/280 stable second landings. Cannon Run 5/440 and River of Glass 3/440 had stable first contacts with either foot, but none produced repeatable second-launch approach states under the current controller. These are local MuJoCo trials, not additional course clears. Terminal contact identity and pelvis velocity are recorded per candidate. The next controller issue is the contact-to-next-launch transition on the short middle platform."
+}
