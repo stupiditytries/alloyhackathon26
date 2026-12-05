@@ -56,7 +56,7 @@ def evaluate(map_id, route_id, today, runner, runs, required=9):
         if tested[friction]["finishes"] < required:
             break
         limit = friction
-    return dict(route=route_id, demonstrated_limit=limit, tested=tested)
+    return dict(route=route_id, min_passing_friction=limit, tested=tested)
 
 
 def sweep(today):
@@ -64,13 +64,13 @@ def sweep(today):
         raise ValueError("Today's friction must be within 0.40–1.00")
     runs = []
     routes = [evaluate("mock-course", route, today, mock_trial, runs) for route in ("beam","walkway")]
-    covered = [r for r in routes if r["demonstrated_limit"] is not None and r["demonstrated_limit"] <= today]
+    covered = [r for r in routes if r["min_passing_friction"] is not None and r["min_passing_friction"] <= today]
     pick = min(covered, key=lambda r:r["tested"][today]["median_finish_s"], default=None)
-    limits = {r["route"]:r["demonstrated_limit"] for r in routes}
+    limits = {r["route"]:r["min_passing_friction"] for r in routes}
     for run in runs:
-        run["demonstrated_limit"] = limits[run["route"]]
+        run["min_passing_friction"] = limits[run["route"]]
     return dict(version=1, source="Synthetic Pathproof mock runner", runs=runs,
-                pathproof=dict(today=today, required_finishes=9, trials_per_setting=10,
+                route_eval=dict(today=today, required_finishes=9, trials_per_setting=10,
                                selected_route=pick["route"] if pick else None, routes=routes))
 
 

@@ -3,8 +3,8 @@ import antioch
 from route_eval.sweep import mock_trial
 
 
-@antioch.scenario(tags=["pathproof-mock"])
-def pathproof_mock(run: antioch.ScenarioRun, map_id: str = antioch.param("mock-course"),
+@antioch.scenario(tags=["route-eval-mock"])
+def route_eval_mock(run: antioch.ScenarioRun, map_id: str = antioch.param("mock-course"),
                    route_id: str = antioch.param("beam"),
                    friction: float = antioch.param(0.8, ge=0.4, le=1.0),
                    seed: int = antioch.param(0, ge=0)):
