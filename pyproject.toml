@@ -9,4 +9,3 @@ dependencies = [
 [[tool.uv.index]]
 name = "antioch"
 url = "https://packages.antioch.com/simple/"
-
