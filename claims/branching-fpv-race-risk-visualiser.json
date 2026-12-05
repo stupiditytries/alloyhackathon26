@@ -1,0 +1,11 @@
+{
+  "task": "Branching FPV race risk visualiser",
+  "owner": "zak-coordinator",
+  "paths": [
+    "web/race*",
+    "web/public/race*"
+  ],
+  "note": "Live branching racing course, sampled vehicle errors, fastest time and section risk popups.",
+  "claimed": "2026-12-05T03:51:06Z",
+  "expires": "2026-12-05T07:51:06Z"
+}
