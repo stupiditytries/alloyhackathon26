@@ -156,7 +156,7 @@ try {
   get('top-view').disabled = true;
 }
 
-if (course) setGhostViewer(custom => openGhostBatch(course, custom));
+if (course) setGhostViewer((custom, preview, on) => openGhostBatch(course, custom, preview, on));
 
 for (const [id, top] of [['orbit', false], ['top-view', true]]) {
   get(id).addEventListener('click', () => {

@@ -11,7 +11,17 @@
 <body>
   <header class="topbar">
     <strong class="brand">Pathproof</strong>
-    <div class="top-actions">
+    <nav class="top-actions" aria-label="Replay mode">
+      <button type="button" data-mode="ghost-batch" aria-pressed="false">Ghost Data</button>
+      <button type="button" data-mode="proof-on" aria-pressed="false">Pathproof On</button>
+      <button type="button" data-mode="proof-off" aria-pressed="false">Pathproof Off</button>
+    </nav>
+    <button id="math-back" type="button" hidden>← Back to course</button>
+  </header>
+<dialog class="path-dialog" id="proof-guide" aria-labelledby="proof-guide-title"><form method="dialog"><button>Close</button></form><h2 id="proof-guide-title">How Pathproof works</h2><div class="guide-steps" role="group" aria-label="How Pathproof works chapters"><button type="button" data-guide-step="1" aria-controls="proof-guide-step-1" aria-pressed="true"><b>1</b> Test</button><button type="button" data-guide-step="2" aria-controls="proof-guide-step-2" aria-pressed="false"><b>2</b> Publish</button><button type="button" data-guide-step="3" aria-controls="proof-guide-step-3" aria-pressed="false"><b>3</b> Select</button><button type="button" data-guide-step="4" aria-controls="proof-guide-step-4" aria-pressed="false"><b>4</b> Monitor</button></div><section class="guide-panel" id="proof-guide-step-1"><h3>Measure where the walking policy loses the route</h3><dl class="profile-figure"><div><dt>Hold fixed</dt><dd>Policy + course</dd></div><div><dt>Sweep</dt><dd>Grip × push seed</dd></div><div><dt>Record</dt><dd>Finish, fall, time</dd></div></dl><p>Run the deployed controller in MuJoCo at its expected control rate. Reuse each disturbance seed on both routes. Change surface friction across the sweep and record whether the G1 reaches the merge, where it falls and how long successful runs take.</p><p>A fork finish means reaching the junction. Track the ball section separately so a downstream fall never counts as a fork failure.</p></section><section class="guide-panel" id="proof-guide-step-2" hidden><h3>Ship a profile the planner can query</h3><div class="trial-figure"><div><strong>Safe arc · μ 0.45</strong><span class="trial-track" style="--portion:90.0%" aria-hidden="true"></span><b>18/20</b></div><div><strong>Safe arc · μ 0.50</strong><span class="trial-track" style="--portion:100.0%" aria-hidden="true"></span><b>20/20</b></div><div><strong>Fast lane · μ 0.50</strong><span class="trial-track" style="--portion:40.0%" aria-hidden="true"></span><b>8/20</b></div></div><p>Key each record by robot configuration, controller version, route geometry and tested condition. Store the number of trials, finishes, failure modes and successful travel times. Export the versioned table alongside the navigation model.</p><p>In this sweep, μ = 0.50 is the lowest sampled safe-arc grip with 20/20 finishes. The next lower sample had two failures. Twenty successes describe this experiment and still leave uncertainty about rare falls.</p></section><section class="guide-panel" id="proof-guide-step-3" hidden><h3>Filter candidate routes before the next waypoint</h3><dl class="profile-figure"><div><dt>Estimate</dt><dd>Grip interval</dd></div><div><dt>Check</dt><dd>Eligible routes</dd></div><div><dt>Dispatch</dt><dd>Waypoint or hold</dd></div></dl><p>A hardware integration would feed the planner a grip interval from a calibrated estimator using contact forces, foot motion and surface observations. Check the full interval against validated coverage. Treat missing coverage, a stale estimate or a mismatched policy version as grounds to hold or gather evidence.</p><p>Apply the demo rule of at least 20 trials and zero observed failures to each candidate. Rank eligible routes by successful travel time. At μ = 0.60 the safe arc qualifies and the fast lane has 11 recorded falls.</p></section><section class="guide-panel" id="proof-guide-step-4" hidden><h3>Keep the learned controller in its normal loop</h3><dl class="profile-figure"><div><dt>Planner output</dt><dd>Route waypoints</dd></div><div><dt>Walking policy</dt><dd>Joint targets</dd></div><div><dt>Feedback</dt><dd>Slip + tracking error</dd></div></dl><p>Pass the chosen waypoints or desired body velocity through the existing navigation interface. The learned locomotion policy continues producing joint targets at its own rate. Recheck route eligibility on approach and whenever grip confidence or tracking error changes.</p><p>If measured slip leaves the validated envelope, request the platform’s tested recovery or stop behavior. Before deployment, calibrate the estimator on hardware and repeat boundary trials with representative payload, wear and disturbances.</p></section><button type="button" class="adv-next">Next →</button></dialog>
+<dialog class="path-dialog" id="advantages" aria-labelledby="advantages-title"><form method="dialog"><button>Close</button></form><h2 id="advantages-title">Pathproof advantages</h2><div class="guide-steps" role="group" aria-label="Pathproof advantages chapters"><button type="button" data-guide-step="1" aria-controls="advantages-step-1" aria-pressed="true"><b>1</b> Threshold</button><button type="button" data-guide-step="2" aria-controls="advantages-step-2" aria-pressed="false"><b>2</b> Trade-off</button><button type="button" data-guide-step="3" aria-controls="advantages-step-3" aria-pressed="false"><b>3</b> Latency</button><button type="button" data-guide-step="4" aria-controls="advantages-step-4" aria-pressed="false"><b>4</b> Reuse</button></div><section class="guide-panel" id="advantages-step-1"><h3>Know when a small grip change alters the decision</h3><div class="trial-figure"><div><strong>Safe arc · μ 0.45</strong><span class="trial-track" style="--portion:90.0%" aria-hidden="true"></span><b>18/20</b></div><div><strong>Safe arc · μ 0.50</strong><span class="trial-track" style="--portion:100.0%" aria-hidden="true"></span><b>20/20</b></div></div><p>Two trials separate these neighboring grip samples. That difference changes the action under the demo rule: proceed at 0.50, hold at 0.45. A single successful simulation at each grip would hide the reason to hold.</p><p>For a robot approaching a ramp with a payload, this gives the planner a condition it can check before committing weight to the slope.</p></section><section class="guide-panel" id="advantages-step-2" hidden><h3>Put the time saved beside the falls it costs</h3><div class="trial-figure"><div><strong>Fast lane · μ 0.60</strong><span class="trial-track" style="--portion:45.0%" aria-hidden="true"></span><b>9/20</b></div><div><strong>Safe arc · μ 0.60</strong><span class="trial-track" style="--portion:100.0%" aria-hidden="true"></span><b>20/20</b></div></div><p>Successful fast-lane runs saved 5.36 seconds in median travel time. Eleven of its 20 trials fell. The safe arc reached the junction in all 20 matched trials.</p><p>A fleet operator can use those two measurements to set a route acceptance rule. Optimizing travel time alone would omit failed trips and their recovery cost.</p></section><section class="guide-panel" id="advantages-step-3" hidden><h3>Decide while the robot can still change course</h3><dl class="profile-figure"><div><dt>At 1 m/s</dt><dd>Approach speed</dd></div><div><dt>After 100 ms</dt><dd>10 cm traveled</dd></div><div><dt>After 500 ms</dt><dd>50 cm traveled</dd></div></dl><p>A fork has a last point where the robot can turn. The distance example shows how a decision delay consumes that margin. Keeping the tested profile onboard lets the planner check grip and choose a route without waiting for network service or generated text.</p><p>An LLM can interpret a task before the approach. Calling it at every update would repeat inference, add variable response time and still require empirical evidence for a grip limit. Measure worst-case lookup and actuation time on the target robot before setting its deadline.</p></section><section class="guide-panel" id="advantages-step-4" hidden><h3>Pay for the trials once per validated configuration</h3><dl class="profile-figure"><div><dt>40 MuJoCo trials</dt><dd>Apple M4</dd></div><div><dt>1 worker</dt><dd>27.10 s</dd></div><div><dt>8 workers</dt><dd>7.94 s</dd></div></dl><p>In the team’s local benchmark, eight workers completed the same 40 trials in 7.94 seconds. A versioned profile lets every matching robot reuse those outcomes across repeated approaches, including when disconnected.</p><p>Simulation time buys reusable evidence. Each onboard decision then checks a small set of route records. A new policy, payload range or surface outside validated coverage calls for targeted retesting.</p></section><button type="button" class="adv-next">Next →</button></dialog>
+  <main id="course-workspace">
+    <div class="course-actions">
       <span id="source" class="source">Loading courses</span>
       <select id="course-picker" data-debug-only aria-label="Choose a course" hidden>
         <option value="">Demo course</option>
@@ -20,11 +30,11 @@
       <button id="import-button" data-debug-only type="button"><span aria-hidden="true">↑</span> Import JSON</button>
       <input id="import-file" type="file" accept=".json,application/json" hidden>
       <label class="debug-toggle"><input id="debug-mode" type="checkbox" autocomplete="off"> Debug</label>
+      <button id="course-upload" type="button">Upload data</button>
+      <button id="proof-guide-open" aria-haspopup="dialog" type="button">How Pathproof works</button>
+      <button id="advantages-open" aria-haspopup="dialog" type="button">Pathproof advantages</button>
       <button id="math-next" type="button">Next →</button>
     </div>
-    <button id="math-back" type="button" hidden>← Back to course</button>
-  </header>
-  <main id="course-workspace">
     <div id="notice" role="status"></div>
     <section id="conditions" class="conditions" data-debug-only aria-label="Trial conditions">
       <fieldset><legend>Surface</legend>
@@ -69,8 +79,10 @@
     </section>
     <section id="ghost-panel" aria-label="Ghost replay" hidden>
       <div class="ghost-toolbar">
-        <strong>Ghost runs</strong>
+        <strong id="ghost-heading">Ghost Data</strong>
         <select id="ghost-filter" aria-label="Choose ghost runs"></select>
+        <label id="sweep-label" hidden>Friction μ <input class="risk-range" id="sweep-friction" type="range" min="0" step="1"><output id="sweep-mu" for="sweep-friction"></output></label>
+        <span id="ghost-route-choice" role="status"></span>
         <button id="ghost-import" type="button">Load batch…</button>
         <input id="ghost-file" type="file" accept=".json,application/json" hidden>
         <span id="ghost-message" role="status"></span>
@@ -78,7 +90,7 @@
       <div class="ghost-toolbar custom-controls" id="ghost-custom" hidden>
         <label>Route <select id="custom-route"></select></label>
         <label>Seed <select id="custom-seed"></select></label>
-        <label class="custom-friction">Friction μ <input id="custom-friction" type="range" min="0" step="1"><output id="custom-mu" for="custom-friction"></output></label>
+        <label class="custom-friction">Friction μ <input id="custom-friction" class="risk-range" type="range" min="0" step="1"><output id="custom-mu" for="custom-friction"></output></label>
         <label>Jump to <select id="custom-checkpoint" aria-label="Jump to checkpoint"></select></label>
       </div>
       <div class="transport" id="ghost-controls" hidden>
@@ -150,19 +162,58 @@
     </section>
   </main>
   <main id="path-math" hidden>
-    <h1>Which decision would the trained model encourage?</h1>
-    <div class="math-tools"><label>Friction μ <select id="math-friction"></select></label>
+    <h1>Which Path would the Trained Model take?</h1>
+    <div class="math-tools"><label id="proof-control" hidden>Route planner <select id="proof-mode"><option value="on" selected>Pathproof On</option><option value="off">Pathproof Off</option></select></label><label>Surface friction μ <select id="math-friction"></select></label>
       <label id="profile-label" hidden>Condition <select id="math-profile"></select></label>
+      <button id="proof-demo" type="button">Ninja Gauntlet demo</button>
       <button id="math-upload" type="button">Upload data</button>
-      <input id="math-file" type="file" accept=".json,application/json" hidden>
+
     </div>
     <p id="math-source"></p><p id="math-error" role="status"></p>
     <section id="math-result" hidden>
-      <h2 id="math-winner"></h2>
-      <p>For each route, divide the number of junction finishes by the number of trials. Compare routes at the same friction and condition, using seeds tested on both.</p>
-      <table><thead><tr><th>Route</th><th>Finishes / trials</th><th>Finish rate</th><th>Median finish time</th></tr></thead><tbody id="math-rows"></tbody></table>
-      <p id="math-difference"></p>
-      <p id="math-conclusion"></p>
+      <div class="math-columns"><div class="math-context">
+    <figure class="fork-map" id="math-map" hidden>
+      <svg viewBox="0 0 625 245" role="img" aria-labelledby="path-map-title">
+        <title id="path-map-title">Ninja Gauntlet fork from above. The safe arc curves around the straight, banked fast lane. Both meet at the junction.</title>
+        <defs><pattern id="map-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#dce6e3" stroke-width=".8"/></pattern><clipPath id="fork-crop"><rect x="0" y="0" width="625" height="245" rx="12"/></clipPath></defs>
+        <g clip-path="url(#fork-crop)"><rect width="625" height="245" fill="url(#map-grid)"/>
+        <path d="M11.7,131.7 11.7,228.3 132.5,228.3 132.7,147.4 134.3,140.4 136.6,134.9 140.6,128.5 145.2,123.0 154.5,115.0 166.5,107.3 179.2,101.2 195.6,95.3 213.7,90.5 230.8,87.4 251.0,85.1 271.6,84.3 290.0,84.7 308.1,86.2 327.8,89.2 344.3,93.0 359.7,97.8 375.2,104.2 388.3,111.5 397.8,118.5 405.0,125.7 410.7,133.9 414.1,142.4 415.4,150.6 432.6,149.7 432.6,224.8 522.3,224.8 522.3,217.9 1001.2,217.9 1001.2,142.1 522.3,142.1 522.3,135.2 476.0,135.2 473.3,123.6 469.8,113.7 465.3,104.4 458.6,93.5 450.7,83.6 441.9,74.7 432.3,66.6 422.0,59.3 411.1,52.9 397.4,46.1 383.0,40.2 368.1,35.2 352.7,31.1 336.8,27.7 320.7,25.2 304.3,23.4 285.0,22.3 268.4,22.2 249.0,23.0 229.8,24.8 211.0,27.7 195.1,31.1 179.7,35.2 164.8,40.2 145.7,48.2 130.1,56.7 115.5,66.6 102.3,78.1 90.7,91.5 82.5,104.4 76.1,118.6 72.4,131.7Z" fill="#dce9e6" stroke="#798e87" stroke-width="1.3" fill-rule="evenodd"/>
+        <polygon points="132.5,204.2 432.6,204.2 432.6,155.8 132.5,155.8" fill="#fae7d7" stroke="#ab8873"/>
+        <polyline class="trace fast" points="60.0,180.0 135.9,180.0 556.8,180.0" pathLength="1"/><polyline class="trace safe" points="60.0,180.0 91.0,166.2 101.4,148.9 112.2,114.9 137.0,89.3 168.4,72.1 202.8,61.2 238.2,55.1 274.2,53.2 309.9,55.2 345.2,61.2 379.6,72.2 411.0,89.4 435.6,115.1 446.4,148.9 480.9,173.1 556.8,180.0" pathLength="1"/>
+        <circle cx="60" cy="180" r="6"/><circle cx="556.8" cy="180" r="6"/>
+        <text x="272" y="34" text-anchor="middle" class="safe-label">Safe arc · flat</text>
+        <text x="272" y="164" text-anchor="middle" class="fast-label">Fast lane · 5° bank</text>
+        <text x="60" y="211" text-anchor="middle">Start</text><text x="557" y="211" text-anchor="middle">Junction</text></g>
+      </svg>
+      <figcaption>Ninja Gauntlet · fork plan</figcaption>
+    </figure>
+      <aside class="math-overview"><h2 id="overall-answer"></h2><p id="overall-evidence"></p></aside>
+      </div><div class="math-trials">
+      <h2 id="trial-heading">Fork trial results</h2>
+      <p>A finish means reaching the junction. Each seed tests both routes under the selected condition.</p>
+      <table><thead><tr><th scope="col">Measure</th><th scope="col">Fast lane</th><th scope="col">Safe arc</th></tr></thead><tbody id="math-rows"></tbody></table>
+      <p id="math-pairs"></p></div></div>
+      <section class="math-decision" aria-label="Route decision">
+        <h2 id="math-winner"></h2>
+        <p id="math-difference"></p>
+        <p id="math-conclusion"></p>
+      </section>
+    </section>
+  </main>
+  <main id="data-page" hidden>
+    <h1>Upload trial data</h1>
+    <p>Compare how often two routes finish under the same conditions. Choose a JSON file to calculate the finish rates, timings and route decision from your trials.</p>
+    <section class="data-card">
+      <h2>Your fork trials</h2>
+      <label for="math-file">Trial data (.json)</label>
+      <input id="math-file" type="file" accept=".json,application/json">
+      <p>Include a <code>runs</code> array with a route (<code>fast</code> or <code>safe</code>), numeric friction, seed and outcome for each trial. Use the same seeds on both routes. Add <code>time_s</code> to compare finish times.</p>
+      <p id="upload-status" role="status"></p>
+      <button id="analyze-file" type="button" disabled>Compare routes →</button>
+    </section>
+    <section class="data-demo"><div><h2>Ninja Gauntlet dataset</h2><p>Explore the recorded fork trials or download the JSON as an example.</p></div>
+      <button id="use-demo" type="button">Use demo data</button>
+      <a href="./measured/claude-gauntlet-3/three_ball_ghosts.json" download>Download JSON</a>
     </section>
   </main>
 </body>

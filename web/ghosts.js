@@ -27,7 +27,7 @@ function prepareBatch(data) {
   return { runs, interval, hz: data.control_hz };
 }
 
-export function openGhostBatch(course, startCustom = false) {
+export function openGhostBatch(course, startCustom = false, startPreview = false, proofOn = false) {
   const panel = get('ghost-panel'), filter = get('ghost-filter'), play = get('ghost-play');
   const scrub = get('ghost-time'), file = get('ghost-file'), message = get('ghost-message');
   const listeners = new AbortController();
@@ -35,6 +35,18 @@ export function openGhostBatch(course, startCustom = false) {
   const custom = get('ghost-custom'), route = get('custom-route'), seed = get('custom-seed');
   const friction = get('custom-friction'), checkpoint = get('custom-checkpoint');
   let choices = [], coefficient = 0.35;
+  const sweep = get('sweep-friction'), choice = get('ghost-route-choice');
+  let hold = false, sweepValues = [];
+  get('ghost-heading').textContent = startPreview ? (proofOn ? 'Pathproof On' : 'Pathproof Off') : 'Ghost Data';
+  get('ghost-import').hidden = startPreview;
+  get('sweep-label').hidden = true;
+  function paintRange(input, states) {
+    const last = Math.max(1, states.length - 1);
+    const stops = states.map((color, i) => color + ' ' + Math.max(0, (i - .5) / last * 100) + '% ' + Math.min(100, (i + .5) / last * 100) + '%');
+    input.style.background = states.length === 1 ? states[0] : 'linear-gradient(to right,' + stops.join(',') + ')';
+  }
+  const riskColor = runs => !runs.length ? '#a7b1b7' : runs.some(failed) ? '#ca5249' : '#318367';
+  choice.textContent = '';
   const speed = get('ghost-speed');
   function showSpeed() {
     const text = speed.value + '×';
@@ -138,12 +150,46 @@ export function openGhostBatch(course, startCustom = false) {
     speed.parentElement.hidden = startCustom || value === 'custom';
     visible = value === 'custom' ? [choices[Number(friction.value)]] : batch.runs.filter(r => value === 'all' || (value === 'failed' && failed(r))
       || value === 'section-' + r.section || value === String(r.index));
+    const showSweep = startPreview || value === 'all' || value === 'failed' || value.startsWith('section-');
+    get('sweep-label').hidden = !showSweep;
+    choice.textContent = '';
+    hold = false;
+    let selectedMu = null;
+    if (showSweep) {
+      const source = startPreview ? batch.runs.filter(r => r.section === 'fork') : visible;
+      const levels = [...new Set(source.map(r => r.friction))].sort((a,b) => a-b);
+      const values = startPreview ? levels : [null, ...levels];
+      const previousMu = sweepValues[Number(sweep.value)];
+      const fallback = startPreview ? .60 : null;
+      sweepValues = values;
+      sweep.max = values.length - 1;
+      sweep.value = Math.max(0, values.indexOf(values.includes(previousMu) ? previousMu : fallback));
+      selectedMu = values[Number(sweep.value)];
+      const cohort = mu => source.filter(r => r.friction === mu && (!startPreview || r.route === (proofOn ? 'safe' : 'fast')));
+      paintRange(sweep, values.map(mu => mu === null ? '#a7b1b7' : riskColor(cohort(mu))));
+      const label = selectedMu === null ? 'All' : selectedMu.toFixed(2);
+      get('sweep-mu').textContent = label;
+      sweep.setAttribute('aria-valuetext', label);
+      if (startPreview) {
+        const runs = cohort(selectedMu);
+        const finishes = runs.filter(r => r.outcome === 'finish').length;
+        hold = proofOn && (runs.length < 20 || finishes !== runs.length);
+        visible = [runs.find(r => r.seed === 102) ?? runs[0]].filter(Boolean);
+        choice.textContent = (hold ? 'Hold · Safe arc' : proofOn ? 'Safe arc' : 'Fast lane') + ' · ' + finishes + '/' + runs.length + ' finished · seed ' + visible[0].seed;
+      } else if (selectedMu !== null) {
+        visible = cohort(selectedMu);
+        choice.textContent = visible.filter(failed).length + '/' + visible.length + ' failed';
+      }
+    }
+    if (value === 'custom') paintRange(friction, choices.map(run => riskColor([run])));
+    const palette = startPreview ? new Map(visible.map(r => [r.friction, '#747b82'])) : colors;
+    play.disabled = scrub.disabled = hold;
     updateDuration();
     const bodies = visible.filter(run => run.track);
     const points = visible.filter(run => !run.track);
     const group = new THREE.Group();
     if (bodies.length) {
-      rig = buildGhostRig(batch.rig, bodies, colors);
+      rig = buildGhostRig(batch.rig, bodies, palette);
       group.add(rig.group);
     }
     if (points.length) {
@@ -155,6 +201,7 @@ export function openGhostBatch(course, startCustom = false) {
     ragdoll.disabled = !bodies.some(run => run.fall_frame != null && lastFrame(run.track) > run.fall_frame);
     layer = course.attachGhosts(group);
     const key = get('ghost-key');
+    key.hidden = startPreview;
     key.replaceChildren('Friction μ');
     for (const friction of [...new Set(visible.map(r => r.friction))].sort((a, b) => a - b)) {
       const entry = document.createElement('span'), swatch = document.createElement('i');
@@ -162,7 +209,7 @@ export function openGhostBatch(course, startCustom = false) {
       entry.append(swatch, friction.toFixed(2));
       key.append(entry);
     }
-    if (custom.hidden) window.dispatchEvent(new CustomEvent('ghost-friction', { detail: null }));
+    if (custom.hidden) window.dispatchEvent(new CustomEvent('ghost-friction', { detail: selectedMu }));
     if (!custom.hidden) {
       coefficient = visible[0].friction;
       window.dispatchEvent(new CustomEvent('ghost-friction', { detail: coefficient }));
@@ -174,6 +221,7 @@ export function openGhostBatch(course, startCustom = false) {
     draw(Math.min(time, duration));
     if (resume && time < duration) play.click();
   }
+  listen(sweep, 'input', () => select(true));
   listen(route, 'change', () => { setChoices(); select(true); });
   listen(seed, 'change', () => { setChoices(); select(true); });
   listen(friction, 'input', () => select(true));
@@ -184,6 +232,7 @@ export function openGhostBatch(course, startCustom = false) {
   function updateDuration() {
     duration = visible.reduce((max, run) => Math.max(max, run.track && ragdoll.checked
       ? lastFrame(run.track) / 50 : run.duration), 0);
+    if (hold) duration = 0;
     scrub.max = duration;
   }
   listen(ragdoll, 'change', () => {
@@ -235,7 +284,10 @@ export function openGhostBatch(course, startCustom = false) {
       get('ghost-caption').textContent = (bundled ? "Rory's recorded run, replayed with the ball friction changed and a matched sideways push per seed. Fork trials vary lane friction. " : '')
         + (batch.runs.some(r => r.track) ? 'G1 motion uses recorded joint angles. Ragdoll releases the motors at failure, then lets the body drop through the course.' : '')
         + (batch.runs.some(r => !r.track) ? ' Dots show runs with pelvis data only.' : '');
-      get('ghost-controls').hidden = filter.hidden = false;
+      if (startPreview) get('ghost-caption').textContent = 'Red bands mark grip levels with a recorded failure on this route. Green marks all trials finished. Pathproof holds when fewer than 20 trials finished without a failure.';
+      else get('ghost-caption').textContent += ' Red slider bands mark tested friction levels with a recorded failure in the selected runs.';
+      get('ghost-controls').hidden = false;
+      filter.hidden = startPreview;
       message.textContent = '';
       select();
     } catch (error) {
@@ -283,6 +335,7 @@ export function openGhostBatch(course, startCustom = false) {
     geometry.dispose();
     material.dispose();
     panel.hidden = true;
+    window.dispatchEvent(new CustomEvent('ghost-friction', { detail: null }));
     window.dispatchEvent(new CustomEvent('ghost-dataset', { detail: null }));
   };
 }

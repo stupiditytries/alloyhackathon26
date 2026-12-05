@@ -14,6 +14,18 @@ let openGhosts;
 export function setGhostViewer(open) { openGhosts = open; }
 const ghostOption = 'ghost-batch';
 const customOption = 'custom-replay';
+const previewOption = 'proof-off', onOption = 'proof-on';
+const modeButtons = document.querySelectorAll('[data-mode]');
+function syncModes() {
+  for (const button of modeButtons) {
+    button.disabled = !hasGhosts();
+    button.setAttribute('aria-pressed', String(button.dataset.mode === selector.value || (button.dataset.mode === ghostOption && selector.value === customOption)));
+  }
+}
+for (const button of modeButtons) button.addEventListener('click', () => {
+  selector.value = button.dataset.mode;
+  selector.dispatchEvent(new Event('change'));
+});
 function hasGhosts() { return openGhosts && activeCourse === 'three_ball_ninja_gauntlet' && !standalone; }
 
 export function courseLabel(run) {
@@ -203,11 +215,13 @@ function updateRunPicker() {
   }));
   if (hasGhosts()) {
     selector.add(new Option('Ghost runs · friction sweep', ghostOption));
+    selector.add(new Option('Pathproof On', onOption));
+    selector.add(new Option('Pathproof Off', previewOption));
     selector.add(new Option('Custom replay', customOption));
   }
   selector.hidden = !activeCourse || (runScope.hideEmptyPicker && !entries.length && !hasGhosts());
   selector.disabled = !entries.length && !hasGhosts();
-  if ((hasGhosts() && [ghostOption, customOption].includes(selectedRun)) || entries.some(({ run }) => run.run_id === selectedRun)) {
+  if ((hasGhosts() && [ghostOption, customOption, previewOption, onOption].includes(selectedRun)) || entries.some(({ run }) => run.run_id === selectedRun)) {
     selector.value = selectedRun;
     return;
   }
@@ -225,6 +239,11 @@ export function setRunCourse(courseId, { standaloneCourse = false, runIds, focus
   selector.value = '';
   clearRun();
   updateRunPicker();
+  if (hasGhosts()) {
+    selector.value = ghostOption;
+    selector.dispatchEvent(new Event('change'));
+  }
+  syncModes();
 }
 
 get('replay-junction').addEventListener('click', (event) => {
@@ -236,9 +255,10 @@ get('replay-junction').addEventListener('click', (event) => {
 });
 
 selector.addEventListener('change', () => {
-  if ([ghostOption, customOption].includes(selector.value) && hasGhosts()) {
+  syncModes();
+  if ([ghostOption, customOption, previewOption, onOption].includes(selector.value) && hasGhosts()) {
     clearRun();
-    stopReplay = openGhosts(selector.value === customOption);
+    stopReplay = openGhosts(selector.value === customOption, [onOption, previewOption].includes(selector.value), selector.value === onOption);
     return;
   }
   const entry = options.get(selector.value);
@@ -249,4 +269,5 @@ selector.addEventListener('change', () => {
 export function setMeasuredRuns(runs) {
   options = runs;
   updateRunPicker();
+  syncModes();
 }
