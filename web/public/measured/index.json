@@ -57,6 +57,7 @@
   "antioch/runs/bca88bfed9ea47259293cbf5746f3959/manifest.json",
   "antioch/runs/c5f3e679eded448b8d924dc50f801a79/manifest.json",
   "antioch/runs/f33ff16d887b420da3265ed12213a43d/manifest.json",
-  "claude-gauntlet-3/manifest.json"
+  "claude-gauntlet-3/manifest.json",
+  "claude-gauntlet/manifest.json"
  ]
 }

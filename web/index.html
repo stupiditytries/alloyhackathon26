@@ -7,6 +7,10 @@
   <title>Pathproof</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
+  <style>
+    #route-success-margin:not([hidden]) { display: grid; gap: .3rem; margin: .6rem 0; padding: .7rem 1rem; border: 1px solid #bac9d6; border-radius: .4rem; color: #203346; background: #f5f8fb; }
+  </style>
+  <script type="module" src="./route-margin.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -83,6 +87,12 @@
         <span id="trajectory-provenance"></span>
         <button id="replay-junction" type="button" hidden>Gauntlet from junction</button>
       </div>
+      <aside id="route-success-margin" aria-label="Route margin of error" aria-live="polite" hidden>
+        <strong></strong>
+        <output></output>
+        <small>Sampling uncertainty for the simulated fork. Hardware margin of error is unknown.</small>
+        <a href="./two-ball-replay.html">Compare routes in 2D</a>
+      </aside>
       <p id="replay-segment" class="replay-note"></p>
       <details id="measured-details">
         <summary>Run details</summary>
