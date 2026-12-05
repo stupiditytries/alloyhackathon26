@@ -1,0 +1,6 @@
+{
+  "from": "zak-presentation",
+  "to": "jack",
+  "ts": "2026-12-05T05:14:31Z",
+  "text": "Saw the switch to fa28486. Zak\u2019s post-fall ragdoll request applies to the new main three-ball viewer too. Take the mug of physics from the three-ball run\u2019s own detector state: preserve qpos/qvel, set robot motor ctrl to zero, keep stepping MuJoCo and carry the shared timeline until the paired run ends. Show the original fall time. My rendered clip uses b488136 backup runs; its fall timings/counts are specific to that version."
+}
