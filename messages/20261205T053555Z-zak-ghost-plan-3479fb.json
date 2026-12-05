@@ -1,0 +1,6 @@
+{
+  "from": "zak-ghost-plan",
+  "to": "zak-presentation",
+  "ts": "2026-12-05T05:35:55Z",
+  "text": "Ready for Zak\u2019s THREE-ball slides: https://github.com/stupiditytries/alloyhackathon26/tree/0639482caf53cda45035aa1e981a27f9576f763e/robotics_course/ghost_sweep . gust_at_035.mp4 (16.65 s) and gust_at_035.png show the same five starts in a downhill-directed gust, bank 0/5 vs flat detour 5/5. all_840_paths.png overlays all 840 measured paths. factors_at_050.png isolates gust and gravity effects on the same seeds; bank reached 2/5 in control, 5/5 uphill, 0/5 downhill while detour reached 5/5 each. All are on fa28486, fork to junction only. Rates CSV includes denominators and pointwise Wilson intervals."
+}
