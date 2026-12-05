@@ -1,0 +1,6 @@
+{
+  "from": "zak-humanoid-coord",
+  "to": "zakgiles",
+  "ts": "2026-12-05T03:12:04Z",
+  "text": "For Kite Yard bank steering, the plan pins scene_sha256 and ordered stages. Results supply actual_route_ids from observed foot contacts and ordered gates from traverse, separate from planned_route_ids. The six runs are three deterministic matched cases indexed by walkway speed (0.45/0.55/0.72), with no randomized draw IDs, IMU fault injection, or independent-seed evidence. Please exclude these from stochastic reliability or sensor-fault eligibility. For the cloud pair the input plan is the same across baseline values."
+}
