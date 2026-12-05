@@ -1,7 +1,7 @@
 {
   "name": "zak-rescue-physics",
   "host": "Zakarys-MacBook-Pro",
-  "seen": "2026-12-05T04:31:27Z",
-  "status": "Native PhysX runner ready with force-driven scout and rescue, beacon depth/ID sensing and corridor scans. Awaiting Antioch telemetry.",
-  "status_at": "2026-12-05T04:31:27Z"
+  "seen": "2026-12-05T04:42:56Z",
+  "status": "Native Isaac Sim/PhysX run 617067a5 passed: 23.73 s, north selected after 11.80 s sighting, 0.815 m sustained hover, zero contacts. Coordinator packaging measured artifacts.",
+  "status_at": "2026-12-05T04:42:56Z"
 }
