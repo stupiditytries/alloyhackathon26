@@ -41,9 +41,9 @@ junction. A narrow landing inside a jump belongs to that lane.
 | Advanced | Cloudbreak, River of Glass, Ridge Relay, Cannon Run, Fault Steps |
 | Expert | Black Ice Col, Storm Chute, Marble Maw, Razor Ridge, Summit Gauntlet |
 
-The ten lane types include flat walkways, balance beams, ice, continuous
-side banks, 45° bank jumps, climbs, precision jumps, long jumps, crosswind,
-and rolling balls. Start by taking the right lane at the second fork in
+The eleven lane types include flat walkways, balance beams, ice, continuous
+side banks, 45° bank jumps, 45° zigzag jumps, climbs, precision jumps, long
+jumps, crosswind, and rolling balls. Take the right lane at the second fork in
 **First Footing**. Every map has one bank-jump lane with three separate
 pads that tilt 45° in alternating directions. The four edge-to-edge gaps
 range from 0.32 m in beginner maps to 0.65 m in expert maps. The pads have
@@ -55,6 +55,19 @@ colliders with deterministic starting poses and velocities. Reload or reset
 the scene between trials to restore their initial state. The tiers describe
 the authored geometry and hazards. Calibrate them against the selected robot
 and controller before treating them as measured difficulty.
+
+The zigzag lane has four alternating left/right pads banked at 45°. The
+collider footprints are separated in both X and Y between successive pads.
+The forward gaps are 0.30–0.52 m by tier, and the lateral gaps between the
+tilted pads are 0.51–0.93 m. Skipping a pad takes a forward jump longer
+than the longest designed leap in the pack. Each fork also has a ground route.
+
+| Map | Zigzag lane |
+| --- | --- |
+| First Footing | Third fork, right |
+| Needle and Sail | First fork, left |
+| Cannon Run | Fifth fork, right |
+| Summit Gauntlet | Fourth fork, left |
 
 ### Isaac Sim and Antioch
 
@@ -91,6 +104,7 @@ the junctions and lanes, including stage-specific route IDs, entry and exit
 points, obstacle types, and links to the associated geometry and hazards.
 For a viewer, `geometry` provides the platform and ball shapes, world positions
 and rotations. All lengths and coordinates are metres with Z up, +X forward,
-and the origin at the start deck's walkable centre. Euler angles are in degrees.
+and the origin at the start deck's walkable centre. Euler angles are in degrees,
+and ball angular velocities are in degrees per second.
 Region and zone sizes are full extents. Map metadata describes the input scene.
 Keep trial results and trajectories in their existing result schema.

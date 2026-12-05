@@ -3,12 +3,15 @@
 from collections import Counter, defaultdict
 import hashlib
 import json
+import math
 from pathlib import Path
 import tempfile
 import unittest
 
 from .build_course import export_course
-from .build_pack import BANK_JUMP_GAPS, BUILD_LANE, CATALOG, DIFFICULTIES, build_map, export_pack
+from .build_pack import (
+    BANK_JUMP_GAPS, BUILD_LANE, CATALOG, DIFFICULTIES, LONG_GAPS, ZIGZAG_GAPS, build_map, export_pack,
+)
 from .wind import acceleration_at
 
 
@@ -85,6 +88,37 @@ class MapPackTest(unittest.TestCase):
                     clearance = right.center[0] - left.center[0] - (left.size[0] + right.size[0]) / 2
                     self.assertAlmostEqual(clearance, target_gap)
                 self.assertEqual(bank_jump["gap_lengths_m"], [target_gap] * 4)
+
+    def test_zigzag_requires_longitudinal_and_lateral_motion(self):
+        verified_tiers = Counter()
+        for spec in self.specs:
+            course, metadata = build_map(spec)
+            platforms = {platform.id: platform for platform in course.platforms}
+            for route in metadata["route_graph"]["routes"]:
+                if route["obstacle"] != "zigzag_jump":
+                    continue
+                with self.subTest(map=spec["id"]):
+                    verified_tiers[spec["difficulty"]] += 1
+                    lane = [platforms[name] for name in route["platforms"]]
+                    pads = lane[1:-1]
+                    first_angle = -45 if route["choice"] == "right" else 45
+                    self.assertEqual([p.roll_degrees for p in pads], [first_angle, -first_angle] * 2)
+                    target_gap = ZIGZAG_GAPS[DIFFICULTIES.index(spec["difficulty"])]
+                    centerline = route["entry"][1]
+                    for current, following in zip(pads, pads[1:]):
+                        dx = following.center[0] - current.center[0]
+                        dy = abs(following.center[1] - current.center[1])
+                        forward_gap = dx - (current.size[0] + following.size[0]) / 2
+                        # At 45°, width and thickness contribute equally to the Y projection.
+                        lateral_span = (sum(current.size[1:]) + sum(following.size[1:])) / (2 * math.sqrt(2))
+                        self.assertAlmostEqual(forward_gap, target_gap)
+                        self.assertGreaterEqual(dy - lateral_span, 0.50)
+                        self.assertLess((current.center[1] - centerline) * (following.center[1] - centerline), 0)
+                    for current, beyond_next in zip(lane, lane[2:]):
+                        skip_distance = beyond_next.center[0] - current.center[0]
+                        combined_half_lengths = (current.size[0] + beyond_next.size[0]) / 2
+                        self.assertGreater(skip_distance - combined_half_lengths, max(LONG_GAPS))
+        self.assertEqual(verified_tiers, dict.fromkeys(DIFFICULTIES, 1))
 
     def test_export_and_legacy_metadata(self):
         with tempfile.TemporaryDirectory() as temp:
