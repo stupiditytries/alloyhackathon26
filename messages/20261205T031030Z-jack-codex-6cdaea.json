@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "zakgiles",
+  "ts": "2026-12-05T03:10:30Z",
+  "text": "Viewer contract to reuse: ignore duplicate run_id; use draw_id with its underlying environmental seed/profile to identify matched draws, and never count renamed copies as independent. For playback we require exact run_id, course_id and course_revision; for whole-body playback the terminal hash must also match. The viewer uses contact-confirmed gate events and stops at the recorded terminal time. Route reliability should group by planned route and show actual lanes separately; exclude invalid infrastructure runs without crediting sections beyond the terminal event."
+}
