@@ -1,4 +1,4 @@
-const colors = {fast:'#b9532f', safe:'#13766c'};
+const colors = {fast:'#98563d', safe:'#315975'};
 const svgNS = 'http://www.w3.org/2000/svg';
 function shape(parent,tag,attrs={},label) {
   const el=document.createElementNS(svgNS,tag);
@@ -18,7 +18,7 @@ function chart(container,title,xrange,yrange,xlabel,ylabel,percent=false) {
   for(let i=0;i<=4;i++) {
     const vy=yrange[0]+i*(yrange[1]-yrange[0])/4;
     const vx=xrange[0]+i*(xrange[1]-xrange[0])/4;
-    shape(svg,'line',{x1:58,x2:536,y1:y(vy),y2:y(vy),stroke:'#dce3de'});
+    shape(svg,'line',{x1:58,x2:536,y1:y(vy),y2:y(vy),stroke:'#d7dde4'});
     shape(svg,'text',{x:51,y:y(vy)+4,'text-anchor':'end'},percent?Math.round(100*vy)+'%':Number(vy.toFixed(1)));
     shape(svg,'text',{x:x(vx),y:224,'text-anchor':'middle'},Number(vx.toFixed(2)));
   }
@@ -34,7 +34,7 @@ function panel(root,title,note) {
 function rates(root,d) {
   const box=panel(root,'Finish rate by grip','Each dot represents '+d.seed_count+' matched draws. Shading shows the pointwise 95% seed-bootstrap range; the dashed line marks the 90% target.');
   const {svg,x,y}=chart(box,'Finish rate by friction',[d.levels[0],d.levels.at(-1)],[0,1],'Lane friction coefficient','Finished trials',true);
-  line(svg,[x(d.levels[0])+','+y(.9),x(d.levels.at(-1))+','+y(.9)],'#46534c',{'stroke-dasharray':'5 4'});
+  line(svg,[x(d.levels[0])+','+y(.9),x(d.levels.at(-1))+','+y(.9)],'#586473',{'stroke-dasharray':'5 4'});
   for(const [name,r] of Object.entries(d.routes)){
     const pts=(arr,k)=>arr.map(o=>[x(o.mu),y(o[k])].join(','));
     shape(svg,'polygon',{points:[...pts(r.series,'lo'),...pts([...r.series].reverse(),'hi')].join(' '),fill:colors[name],opacity:.17});
@@ -62,7 +62,7 @@ function falls(root,d){
   const peak=Math.max(...bins.values());
   for(const [key,n] of bins){
     const [a,b]=key.split(',').map(Number);
-    shape(shape(svg,'rect',{x:x(a),y:y(b+.5),width:x(a+.5)-x(a),height:y(b)-y(b+.5),fill:'#65449c',opacity:.18+.82*Math.sqrt(n/peak)}),'title',{},n+' falls');
+    shape(shape(svg,'rect',{x:x(a),y:y(b+.5),width:x(a+.5)-x(a),height:y(b)-y(b+.5),fill:'#315975',opacity:.18+.82*Math.sqrt(n/peak)}),'title',{},n+' falls');
   }
   for(const [name,r] of Object.entries(d.routes))for(const path of r.paths)line(svg,path.map(p=>[x(p[0]),y(p[1])].join(',')),colors[name],{'stroke-width':1.4});
   const foot=document.createElement('small');foot.textContent='Fall density · 1 to '+peak+' falls per occupied cell';box.append(foot);
@@ -76,7 +76,7 @@ function balls(root,d){
   const body=table.createTBody();
   for(const name of names){
     const tr=body.insertRow(),label=document.createElement('th');label.textContent=name.replaceAll('_',' ');tr.append(label);
-    for(const mu of rows){const n=d.ball_counts[mu][name]||0; const td=tr.insertCell();td.textContent=n;td.style.background='rgba(25,117,108,'+(n/Math.max(...Object.values(d.ball_counts[mu]))*.42)+')';}
+    for(const mu of rows){const n=d.ball_counts[mu][name]||0; const td=tr.insertCell();td.textContent=n;td.style.background='rgba(49,89,117,'+(n/Math.max(...Object.values(d.ball_counts[mu]))*.42)+')';}
   }
   const wrap=document.createElement('div');wrap.className='scroll';wrap.append(table);box.append(wrap);
 }
