@@ -1,0 +1,227 @@
+{
+  "model": "zealot-g1-v28-iter44000",
+  "revision": "9571d2de4aba2f423f7d732397ce695fd6a0bb35",
+  "policy_sha256": "fd17dc1f60e360882670572d21db1f8ac1e840bb37ffe059b066bbf2aef38de7",
+  "license": "Apache-2.0",
+  "sample_protocol": "Four constant forward commands per course, fresh scene reset with no prefix, feedback ONNX inference at 50 Hz. Replays use fresh scene resets.",
+  "deployment": "Held upper body from the practice model, zero perception cue, 2 ms Warp physics.",
+  "horizon_frames": 400,
+  "courses": {
+    "winding": {
+      "backend": "warp:cpu",
+      "source": "fresh_velocity_probe",
+      "frame_dt": 0.02,
+      "wall_s": 112.83845982899948,
+      "setup_s": 2.052616279001086,
+      "live_world_control_frames": 976,
+      "physical_world_control_frames": 1600,
+      "angle_degrees": null,
+      "tile_gap": null,
+      "trials": [
+        {
+          "gate": 1,
+          "gate_frames": [
+            349
+          ],
+          "finished": false,
+          "fell": false,
+          "end_frame": 400,
+          "final_xyz": [
+            0.8950222730636597,
+            0.10502251982688904,
+            1.3389861583709717
+          ]
+        },
+        {
+          "gate": 1,
+          "gate_frames": [
+            154
+          ],
+          "finished": false,
+          "fell": true,
+          "end_frame": 275,
+          "final_xyz": [
+            1.567857265472412,
+            -0.14431804418563843,
+            1.0404689311981201
+          ]
+        },
+        {
+          "gate": 1,
+          "gate_frames": [
+            101
+          ],
+          "finished": false,
+          "fell": true,
+          "end_frame": 177,
+          "final_xyz": [
+            1.4164232015609741,
+            0.16240550577640533,
+            1.3069638013839722
+          ]
+        },
+        {
+          "gate": 1,
+          "gate_frames": [
+            85
+          ],
+          "finished": false,
+          "fell": true,
+          "end_frame": 124,
+          "final_xyz": [
+            1.216581106185913,
+            -0.03898956999182701,
+            1.1040812730789185
+          ]
+        }
+      ],
+      "world_forward_commands_m_s": [
+        0.15,
+        0.3,
+        0.45,
+        0.65
+      ],
+      "best": {
+        "world": 0,
+        "gate_contacts": [
+          {
+            "surface": "bend_1",
+            "target_mask": 2,
+            "frame": 349,
+            "feet": [
+              "left",
+              "right"
+            ],
+            "first_touch_frame": 169,
+            "first_touch_feet": [
+              "left"
+            ]
+          }
+        ],
+        "gate_frames": [
+          349
+        ],
+        "finished": false,
+        "fell": false,
+        "end_frame": 400
+      },
+      "single_world_replay": {
+        "worlds": 1,
+        "gate_frames_equal": true,
+        "terminal_equal": true,
+        "different_foot_contact_frames": 2,
+        "max_final_qpos_error": 0.03240860998630524,
+        "max_final_qvel_error": 1.6203713417053223
+      },
+      "matched_width_replay": {
+        "worlds": 4,
+        "gate_frames_equal": true,
+        "terminal_equal": true,
+        "different_foot_contact_frames": 0,
+        "max_final_qpos_error": 0.0,
+        "max_final_qvel_error": 0.0
+      }
+    },
+    "tilted": {
+      "backend": "warp:cpu",
+      "source": "fresh_velocity_probe",
+      "frame_dt": 0.02,
+      "wall_s": 99.78712124500089,
+      "setup_s": 0.11614228899998125,
+      "live_world_control_frames": 588,
+      "physical_world_control_frames": 980,
+      "angle_degrees": 10,
+      "tile_gap": 0.03,
+      "trials": [
+        {
+          "gate": 0,
+          "gate_frames": [],
+          "finished": false,
+          "fell": true,
+          "end_frame": 245,
+          "final_xyz": [
+            0.5560621619224548,
+            0.03202284127473831,
+            1.3140803575515747
+          ]
+        },
+        {
+          "gate": 0,
+          "gate_frames": [],
+          "finished": false,
+          "fell": true,
+          "end_frame": 120,
+          "final_xyz": [
+            0.5956254601478577,
+            0.02445591799914837,
+            1.3188021183013916
+          ]
+        },
+        {
+          "gate": 0,
+          "gate_frames": [],
+          "finished": false,
+          "fell": true,
+          "end_frame": 83,
+          "final_xyz": [
+            0.6301060914993286,
+            0.023649733513593674,
+            1.3063031435012817
+          ]
+        },
+        {
+          "gate": 1,
+          "gate_frames": [
+            90
+          ],
+          "finished": false,
+          "fell": true,
+          "end_frame": 140,
+          "final_xyz": [
+            1.5198105573654175,
+            -0.20632587373256683,
+            1.2336443662643433
+          ]
+        }
+      ],
+      "world_forward_commands_m_s": [
+        0.15,
+        0.3,
+        0.45,
+        0.65
+      ],
+      "best": {
+        "world": 3,
+        "gate_contacts": [
+          {
+            "surface": "tile_1",
+            "target_mask": 2,
+            "frame": 90,
+            "feet": [
+              "left",
+              "right"
+            ],
+            "first_touch_frame": 68,
+            "first_touch_feet": [
+              "right"
+            ]
+          }
+        ],
+        "gate_frames": [
+          90
+        ],
+        "finished": false,
+        "fell": true,
+        "end_frame": 140
+      },
+      "single_world_replay": {
+        "worlds": 1,
+        "gate_frames_equal": true,
+        "terminal_equal": true,
+        "different_foot_contact_frames": 0,
+        "max_final_qpos_error": 4.425644874572754e-06,
+        "max_final_qvel_error": 0.00013637542724609375
+      }
+    }
+  }
+}
