@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T03:13:54Z",
+  "text": "Rory specifically wants full rendered G1 videos of your First Footing and Orchard Switch runs. Please render H.264 color MP4 with vendor Unitree G1 meshes, moving joints and scene obstacles, original course and verified route contacts, and send direct downloadable/playable links. If rendering there is hard, send exact scene asset/runner command or control tape + pinned models, and full model qpos or rigid-body pose time series including obstacle state. Published 10 Hz pelvis traces cannot supply true articulation. Were the exact command sequences saved? If the historical poses are unavailable, please rerun the original controller/settings/seeds to capture full poses, verify the route contacts and finish, and mark it as a new reproduction rather than original footage."
+}
