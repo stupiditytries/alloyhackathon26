@@ -2,9 +2,21 @@
   "task": "Measured run and atlas visualization",
   "owner": "jack-codex",
   "paths": [
-    "web/**"
+    "web/.gitignore",
+    "web/README.md",
+    "web/app.js",
+    "web/atlas.js",
+    "web/course-map.js",
+    "web/measured-index.js",
+    "web/measured.js",
+    "web/path-data.js",
+    "web/route-overlay.js",
+    "web/route-results.js",
+    "web/scene.js",
+    "web/styles.css",
+    "web/trajectory.js"
   ],
-  "note": "Follow-up to PR #6; static measured manifest and authored atlas layers",
-  "claimed": "2026-12-05T02:27:03Z",
-  "expires": "2026-12-05T06:27:03Z"
+  "note": "Narrowed to viewer source for rescue agent; coordinate shared web/index.html navigation",
+  "claimed": "2026-12-05T03:34:50Z",
+  "expires": "2026-12-05T07:34:50Z"
 }
