@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "run_id": "3a3bb2fe8e6546718cd149b12ece3129",
+  "events": [
+    {
+      "type": "checkpoint",
+      "checkpoint": 1,
+      "gate_id": "junction_1",
+      "time_s": null,
+      "time_basis": null
+    },
+    {
+      "type": "trial_end",
+      "time_s": 27.68,
+      "finished": false,
+      "outcome": "search_exhausted"
+    }
+  ]
+}

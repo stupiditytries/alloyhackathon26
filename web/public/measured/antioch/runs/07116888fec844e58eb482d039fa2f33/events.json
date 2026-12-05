@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "run_id": "07116888fec844e58eb482d039fa2f33",
+  "events": [
+    {
+      "type": "checkpoint",
+      "checkpoint": 1,
+      "gate_id": "junction_1",
+      "time_s": 30.4,
+      "time_basis": "first_10_hz_sample"
+    },
+    {
+      "type": "checkpoint",
+      "checkpoint": 2,
+      "gate_id": "junction_2",
+      "time_s": 57.3,
+      "time_basis": "first_10_hz_sample"
+    },
+    {
+      "type": "checkpoint",
+      "checkpoint": 3,
+      "gate_id": "junction_3",
+      "time_s": 75.4,
+      "time_basis": "first_10_hz_sample"
+    },
+    {
+      "type": "checkpoint",
+      "checkpoint": 4,
+      "gate_id": "junction_4",
+      "time_s": 111.5,
+      "time_basis": "first_10_hz_sample"
+    },
+    {
+      "type": "checkpoint",
+      "checkpoint": 5,
+      "gate_id": "finish",
+      "time_s": 144.4,
+      "time_basis": "terminal_event"
+    },
+    {
+      "type": "trial_end",
+      "time_s": 144.4,
+      "finished": true,
+      "outcome": "finished"
+    }
+  ]
+}

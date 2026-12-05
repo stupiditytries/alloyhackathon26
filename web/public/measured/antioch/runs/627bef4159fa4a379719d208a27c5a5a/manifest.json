@@ -1,0 +1,65 @@
+{
+  "version": 2,
+  "runs": [
+    {
+      "run_id": "627bef4159fa4a379719d208a27c5a5a",
+      "course_id": "needle_and_sail",
+      "course_revision": "fd064f29f30c7f06d6b65177b18affa959d7598d00cbb2182ba3dff0b41d2eed",
+      "map_source_revision": "e1b559efc5cc160825674bca7f24476887f62b32",
+      "source_revision": "97faf88470ee5658802f1a820dca09ecb746196c",
+      "policy_source_revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+      "engine": "MuJoCo 4.1.0 on Antioch",
+      "antioch_revision": "rev-86e68e3fcc7f4621bfd31144c518ccd2a770c714da04fdd18ce1f6c01e166b7e",
+      "antioch_source_bundle": "src-04b9f91799b382fe317671cfe7b742a6327558ffa55b8fc8471c644ae079b317",
+      "cohort": "native_precision",
+      "finished": true,
+      "outcome": "finished",
+      "time_s": 103.24,
+      "seed": null,
+      "conditions": null,
+      "planned_route_ids": [
+        "s01_right_balance",
+        "s02_right_ice",
+        "s03_right_wind",
+        "s04_left_precision"
+      ],
+      "actual_route_ids": [
+        "s01_right_balance",
+        "s02_right_ice",
+        "s03_right_wind",
+        "s04_left_precision"
+      ],
+      "route_ids": [
+        "s01_right_balance",
+        "s02_right_ice",
+        "s03_right_wind",
+        "s04_left_precision"
+      ],
+      "source_url": "https://console.antioch.com/scenarios/627bef4159fa4a379719d208a27c5a5a?org_id=org_HnzN6KJUhcYpReO2",
+      "trajectory": "trajectory.json",
+      "events": "events.json",
+      "scene_metadata": "../../scenes/fd064f29f30c7f06d6b65177b18affa959d7598d00cbb2182ba3dff0b41d2eed.run.json",
+      "mission_url": null,
+      "video_url": null,
+      "mcap": null,
+      "last_contact_gate": "finish",
+      "search": "search.json",
+      "contact_windows": {
+        "s04_left_precision_runup": [
+          4435,
+          4560
+        ],
+        "s04_left_precision_step": [
+          4556,
+          4654
+        ],
+        "s04_left_precision_landing": [
+          4650,
+          4669
+        ]
+      },
+      "articulated_trajectory": "trajectory-body-poses.json",
+      "robot_model": "../../../robot/g1-source.glb"
+    }
+  ]
+}

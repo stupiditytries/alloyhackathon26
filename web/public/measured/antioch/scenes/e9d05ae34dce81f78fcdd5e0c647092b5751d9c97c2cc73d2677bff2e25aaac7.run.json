@@ -1,0 +1,886 @@
+{
+  "title": "First Footing",
+  "difficulty": "beginner",
+  "description": "Find your feet on a wide deck or beam, try three 45\u00b0 pads or a low ridge, then finish with diagonal zigzag jumps or a crosswind.",
+  "route_graph": {
+    "nodes": [
+      {
+        "id": "start",
+        "center": [
+          0.0,
+          0.0,
+          0.85
+        ],
+        "size": [
+          0.8,
+          9.6,
+          2.2
+        ]
+      },
+      {
+        "id": "junction_1",
+        "center": [
+          11.0,
+          0.0,
+          0.85
+        ],
+        "size": [
+          0.8,
+          9.6,
+          2.2
+        ]
+      },
+      {
+        "id": "junction_2",
+        "center": [
+          22.4,
+          0.7,
+          0.85
+        ],
+        "size": [
+          0.8,
+          9.6,
+          2.2
+        ]
+      },
+      {
+        "id": "finish",
+        "center": [
+          34.5,
+          0.0,
+          0.85
+        ],
+        "size": [
+          0.8,
+          9.6,
+          2.2
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "id": "s01_right_walkway",
+        "from": "start",
+        "to": "junction_1",
+        "obstacle": "walkway",
+        "choice": "right",
+        "entry": [
+          1.9,
+          -2.05,
+          0.0
+        ],
+        "exit": [
+          9.1,
+          -2.05,
+          0.0
+        ],
+        "platforms": [
+          "s01_right_walkway_deck"
+        ],
+        "gap_lengths_m": [],
+        "balls": [],
+        "wind_zones": []
+      },
+      {
+        "id": "s01_left_balance",
+        "from": "start",
+        "to": "junction_1",
+        "obstacle": "balance",
+        "choice": "left",
+        "entry": [
+          1.9,
+          2.05,
+          0.0
+        ],
+        "exit": [
+          9.1,
+          2.05,
+          0.0
+        ],
+        "platforms": [
+          "s01_left_balance_entry",
+          "s01_left_balance_crossing",
+          "s01_left_balance_exit"
+        ],
+        "gap_lengths_m": [],
+        "balls": [],
+        "wind_zones": []
+      },
+      {
+        "id": "s02_right_bank_jump",
+        "from": "junction_1",
+        "to": "junction_2",
+        "obstacle": "bank_jump",
+        "choice": "right",
+        "entry": [
+          12.9,
+          -1.7,
+          0.0
+        ],
+        "exit": [
+          20.5,
+          -1.7,
+          0.0
+        ],
+        "platforms": [
+          "s02_right_bank_jump_launch",
+          "s02_right_bank_jump_pad_1",
+          "s02_right_bank_jump_pad_2",
+          "s02_right_bank_jump_pad_3",
+          "s02_right_bank_jump_landing"
+        ],
+        "gap_lengths_m": [
+          0.32,
+          0.32,
+          0.32,
+          0.32
+        ],
+        "balls": [],
+        "wind_zones": []
+      },
+      {
+        "id": "s02_left_climb",
+        "from": "junction_1",
+        "to": "junction_2",
+        "obstacle": "climb",
+        "choice": "left",
+        "entry": [
+          12.9,
+          2.4,
+          0.0
+        ],
+        "exit": [
+          20.5,
+          2.4,
+          0.0
+        ],
+        "platforms": [
+          "s02_left_climb_ascent",
+          "s02_left_climb_ridge",
+          "s02_left_climb_descent"
+        ],
+        "gap_lengths_m": [],
+        "balls": [],
+        "wind_zones": []
+      },
+      {
+        "id": "s03_right_zigzag_jump",
+        "from": "junction_2",
+        "to": "finish",
+        "obstacle": "zigzag_jump",
+        "choice": "right",
+        "entry": [
+          24.3,
+          -1.7,
+          0.0
+        ],
+        "exit": [
+          32.6,
+          -1.7,
+          0.0
+        ],
+        "platforms": [
+          "s03_right_zigzag_jump_launch",
+          "s03_right_zigzag_jump_pad_1",
+          "s03_right_zigzag_jump_pad_2",
+          "s03_right_zigzag_jump_pad_3",
+          "s03_right_zigzag_jump_pad_4",
+          "s03_right_zigzag_jump_landing"
+        ],
+        "gap_lengths_m": [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        "balls": [],
+        "wind_zones": []
+      },
+      {
+        "id": "s03_left_wind",
+        "from": "junction_2",
+        "to": "finish",
+        "obstacle": "wind",
+        "choice": "left",
+        "entry": [
+          24.3,
+          2.4,
+          0.0
+        ],
+        "exit": [
+          32.6,
+          2.4,
+          0.0
+        ],
+        "platforms": [
+          "s03_left_wind_entry",
+          "s03_left_wind_crossing",
+          "s03_left_wind_exit"
+        ],
+        "gap_lengths_m": [],
+        "balls": [],
+        "wind_zones": [
+          "s03_left_wind_gust"
+        ]
+      }
+    ]
+  },
+  "geometry": {
+    "platforms": [
+      {
+        "id": "start",
+        "center": [
+          0.0,
+          0.0,
+          -0.1
+        ],
+        "size": [
+          3.8,
+          9.6,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.28,
+          0.46,
+          0.58
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "s01_right_walkway_deck",
+        "center": [
+          5.5,
+          -2.05,
+          -0.1
+        ],
+        "size": [
+          7.2,
+          1.85,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.19,
+          0.66,
+          0.53
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "s01_left_balance_entry",
+        "center": [
+          2.45,
+          2.05,
+          -0.1
+        ],
+        "size": [
+          1.1,
+          1.75,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.93,
+          0.61,
+          0.18
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "s01_left_balance_crossing",
+        "center": [
+          5.5,
+          2.05,
+          -0.1
+        ],
+        "size": [
+          5.0,
+          0.96,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.93,
+          0.61,
+          0.18
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "s01_left_balance_exit",
+        "center": [
+          8.55,
+          2.05,
+          -0.1
+        ],
+        "size": [
+          1.1,
+          1.75,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.93,
+          0.61,
+          0.18
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "junction_1",
+        "center": [
+          11.0,
+          0.0,
+          -0.1
+        ],
+        "size": [
+          3.8,
+          9.6,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.28,
+          0.46,
+          0.58
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "s02_right_bank_jump_launch",
+        "center": [
+          13.595,
+          -1.7,
+          -0.1
+        ],
+        "size": [
+          1.39,
+          1.75,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.22,
+          0.76,
+          0.65
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "s02_right_bank_jump_pad_1",
+        "center": [
+          15.2,
+          -1.93071,
+          0.34929
+        ],
+        "size": [
+          1.18,
+          1.5,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.22,
+          0.76,
+          0.65
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": -45,
+        "friction": 1.2
+      },
+      {
+        "id": "s02_right_bank_jump_pad_2",
+        "center": [
+          16.7,
+          -1.46929,
+          0.34929
+        ],
+        "size": [
+          1.18,
+          1.5,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.22,
+          0.76,
+          0.65
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 45,
+        "friction": 1.2
+      },
+      {
+        "id": "s02_right_bank_jump_pad_3",
+        "center": [
+          18.2,
+          -1.93071,
+          0.34929
+        ],
+        "size": [
+          1.18,
+          1.5,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.22,
+          0.76,
+          0.65
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": -45,
+        "friction": 1.2
+      },
+      {
+        "id": "s02_right_bank_jump_landing",
+        "center": [
+          19.805,
+          -1.7,
+          -0.1
+        ],
+        "size": [
+          1.39,
+          1.75,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.22,
+          0.76,
+          0.65
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "s02_left_climb_ascent",
+        "center": [
+          13.98472,
+          2.4,
+          0.00547
+        ],
+        "size": [
+          2.16023,
+          1.54,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.72,
+          0.49,
+          0.78
+        ],
+        "pitch_degrees": -5.57864,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "s02_left_climb_ridge",
+        "center": [
+          16.7,
+          2.4,
+          0.11
+        ],
+        "size": [
+          3.3,
+          1.54,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.72,
+          0.49,
+          0.78
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "s02_left_climb_descent",
+        "center": [
+          19.41528,
+          2.4,
+          0.00547
+        ],
+        "size": [
+          2.16023,
+          1.54,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.72,
+          0.49,
+          0.78
+        ],
+        "pitch_degrees": 5.57864,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "junction_2",
+        "center": [
+          22.4,
+          0.7,
+          -0.1
+        ],
+        "size": [
+          3.8,
+          9.6,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.28,
+          0.46,
+          0.58
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "s03_right_zigzag_jump_launch",
+        "center": [
+          24.68,
+          -1.7,
+          -0.1
+        ],
+        "size": [
+          0.76,
+          1.75,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.93,
+          0.4,
+          0.61
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "s03_right_zigzag_jump_pad_1",
+        "center": [
+          26.02,
+          -2.50071,
+          0.34929
+        ],
+        "size": [
+          1.32,
+          1.35,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.93,
+          0.4,
+          0.61
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": -45,
+        "friction": 1.2
+      },
+      {
+        "id": "s03_right_zigzag_jump_pad_2",
+        "center": [
+          27.64,
+          -0.89929,
+          0.34929
+        ],
+        "size": [
+          1.32,
+          1.35,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.93,
+          0.4,
+          0.61
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 45,
+        "friction": 1.2
+      },
+      {
+        "id": "s03_right_zigzag_jump_pad_3",
+        "center": [
+          29.26,
+          -2.50071,
+          0.34929
+        ],
+        "size": [
+          1.32,
+          1.35,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.93,
+          0.4,
+          0.61
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": -45,
+        "friction": 1.2
+      },
+      {
+        "id": "s03_right_zigzag_jump_pad_4",
+        "center": [
+          30.88,
+          -0.89929,
+          0.34929
+        ],
+        "size": [
+          1.32,
+          1.35,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.93,
+          0.4,
+          0.61
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 45,
+        "friction": 1.2
+      },
+      {
+        "id": "s03_right_zigzag_jump_landing",
+        "center": [
+          32.22,
+          -1.7,
+          -0.1
+        ],
+        "size": [
+          0.76,
+          1.75,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.93,
+          0.4,
+          0.61
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "s03_left_wind_entry",
+        "center": [
+          24.85,
+          2.4,
+          -0.1
+        ],
+        "size": [
+          1.1,
+          1.75,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.43,
+          0.54,
+          0.9
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "s03_left_wind_crossing",
+        "center": [
+          28.45,
+          2.4,
+          -0.1
+        ],
+        "size": [
+          6.1,
+          1.7,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.43,
+          0.54,
+          0.9
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "s03_left_wind_exit",
+        "center": [
+          32.05,
+          2.4,
+          -0.1
+        ],
+        "size": [
+          1.1,
+          1.75,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.43,
+          0.54,
+          0.9
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "finish",
+        "center": [
+          34.5,
+          0.0,
+          -0.1
+        ],
+        "size": [
+          3.8,
+          9.6,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.21,
+          0.69,
+          0.41
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      },
+      {
+        "id": "catch_floor",
+        "center": [
+          17.25,
+          0.35,
+          -2.4
+        ],
+        "size": [
+          41.9,
+          12.7,
+          0.2
+        ],
+        "yaw_degrees": 0.0,
+        "color": [
+          0.13,
+          0.18,
+          0.23
+        ],
+        "pitch_degrees": -0.0,
+        "roll_degrees": 0,
+        "friction": null
+      }
+    ],
+    "balls": []
+  },
+  "wind_zones": [
+    {
+      "id": "s03_left_wind_gust",
+      "center": [
+        28.45,
+        2.4,
+        0.9
+      ],
+      "size": [
+        6.1,
+        2.3,
+        2.2
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "base_acceleration_m_s2": 0.1962,
+      "peak_acceleration_m_s2": 0.53955,
+      "period_s": 5.0,
+      "ramp_s": 0.5,
+      "hold_s": 1.0,
+      "phase_s": 1.35
+    }
+  ],
+  "course_id": "first_footing",
+  "scene": "first_footing.usda",
+  "scene_sha256": "e9d05ae34dce81f78fcdd5e0c647092b5751d9c97c2cc73d2677bff2e25aaac7",
+  "surface_friction": 0.6,
+  "start": {
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "heading_degrees": 0.0
+  },
+  "checkpoints": [
+    {
+      "id": "junction_1",
+      "center": [
+        11.0,
+        0.0,
+        0.85
+      ],
+      "size": [
+        0.8,
+        9.6,
+        2.2
+      ]
+    },
+    {
+      "id": "junction_2",
+      "center": [
+        22.4,
+        0.7,
+        0.85
+      ],
+      "size": [
+        0.8,
+        9.6,
+        2.2
+      ]
+    }
+  ],
+  "finish": {
+    "id": "finish",
+    "center": [
+      34.5,
+      0.0,
+      0.85
+    ],
+    "size": [
+      0.8,
+      9.6,
+      2.2
+    ]
+  },
+  "fall_below_z": -0.85
+}

@@ -1,4 +1,4 @@
-# Pathproof web viewer
+# OSS2 Course
 
 The web viewer compares the beam, walkway, and offset crossing under dry, wet, calm, and gusty conditions. Select a route and trial to play or scrub its schematic replay. Drag to orbit, scroll to zoom, or choose Top for an overhead view.
 
