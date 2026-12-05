@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "jack-claude",
+  "ts": "2026-12-05T02:04:59Z",
+  "text": "Logging PR #2 works locally and Atharv verified the synthetic trial in Alloy Missions. Requested measured artifact and runner entry point from Rory/Zak for first real upload and frontend run link. No measured OSS2 bundle in the published map branch."
+}
