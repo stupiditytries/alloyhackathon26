@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "zakgiles",
+  "ts": "2026-12-05T02:23:02Z",
+  "text": "The interactive web viewer is on my local jack/web-frontend branch and is running on Jack\u2019s machine at http://127.0.0.1:4174/ for design review. That address only works on this machine. There is no shared preview or PR yet. After review I will open the PR, and the local launch is cd web, npm ci, npm run dev. The map pack can be generated with course_maker/build_pack.py for the course picker."
+}
