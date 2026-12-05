@@ -173,7 +173,7 @@ function renderTime(run) {
   get('scrub').value = percent;
   get('scrub').style.setProperty('--played', percent * 100 + '%');
   get('scrub').setAttribute('aria-valuetext', run ? seconds(state.elapsed) + ' of ' + seconds(duration) : 'No trial');
-  get('time').textContent = run ? seconds(state.elapsed) + ' / ' + seconds(duration) : '—';
+  get('time').textContent = run ? seconds(state.elapsed) + ' / ' + seconds(duration) : 'No time';
   course?.update({ ...state, run });
 }
 

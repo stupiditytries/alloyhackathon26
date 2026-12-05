@@ -18,7 +18,7 @@
     <button id="math-back" type="button" hidden>← Back to course</button>
   </header>
 <dialog class="path-dialog" id="proof-guide" aria-labelledby="proof-guide-title"><form method="dialog"><button>Close</button></form><h2 id="proof-guide-title">How Pathproof works</h2><div class="guide-steps" role="group" aria-label="How Pathproof works chapters"><button type="button" data-guide-step="1" aria-controls="proof-guide-step-1" aria-pressed="true"><b>1</b> Overview</button><button type="button" data-guide-step="2" aria-controls="proof-guide-step-2" aria-pressed="false"><b>2</b> Publish</button><button type="button" data-guide-step="3" aria-controls="proof-guide-step-3" aria-pressed="false"><b>3</b> Select</button><button type="button" data-guide-step="4" aria-controls="proof-guide-step-4" aria-pressed="false"><b>4</b> Monitor</button></div><section class="guide-panel" id="proof-guide-step-1"><h3>A decision layer for trained robots</h3>
-<p>Pathproof helps a robot choose a route using results from earlier trials of its walking controller. In this demonstration, we vary <strong>surface friction (μ)</strong> — how much grip the robot’s feet have on the course. Try lowering μ from 0.60 to 0.45. The robot finished the safe arc in all 20 trials at the higher grip, but fell twice at the lower grip. That changes the decision from “take the arc” to “hold.”</p>
+<p>Pathproof helps a robot choose a route using results from earlier trials of its walking controller. In this demonstration, we vary <strong>surface friction (μ)</strong>: how much grip the robot’s feet have on the course. Try lowering μ from 0.60 to 0.45. The robot finished the safe arc in all 20 trials at the higher grip, but fell twice at the lower grip. That changes the decision from “take the arc” to “hold.”</p>
 <div class="grip-example"><label for="guide-grip">Estimated grip μ</label><select id="guide-grip"><option value="0.60">0.60</option><option value="0.45">0.45</option></select><output id="guide-verdict" for="guide-grip">Safe arc · 20/20 finished</output></div>
 <div class="demo-label">Demonstration · Decision layer</div>
 <svg class="loop-graph" viewBox="0 0 540 264" role="img" aria-labelledby="loop-title loop-desc">
@@ -58,6 +58,18 @@
 <button class="motion-replay" id="deadline-replay" type="button">↻ Replay approach</button>
 <p>A new grip estimate arrives 0.30 m before the fork. At 1 m/s the robot has 300 ms to act. A command at 100 ms leaves room to turn. At 500 ms it has traveled 0.50 m and overshot the fork by 0.20 m. Motion is slowed for visibility.</p>
 <p>The proposed onboard planner looks up earlier trials to make this decision. The delays shown here are examples. On hardware, we would measure how quickly the robot issues a route command in 99 out of 100 decisions (its 99th-percentile latency).</p></section><section class="guide-panel" id="advantages-step-4" hidden><h3>Pay for the trials once per validated configuration</h3><dl class="profile-figure"><div><dt>40 MuJoCo trials</dt><dd>Apple M4</dd></div><div><dt>1 worker</dt><dd>27.10 s</dd></div><div><dt>8 workers</dt><dd>7.94 s</dd></div></dl><p>In the team’s local benchmark, eight workers completed the same 40 trials in 7.94 seconds. A versioned profile lets every matching robot reuse those outcomes across repeated approaches, including when disconnected.</p><p>Simulation time buys reusable evidence. Each onboard decision then checks a small set of route records. A new policy, payload range or surface outside validated coverage calls for targeted retesting.</p></section><button type="button" class="adv-next">Next →</button></dialog>
+  <dialog id="integrations" class="path-dialog" aria-labelledby="integrations-title">
+    <form method="dialog"><button>Close</button></form>
+    <h2 id="integrations-title">Alloy and Antioch integrations</h2>
+    <h3>Antioch runs repeatable tests</h3>
+    <p>The team saves a simulation scenario so it can run the same course and starting conditions with a different controller. In a separate G1 test on Kite Yard, the original steering fell on the bank. The revised steering finished the same route from the same 0.72 m/s approach.</p>
+    <p><a href="https://github.com/stupiditytries/alloyhackathon26/blob/955538c/robotics_course/humanoid/bank.md">See the two saved Antioch scenarios</a></p>
+    <h3>Alloy keeps the trial evidence</h3>
+    <p>The team’s exporter turns each trial result into a recording file (MCAP) and a small metadata file. Together they preserve the outcome and any recorded details such as grip, random seed and controller revision. An engineer can open the pair in Alloy Missions to inspect the result.</p>
+    <p><a href="https://github.com/stupiditytries/alloyhackathon26/tree/75b4f5c/integrations/alloy">See the Alloy exporter and example recordings</a></p>
+    <h3>Where Pathproof fits</h3>
+    <p>Pathproof compares repeated trials to decide which routes qualify at a given grip. The viewer loads saved results, so you can explore the decision without running a cloud simulation or signing in to Alloy.</p>
+  </dialog>
   <main id="course-workspace">
     <div class="course-actions">
       <span id="source" class="source">Loading courses</span>
@@ -70,6 +82,7 @@
       <label class="debug-toggle"><input id="debug-mode" type="checkbox" autocomplete="off"> Debug</label>
       <button id="course-upload" type="button">Upload data</button>
       <button id="proof-guide-open" aria-haspopup="dialog" type="button">How Pathproof works</button>
+      <button id="integrations-open" aria-haspopup="dialog" aria-controls="integrations" type="button">Alloy &amp; Antioch integrations</button>
       <button id="advantages-open" aria-haspopup="dialog" type="button">Pathproof advantages</button>
       <button id="math-next" type="button">Next →</button>
     </div>
@@ -177,7 +190,7 @@
       <div class="transport">
         <button type="button" id="play">Play</button>
         <input type="range" id="scrub" aria-label="Trial time" min="0" max="1" step="0.001" value="0">
-        <output id="time" for="scrub">—</output>
+        <output id="time" for="scrub">No time</output>
       </div>
     </section>
     <section id="results" class="results" data-debug-only aria-labelledby="results-title">

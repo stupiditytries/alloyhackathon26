@@ -395,7 +395,7 @@ body:has(#ghost-panel:not([hidden])) .viewport { height: clamp(320px, calc(100sv
 #proof-guide li + li { margin-top:9px; }
 .guide-example { background:#e7f3ed; padding:10px 14px; border-radius:5px; margin-bottom:0; }
 
-#advantages-open { font:inherit; font-size:14px; padding:6px 10px; border:1px solid #b4d8cc; border-radius:4px; background:#fff; color:#155642; }
+#advantages-open, #integrations-open { font:inherit; font-size:14px; padding:6px 10px; border:1px solid #b4d8cc; border-radius:4px; background:#fff; color:#155642; }
 .path-dialog { --pass:#17654e; --fail:#a13f2d; width:min(740px,calc(100% - 28px)); max-height:88svh; overflow:auto; padding:clamp(16px,3vw,28px); color:#233832; border:1px solid #c4d5ce; border-radius:12px; }
 .path-dialog::backdrop { background:rgb(22 38 34 / 40%); }
 .path-dialog form { float:right; }

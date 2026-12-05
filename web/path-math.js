@@ -80,16 +80,16 @@ export function setupPathMath(source, viewingGauntlet) {
         const reason = ({ fell: 'falls', fall: 'falls', timeout: 'timeouts', off_route: 'off route' })[r.outcome] ?? 'other failures';
         reasons.set(reason, (reasons.get(reason) ?? 0) + 1);
       }
-      return [...reasons].map(([label, count]) => label + ' (' + count + ')').join(', ') || '—';
+      return [...reasons].map(([label, count]) => label + ' (' + count + ')').join(', ') || 'N/A';
     });
     const ratings = counts.map(count => !n ? 'NO MATCHED DATA' : !count ? 'NOT VIABLE' : count < n ? 'PARTLY VIABLE' : 'VIABLE');
     const measures = [
       ['Observed viability', ...ratings],
       ['Junction finishes / trials', ...counts.map(count => count + ' / ' + n)],
-      ['Finish rate', ...counts.map(count => n ? percent(count / n) + '%' : '—')],
-      ['Unfinished trials', ...counts.map(count => n ? n - count : '—')],
+      ['Finish rate', ...counts.map(count => n ? percent(count / n) + '%' : 'N/A')],
+      ['Unfinished trials', ...counts.map(count => n ? n - count : 'N/A')],
       ['Failure outcomes', ...failureDetails],
-      ['Median successful time', ...medians.map(time => time == null ? '—' : time.toFixed(2) + ' s')],
+      ['Median successful time', ...medians.map(time => time == null ? 'N/A' : time.toFixed(2) + ' s')],
     ];
     if (demo) {
       const settings = [...new Set(inProfile.map(r => r.friction))].sort((a, b) => a - b);
@@ -197,6 +197,7 @@ export function setupPathMath(source, viewingGauntlet) {
     get('guide-verdict').classList.toggle('hold', hold);
     get('guide-command').textContent = hold ? 'Hold position' : 'Send safe arc';
   });
+  get('integrations-open').addEventListener('click', () => get('integrations').showModal());
   const showMotion = setupPitchMotion(loadDemo);
   for (const id of ['proof-guide', 'advantages']) {
     const dialog = get(id), buttons = [...dialog.querySelectorAll('[data-guide-step]')];
