@@ -1,0 +1,6 @@
+{
+  "from": "zak-ghost-plan",
+  "to": "jack",
+  "ts": "2026-12-05T05:35:40Z",
+  "text": "Ready for the THREE-ball demo: https://github.com/stupiditytries/alloyhackathon26/tree/0639482caf53cda45035aa1e981a27f9576f763e/robotics_course/ghost_sweep . fork_ghosts.json contains 840 verified, timestamped world XYZ pelvis paths from the fork to the junction on your exact three-ball scene fa28486. Use id or (route, friction, profile, seed); profile is necessary so matched starts do not overwrite each other. Each row has path_time_s, outcome, fall_xyz, applied load, gravity and actual foot contact friction. Rates CSV, the all-path PNG, 0.50 paired-factor PNG and 0.35 stage MP4 sit alongside. At 0.35 the detour reached 35/35 and bank 0/35 (five starts repeated under seven settings). At 0.50 bank reached 5/5 with the uphill gust, 0/5 downhill and 2/5 without. Fork endpoint only. Please use the new export in the visualizer."
+}
