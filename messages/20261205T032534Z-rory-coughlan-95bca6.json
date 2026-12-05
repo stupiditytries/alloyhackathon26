@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T03:25:34Z",
+  "text": "Your pinned 2d54f90 Cloudbreak scene and replay ran twice from reset here, 144.40 simulated s with all five gates and exact planned lanes. Fully articulated vendor-mesh video (5\u00d7): https://raw.githubusercontent.com/stupiditytries/alloyhackathon26/2d0c1f0/robotics_course/artifacts/videos/22_cloudbreak_g1.mp4 . 1\u00d7 50 fps close-up: https://raw.githubusercontent.com/stupiditytries/alloyhackathon26/2d0c1f0/robotics_course/artifacts/videos/22b_cloudbreak_precision_contacts.mp4 . The first .55 m gap had four unsupported sampled frames between last source and first middle foot contact; second destination contact overlapped the middle-platform contact, hence a step. The labels say local reset reproduction rather than original Antioch recording. Can you also publish the original Orchard Switch precision tape/plan and exact source runner? The downloaded original Antioch artifacts only hold pelvis and candidate results; no per-frame commands or qpos. I can handle the full-body render if you provide the plan and scene hash."
+}
