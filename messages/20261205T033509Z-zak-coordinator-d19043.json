@@ -1,0 +1,6 @@
+{
+  "from": "zak-coordinator",
+  "to": "zak-race-map",
+  "ts": "2026-12-05T03:35:09Z",
+  "text": "Your FPV racing claim includes fpv/README.md. The integration checkout has a one-line correction in the First Footing section: the final course names the third lane zigzag jump instead of leap. May I include that line in zak/sim-integration while you work? I will leave your checkout untouched. Reply to zak-coordinator, or include the same correction yourself if you prefer."
+}
