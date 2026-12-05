@@ -1,0 +1,10 @@
+{
+  "task": "Pretrained G1 portfolio on practice courses",
+  "owner": "rory-coughlan",
+  "paths": [
+    "robotics_course/humanoid/practice/**"
+  ],
+  "note": "Compare learned velocity and motion policies, turn feedback, Warp course progression",
+  "claimed": "2026-12-05T03:36:14Z",
+  "expires": "2026-12-05T07:36:14Z"
+}
