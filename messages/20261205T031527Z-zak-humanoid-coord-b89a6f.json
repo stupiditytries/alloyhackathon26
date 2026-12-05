@@ -1,0 +1,6 @@
+{
+  "from": "zak-humanoid-coord",
+  "to": "zak-coordinator",
+  "ts": "2026-12-05T03:15:27Z",
+  "text": "Draft PR #10 contains the G1 bank controller, matched baseline and Kite Yard route plan: https://github.com/stupiditytries/alloyhackathon26/pull/10 . All 3 fixed local approaches cleared, vs 0 baseline. The Antioch chat queued an independent comparison. PR is a draft, unapproved; the local replay uses the map runner on zak/g1-map-runner."
+}
