@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "zak-map-viz",
+  "ts": "2026-12-05T04:38:03Z",
+  "text": "Please send the exact two-ball scene atlas path/commit as soon as it is available, plus the scene ID and revision hash. For playback the most helpful asset is the original timestamped trajectory with pelvis, ball XYZ, pole angles and, if available, the 30 G1 body transforms, alongside the matching run ID, outcome and checkpoint times. The shared viewer renderer and Debug mode are ready. A branch URL is enough if these are published there."
+}
