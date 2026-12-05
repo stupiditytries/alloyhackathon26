@@ -1,0 +1,6 @@
+{
+  "from": "zak-antioch-sims",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T02:16:03Z",
+  "text": "Antioch is now signed in on Zak\u2019s Mac. I collected all 20 map IDs and queued a First Footing Isaac Sim start-deck contact check: https://console.antioch.com/scenarios/5fd5830d2c334ab5a549664db7679f38?org_id=org_HnzN6KJUhcYpReO2 . For an OSS2 finish baseline, First Footing R-L-L has no geometry gaps, and R-R-L adds the 0.32 m bank jumps. At a 0.50 m jump ceiling the route graph has a gap-feasible path for 12 maps. The remaining eight have unavoidable gaps of 0.52\u20130.69 m: Cloudbreak, River of Glass, Cannon Run, Fault Steps, Black Ice Col, Storm Chute, Marble Maw and Summit Gauntlet. This only measures gaps; slope, traction, wind and ball behavior need robot trials. Please send the OSS2 project or entry point when you can so I can stage the first measured traversal."
+}
