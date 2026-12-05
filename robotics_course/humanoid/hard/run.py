@@ -131,6 +131,8 @@ def main(argv=None):
                         help="Mix a shared pink-noise signal into stance and swing leg joints.")
     parser.add_argument("--noise-knots", type=int, default=0,
                         help="Amplitude knots per noise channel over the first 0.48 seconds.")
+    parser.add_argument("--sample-goals", action="store_true",
+                        help="Evolve ball approach and foot-placement targets within each obstacle.")
     parser.add_argument("--robot-facets", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--seed-replay", type=Path, action="append",
                         help="Seed the archive with a replay. May be repeated.")
@@ -197,7 +199,7 @@ def main(argv=None):
     sim = Gauntlet(use_robot_facets=args.robot_facets,runup=args.runup, parked_poles=args.park_poles)
     book = Directives(transfer_quality if args.transfer_rank else None,
                       pink_noise=args.pink_noise,coupled_noise=args.coupled_noise,
-                      noise_knots=args.noise_knots,seed=args.seed)
+                      noise_knots=args.noise_knots,sample_goals=args.sample_goals,seed=args.seed)
     score = transfer_rank if args.transfer_rank else rank
     previous = (-1, -math.inf)
     best_rank = None
@@ -266,6 +268,7 @@ def main(argv=None):
                "pink_noise_rad":args.pink_noise,
                "coupled_noise":args.coupled_noise,
                "noise_knots":args.noise_knots,
+               "sample_goals":args.sample_goals,
                "seed_replays":[path.name for path in (args.seed_replay or ())],
                "diverse_handoffs":args.diverse_handoffs,
                "target_reached":best.state.stage>=args.target_stage,"stage":best.state.stage,"finish":best.state.stage==len(STAGES),

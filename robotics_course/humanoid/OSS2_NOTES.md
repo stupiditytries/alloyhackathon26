@@ -250,3 +250,19 @@ For CPU trials with a limited wall budget, `--approach-population 12
 first ball approach, then widens search in regions reached from a ball.
 The clock is checked between rollouts, so a partial final generation
 can still contribute verified archive states.
+
+### Goal-conditioned skill candidates
+
+`--sample-goals` evolves two ball-relative offsets for the approach
+and swing-foot target. The authored geometry and gate checks stay fixed.
+An initial 31-second reset-origin run cleared ball one. The six-seed
+queue uses the same option and retains verified replays.
+
+The [ProtoMotions G1 tracker model card](https://github.com/NVlabs/ProtoMotions/blob/ad3be4df7d0841c30d2cb1e26d2a60262ce43b6d/data/pretrained_models/motion_tracker/g1-bones-deploy/MODEL_CARD.md)
+describes a candidate for a pretrained skill pool. The pinned 22.6 MB
+ONNX loads with ONNX Runtime on CPU and its SHA-256 matches the LFS
+object. It expects four future reference poses and velocities plus
+current state and action history. It emits 29 joint targets and PD gains.
+A skill adapter must supply the reference trajectory and map exactly to
+the trained joint, quaternion, and control conventions. The load check
+does not establish motion tracking or ball transfers.

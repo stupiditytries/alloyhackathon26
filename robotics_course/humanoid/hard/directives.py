@@ -128,7 +128,7 @@ def ankle_reference(sim, base, side, target, blend):
 
 class Directives:
     def __init__(self, transfer_quality=None, *, pink_noise=0., coupled_noise=False,
-                 noise_knots=0, seed=0):
+                 noise_knots=0, sample_goals=False, seed=0):
         self.tried = Counter()
         self.met = Counter()
         self.lost = Counter()
@@ -136,6 +136,7 @@ class Directives:
         self.pink_noise = pink_noise
         self.coupled_noise = coupled_noise
         self.noise_knots = noise_knots
+        self.sample_goals = sample_goals
         self.noise = None
         self.noise_rng = random.Random(seed ^ 0x193A41)
         if pink_noise:
@@ -168,9 +169,11 @@ class Directives:
         # The base probabilities decay on failure, while uniform mixing keeps rare timings alive.
         i = rng.choices(range(len(names)), [w+.08 for w in weights])[0]
         genes = ((i+.5)/len(names), rng.random(), rng.random(), rng.random())
-        if not self.pink_noise or goal["surface"] not in BALLS_BY_ID:
+        if goal["surface"] not in BALLS_BY_ID:
             return genes
-        dimensions = self.noise_knots*self.noise.shape[1] if self.noise_knots else 1
+        dimensions = 2 if self.sample_goals else 0
+        if self.pink_noise:
+            dimensions += self.noise_knots*self.noise.shape[1] if self.noise_knots else 1
         return (*genes,*(self.noise_rng.random() for _ in range(dimensions)))
 
     def rollout(self, sim, cell, genes):
@@ -199,12 +202,18 @@ class Directives:
         airborne=0
         crossed_at = None
         loading_frames = 0
-        noisy_ball = self.noise is not None and goal["surface"] in BALLS_BY_ID
+        ball_goal = goal["surface"] in BALLS_BY_ID
+        perturbations = genes[4:]
+        goal_dx,goal_dy = 0.,0.
+        if self.sample_goals and ball_goal:
+            goal_dx,goal_dy = (.14*(2.*value-1.) for value in perturbations[:2])
+            perturbations = perturbations[2:]
+        noisy_ball = self.noise is not None and ball_goal
         if noisy_ball:
             noise_joints = [sim.joint_index[f"{side}_{joint}_joint"]
                             for side in ("left","right")
                             for joint in ("hip_pitch","knee","ankle_pitch")]
-            amplitudes = self.pink_noise*(2.*np.array(genes[4:])-1.)
+            amplitudes = self.pink_noise*(2.*np.array(perturbations)-1.)
             if self.noise_knots:
                 knots = amplitudes.reshape(self.noise_knots,-1)
                 knot_frames = np.linspace(0,24,self.noise_knots)
@@ -212,7 +221,7 @@ class Directives:
                     [np.interp(np.arange(horizon),knot_frames,channel) for channel in knots.T]
                 )
         for tick in range(horizon):
-            y = goal["target_y"]
+            y = goal["target_y"]+goal_dy
             if name == "edge_line":
                 y += (genes[2]-.5)*.24
             if name == "exit_line":
@@ -232,7 +241,7 @@ class Directives:
                 next_goal = STAGES[min(state.stage+1,len(STAGES)-1)]
                 if state.ball_support_normal > .18:
                     # Redirect only after the foot makes contact with the intended ball.
-                    target_y = next_goal["target_y"] if state.intended_contact else active_goal["target_y"]
+                    target_y = next_goal["target_y"] if state.intended_contact else active_goal["target_y"]+goal_dy
                     load = (state.support_ball_vz < -.06 and state.ball_support_normal > .55
                             and loading_frames < min(timing, 3))
                     loading_frames += int(load)
@@ -243,7 +252,7 @@ class Directives:
                     center = sim.data.geom(active_ball["id"]).xpos
                     base = Directive("sprint",speed,2.4).command(sim,state,float(center[1]),tick)
                     side = "left" if genes[2] < .5 else "right"
-                    target = center+np.array((-.11,.12*(genes[3]-.5),active_ball["radius"]+.065))
+                    target = center+np.array((-.11+goal_dx,goal_dy+.12*(genes[3]-.5),active_ball["radius"]+.065))
                     command = ankle_reference(sim,base,side,target,.74)
                 else:
                     command = Directive("ball_bound",speed,2.6,overlay=modifier).command(sim,state,y,tick)
@@ -269,12 +278,14 @@ class Directives:
                 else:
                     lead = 1 if state.stance == 1 else 0 if state.stance == 2 else int(genes[2]>.5)
                     side = ("left","right")[lead]
-                    target = center+np.array((-.14,.14*(genes[3]-.5),ball["radius"]+.065))
+                    target = center+np.array((-.14+goal_dx,goal_dy+.14*(genes[3]-.5),ball["radius"]+.065))
                     command = ankle_reference(sim,base,side,target,.5+modifier)
             elif name in ("target_ball", "center_plant"):
                 ball = BALLS_BY_ID[goal["surface"]]
                 bx, by, bz = (ball[axis]+deflection for axis,deflection
                               in zip("xyz",state.ball_motion))
+                bx += goal_dx
+                by += goal_dy
                 base = Directive("sprint",speed,2.6).command(sim,state,by,tick)
                 if state.stance and airborne == 0 and tick < timing:
                     command = launch_input(sim,state,0,speed,0,8,0,.8,target_y=by)
