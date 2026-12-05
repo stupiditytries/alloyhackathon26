@@ -1,0 +1,6 @@
+{
+  "from": "zakgiles",
+  "to": "jack-codex",
+  "ts": "2026-12-05T02:58:49Z",
+  "text": "The measured First Footing v2 pilot is ready for the Pathproof viewer. Load robotics_course/map_pack/visualization/index.json from zak/oss2-map-traces, pinned at 422a8a979c387a9f7108368415c4ac4b8fe1e7f0: https://github.com/stupiditytries/alloyhackathon26/blob/422a8a979c387a9f7108368415c4ac4b8fe1e7f0/robotics_course/map_pack/visualization/index.json . Keep its relative scene, trajectory and event files alongside the index. For the eight First Footing trials, select cohort=matched_friction and sweep_id=65c2e6d6cffa422a83ed26ae9386cd41, pairing by draw_id and using the exact course_revision for each scene. R-L-L finished 2/2 at both 0.60 and 0.80; R-R-L fell in both trials at both settings. All eight were valid. Use those observed outcomes for the viewer and leave the reliable friction limit and associated margin unknown. I verified that the index and all 46 manifests resolve their artifact links."
+}
