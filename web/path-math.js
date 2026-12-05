@@ -1,3 +1,4 @@
+import { setupPitchMotion } from './pitch-motion.js';
 const get = id => document.getElementById(id);
 const labels = { fast: 'Fast lane', safe: 'Safe arc' };
 const percent = n => (100 * n).toLocaleString(undefined, { maximumFractionDigits: 2 });
@@ -189,6 +190,7 @@ export function setupPathMath(source, viewingGauntlet) {
   friction.addEventListener('change', render);
   profile.addEventListener('change', updateFriction);
   get('proof-mode').addEventListener('change', render);
+  const showMotion = setupPitchMotion(loadDemo);
   for (const id of ['proof-guide', 'advantages']) {
     const dialog = get(id), buttons = [...dialog.querySelectorAll('[data-guide-step]')];
     const next = dialog.querySelector('.adv-next');
@@ -199,15 +201,18 @@ export function setupPathMath(source, viewingGauntlet) {
         button.setAttribute('aria-pressed', String(i === index));
         get(button.getAttribute('aria-controls')).hidden = i !== index;
       });
+      if (id === 'advantages') showMotion(buttons[index].getAttribute('aria-controls'));
       next.textContent = index === buttons.length - 1 ? 'Done' : 'Next →';
     }
     buttons.forEach((button, index) => button.addEventListener('click', () => show(index)));
     next.addEventListener('click', () => current < buttons.length - 1 ? show(current + 1) : dialog.close());
-    get(id + '-open').addEventListener('click', () => {
+    function openGuide() {
       show(0);
       dialog.showModal();
       buttons[0].focus();
-    });
+    }
+    get(id + '-open').addEventListener('click', openGuide);
+    if (id === 'proof-guide') openGuide();
   }
   get('proof-demo').addEventListener('click', () => openDecision(true));
   get('math-next').addEventListener('click', () => openDecision(false));
