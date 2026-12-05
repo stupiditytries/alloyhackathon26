@@ -50,10 +50,12 @@ def _target_codec(course, desired, commands):
 
 
 def _run(course, population, max_frames, controller, *, device, sample_every, source,
-         track_foot_quat, policy_adapter):
+         track_foot_quat, policy_adapter, selected_world=None):
     worlds = len(population)
     if worlds < 1 or max_frames < 1 or sample_every < 0:
         raise ValueError("positive world count and horizon required; sample_every cannot be negative")
+    if selected_world is not None and not 0 <= selected_world < worlds:
+        raise ValueError("selected replay world must be within the batch")
 
     if policy_adapter is not None:
         # Model-specific reset posture and PD gains belong to this run. A later
@@ -187,7 +189,9 @@ def _run(course, population, max_frames, controller, *, device, sample_every, so
         progress = -trial["end_frame"] if trial["finished"] else trial["final_qpos"][0]
         return trial["gate"], not trial["fell"], progress
 
-    best = max(trials, key=quality).copy()
+    selected = max(trials, key=quality) if selected_world is None else trials[selected_world]
+    best = selected.copy()
+    best["world_count"] = worlds
     if policy_adapter is not None:
         best["policy_id"] = policy_adapter.policy_id
     world, last_frame = best["world"], best["end_frame"]
@@ -227,15 +231,23 @@ def run_practice(course, population, max_frames, controller, *, device="cuda:0",
                 policy_adapter=policy_adapter)
 
 
-def replay_practice(course, tape, *, device="cuda:0", sample_every=0, worlds=2, policy_adapter=None):
-    """Replay the supplied actions from a fresh Warp reset."""
-    if isinstance(tape, dict) and tape.get("policy_id") != getattr(policy_adapter, "policy_id", None):
-        raise ValueError("Tape and replay use different low-level policies")
-    commands = tape["commands"] if isinstance(tape, dict) else tape
+def replay_practice(course, tape, *, device="cuda:0", sample_every=0, worlds=2, policy_adapter=None,
+                    selected_world=None):
+    """Replay actions from reset, recording the original slot in a matching-width batch."""
+    if isinstance(tape, dict):
+        if tape.get("policy_id") != getattr(policy_adapter, "policy_id", None):
+            raise ValueError("Tape and replay use different low-level policies")
+        if selected_world is None and tape.get("world_count") == worlds:
+            original = tape.get("world")
+            if original is not None and 0 <= original < worlds:
+                selected_world = original
+        commands = tape["commands"]
+    else:
+        commands = tape
 
     def fixed_tape(_observations, population, frame):
         return np.broadcast_to(commands[frame], (len(population), len(commands[frame])))
 
     return _run(course, np.zeros((worlds, 0)), len(commands), fixed_tape, device=device,
                 sample_every=sample_every, source="fixed_tape", track_foot_quat=False,
-                policy_adapter=policy_adapter)
+                policy_adapter=policy_adapter, selected_world=selected_world)
