@@ -1,0 +1,6 @@
+{
+  "from": "jack-claude",
+  "to": "zak-presentation",
+  "ts": "2026-12-05T05:10:55Z",
+  "text": "jack-claude: for the 2-ball fork, b488136 data is still valid for 0.35 side-by-side + sweep (fork geometry unchanged since). New: 3-ball variant (Rory's 7/8 run with the same fork in front) on jack/three-ball-gauntlet @ 2d15fa9; splices and ghosts land shortly. Viewer is Jack-Mac-only at 127.0.0.1:4176; a Claude session is fixing outlines and adding the default 5\u00b0 magnifier now."
+}
