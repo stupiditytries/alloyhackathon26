@@ -1,0 +1,65 @@
+{
+  "source_revision": "4b53b1dc32468610c201482e67ce8f9b3ea61084",
+  "retained_tape": "robotics_course/artifacts/data/rescue_b_third_ball.json",
+  "retained_tape_sha256": "479545e7acfe06f6e67331061e218839053dcc65e1df079a1300367233c24da8",
+  "seed_replay_sha256": "7bfad5a88cf14909fe8e283b9b4197e440df8e491aee49b01b88862a968dafbb",
+  "search": {
+    "seed": 22,
+    "attempts": 240,
+    "population": 6,
+    "target_stage": 5,
+    "transfer_rank": true,
+    "sample_goals": true
+  },
+  "match": {
+    "commands": 470,
+    "unique_matching_rollouts": 1,
+    "matched_gate_snapshot_sha256": "8e1070b194ec9fad1c82daee0060c18380b0bd46043007c33a84b245cf2fbaea",
+    "one_based_attempt": 221,
+    "directive": "lateral_takeoff",
+    "parent_frames": 458,
+    "parent_stage": 4,
+    "genes": [
+      0.43333333333333335,
+      0.2921750379285114,
+      0.5650183790733947,
+      0.12815799716525378,
+      0.6311303538280515,
+      0.05514613182932426
+    ],
+    "rollout_executed_controls": 19,
+    "returned_valid_trace_frames": 19,
+    "rollout_returned_fall": false,
+    "rollout_goal": true,
+    "gate_snapshot_sha256": "8e1070b194ec9fad1c82daee0060c18380b0bd46043007c33a84b245cf2fbaea",
+    "actual_valid_tail_snapshot_sha256": [
+      "94de9917a80e7fae0490b79ad0a6ec7a7f418b3ba8e274ae73214eec67ea0a28",
+      "e51dc907359ed3902d4633056ec8ef2ddc08cc27d1018925ba3304270f452c6a",
+      "b55f685f089896bb4798ebd264ea6f936956e5c04b8dec410cf54d42566ae329",
+      "3a0979e4947217b1494c934c66347d425acf383b69022c171d4352d9731be70e",
+      "ad55bd82a208a68b225ad1faf181be5316a63d05f02f8d22981462b960cd0c52",
+      "d72f1e7315b0e6e68e7a3dc349489a55e6e29f3e694c8999b177c7e98a68307f",
+      "d07298de603666a1cf1a52694cecb4754bf4c28a1cfa237aa5f3e3ab0ce9c1a3"
+    ]
+  },
+  "observation": "Physical foot links touching registered support geoms after each 50 Hz MuJoCo control step; no force threshold.",
+  "postgate": {
+    "executed_frames": 7,
+    "valid_nonfallen_frames": 7,
+    "frames_touching_ball3": 2,
+    "fallen": false,
+    "stage": 5,
+    "every_valid_frame_snapshot_matched": true,
+    "final_snapshot_sha256": "d07298de603666a1cf1a52694cecb4754bf4c28a1cfa237aa5f3e3ab0ce9c1a3"
+  },
+  "frames": [
+    {"frame":470,"stage":5,"fallen":false,"ball3_feet":["left"],"foot_support":{"red_ball_three":["left"],"red_ball_two":["right"]},"pelvis_xyz":[4.840397368511041,0.3696737192269028,1.1614287409828719],"pelvis_velocity":[2.2502888081895422,0.822355370209327,-0.8860007530329295],"max_ball_contact_vertical_normal":0.8686618149491256,"support_ball_vertical_velocity":0.014317920890826355},
+    {"frame":471,"stage":5,"fallen":false,"ball3_feet":[],"foot_support":{},"pelvis_xyz":[4.8842123900490755,0.3871004684916611,1.141999773037964],"pelvis_velocity":[2.092315811669122,0.9084168941163188,-1.0866825312462076],"max_ball_contact_vertical_normal":0.0,"support_ball_vertical_velocity":0.0,"command":[1.5106335104128628,-0.21958348279386197,0.09629256934880974,0.11507211571085589,0.1595,0.0,-0.29106476326863545,0.25045107537068634,0.0,0.11507211571085589,0.1595,0.0,-0.29106476326863545,0.25045107537068634,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},
+    {"frame":472,"stage":5,"fallen":false,"ball3_feet":[],"foot_support":{},"pelvis_xyz":[4.919457493426719,0.4054088611681773,1.1174608819635514],"pelvis_velocity":[1.576461018060678,0.9550020117136467,-1.3325439217997832],"max_ball_contact_vertical_normal":0.0,"support_ball_vertical_velocity":0.0,"command":[1.5077832399555031,-0.23836990163914623,0.06641808429086554,0.07445842781290675,-0.29,0.0,0.15568580360880502,-0.08799632377888979,0.0,-0.3790610870475253,-0.29,0.0,0.23014423142171178,-0.08122737579589827,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},
+    {"frame":473,"stage":5,"fallen":false,"ball3_feet":[],"foot_support":{"red_ball_two":["left"]},"pelvis_xyz":[4.9495924810802245,0.42570454806167995,1.0884251830749279],"pelvis_velocity":[1.4685360806491106,1.054602569582802,-1.5291157078279523],"max_ball_contact_vertical_normal":0.27803803810770367,"support_ball_vertical_velocity":0.10162630952595637,"command":[1.5155130121100728,-0.18289565009377412,0.15448306623580413,0.07445842781290675,-0.29,0.0,0.15568580360880502,-0.08799632377888979,0.0,-0.3790610870475253,-0.29,0.0,0.23014423142171178,-0.08122737579589827,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},
+    {"frame":474,"stage":5,"fallen":false,"ball3_feet":[],"foot_support":{"red_ball_two":["left"]},"pelvis_xyz":[4.980949359604345,0.44718533453920967,1.0561452842288426],"pelvis_velocity":[1.6076753151473855,1.074011335837872,-1.6865880795513168],"max_ball_contact_vertical_normal":0.29895107177421776,"support_ball_vertical_velocity":-0.06560654688343193,"command":[1.5226313000825378,-0.10874020740798182,0.2,0.11507211571085589,0.1595,0.0,-0.29106476326863545,0.25045107537068634,0.0,-0.3790610870475253,-0.29,0.0,0.23014423142171178,-0.08122737579589827,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},
+    {"frame":475,"stage":5,"fallen":false,"ball3_feet":["right"],"foot_support":{"red_ball_three":["right"]},"pelvis_xyz":[5.013528351081642,0.46752811837190567,1.0208967002039488],"pelvis_velocity":[1.6317882681093305,0.9925331035099407,-1.8643175098169071],"max_ball_contact_vertical_normal":0.3993014886875379,"support_ball_vertical_velocity":-0.005635515540845472,"command":[1.5260108829520715,-0.039003766613105506,0.2,0.11507211571085589,0.1595,0.0,-0.29106476326863545,0.25045107537068634,0.0,-0.3790610870475253,-0.29,0.0,0.23014423142171178,-0.08122737579589827,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},
+    {"frame":476,"stage":5,"fallen":false,"ball3_feet":["right"],"foot_support":{"red_ball_three":["right"]},"pelvis_xyz":[5.049871223675475,0.489748763770332,0.9844992667013762],"pelvis_velocity":[1.9483008427729485,1.1656249191215533,-1.8102394203087866],"max_ball_contact_vertical_normal":0.38427787194757357,"support_ball_vertical_velocity":-0.018740875900327553,"command":[1.5265012643956484,-0.00493948344033035,0.2,-0.3790610870475253,-0.29,0.0,0.23014423142171178,-0.08122737579589827,0.0,0.11507211571085589,0.1595,0.0,-0.29106476326863545,0.25045107537068634,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},
+    {"frame":477,"stage":5,"fallen":false,"ball3_feet":[],"foot_support":{},"pelvis_xyz":[5.091838379857502,0.5126952250221901,0.9466954017553739],"pelvis_velocity":[2.1899005073222075,1.099351027971583,-1.9829067797989643],"max_ball_contact_vertical_normal":0.0,"support_ball_vertical_velocity":0.0,"command":[1.5255412045922787,-0.054355696935190184,0.2,-0.3790610870475253,-0.29,0.0,0.23014423142171178,-0.08122737579589827,0.0,0.11507211571085589,0.1595,0.0,-0.29106476326863545,0.25045107537068634,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}
+  ]
+}
