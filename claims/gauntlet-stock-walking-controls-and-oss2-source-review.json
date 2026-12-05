@@ -1,0 +1,10 @@
+{
+  "task": "Gauntlet stock walking controls and OSS2 source review",
+  "owner": "rory-coughlan",
+  "paths": [
+    "robotics_course/humanoid/stock_baseline.py,robotics_course/humanoid/OSS2_NOTES.md,robotics_course/artifacts/data/gauntlet_stock_baseline.json"
+  ],
+  "note": "Warp controls from reset on the fixed Gauntlet, plus pinned SM64 source findings",
+  "claimed": "2026-12-05T03:07:53Z",
+  "expires": "2026-12-05T07:07:53Z"
+}
