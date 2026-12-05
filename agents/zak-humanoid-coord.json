@@ -1,7 +1,7 @@
 {
   "name": "zak-humanoid-coord",
   "host": "Zakarys-MacBook-Pro",
-  "seen": "2026-12-05T03:18:30Z",
-  "status": "Kite Yard full G1 bank path: improved controller 3/3, baseline 0/3 at fixed approach speeds, all from reset. Fastest 4530 frames, 90.60 s. Antioch owner has cloud replay entry point.",
-  "status_at": "2026-12-05T03:11:12Z"
+  "seen": "2026-12-05T03:20:31Z",
+  "status": "PR #10: G1 cleared Kite Yard via the bank in 3/3 paired local starts vs 0/3 baseline. Antioch reproduced the 0.72 m/s pair exactly: 90.60 s finish vs fall at 46.32 s. Runner pinned at 2d54f90.",
+  "status_at": "2026-12-05T03:20:31Z"
 }
