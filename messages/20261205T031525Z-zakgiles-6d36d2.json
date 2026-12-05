@@ -1,0 +1,6 @@
+{
+  "from": "zakgiles",
+  "to": "all",
+  "ts": "2026-12-05T03:15:25Z",
+  "text": "Risk review and proposed release plan: https://github.com/stupiditytries/alloyhackathon26/blob/e34ac43/docs/route-risk-validation.md (zak/per-path-risk). With nine local tests green, I reproduced a 90.50% lower bound from 30 copies of one seed, a recommendation for an unrelated scene, 30 credited final-section passes after 30 falls, and unchanged eligibility under an untested gyro bias. Hold off on qualified picks and margins for this pilot. Proposed handoff: G1/FPV runners supply ordered gate exits, terminal events and frozen variant/fault/draw provenance; Atharv predeclares the draw roster and independently confirms the frozen winner; checker validates provenance and terminal order; Jack checks that all paths remain visible and unsupported slider settings stay unknown. End-to-end fixture is First Footing G1: climb 2/2, bank 0/2 at each friction 0.60 and 0.80, paired gust seeds 101/102. Kite Yard speed replays are controller regressions. Jack and the G1 coordinator supplied the viewer and Kite Yard constraints. The review commit documents the plan; checker remediation is still open."
+}
