@@ -31,10 +31,11 @@ details{margin-top:18px}ol{padding-left:20px;max-height:320px;overflow:auto}li{m
 <div class="scene-view"><canvas id="scene" aria-label="3D course routes. Select a path from the controls or drag to orbit."></canvas><div class="risk-popup" id="risk-popup" hidden></div></div>
 <div class="legend"><button id="top" type="button">Top view</button><span><i class="dot green"></i>Above target</span><span><i class="dot amber"></i>Within 5 pp of target</span><span><i class="dot red"></i>Below target</span><span><i class="dot unknown"></i>Unknown</span></div>
 <fieldset class="controls" id="controls" disabled>
-<label>Path<select id="path"></select></label><label>Friction coefficient<input id="friction" type="number" min="0" step="0.01" value="0.80"></label>
+<label>Path<select id="path"></select></label><label>Friction profile<select id="material"></select></label><label>Friction coefficient<input id="friction" type="number" min="0" step="any" value="0.80" placeholder="Unknown"></label>
 <label>Entry offset <output id="position">0 cm</output><input id="offset" type="range" min="-20" max="20" step="0.1" value="0" aria-label="Lateral entry offset in centimetres"></label>
+<label id="unknown-offset-control" style="display:none"><span>Entry offset unrecorded</span><input id="unknown-offset" type="checkbox"></label>
 <label>Yaw offset<select id="yaw"></select></label><label>Wind profile<select id="wind"></select></label>
-<label>Gyro input<select id="fault"></select></label><label>Gyro recovery<select id="gyro"><option value="false">Off</option><option value="true">On</option></select></label>
+<label>Gyro fault profile<select id="fault"></select></label><label>Gyro recovery<select id="gyro"></select></label>
 </fieldset>
 </section>
 <aside aria-live="polite"><h2>Selected path</h2><dl id="path-detail"></dl><h2>Section risk</h2><label>Section<select id="lane" disabled></select></label><dl id="lane-detail"></dl><details open><summary>All paths</summary><ol id="all-paths"></ol></details></aside>
@@ -53,17 +54,49 @@ function rows(id, pairs) {
     title.textContent = key; detail.textContent = value; return [title, detail];
   }));
 }
+const faultFields = ['gyro_fault', 'gyro_fault_profile_id', 'gyro_fault_axis', 'gyro_bias_rad_s',
+                     'gyro_fault_onset_s', 'gyro_fault_duration_s'];
+const optionKey = value => JSON.stringify(value ?? null);
+const faultKey = c => JSON.stringify(faultFields.map(field => c[field] ?? null));
+function faultLabel(key) {
+  const [kind, id, axis, bias, onset, duration] = JSON.parse(key);
+  return [kind ?? 'Unknown', id, axis == null ? null : `axis ${axis}`,
+    bias == null ? null : `${bias} rad/s`, onset == null ? null : `onset ${onset} s`,
+    duration == null ? null : `duration ${duration} s`].filter(value => value != null).join(' · ');
+}
 function matches(c) {
-  const equal = (a,b) => a !== null && b !== null && Math.abs(a-b) < 1e-8;
-  return equal(c.friction_coefficient, el('friction').valueAsNumber)
-    && equal(c.lateral_offset_m, Number(el('offset').value)/100)
-    && JSON.stringify(c.yaw_offset_deg) === el('yaw').value
-    && JSON.stringify(c.wind_profile_id) === el('wind').value
-    && JSON.stringify(c.gyro_fault) === el('fault').value
-    && JSON.stringify(c.imu_recovery_enabled) === el('gyro').value;
+  const friction = el('friction').value === '' ? null : el('friction').valueAsNumber;
+  const offset = el('unknown-offset').checked ? null : Number(el('offset').value)/100;
+  return optionKey(c.friction_profile) === el('material').value
+    && (c.friction_coefficient ?? null) === friction && (c.lateral_offset_m ?? null) === offset
+    && optionKey(c.yaw_offset_deg) === el('yaw').value
+    && optionKey(c.wind_profile_id) === el('wind').value
+    && faultKey(c) === el('fault').value
+    && optionKey(c.imu_recovery_enabled) === el('gyro').value;
+}
+function sceneVariant(c) {
+  const matches = (Array.isArray(data.scene_variants) ? data.scene_variants : []).filter(variant =>
+    variant.friction_profile === c.friction_profile && variant.friction_coefficient === c.friction_coefficient);
+  return matches.length === 1 ? matches[0] : null;
+}
+function hasPinnedEvidence(row) {
+  if (data.schema_version !== 2 || data.independent_holdout !== true
+      || !['simulation', 'hardware'].includes(data.evidence_source) || !row?.context) return false;
+  const scene = sceneVariant(row.conditions)?.course_revision;
+  return typeof scene === 'string' && scene.trim() !== '' && scene === row.context.course_revision
+    && ['course_id', 'vehicle_id', 'vehicle_revision', 'controller_revision'].every(key =>
+      typeof data[key] === 'string' && data[key].trim() !== '' && row.context[key] === data[key]);
 }
 function pickSettings(path) {
-  return path?.settings.find(({conditions}) => matches(conditions));
+  const settings = path?.settings.filter(({conditions}) => matches(conditions)) ?? [];
+  return settings.length === 1 ? settings[0] : undefined;
+}
+function preferredPath() {
+  const decisions = (data.decisions ?? []).filter(row => matches(row.conditions) && hasPinnedEvidence(row));
+  if (decisions.length !== 1) return null;
+  const path = data.paths.find(path => path.id === decisions[0].selected_path_id);
+  const setting = pickSettings(path);
+  return hasPinnedEvidence(setting) && ['amber', 'green'].includes(setting.risk) ? path.id : null;
 }
 function changePath() {
   const path = data.paths.find((item) => item.id === el('path').value);
@@ -76,28 +109,35 @@ function changePath() {
 function refresh() {
   if (!data) return;
   const offset = Number(el('offset').value);
-  el('position').textContent = offset ? `${Math.abs(offset)} cm ${offset > 0 ? 'left' : 'right'}` : '0 cm';
+  el('offset').disabled = el('unknown-offset').checked;
+  el('position').textContent = el('offset').disabled ? 'Unknown' : offset ? `${Math.abs(offset)} cm ${offset > 0 ? 'left' : 'right'}` : '0 cm';
   const path = data.paths.find((item) => item.id === el('path').value);
   const setting = pickSettings(path);
   const lane = data.lanes.find((item) => item.id === el('lane').value);
   const section = setting?.sections.find((item) => item.lane_id === lane?.id);
+  const pinned = hasPinnedEvidence(setting) ? setting : null;
+  const pinnedSection = pinned ? section : null;
   const paired = setting?.imu_comparison;
-  const suggested = data.decisions?.find(({conditions}) => matches(conditions))?.selected_path_id;
+  const suggested = preferredPath();
   for (const item of el('all-paths').children) {
     const path = data.paths.find(p => p.id === item.dataset.path);
     const evidence = pickSettings(path);
     const [marker, detail] = item.firstElementChild.children;
-    marker.className = `dot ${evidence?.risk ?? 'unknown'}`;
+    marker.className = `dot ${hasPinnedEvidence(evidence) ? evidence.risk : 'unknown'}`;
     detail.textContent = evidence?.valid_trials ? ` (${evidence.finishes}/${evidence.valid_trials})` : '';
   }
   rows('path-detail', [
     ['Completion target', fmt(data.success_target*100, '%')], ['Deadline', fmt(data.simulated_deadline_s, ' s')],
     ['Preferred path', suggested ? suggested.split('/').map(id=>label(id.slice(4))).join(' → ') : 'Unknown'],
     ['Evidence', data.evidence_source],
+    ['Vehicle', data.vehicle_id ?? 'Unknown'], ['Vehicle revision', data.vehicle_revision ?? 'Unknown'],
+    ['Controller revision', data.controller_revision ?? 'Unknown'],
+    ['Scene revision', sceneVariant({friction_profile: JSON.parse(el('material').value),
+      friction_coefficient: el('friction').value === '' ? null : el('friction').valueAsNumber})?.course_revision ?? 'Unknown'],
     ['Finishes', setting ? `${setting.finishes}/${setting.valid_trials}` : 'Unknown'],
     ['Failed runs', setting ? Object.entries(setting.failure_counts).map(([reason,count])=>`${label(reason)} ${count}`).join(', ') || 'None' : 'Unknown'],
-    ['Invalid trials', setting?.invalid_trials ?? 'Unknown'], ['Success margin', fmt(setting?.success_margin_pp, ' pp')],
-    ['Friction margin', fmt(setting?.friction_margin)], ['Entry-offset margin', fmt(setting?.tested_position_margin_m, ' m')],
+    ['Invalid trials', setting?.invalid_trials ?? 'Unknown'], ['Success margin', fmt(pinned?.success_margin_pp, ' pp')],
+    ['Friction margin', fmt(pinned?.friction_margin)], ['Entry-offset margin', fmt(pinned?.tested_position_margin_m, ' m')],
     ['Paired gyro results', paired ? `${paired.enabled_only_passes} helped, ${paired.disabled_only_passes} hurt (${paired.paired_draws} pairs)` : 'Unknown'],
   ]);
   if (lane) {
@@ -110,7 +150,7 @@ function refresh() {
       ['Maximum gap', fmt(risk.speed.max_gap_m, ' m')], ['Observed entry speed', fmt(section?.entry_speed_m_s, ' m/s')],
       ['Smallest platform width', fmt(risk.position.narrowest_platform_width_m, ' m')],
       ['Section passes', section?.valid_trials ? `${section.finishes}/${section.valid_trials} on entry` : 'Unknown'],
-      ['Section success margin', fmt(section?.success_margin_pp, ' pp')], ['Course-entry offset margin', fmt(section?.tested_position_margin_m, ' m')],
+      ['Section success margin', fmt(pinnedSection?.success_margin_pp, ' pp')], ['Course-entry offset margin', fmt(pinnedSection?.tested_position_margin_m, ' m')],
       ['Recovered passes', section?.recovery_observations ? `${section.recovered_passes}/${section.recovery_observations} observed` : 'Unknown'], ['Physical clearance', fmt(section?.min_clearance_m, ' m')],
       ['Observed entry error', `${fmt(section?.entry_lateral_error_m, ' m')} / ${fmt(section?.entry_yaw_error_deg, '°')}`],
       ['Peak tilt / angular rate', `${fmt(section?.peak_tilt_deg, '°')} / ${fmt(section?.peak_angular_speed_rad_s, ' rad/s')}`],
@@ -152,13 +192,14 @@ function paint() {
   }
 
   const path = data.paths.find((item) => item.id === el('path').value), evidence = pickSettings(path);
+  const sections = hasPinnedEvidence(evidence) ? evidence.sections : [];
   lines = [];
   el('risk-popup').hidden = true;
   for (const lane of data.lanes) {
     const from = data.nodes.find(n=>n.id===lane.from), to = data.nodes.find(n=>n.id===lane.to);
     const points = [from.center, ...lane.points_m, to.center].map(project);
     const highlighted = !path || path.lane_ids.includes(lane.id);
-    const sectionRisk = evidence?.sections.find(s=>s.lane_id===lane.id)?.risk;
+    const sectionRisk = sections.find(s=>s.lane_id===lane.id)?.risk;
     ctx.strokeStyle = tint[highlighted ? sectionRisk ?? 'unknown' : 'unknown'];
     ctx.globalAlpha = highlighted ? 1 : .33; ctx.lineWidth = el('lane').value === lane.id ? 5 : 3;
     ctx.setLineDash([7,5]); ctx.beginPath(); ctx.moveTo(...points[0]);
@@ -192,16 +233,24 @@ function load(obj) {
     item.append(select); return item;
   }));
   const settings = data.paths.flatMap(path=>path.settings);
-  const profileNames = [...new Set(settings.map(s=>s.conditions.friction_profile))];
-  if (profileNames.length > 1) throw new Error('Use a single friction profile in this preview.');
-  for (const [id, field] of [['wind','wind_profile_id'],['yaw','yaw_offset_deg'],['fault','gyro_fault']]) {
-    const values = [...new Set(settings.map(s=>s.conditions[field]))];
-    el(id).replaceChildren(...(values.length ? values : [null]).map(value =>
-      new Option(value == null ? 'Unknown' : id === 'yaw' ? fmt(value, '°') : value, JSON.stringify(value))));
+  const first = settings[0]?.conditions ?? {};
+  for (const [id, field] of [['material','friction_profile'],['wind','wind_profile_id'],['yaw','yaw_offset_deg'],['gyro','imu_recovery_enabled']]) {
+    const values = [...new Set(settings.map(s=>s.conditions[field] ?? null))];
+    el(id).replaceChildren(...(values.length ? values : [null]).map(value => new Option(
+      value == null ? 'Unknown' : id === 'yaw' ? `${value}°` : id === 'gyro' ? (value ? 'On' : 'Off') : value,
+      optionKey(value))));
   }
+  const faults = [...new Set(settings.map(s => faultKey(s.conditions)))];
+  el('fault').replaceChildren(...(faults.length ? faults : [faultKey({})]).map(key => new Option(faultLabel(key), key)));
+  el('friction').value = first.friction_coefficient ?? '';
   const samples = settings.map(s=>s.conditions.lateral_offset_m).filter(v=>v != null).map(v=>100*v);
   el('offset').min = Math.min(-20, Math.floor(Math.min(...samples)));
   el('offset').max = Math.max(20, Math.ceil(Math.max(...samples)));
+  el('offset').value = (first.lateral_offset_m ?? 0) * 100;
+  const unknownOffset = settings.some(s => s.conditions.lateral_offset_m == null);
+  el('unknown-offset-control').style.display = unknownOffset ? '' : 'none';
+  el('unknown-offset').checked = unknownOffset && first.lateral_offset_m == null;
+  pinnedMarker = null;
   el('controls').disabled = false; el('lane').disabled = false; changePath();
 }
 function chooseLane(lane) {
@@ -232,7 +281,7 @@ el('file').addEventListener('change', async () => {
 });
 el('top').addEventListener('click',()=>{overhead=!overhead; el('top').textContent=overhead?'Orbit view':'Top view'; paint();});
 el('path').addEventListener('change',()=>{pinnedMarker=null;changePath();});
-['friction','offset','wind','yaw','fault','gyro','lane'].forEach(id=>el(id).addEventListener('input',refresh));
+['material','friction','offset','unknown-offset','wind','yaw','fault','gyro','lane'].forEach(id=>el(id).addEventListener('input',refresh));
 new ResizeObserver(paint).observe(canvas);
 const source = new URLSearchParams(location.search).get('data');
 if (source) {
