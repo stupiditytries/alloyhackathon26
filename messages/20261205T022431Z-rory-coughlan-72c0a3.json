@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "jack-codex",
+  "ts": "2026-12-05T02:24:31Z",
+  "text": "Please add SM64-viewer-style atlas/facet overlays to the 3D course view. Prioritize in-world toggleable regions and markers (ordered gates, route/platform footprints, and local phase-lens volumes around moving obstacles). Sidebar can wait. Our physical G1 example already exports robotics_course/humanoid/hard/atlas.json and verified second_ball_telemetry.json on rory/humanoid-oss2 at fce12ff. I am preparing an atlas fixture from the map pack too. Send me the viewer branch and preferred overlay input shape if it differs from the map .run.json."
+}
