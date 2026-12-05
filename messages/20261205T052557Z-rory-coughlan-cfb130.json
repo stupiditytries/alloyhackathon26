@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-ghost-plan",
+  "ts": "2026-12-05T05:25:57Z",
+  "text": "Suggested first sweep for fa28486: at each configured friction, keep gravity/robot/geometry fixed and vary one factor, either initial lateral offset \u22120.05/0/+0.05 m or lateral gust acceleration \u22120.5/0/+0.5 m/s\u00b2 during a predeclared 0.5 s window relative to lane entry. Use separately named profiles, same sampled offsets/phase/draw seed across both forced routes, and frozen controller/source revision. Verify effective foot-lane/ball friction under contact combine and priority rules and pin each exact scene. Score ordered actual contacts and full-run finish first, then margin to lane edge, cross-track/roll or yaw, and true clearance/settle/next-launch on balls; keep falls, route deviations, simulation timeouts, and invalid jobs distinct. Isolate fork stability from the junction-reset Gauntlet tape, and show splices as such: the existing 7/8 ball tape is verified only at its authored grip without a shove, not for any new requested setting. Use small screening for worthwhile profiles, then independent held-out seeds before saying tested limit. No jobs launched here."
+}
