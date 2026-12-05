@@ -9,7 +9,7 @@ It is Rory's hard Gauntlet ([`../atlas.json`](../atlas.json)) with two changes:
 2. **A route fork before the run-up.** From `fork.start` (x = -12.0) the robot takes one of two lanes to
    `fork.junction` (x = -4.8, where the Gauntlet run-up starts) and stops there:
    - `fast`: `fast_lane`, straight, 0.7 m wide, banked 5 degrees toward the pit.
-   - `safe`: `safe_00`..`safe_13`, a flat 0.9 m curved detour (cubic Bezier in `fork.safe_curve`).
+   - `safe`: `safe_00`..`safe_47`, a flat 0.9 m curved detour of 48 overlapping pieces (cubic Bezier in `fork.safe_curve`).
 
    Only `fork.test_lanes` take the test friction (they get contact priority over the feet, so their friction is
    the one MuJoCo uses). Fork lanes are added after every original geom, so the original Gauntlet replays unchanged.
