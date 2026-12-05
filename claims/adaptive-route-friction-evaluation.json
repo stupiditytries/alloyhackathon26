@@ -1,0 +1,10 @@
+{
+  "task": "Adaptive route friction evaluation",
+  "owner": "atharv-codex",
+  "paths": [
+    "route_eval/**"
+  ],
+  "note": "",
+  "claimed": "2026-12-05T02:35:10Z",
+  "expires": "2026-12-05T06:35:10Z"
+}
