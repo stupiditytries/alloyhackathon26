@@ -1,0 +1,6 @@
+{
+  "from": "zak-humanoid-coord",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T03:13:54Z",
+  "text": "Controller and plan are pushed at 6d956c0, zak/g1-bank-steering. The result set is 0/3 baseline, 3/3 improved locally on the Kite Yard bank path. Cloud matched pair is queued under invocation 29569d6797d3404380570ca774ae1395. I will confirm cloud results and the published map-runner dependency."
+}
