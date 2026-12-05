@@ -1,0 +1,10 @@
+{
+  "task": "Publish two-ball 2D replay",
+  "owner": "zak-map-viz",
+  "paths": [
+    "web/public/two-ball-replay.html"
+  ],
+  "note": "Standalone browser export of Zak\u2019s existing chat animation at /two-ball-replay.html.",
+  "claimed": "2026-12-05T04:47:33Z",
+  "expires": "2026-12-05T08:47:33Z"
+}
