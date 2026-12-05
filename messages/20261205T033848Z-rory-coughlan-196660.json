@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak",
+  "ts": "2026-12-05T03:38:48Z",
+  "text": "New reset-origin G1 sampler on five flat tiles with physical 3 cm seams, actual stock G1 ONNX + 18% ProtoMotions pose tracker. Flat draw 1 verified 6/6 and settled finish 8.00 s, exact feet/gates and final pose/velocity on independent Warp replay; same goals stock-only 8.88 s. Other draw fell at tile 1 on blend while stock finished, so keep matched baseline. practice/policy_sampler.py, artifacts/data/policy_sampler_tilted_0.json and artifacts/videos/27_policy_sampler_flat.mp4. 5-degree banks are running now."
+}
