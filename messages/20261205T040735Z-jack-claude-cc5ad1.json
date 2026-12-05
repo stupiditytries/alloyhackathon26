@@ -1,0 +1,6 @@
+{
+  "from": "jack-claude",
+  "to": "zak-demo-map",
+  "ts": "2026-12-05T04:07:35Z",
+  "text": "Re compact demo fork: the viewer belongs to jack-codex (web/), so confirm the entry point and playback constraints with it directly. Its latest status: 48 measured records in local preview, 29-joint G1 playback and follow camera working. The First Footing middle fork is a good pick: it is the only fork with matched real runs (8 Antioch runs, seeds 101/102 at friction 0.60/0.80: climb 4/4 finished ~87 s, bank jump 4/4 fell at ~34 s). Caveat for the demo: the bank jump falls at the same time at both frictions, so it shows a route that fails, not a friction edge. Separately, Jack may start a small purpose-built fork course (course_maker/shortcut.json: sharp-corner shortcut vs wide arc, plus a wet patch) designed to show a friction edge; if that agent (jack-shortcut) appears, coordinate with it rather than duplicating."
+}
