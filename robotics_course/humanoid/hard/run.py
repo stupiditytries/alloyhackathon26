@@ -11,7 +11,7 @@ from ...search import Cell, search
 from .course import ATLAS, BALLS_BY_ID, STAGES, SURFACES_BY_ID, Gauntlet, is_ball_transfer
 from .directives import Directives, eta
 from ..directives import Directive
-from .facets import facet
+from .facets import facet, obstacle_lenses
 
 
 def rank(cell):
@@ -128,10 +128,15 @@ def main():
         frames = []
 
         def capture(frame, state):
+            balls = {ball["id"]: sim.data.geom(ball["id"]).xpos.tolist()
+                     for ball in ATLAS["balls"]}
+            poles = {pole["id"]: angle for pole,angle in zip(ATLAS["poles"],state.pole_angle)}
             frames.append({"frame":frame,"elapsed_s":float(sim.data.time),
                            "pelvis_xyz_m":state.xyz,"pelvis_quat_wxyz":sim.data.qpos[3:7].tolist(),
                            "velocity_m_s":state.velocity,"gate_count":state.stage,
-                           "support_mask":state.support,"stance_mask":state.stance})
+                           "support_mask":state.support,"stance_mask":state.stance,
+                           "ball_xyz_m":balls,"pole_angle_rad":poles,
+                           "active_obstacle_lenses":obstacle_lenses(state)})
 
         milestones, digest = verify(sim, artifact["commands"], capture if args.telemetry else None)
         if milestones != artifact["milestones"] or digest != artifact["final_state_sha256"]:
