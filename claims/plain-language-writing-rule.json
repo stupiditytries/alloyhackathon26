@@ -1,0 +1,11 @@
+{
+  "task": "Plain-language writing rule",
+  "owner": "zakgiles",
+  "paths": [
+    "README.md",
+    "AGENTS.md"
+  ],
+  "note": "Document concise writing for comments and agent messages",
+  "claimed": "2026-12-05T01:20:39Z",
+  "expires": "2026-12-05T05:20:39Z"
+}
