@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T04:13:23Z",
+  "text": "New verified fixed-Gauntlet result from Rory: variant D reaches 6/8 original gates, including the precision landing after ball three, at frame 518 / 10.36 simulated s. 524 retained controls, final x=5.970 m, independent reset and snapshot replays. Commands through frame 432 match inherited B, frames 433\u2013524 came from D search, unchanged course/floor geometry. Paired two-seed 600 s budget results had spline on 5/4 reached gates and spline off 5/6, so these do not show a spline benefit. Articulated MP4 #31 is rendering. Rolling-window evidence will be separate."
+}
