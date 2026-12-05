@@ -102,6 +102,56 @@ class RouteRiskTest(unittest.TestCase):
             self.evaluate([dict(rows[0], actual_route_ids=self.bank)])
 
 
+    def test_invalid_draw_requires_a_confirmed_retry_for_its_path_and_treatment(self):
+        rows = list(self.run_rows(self.walk))
+        invalid = dict(rows[0], run_id='infra-error', draw_id='new-draw', environment_seed=100,
+                       outcome='invalid', finished=False)
+        for retry in ([], [dict(invalid, run_id='second-attempt')],
+                      [dict(rows[0], run_id='other-path', draw_id='new-draw', environment_seed=100,
+                            planned_route_ids=self.bank, actual_route_ids=self.bank)]):
+            with self.subTest(retry=retry):
+                result = self.evaluate([*rows, invalid, *retry])
+                setting = next(p['settings'][0] for p in result['paths'] if p['lane_ids'] == self.walk)
+                self.assertEqual((setting['finishes'], setting['valid_trials']), (30, 30))
+                self.assertIsNone(select_path(result, rows[0]['conditions']))
+                self.assertIsNone(setting['success_margin_pp'])
+                self.assertEqual(setting['unresolved_invalid_draws'], 1)
+        confirmed = dict(rows[0], run_id='confirmed', draw_id='retry-alias', environment_seed=100)
+        for attempt in (invalid, dict(invalid, draw_id='retry-alias', environment_seed=None)):
+            with self.subTest(attempt=attempt):
+                result = self.evaluate([attempt, *rows, confirmed])
+                setting = next(p['settings'][0] for p in result['paths'] if p['lane_ids'] == self.walk)
+                self.assertEqual((setting['finishes'], setting['invalid_trials']), (31, 1))
+                self.assertEqual(setting['unresolved_invalid_draws'], 0)
+                self.assertEqual(select_path(result, rows[0]['conditions']), '/'.join(self.walk))
+
+    def test_saved_report_with_unaccounted_invalid_attempts_cannot_select(self):
+        rows = list(self.run_rows(self.walk))
+        result = self.evaluate(rows)
+        setting = next(p['settings'][0] for p in result['paths'] if p['lane_ids'] == self.walk)
+        setting['invalid_trials'] = 1
+        del setting['unresolved_invalid_draws']
+        self.assertIsNone(select_path(result, rows[0]['conditions']))
+        setting['unresolved_invalid_draws'] = 1
+        self.assertIsNone(select_path(result, rows[0]['conditions']))
+        setting['unresolved_invalid_draws'] = 0
+        self.assertEqual(select_path(result, rows[0]['conditions']), '/'.join(self.walk))
+
+    def test_unsupported_trial_bundle_cannot_become_an_empty_report(self):
+        for payload in ({'track': 'first_footing', 'outcome': 'finish', 'gate_times_s': [2]},
+                        {'version': 1, 'manifests': ['run/manifest.json']}, [], {'runs': {}}, {'runs': [None]}):
+            with self.subTest(payload=payload), self.assertRaisesRegex(ValueError, 'runs array'):
+                analyze(self.course, payload)
+
+    def test_terminal_finish_flag_must_agree_with_the_outcome(self):
+        rows = list(self.run_rows(self.walk))
+        for flag in (False, 'true'):
+            with self.subTest(flag=flag):
+                for row in rows:
+                    row['events'][-1]['finished'] = flag
+                with self.assertRaisesRegex(ValueError, 'terminal finished'):
+                    self.evaluate(rows)
+
     def test_renaming_one_draw_cannot_qualify_or_create_recovery_pairs(self):
         rows = list(self.run_rows(self.walk))
         aliases = [dict(row, environment_seed=7) for row in rows]

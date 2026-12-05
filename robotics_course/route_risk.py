@@ -206,6 +206,8 @@ def checked_trace(run, path, routes):
         if kind == 'trial_end' or outcome in FAILURES or outcome == 'finish':
             if outcome not in {'finish', *FAILURES}:
                 raise ValueError('Unknown terminal event')
+            if 'finished' in event and event['finished'] is not (outcome == 'finish'):
+                raise ValueError('The terminal finished flag must be a boolean consistent with the outcome')
             if outcome == 'finish' and (reported != 'finish' or len(passed) != len(path)):
                 raise ValueError('A terminal finish must match the reported finish and ordered gate exits')
             verified.update(outcome=outcome, finished=outcome == 'finish', time_s=t, verified_terminal=True)
@@ -334,15 +336,22 @@ def recovery_comparison(groups, values, path):
     return {'paired_draws': len(paired), 'enabled_only_passes': helped, 'disabled_only_passes': hurt}
 
 
+def sweep_runs(evidence):
+    runs = evidence.get('runs') if isinstance(evidence, dict) else None
+    if not isinstance(runs, list) or not all(isinstance(run, dict) for run in runs):
+        raise ValueError('Trial bundle must contain a runs array of trial objects')
+    return runs
+
+
 def analyze(course, evidence, target=.9):
     if not 0 < target < 1:
         raise ValueError('The success target must be between zero and one')
     graph = course['route_graph']
     routes, paths = map_paths(graph)
+    runs = [] if evidence == {} else sweep_runs(evidence)
     evidence_source = evidence.get('evidence_source', 'none')
     if evidence_source not in {'none', 'synthetic', 'simulation', 'hardware'}:
         raise ValueError('Unknown evidence source')
-    runs = evidence.get('runs', [])
     if runs and (evidence_source == 'none' or not evidence.get('sweep_id')):
         raise ValueError('Trial evidence must declare its source and one sweep_id')
     holdout = evidence_source in {'simulation', 'hardware'} and evidence.get('independent_holdout') is True
@@ -390,8 +399,9 @@ def analyze(course, evidence, target=.9):
         if seed is not None and type(seed) is not int:
             raise ValueError('environment_seed must be an integer or null')
         label = run['draw_id']
-        if trial['outcome'] != 'invalid' and label_seeds.setdefault((values[2], label), seed) != seed:
-            raise ValueError('A draw ID must match one environmental seed within a wind profile')
+        if trial['outcome'] != 'invalid' or seed is not None:
+            if label_seeds.setdefault((values[2], label), seed) != seed:
+                raise ValueError('A draw ID must match one environmental seed within a wind profile')
         if seed is not None and trial['outcome'] != 'invalid':
             realization = run.get('environment_realization')
             if realizations.setdefault((values[2], seed), realization) != realization:
@@ -420,10 +430,19 @@ def analyze(course, evidence, target=.9):
             valid = [run for run in group if run['outcome'] != 'invalid']
             proven = bool(valid) and all(run['pinned'] and run['verified_terminal']
                                          and run.get('environment_seed') is not None for run in valid)
-            qualify = holdout and proven and fully_specified(values)
+            confirmed = {run.get('environment_seed') for run in valid if run['verified_terminal']}
+            unresolved = set()
+            for run in group:
+                if run['outcome'] != 'invalid':
+                    continue
+                seed = label_seeds.get((values[2], run['draw_id']))
+                if seed is None or seed not in confirmed:
+                    unresolved.add(('seed', seed) if seed is not None else ('label', run['draw_id']))
+            qualify = holdout and proven and not unresolved and fully_specified(values)
             context = dict(pins, course_id=course['course_id'], course_revision=scenes[values[:2]]) if qualify else None
             summaries[values] = {
                 'conditions': condition_record(values), 'context': context, **summarize(outcomes, target, qualify),
+                'unresolved_invalid_draws': len(unresolved),
                 'p90_finish_time_s': times[math.ceil(.9 * len(times)) - 1] if times else None,
                 'sections': observed_sections(group, path, target, qualify),
                 'imu_comparison': recovery_comparison(groups, values, path),
@@ -482,6 +501,7 @@ def select_path(result, conditions, *, context=None):
     for path in result['paths']:
         for setting in path['settings']:
             if (setting.get('context') == expected and read_conditions(setting) == values
+                    and (setting['invalid_trials'] == 0 or setting.get('unresolved_invalid_draws') == 0)
                     and setting['risk'] in {'amber', 'green'}):
                 choices.append((setting['p90_finish_time_s'], -setting['success_margin_pp'], path['id']))
     return min(choices)[2] if choices else None
@@ -494,10 +514,12 @@ def main():
     parser.add_argument('--target', type=float, default=.9, help='Minimum completion probability')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
-    evidence = json.loads(args.trials.read_text()) if args.trials else {}
-    for run in evidence.get('runs', []):
-        if isinstance(run.get('events'), str):
-            run['events'] = json.loads((args.trials.parent / run['events']).read_text())
+    evidence = {}
+    if args.trials:
+        evidence = json.loads(args.trials.read_text())
+        for run in sweep_runs(evidence):
+            if isinstance(run.get('events'), str):
+                run['events'] = json.loads((args.trials.parent / run['events']).read_text())
     output = analyze(json.loads(args.course.read_text()), evidence, args.target)
     args.out.write_text(json.dumps(output, indent=2, allow_nan=False) + '\n')
 
