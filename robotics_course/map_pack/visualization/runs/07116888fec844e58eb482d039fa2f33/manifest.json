@@ -1,0 +1,66 @@
+{
+  "version": 2,
+  "runs": [
+    {
+      "run_id": "07116888fec844e58eb482d039fa2f33",
+      "course_id": "cloudbreak",
+      "course_revision": "2cc3f9bf89e4cf12bca0299e25a7575add603fd3dacd9b4d4f9489e67eb1cda8",
+      "map_source_revision": "e1b559efc5cc160825674bca7f24476887f62b32",
+      "source_revision": "97faf88470ee5658802f1a820dca09ecb746196c",
+      "policy_source_revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+      "engine": "MuJoCo 4.1.0 on Antioch",
+      "antioch_revision": "rev-86e68e3fcc7f4621bfd31144c518ccd2a770c714da04fdd18ce1f6c01e166b7e",
+      "antioch_source_bundle": "src-d61d457fbfcb3197ec615a49133d53a2faeeec07e285509c97e49064aebf3966",
+      "cohort": "precision_transfer",
+      "finished": true,
+      "outcome": "finished",
+      "time_s": 144.4,
+      "seed": null,
+      "conditions": null,
+      "planned_route_ids": [
+        "s01_left_balance",
+        "s02_left_rollers",
+        "s03_left_precision",
+        "s04_right_ice",
+        "s05_left_balance"
+      ],
+      "actual_route_ids": [
+        "s01_left_balance",
+        "s02_left_rollers",
+        "s03_left_precision",
+        "s04_right_ice",
+        "s05_left_balance"
+      ],
+      "route_ids": [
+        "s01_left_balance",
+        "s02_left_rollers",
+        "s03_left_precision",
+        "s04_right_ice",
+        "s05_left_balance"
+      ],
+      "source_url": "https://console.antioch.com/scenarios/07116888fec844e58eb482d039fa2f33?org_id=org_HnzN6KJUhcYpReO2",
+      "trajectory": "trajectory.json",
+      "events": "events.json",
+      "scene_metadata": "../../scenes/2cc3f9bf89e4cf12bca0299e25a7575add603fd3dacd9b4d4f9489e67eb1cda8.run.json",
+      "mission_url": null,
+      "video_url": null,
+      "mcap": null,
+      "last_contact_gate": "finish",
+      "search": "search.json",
+      "contact_windows": {
+        "s03_left_precision_runup": [
+          3018,
+          3209
+        ],
+        "s03_left_precision_step": [
+          3214,
+          3293
+        ],
+        "s03_left_precision_landing": [
+          3291,
+          3325
+        ]
+      }
+    }
+  ]
+}

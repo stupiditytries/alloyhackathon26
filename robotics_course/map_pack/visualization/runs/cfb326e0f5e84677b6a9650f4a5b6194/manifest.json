@@ -1,0 +1,63 @@
+{
+  "version": 2,
+  "runs": [
+    {
+      "run_id": "cfb326e0f5e84677b6a9650f4a5b6194",
+      "course_id": "sleet_switchbacks",
+      "course_revision": "19825a608f72e114ad8c4d2c212c71605a5d23ed5726604e311e0c899419c4e1",
+      "map_source_revision": "e1b559efc5cc160825674bca7f24476887f62b32",
+      "source_revision": "97faf88470ee5658802f1a820dca09ecb746196c",
+      "policy_source_revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+      "engine": "MuJoCo 4.1.0 on Antioch",
+      "antioch_revision": "rev-86e68e3fcc7f4621bfd31144c518ccd2a770c714da04fdd18ce1f6c01e166b7e",
+      "antioch_source_bundle": "src-bd93dab8986deffec31edaea52baf34b0efdba63db7f602a97f1adc82fbf1a19",
+      "cohort": "precision_transfer",
+      "finished": true,
+      "outcome": "finished",
+      "time_s": 135.72,
+      "seed": null,
+      "conditions": null,
+      "planned_route_ids": [
+        "s01_right_ice",
+        "s02_right_precision",
+        "s03_left_balance",
+        "s04_right_climb"
+      ],
+      "actual_route_ids": [
+        "s01_right_ice",
+        "s02_right_precision",
+        "s03_left_balance",
+        "s04_right_climb"
+      ],
+      "route_ids": [
+        "s01_right_ice",
+        "s02_right_precision",
+        "s03_left_balance",
+        "s04_right_climb"
+      ],
+      "source_url": "https://console.antioch.com/scenarios/cfb326e0f5e84677b6a9650f4a5b6194?org_id=org_HnzN6KJUhcYpReO2",
+      "trajectory": "trajectory.json",
+      "events": "events.json",
+      "scene_metadata": "../../scenes/19825a608f72e114ad8c4d2c212c71605a5d23ed5726604e311e0c899419c4e1.run.json",
+      "mission_url": null,
+      "video_url": null,
+      "mcap": null,
+      "last_contact_gate": "finish",
+      "search": "search.json",
+      "contact_windows": {
+        "s02_right_precision_runup": [
+          1786,
+          1890
+        ],
+        "s02_right_precision_step": [
+          1889,
+          1987
+        ],
+        "s02_right_precision_landing": [
+          1988,
+          1998
+        ]
+      }
+    }
+  ]
+}

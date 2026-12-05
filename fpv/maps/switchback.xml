@@ -1,0 +1,201 @@
+<mujoco model="Switchback Circuit">
+  <option timestep=".01"/>
+  <statistic center="10 6 1" extent="22"/>
+  <visual>
+    <headlight ambient=".45 .45 .45" diffuse=".4 .4 .4"/>
+    <global azimuth="118" elevation="-54"/>
+  </visual>
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1=".26 .47 .62" rgb2=".85 .91 .85" width="128" height="512"/>
+    <texture name="grass" type="2d" builtin="checker" rgb1=".13 .31 .22" rgb2=".15 .33 .23" width="128" height="128"/>
+    <material name="turf" texture="grass" texrepeat="5 5" texuniform="true" reflectance=".02"/>
+    <material name="chalk" rgba=".83 .88 .76 1"/>
+    <material name="arch" rgba=".15 .62 .85 1"/>
+    <material name="timing" rgba=".77 .95 .12 1"/>
+    <material name="rise" rgba="1 .42 .13 1"/>
+    <material name="post" rgba=".16 .20 .22 1"/>
+  </asset>
+  <default>
+    <default class="chalk">
+      <geom type="box" material="chalk" contype="0" conaffinity="0"/>
+    </default>
+    <default class="marker">
+      <site size=".025" rgba="0 0 0 0"/>
+    </default>
+  </default>
+  <worldbody>
+    <light pos="4 -4 18" dir=".25 .35 -1" directional="true"/>
+    <geom name="ground" type="plane" size="0 0 .1" material="turf"/>
+    <camera name="overhead" pos="11 6 38" xyaxes="1 0 0 0 1 0" fovy="50"/>
+    <geom class="chalk" pos="11 -3 0.001" size="17 0.035 0.001"/>
+    <geom class="chalk" pos="11 15 0.001" size="17 0.035 0.001"/>
+    <geom class="chalk" pos="-6 6 0.001" size="0.035 9 0.001"/>
+    <geom class="chalk" pos="28 6 0.001" size="0.035 9 0.001"/>
+    <!-- Gate frames use local +X as the scoring direction. G01 is crossed twice. -->
+    <frame name="arch_01" pos="3 0 0" euler="0 0 0">
+      <site name="gate_01" pos="0 0 1.1" class="marker"/>
+      <geom type="box" pos="0 -0.87 0.975" size="0.06 0.06 0.975" material="timing"/>
+      <geom type="box" pos="0 -0.87 0.04" size=".28 .13 .04" material="post"/>
+      <geom type="box" pos="0 -0.87 1.1" size=".065 .065 .10" material="chalk" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0.87 0.975" size="0.06 0.06 0.975" material="timing"/>
+      <geom type="box" pos="0 0.87 0.04" size=".28 .13 .04" material="post"/>
+      <geom type="box" pos="0 0.87 1.1" size=".065 .065 .10" material="chalk" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0 1.95" size=".07 .93 .07" material="timing"/>
+      <geom class="chalk" pos="-0.115 -1.035 0.006" size=".115 .115 .005" material="chalk"/>
+      <geom class="chalk" pos="-0.115 -0.805 0.006" size=".115 .115 .005" material="post"/>
+      <geom class="chalk" pos="-0.115 -0.575 0.006" size=".115 .115 .005" material="chalk"/>
+      <geom class="chalk" pos="-0.115 -0.345 0.006" size=".115 .115 .005" material="post"/>
+      <geom class="chalk" pos="-0.115 -0.115 0.006" size=".115 .115 .005" material="chalk"/>
+      <geom class="chalk" pos="-0.115 0.115 0.006" size=".115 .115 .005" material="post"/>
+      <geom class="chalk" pos="-0.115 0.345 0.006" size=".115 .115 .005" material="chalk"/>
+      <geom class="chalk" pos="-0.115 0.575 0.006" size=".115 .115 .005" material="post"/>
+      <geom class="chalk" pos="-0.115 0.805 0.006" size=".115 .115 .005" material="chalk"/>
+      <geom class="chalk" pos="-0.115 1.035 0.006" size=".115 .115 .005" material="post"/>
+      <geom class="chalk" pos="0.115 -1.035 0.006" size=".115 .115 .005" material="post"/>
+      <geom class="chalk" pos="0.115 -0.805 0.006" size=".115 .115 .005" material="chalk"/>
+      <geom class="chalk" pos="0.115 -0.575 0.006" size=".115 .115 .005" material="post"/>
+      <geom class="chalk" pos="0.115 -0.345 0.006" size=".115 .115 .005" material="chalk"/>
+      <geom class="chalk" pos="0.115 -0.115 0.006" size=".115 .115 .005" material="post"/>
+      <geom class="chalk" pos="0.115 0.115 0.006" size=".115 .115 .005" material="chalk"/>
+      <geom class="chalk" pos="0.115 0.345 0.006" size=".115 .115 .005" material="post"/>
+      <geom class="chalk" pos="0.115 0.575 0.006" size=".115 .115 .005" material="chalk"/>
+      <geom class="chalk" pos="0.115 0.805 0.006" size=".115 .115 .005" material="post"/>
+      <geom class="chalk" pos="0.115 1.035 0.006" size=".115 .115 .005" material="chalk"/>
+    </frame>
+    <frame name="arch_02" pos="10 1.8 0" euler="0 0 24">
+      <site name="gate_02" pos="0 0 1.15" class="marker"/>
+      <geom type="box" pos="0 -0.87 1" size="0.06 0.06 1" material="arch"/>
+      <geom type="box" pos="0 -0.87 0.04" size=".28 .13 .04" material="post"/>
+      <geom type="box" pos="0 -0.87 1.15" size=".065 .065 .10" material="chalk" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0.87 1" size="0.06 0.06 1" material="arch"/>
+      <geom type="box" pos="0 0.87 0.04" size=".28 .13 .04" material="post"/>
+      <geom type="box" pos="0 0.87 1.15" size=".065 .065 .10" material="chalk" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0 2" size=".07 .93 .07" material="arch"/>
+    </frame>
+    <frame name="arch_03" pos="16 0.6 0" euler="0 0 -24">
+      <site name="gate_03" pos="0 0 1" class="marker"/>
+      <geom type="box" pos="0 -0.87 0.925" size="0.06 0.06 0.925" material="arch"/>
+      <geom type="box" pos="0 -0.87 0.04" size=".28 .13 .04" material="post"/>
+      <geom type="box" pos="0 -0.87 1" size=".065 .065 .10" material="chalk" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0.87 0.925" size="0.06 0.06 0.925" material="arch"/>
+      <geom type="box" pos="0 0.87 0.04" size=".28 .13 .04" material="post"/>
+      <geom type="box" pos="0 0.87 1" size=".065 .065 .10" material="chalk" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0 1.85" size=".07 .93 .07" material="arch"/>
+    </frame>
+    <frame name="arch_04" pos="22 2.5 0" euler="0 0 35">
+      <site name="gate_04" pos="0 0 1.2" class="marker"/>
+      <geom type="box" pos="0 -0.87 1.025" size="0.06 0.06 1.025" material="arch"/>
+      <geom type="box" pos="0 -0.87 0.04" size=".28 .13 .04" material="post"/>
+      <geom type="box" pos="0 -0.87 1.2" size=".065 .065 .10" material="chalk" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0.87 1.025" size="0.06 0.06 1.025" material="arch"/>
+      <geom type="box" pos="0 0.87 0.04" size=".28 .13 .04" material="post"/>
+      <geom type="box" pos="0 0.87 1.2" size=".065 .065 .10" material="chalk" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0 2.05" size=".07 .93 .07" material="arch"/>
+    </frame>
+    <frame name="arch_05" pos="19 12 0" euler="0 0 166">
+      <site name="gate_05" pos="0 0 2.3" class="marker"/>
+      <geom type="box" pos="0 -0.87 1.575" size="0.06 0.06 1.575" material="rise"/>
+      <geom type="box" pos="0 -0.87 0.04" size=".28 .13 .04" material="post"/>
+      <geom type="box" pos="0 -0.87 2.3" size=".065 .065 .10" material="chalk" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0.87 1.575" size="0.06 0.06 1.575" material="rise"/>
+      <geom type="box" pos="0 0.87 0.04" size=".28 .13 .04" material="post"/>
+      <geom type="box" pos="0 0.87 2.3" size=".065 .065 .10" material="chalk" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0 3.15" size=".07 .93 .07" material="rise"/>
+      <geom type="box" pos="0 0 1.45" size=".06 .93 .06" material="rise"/>
+    </frame>
+    <frame name="arch_06" pos="12.5 8.4 0" euler="0 0 -146">
+      <site name="gate_06" pos="0 0 1.35" class="marker"/>
+      <geom type="box" pos="0 -0.87 1.1" size="0.06 0.06 1.1" material="arch"/>
+      <geom type="box" pos="0 -0.87 0.04" size=".28 .13 .04" material="post"/>
+      <geom type="box" pos="0 -0.87 1.35" size=".065 .065 .10" material="chalk" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0.87 1.1" size="0.06 0.06 1.1" material="arch"/>
+      <geom type="box" pos="0 0.87 0.04" size=".28 .13 .04" material="post"/>
+      <geom type="box" pos="0 0.87 1.35" size=".065 .065 .10" material="chalk" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0 2.2" size=".07 .93 .07" material="arch"/>
+    </frame>
+    <frame name="arch_07" pos="5.6 11.1 0" euler="0 0 154">
+      <site name="gate_07" pos="0 0 1.05" class="marker"/>
+      <geom type="box" pos="0 -0.87 0.95" size="0.06 0.06 0.95" material="arch"/>
+      <geom type="box" pos="0 -0.87 0.04" size=".28 .13 .04" material="post"/>
+      <geom type="box" pos="0 -0.87 1.05" size=".065 .065 .10" material="chalk" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0.87 0.95" size="0.06 0.06 0.95" material="arch"/>
+      <geom type="box" pos="0 0.87 0.04" size=".28 .13 .04" material="post"/>
+      <geom type="box" pos="0 0.87 1.05" size=".065 .065 .10" material="chalk" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0 1.9" size=".07 .93 .07" material="arch"/>
+    </frame>
+    <site name="gate_08" pos="3 0 1.1" class="marker"/>
+    <!-- Outside flag for the east hairpin. -->
+    <geom name="turn_pole" type="cylinder" pos="23.4 7.5 1.65" size=".055 1.65" material="post"/>
+    <geom name="turn_flag" type="box" pos="23.11 7.5 2.8" size=".29 .035 .5" material="rise"/>
+    <!-- Reference pilot route. Each waypoint's local +X sets its FPV heading. -->
+    <site name="wp_01" pos="0 0 1.1" euler="0 0 0" class="marker"/>
+    <site name="wp_02" pos="1.85 0 1.1" euler="0 0 0" class="marker"/>
+    <site name="wp_03" pos="4.15 0 1.1" euler="0 0 0" class="marker"/>
+    <site name="wp_04" pos="8.949 1.332 1.15" euler="0 0 24" class="marker"/>
+    <site name="wp_05" pos="11.051 2.268 1.15" euler="0 0 24" class="marker"/>
+    <site name="wp_06" pos="14.949 1.068 1" euler="0 0 -24" class="marker"/>
+    <site name="wp_07" pos="17.051 0.132 1" euler="0 0 -24" class="marker"/>
+    <site name="wp_08" pos="21.058 1.84 1.2" euler="0 0 35" class="marker"/>
+    <site name="wp_09" pos="22.942 3.16 1.2" euler="0 0 35" class="marker"/>
+    <site name="wp_10" pos="25.1 5.9 1.45" euler="0 0 62" class="marker"/>
+    <site name="wp_11" pos="25.6 8.05 1.65" euler="0 0 90" class="marker"/>
+    <site name="wp_12" pos="24.6 9.95 1.85" euler="0 0 126" class="marker"/>
+    <site name="wp_13" pos="22.45 11.15 2.1" euler="0 0 157" class="marker"/>
+    <site name="wp_14" pos="20.116 11.722 2.3" euler="0 0 166" class="marker"/>
+    <site name="wp_15" pos="17.884 12.278 2.3" euler="0 0 166" class="marker"/>
+    <site name="wp_16" pos="13.453 9.043 1.35" euler="0 0 -146" class="marker"/>
+    <site name="wp_17" pos="11.547 7.757 1.35" euler="0 0 -146" class="marker"/>
+    <site name="wp_18" pos="6.634 10.596 1.05" euler="0 0 154" class="marker"/>
+    <site name="wp_19" pos="4.566 11.604 1.05" euler="0 0 154" class="marker"/>
+    <site name="wp_20" pos="0.65 12.15 1.05" euler="0 0 173" class="marker"/>
+    <site name="wp_21" pos="-2.35 11 1.1" euler="0 0 -155" class="marker"/>
+    <site name="wp_22" pos="-4.25 8.1 1.15" euler="0 0 -119" class="marker"/>
+    <site name="wp_23" pos="-4.35 4.45 1.15" euler="0 0 -91" class="marker"/>
+    <site name="wp_24" pos="-2.9 1.55 1.1" euler="0 0 -58" class="marker"/>
+    <site name="wp_25" pos="-0.55 0.1 1.1" euler="0 0 -18" class="marker"/>
+    <site name="wp_26" pos="4.15 0 1.1" euler="0 0 0" class="marker"/>
+    <!-- Pairs of chalk strokes point along the race line between gates. -->
+    <frame pos="6.8 0.72 0.008" euler="0 0 15">
+      <geom class="chalk" type="capsule" fromto="-0.28 -0.23 0 0.18 0 0" size=".035"/>
+      <geom class="chalk" type="capsule" fromto="-0.28 0.23 0 0.18 0 0" size=".035"/>
+    </frame>
+    <frame pos="12.9 1.55 0.008" euler="0 0 -13">
+      <geom class="chalk" type="capsule" fromto="-0.28 -0.23 0 0.18 0 0" size=".035"/>
+      <geom class="chalk" type="capsule" fromto="-0.28 0.23 0 0.18 0 0" size=".035"/>
+    </frame>
+    <frame pos="19 1.38 0.008" euler="0 0 23">
+      <geom class="chalk" type="capsule" fromto="-0.28 -0.23 0 0.18 0 0" size=".035"/>
+      <geom class="chalk" type="capsule" fromto="-0.28 0.23 0 0.18 0 0" size=".035"/>
+    </frame>
+    <frame pos="25.35 7.25 0.008" euler="0 0 86">
+      <geom class="chalk" type="capsule" fromto="-0.28 -0.23 0 0.18 0 0" size=".035"/>
+      <geom class="chalk" type="capsule" fromto="-0.28 0.23 0 0.18 0 0" size=".035"/>
+    </frame>
+    <frame pos="21 11.47 0.008" euler="0 0 166">
+      <geom class="chalk" type="capsule" fromto="-0.28 -0.23 0 0.18 0 0" size=".035"/>
+      <geom class="chalk" type="capsule" fromto="-0.28 0.23 0 0.18 0 0" size=".035"/>
+    </frame>
+    <frame pos="15.9 10.15 0.008" euler="0 0 -149">
+      <geom class="chalk" type="capsule" fromto="-0.28 -0.23 0 0.18 0 0" size=".035"/>
+      <geom class="chalk" type="capsule" fromto="-0.28 0.23 0 0.18 0 0" size=".035"/>
+    </frame>
+    <frame pos="9.1 9.65 0.008" euler="0 0 153">
+      <geom class="chalk" type="capsule" fromto="-0.28 -0.23 0 0.18 0 0" size=".035"/>
+      <geom class="chalk" type="capsule" fromto="-0.28 0.23 0 0.18 0 0" size=".035"/>
+    </frame>
+    <frame pos="0.45 12.02 0.008" euler="0 0 175">
+      <geom class="chalk" type="capsule" fromto="-0.28 -0.23 0 0.18 0 0" size=".035"/>
+      <geom class="chalk" type="capsule" fromto="-0.28 0.23 0 0.18 0 0" size=".035"/>
+    </frame>
+    <frame pos="-4.28 6.3 0.008" euler="0 0 -92">
+      <geom class="chalk" type="capsule" fromto="-0.28 -0.23 0 0.18 0 0" size=".035"/>
+      <geom class="chalk" type="capsule" fromto="-0.28 0.23 0 0.18 0 0" size=".035"/>
+    </frame>
+    <frame pos="-1.76 0.82 0.008" euler="0 0 -33">
+      <geom class="chalk" type="capsule" fromto="-0.28 -0.23 0 0.18 0 0" size=".035"/>
+      <geom class="chalk" type="capsule" fromto="-0.28 0.23 0 0.18 0 0" size=".035"/>
+    </frame>
+    <include file="airframe.xml"/>
+  </worldbody>
+  <include file="propulsion.xml"/>
+</mujoco>

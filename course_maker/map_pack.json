@@ -3,8 +3,8 @@
     "id": "first_footing",
     "title": "First Footing",
     "difficulty": "beginner",
-    "description": "Find your feet on a wide deck or beam, try three 45° pads or take a low ridge, then choose a long jump or a crosswind.",
-    "stages": [[7.2, 0.0, "walkway", "balance"], [7.6, 0.7, "bank_jump", "climb"], [8.3, -0.7, "leap", "wind"]]
+    "description": "Find your feet on a wide deck or beam, try three 45° pads or a low ridge, then finish with diagonal zigzag jumps or a crosswind.",
+    "stages": [[7.2, 0.0, "walkway", "balance"], [7.6, 0.7, "bank_jump", "climb"], [8.3, -0.7, "zigzag_jump", "wind"]]
   },
   {
     "id": "frost_fork",
@@ -59,8 +59,8 @@
     "id": "needle_and_sail",
     "title": "Needle and Sail",
     "difficulty": "intermediate",
-    "description": "Alternate lateral balance and gust timing, then choose between a long airborne crossing and two smaller hops.",
-    "stages": [[7.8, -0.4, "balance", "wind"], [8.3, 1.3, "ice", "rollers"], [8.5, 0.2, "wind", "bank_jump"], [9.4, -1.0, "leap", "precision"]]
+    "description": "Start on a balance beam or diagonal zigzag pads, then finish with a long airborne crossing or two smaller hops.",
+    "stages": [[7.8, -0.4, "balance", "zigzag_jump"], [8.3, 1.3, "ice", "rollers"], [8.5, 0.2, "wind", "bank_jump"], [9.4, -1.0, "leap", "precision"]]
   },
   {
     "id": "thaw_line",
@@ -94,8 +94,8 @@
     "id": "cannon_run",
     "title": "Cannon Run",
     "difficulty": "advanced",
-    "description": "Three rolling alleys shift across the decks. Take the bypasses to trade ball timing for a long jump, ice, or crosswind.",
-    "stages": [[9.3, -1.0, "rollers", "leap"], [8.0, 0.3, "bank_jump", "precision"], [8.9, 1.3, "ice", "rollers"], [8.6, 0.8, "rollers", "wind"], [9.1, -1.3, "balance", "climb"]]
+    "description": "Three rolling alleys shift across the decks before the final choice between diagonal jumps and a climb.",
+    "stages": [[9.3, -1.0, "rollers", "leap"], [8.0, 0.3, "bank_jump", "precision"], [8.9, 1.3, "ice", "rollers"], [8.6, 0.8, "rollers", "wind"], [9.1, -1.3, "zigzag_jump", "climb"]]
   },
   {
     "id": "fault_steps",
@@ -136,7 +136,7 @@
     "id": "summit_gauntlet",
     "title": "Summit Gauntlet",
     "difficulty": "expert",
-    "description": "Seven forks run through every obstacle type, from an icy climb choice to a final decision between two narrow hops and a full leap.",
-    "stages": [[9.1, 1.3, "climb", "ice"], [9.7, 1.1, "leap", "rollers"], [8.6, 0.6, "balance", "wind"], [9.2, -0.7, "bank", "precision"], [9.3, -1.3, "rollers", "ice"], [8.9, -1.2, "bank_jump", "climb"], [10.5, 0.9, "precision", "leap"]]
+    "description": "Seven forks include an icy climb, a choice between a continuous bank and a diagonal zigzag, and a final choice between two narrow hops and a full leap.",
+    "stages": [[9.1, 1.3, "climb", "ice"], [9.7, 1.1, "leap", "rollers"], [8.6, 0.6, "balance", "wind"], [9.2, -0.7, "bank", "zigzag_jump"], [9.3, -1.3, "rollers", "ice"], [8.9, -1.2, "bank_jump", "climb"], [10.5, 0.9, "precision", "leap"]]
   }
 ]

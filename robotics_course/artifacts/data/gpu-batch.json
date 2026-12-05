@@ -1,0 +1,200 @@
+[
+  {
+    "worlds": 32,
+    "control_frames": 64,
+    "wall_s": 5.275860705000014,
+    "gpu_physics_steps_per_s": 3881.8310689269697,
+    "policy_frames_per_s": 388.18310689269697,
+    "gpu_survivors": 32,
+    "cpu_verified_candidates": [
+      {
+        "worker": 1,
+        "gpu_max_x": -0.5668575763702393,
+        "cpu_x": -0.5309040938566958,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 25,
+        "gpu_max_x": -0.5842938423156738,
+        "cpu_x": -0.5503641430382724,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 27,
+        "gpu_max_x": -0.6400371193885803,
+        "cpu_x": -0.60496207502523,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 9,
+        "gpu_max_x": -0.674604594707489,
+        "cpu_x": -0.6394562421686744,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 22,
+        "gpu_max_x": -0.7577641010284424,
+        "cpu_x": -0.7324242360264783,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 6,
+        "gpu_max_x": -0.890020489692688,
+        "cpu_x": -0.862660997470141,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 8,
+        "gpu_max_x": -0.8992345333099365,
+        "cpu_x": -0.8740590466187563,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 31,
+        "gpu_max_x": -0.9419138431549072,
+        "cpu_x": -0.9193719740896502,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      }
+    ]
+  },
+  {
+    "worlds": 128,
+    "control_frames": 64,
+    "wall_s": 19.83941393300006,
+    "gpu_physics_steps_per_s": 4129.154231906904,
+    "policy_frames_per_s": 412.91542319069043,
+    "gpu_survivors": 128,
+    "cpu_verified_candidates": [
+      {
+        "worker": 37,
+        "gpu_max_x": -0.5359922051429749,
+        "cpu_x": -0.49132985837156196,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 25,
+        "gpu_max_x": -0.5437908172607422,
+        "cpu_x": -0.5043421161244809,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 73,
+        "gpu_max_x": -0.5486587882041931,
+        "cpu_x": -0.5062545918214638,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 127,
+        "gpu_max_x": -0.5506173372268677,
+        "cpu_x": -0.5097540473984872,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 54,
+        "gpu_max_x": -0.5900025367736816,
+        "cpu_x": -0.5563506345429675,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 22,
+        "gpu_max_x": -0.6029382348060608,
+        "cpu_x": -0.5689283118276987,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 109,
+        "gpu_max_x": -0.6053993701934814,
+        "cpu_x": -0.5690790260891969,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 53,
+        "gpu_max_x": -0.6113950610160828,
+        "cpu_x": -0.5785365141446276,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      }
+    ]
+  },
+  {
+    "worlds": 512,
+    "control_frames": 64,
+    "wall_s": 96.67684249500007,
+    "gpu_physics_steps_per_s": 3389.4363070137188,
+    "policy_frames_per_s": 338.9436307013719,
+    "gpu_survivors": 512,
+    "cpu_verified_candidates": [
+      {
+        "worker": 145,
+        "gpu_max_x": -0.5130149126052856,
+        "cpu_x": -0.4755819890765139,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 225,
+        "gpu_max_x": -0.5160857439041138,
+        "cpu_x": -0.46973901443953625,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 261,
+        "gpu_max_x": -0.5178692936897278,
+        "cpu_x": -0.47006282336791555,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 21,
+        "gpu_max_x": -0.520352840423584,
+        "cpu_x": -0.4755670762278361,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 460,
+        "gpu_max_x": -0.521213173866272,
+        "cpu_x": -0.4781223033487628,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 184,
+        "gpu_max_x": -0.5233051776885986,
+        "cpu_x": -0.4830984049745238,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 239,
+        "gpu_max_x": -0.5344956517219543,
+        "cpu_x": -0.49216427874458507,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      },
+      {
+        "worker": 506,
+        "gpu_max_x": -0.5345257520675659,
+        "cpu_x": -0.4917364829492873,
+        "cpu_gate": 0,
+        "cpu_fell": false
+      }
+    ]
+  }
+]

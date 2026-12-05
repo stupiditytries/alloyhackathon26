@@ -1,0 +1,10 @@
+{
+  "map_id": "kite_yard",
+  "scene_sha256": "308e6be565d9753b1bca5f154a7378be7b799d420bf3a13e5609750946ae8f26",
+  "stages": [
+    {"route_id": "s01_left_walkway", "controls": {"speed": 0.72}},
+    {"route_id": "s02_right_bank", "bank_steering": true,
+     "controls": {"speed": 0.55, "steer_gain": 2.1, "lateral_cap": 0.38, "cross_damping": 0.65}},
+    {"route_id": "s03_left_wind", "controls": {"speed": 0.55}}
+  ]
+}

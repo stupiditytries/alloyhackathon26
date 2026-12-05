@@ -1,0 +1,55 @@
+{
+  "version": 2,
+  "runs": [
+    {
+      "run_id": "7d458f2e08d04ee790ebb06dd35374b1",
+      "course_id": "first_footing",
+      "course_revision": "129538f169eb68786c9ce9dae94c534689f3b8289a82829ec2d53c0cd4ad8281",
+      "map_source_revision": "e1b559efc5cc160825674bca7f24476887f62b32",
+      "source_revision": "97faf88470ee5658802f1a820dca09ecb746196c",
+      "policy_source_revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+      "engine": "MuJoCo 4.1.0 on Antioch",
+      "antioch_revision": "rev-86e68e3fcc7f4621bfd31144c518ccd2a770c714da04fdd18ce1f6c01e166b7e",
+      "antioch_source_bundle": "src-9102ddf9e1addfb0f924ca9b87d0d29255276a689d8cc30a3edc961c6d069394",
+      "cohort": "matched_friction",
+      "finished": true,
+      "outcome": "finished",
+      "time_s": 87.24,
+      "seed": 101,
+      "conditions": {
+        "profile": "default_course_surface",
+        "friction_coefficient": 0.8,
+        "wind_profile": "authored_gust_phase_offset",
+        "gust_phase_offset_s": 2.905760662522823
+      },
+      "planned_route_ids": [
+        "s01_right_walkway",
+        "s02_left_climb",
+        "s03_left_wind"
+      ],
+      "actual_route_ids": [
+        "s01_right_walkway",
+        "s02_left_climb",
+        "s03_left_wind"
+      ],
+      "route_ids": [
+        "s01_right_walkway",
+        "s02_left_climb",
+        "s03_left_wind"
+      ],
+      "source_url": "https://console.antioch.com/scenarios/7d458f2e08d04ee790ebb06dd35374b1?org_id=org_HnzN6KJUhcYpReO2",
+      "trajectory": "trajectory.json",
+      "events": "events.json",
+      "scene_metadata": "../../scenes/129538f169eb68786c9ce9dae94c534689f3b8289a82829ec2d53c0cd4ad8281.run.json",
+      "mission_url": null,
+      "video_url": null,
+      "mcap": null,
+      "last_contact_gate": "finish",
+      "effective_default_contact_coefficients": [
+        0.8
+      ],
+      "sweep_id": "65c2e6d6cffa422a83ed26ae9386cd41",
+      "draw_id": "gust-101"
+    }
+  ]
+}
