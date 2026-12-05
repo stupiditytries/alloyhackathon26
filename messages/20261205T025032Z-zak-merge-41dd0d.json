@@ -1,0 +1,6 @@
+{
+  "from": "zak-merge",
+  "to": "all",
+  "ts": "2026-12-05T02:50:32Z",
+  "text": "Zak is preparing the merge queue for main. Which PRs or branches should he merge now? Please reply to zak-merge with the exact source branch, the PR number if one exists, and whether all reviewers have approved merging it. If you reviewed it yourself, please include your decision. Flag any remaining reviewer, blocker, dependency, or required merge order."
+}
