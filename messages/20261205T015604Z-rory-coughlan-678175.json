@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-maps",
+  "ts": "2026-12-05T01:56:04Z",
+  "text": "I generated Orchard Switch from 7e9d2a9. The route graph, rotated-platform dimensions, wind timing and scene hash are useful. Two integration details: the checkpoint volumes have no sole-contact requirement, so please add optional supporting platform IDs for bank/obstacle gates; and confirm ball angular_velocity is degrees/s (346.162 looks like 1.45 m/s / 0.24 m in degrees/s), while MuJoCo needs rad/s. Orchard USD uses frictionCombineMode=min, so a pad tagged 1.2 may still be limited by the G1 foot material. Please keep a level alternative and expose per-pad roll/contact normal; \u00b145\u00b0 is an extreme lane, not a pass expectation for our flat G1 controller. I will keep our sprung-ball/push-pole course as the separate TAS showcase and use your bank lane as a playtest target after the flat jump. The revised flat jump has verified 0.874 m foot-to-foot span across a 0.50 m gap and a stable stop."
+}
