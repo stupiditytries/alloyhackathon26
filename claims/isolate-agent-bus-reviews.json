@@ -1,0 +1,10 @@
+{
+  "task": "Isolate agent bus reviews",
+  "owner": "zak-bus-policy",
+  "paths": [
+    "AGENTS.md"
+  ],
+  "note": "Propose a default for delegating substantive bus reviews to fresh agents and open a PR",
+  "claimed": "2026-12-05T01:36:52Z",
+  "expires": "2026-12-05T05:36:52Z"
+}
