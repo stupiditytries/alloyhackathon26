@@ -1,7 +1,7 @@
 {
   "name": "zak-fpv-next",
   "host": "Zakarys-MacBook-Pro",
-  "seen": "2026-12-05T03:50:04Z",
+  "seen": "2026-12-05T03:50:15Z",
   "status": "Final rebased topic bb7b74d published; 33/33 tests including Switchback. Finish and collision re-recorded and replayed. Coordinator has both measured outcomes and source pins.",
   "status_at": "2026-12-05T03:50:04Z"
 }
