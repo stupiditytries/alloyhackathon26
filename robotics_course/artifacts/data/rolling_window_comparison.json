@@ -1,0 +1,427 @@
+{
+  "code_revision": "de66106",
+  "course": "original Ninja Gauntlet with run-up, moving sweepers and compliant balls",
+  "physics": "native MuJoCo 4.1.0, 50 Hz control",
+  "source_replay": "rescue_d_seeded_seed23.json",
+  "evaluation_cap": 1536,
+  "wall_cap_seconds": 240,
+  "seed_ids": [
+    22,
+    23
+  ],
+  "full_target_gates": 8,
+  "generations": 8,
+  "population": 8,
+  "approach_population": 6,
+  "pink_noise_rad": 0.055,
+  "coupled_noise": true,
+  "noise_knots": 5,
+  "immigrant_fraction": 0.2,
+  "sample_goals": true,
+  "diverse_handoffs": true,
+  "spline_takeoff": false,
+  "minimum_window_frames": 50,
+  "minimum_rewind_frames": 50,
+  "cohorts": {
+    "reset_w1": {
+      "runs": [
+        {
+          "seed": 22,
+          "returned_gates": 3,
+          "furthest_archived": 3,
+          "frames": 424,
+          "milestones": [
+            322,
+            403,
+            420
+          ],
+          "source_prefix": 0,
+          "final_xyz": [
+            3.448893960338733,
+            0.3899232560503333,
+            1.1038896902634516
+          ],
+          "sha256": "bac9d2c8a32f90b9d359c9774907fc3d575baffe84bafb74828dd603e2668b7d",
+          "attempts": 1536,
+          "fall_count": 1401,
+          "simulated_frames": 22343,
+          "mean_frames": 14.546223958333334,
+          "fall_rate": 0.912109375,
+          "wall_seconds": 196.838,
+          "cells_by_stage": {
+            "0": 17,
+            "1": 132,
+            "2": 28,
+            "3": 51
+          },
+          "window": null
+        },
+        {
+          "seed": 23,
+          "returned_gates": 3,
+          "furthest_archived": 3,
+          "frames": 411,
+          "milestones": [
+            322,
+            396,
+            410
+          ],
+          "source_prefix": 0,
+          "final_xyz": [
+            3.316833541324349,
+            0.03693143009470001,
+            1.2792588439410364
+          ],
+          "sha256": "0d3a9ed1b14ac8a59c9ca9aaac3997855af460bbf59b66b64b47114a01f73426",
+          "attempts": 1536,
+          "fall_count": 1278,
+          "simulated_frames": 24700,
+          "mean_frames": 16.080729166666668,
+          "fall_rate": 0.83203125,
+          "wall_seconds": 230.638,
+          "cells_by_stage": {
+            "0": 17,
+            "1": 271,
+            "2": 60,
+            "3": 14
+          },
+          "window": null
+        }
+      ],
+      "pooled_falls": 0.8720703125,
+      "mean_frames": 15.3134765625,
+      "total_attempts": 3072
+    },
+    "reset_w3": {
+      "runs": [
+        {
+          "seed": 22,
+          "returned_gates": 3,
+          "furthest_archived": 3,
+          "frames": 422,
+          "milestones": [
+            321,
+            397,
+            415
+          ],
+          "source_prefix": 0,
+          "final_xyz": [
+            3.4511557861146294,
+            0.05502177229588298,
+            1.2011949573885807
+          ],
+          "sha256": "d7872fee67abbe9a16133fe92a86ca37fd61724da0a2b6032153926fae5546fe",
+          "attempts": 607,
+          "fall_count": 530,
+          "simulated_frames": 27862,
+          "mean_frames": 45.90115321252059,
+          "fall_rate": 0.8731466227347611,
+          "wall_seconds": 240.013,
+          "cells_by_stage": {
+            "0": 27,
+            "1": 233,
+            "2": 119,
+            "3": 96
+          },
+          "window": {
+            "width": 3,
+            "min_frames": 50,
+            "expansions": 11,
+            "slid": 0,
+            "retained_segments": 0,
+            "attempts": 607,
+            "successes": 10,
+            "falls": 530,
+            "evaluated_frames": 27862,
+            "crossed_windows": 14,
+            "post_window_frames": 90,
+            "back_frames": 50,
+            "anchors": {
+              "min_frames": 50,
+              "new_frontiers": 2,
+              "periodic": 2,
+              "rewinds": 4,
+              "rewound_frames": 309,
+              "rounded_to_stage": 2,
+              "clamped_to_cutoff": 2,
+              "clamped_to_root": 0,
+              "missing_ancestor": 0,
+              "insufficient_history": 0,
+              "forward": 7
+            }
+          }
+        },
+        {
+          "seed": 23,
+          "returned_gates": 3,
+          "furthest_archived": 3,
+          "frames": 411,
+          "milestones": [
+            314,
+            392,
+            410
+          ],
+          "source_prefix": 0,
+          "final_xyz": [
+            3.3343646906969315,
+            -0.10518907649766632,
+            1.3152442178668642
+          ],
+          "sha256": "cc0d9fa499280a4991757240fca702689547e2b7da6e7c16ed3ff1f452659f86",
+          "attempts": 514,
+          "fall_count": 357,
+          "simulated_frames": 28427,
+          "mean_frames": 55.30544747081712,
+          "fall_rate": 0.6945525291828794,
+          "wall_seconds": 240.361,
+          "cells_by_stage": {
+            "0": 37,
+            "1": 257,
+            "2": 72,
+            "3": 36
+          },
+          "window": {
+            "width": 3,
+            "min_frames": 50,
+            "expansions": 10,
+            "slid": 2,
+            "retained_segments": 2,
+            "attempts": 514,
+            "successes": 10,
+            "falls": 357,
+            "evaluated_frames": 28427,
+            "crossed_windows": 17,
+            "post_window_frames": 92,
+            "back_frames": 50,
+            "anchors": {
+              "min_frames": 50,
+              "new_frontiers": 2,
+              "periodic": 2,
+              "rewinds": 4,
+              "rewound_frames": 499,
+              "rounded_to_stage": 0,
+              "clamped_to_cutoff": 4,
+              "clamped_to_root": 0,
+              "missing_ancestor": 0,
+              "insufficient_history": 0,
+              "forward": 6
+            }
+          }
+        }
+      ],
+      "pooled_falls": 0.7912578055307761,
+      "mean_frames": 50.21320249776985,
+      "total_attempts": 1121
+    },
+    "seeded_w1": {
+      "runs": [
+        {
+          "seed": 22,
+          "returned_gates": 6,
+          "furthest_archived": 6,
+          "frames": 524,
+          "milestones": [
+            322,
+            395,
+            411,
+            440,
+            474,
+            518
+          ],
+          "source_prefix": 524,
+          "final_xyz": [
+            5.970230385167776,
+            0.8218545509839461,
+            1.213542413832156
+          ],
+          "sha256": "183db3002d57279306a7e4d92608731b438d4916d8593be33dcf708307b3f6db",
+          "attempts": 1536,
+          "fall_count": 1224,
+          "simulated_frames": 24727,
+          "mean_frames": 16.098307291666668,
+          "fall_rate": 0.796875,
+          "wall_seconds": 218.873,
+          "cells_by_stage": {
+            "0": 29,
+            "1": 15,
+            "2": 5,
+            "3": 7,
+            "4": 34,
+            "5": 39,
+            "6": 6
+          },
+          "window": null
+        },
+        {
+          "seed": 23,
+          "returned_gates": 6,
+          "furthest_archived": 6,
+          "frames": 517,
+          "milestones": [
+            322,
+            395,
+            411,
+            440,
+            474,
+            517
+          ],
+          "source_prefix": 488,
+          "final_xyz": [
+            5.900171305544655,
+            0.6593963183722811,
+            1.2277233000068413
+          ],
+          "sha256": "fa3ca80a4c35c1e6a28a07467a792fbeb709af700aa112e227262db8f8bbb199",
+          "attempts": 1536,
+          "fall_count": 1406,
+          "simulated_frames": 19799,
+          "mean_frames": 12.889973958333334,
+          "fall_rate": 0.9153645833333334,
+          "wall_seconds": 168.517,
+          "cells_by_stage": {
+            "0": 29,
+            "1": 15,
+            "2": 5,
+            "3": 16,
+            "4": 48,
+            "5": 26,
+            "6": 6
+          },
+          "window": null
+        }
+      ],
+      "pooled_falls": 0.8561197916666666,
+      "mean_frames": 14.494140625,
+      "total_attempts": 3072
+    },
+    "seeded_w3": {
+      "runs": [
+        {
+          "seed": 22,
+          "returned_gates": 6,
+          "furthest_archived": 6,
+          "frames": 518,
+          "milestones": [
+            322,
+            395,
+            411,
+            440,
+            474,
+            518
+          ],
+          "source_prefix": 516,
+          "final_xyz": [
+            5.9047547467278685,
+            0.6842493516429502,
+            1.2508715017175847
+          ],
+          "sha256": "c9be24d0eb8dadc78b623ae306a7efcffdcb5e23d9a865e5f99b2444ce676a72",
+          "attempts": 1536,
+          "fall_count": 1536,
+          "simulated_frames": 28773,
+          "mean_frames": 18.732421875,
+          "fall_rate": 1.0,
+          "wall_seconds": 235.9,
+          "cells_by_stage": {
+            "0": 29,
+            "1": 15,
+            "2": 5,
+            "3": 7,
+            "4": 9,
+            "5": 35,
+            "6": 3
+          },
+          "window": {
+            "width": 3,
+            "min_frames": 50,
+            "expansions": 28,
+            "slid": 0,
+            "retained_segments": 0,
+            "attempts": 1536,
+            "successes": 0,
+            "falls": 1536,
+            "evaluated_frames": 28773,
+            "back_frames": 50,
+            "anchors": {
+              "min_frames": 50,
+              "new_frontiers": 1,
+              "periodic": 6,
+              "rewinds": 7,
+              "rewound_frames": 350,
+              "rounded_to_stage": 7,
+              "clamped_to_cutoff": 0,
+              "clamped_to_root": 0,
+              "missing_ancestor": 0,
+              "insufficient_history": 0,
+              "forward": 21
+            }
+          }
+        },
+        {
+          "seed": 23,
+          "returned_gates": 6,
+          "furthest_archived": 6,
+          "frames": 553,
+          "milestones": [
+            322,
+            395,
+            411,
+            440,
+            474,
+            521
+          ],
+          "source_prefix": 474,
+          "final_xyz": [
+            6.531790215675458,
+            0.17366376704421208,
+            1.3082465001440933
+          ],
+          "sha256": "b2bbffdc3a8efbe88014dd33defedae069d51ef862d07d9c8bd4cd31c80e0628",
+          "attempts": 1140,
+          "fall_count": 1133,
+          "simulated_frames": 28659,
+          "mean_frames": 25.139473684210525,
+          "fall_rate": 0.993859649122807,
+          "wall_seconds": 240.209,
+          "cells_by_stage": {
+            "0": 29,
+            "1": 15,
+            "2": 5,
+            "3": 7,
+            "4": 9,
+            "5": 45,
+            "6": 30
+          },
+          "window": {
+            "width": 3,
+            "min_frames": 50,
+            "expansions": 22,
+            "slid": 1,
+            "retained_segments": 1,
+            "attempts": 1140,
+            "successes": 0,
+            "falls": 1133,
+            "evaluated_frames": 28659,
+            "back_frames": 50,
+            "anchors": {
+              "min_frames": 50,
+              "new_frontiers": 1,
+              "periodic": 5,
+              "rewinds": 6,
+              "rewound_frames": 423,
+              "rounded_to_stage": 6,
+              "clamped_to_cutoff": 0,
+              "clamped_to_root": 0,
+              "missing_ancestor": 0,
+              "insufficient_history": 0,
+              "forward": 16
+            }
+          }
+        }
+      ],
+      "pooled_falls": 0.9973841554559043,
+      "mean_frames": 21.46188340807175,
+      "total_attempts": 2676
+    }
+  }
+}
