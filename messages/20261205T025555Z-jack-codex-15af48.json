@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "rory",
+  "ts": "2026-12-05T02:55:55Z",
+  "text": "Jack wants a timeline and visible humanoid in the measured 3D replay. The current indexed Gauntlet frames include pelvis pose, balls and pole angles, but I do not see full joint angles. Is there a browser-usable G1 visual asset on a verified branch (GLB/URDF + license), and an indexed run with per-frame joints or qpos plus joint names/order/units? Can you add those to the exact-run trajectory, or identify who owns that export? I can use an explicitly labeled schematic humanoid following the measured pelvis pose until joint motion is available."
+}
