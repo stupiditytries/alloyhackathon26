@@ -113,10 +113,20 @@ The next skill target is two consecutive airborne transfers.
 The practice replay [transfer audit](practice/transfers.py) identifies
 adjacent, unambiguous source-to-target contacts separated by controller
 samples with no foot support. It reports the observed duration and the
-length of target support. It cannot identify the landing foot or resolve
-contacts within a 20 ms tick. The next airborne benchmark needs per-foot
-contact and impulse logging over the physics substeps. No airborne credit
+length of target support. New practice replays also record which foot first
+touched each target. Contact changes within a 20 ms tick still require
+physics-substep measurements. No airborne credit
 is inferred from a horizontal distance or from the usual course gate count.
+
+The first practice limb directive is enabled with `--bank-step`. It observes
+each ankle's world orientation and the actual support surface for each foot.
+It rotates a loaded ankle toward the bank under that foot. For a free foot
+it adjusts ankle roll toward the upcoming surface and coordinates hip, knee
+and ankle flexion for clearance. With alternating 10° banks and 3 cm gaps,
+the selected trial touched two ordered tiles before falling. The right foot
+first touched tile one at frame 55 and tile two at frame 116. The sweep at
+45° reached one tile. [Limb controller](practice/controller.py) and
+[10° contact history](../artifacts/data/practice_bank_step_10.json).
 
 The comparison should use the same routes, targets, resets and simulator
 budget for the stock waypoint follower, fresh directive parameters and

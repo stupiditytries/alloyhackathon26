@@ -8,20 +8,28 @@ import numpy as np
 # heading gain, and uphill landing offset (m).
 BOUNDS = np.array([[.34, 1.05], [.18, .62], [1.1, 3.4], [.10, .65], [.65, 2.4], [-.045, .10]])
 NOMINAL = np.array([.62, .36, 2.1, .32, 1.35, .025])
+# Fraction of ankle-roll error to correct and extra flexion of the free knee, in radians.
+BANK_BOUNDS = np.array([[.12, .85], [.04, .42]])
 
 
 class PracticeController:
-    def __init__(self, course, prefixes, archive, straight=False):
+    def __init__(self, course, prefixes, archive, straight=False, bank_step=False):
         self.course = course
         self.prefixes = prefixes
         self.archive = archive
         self.straight = straight
+        self.bank_step = bank_step
         self.tape = []
         stages = course.stages
         self.gate_x = np.array([s["gate_x"] for s in stages])
         self.marker = np.array([s["marker"][:2] for s in stages])
         self.roll = np.radians([s["roll_degrees"] for s in stages])
-        self.knees = [course.qpos_ids[course.joint_index[f"{side}_knee_joint"]] for side in ("left", "right")]
+        self.stage_mask = np.asarray(course.stage_mask)
+        self.surface_angles = [(1 << course.supports[course.model.geom(s["id"]).id],
+                                math.radians(s["roll_degrees"])) for s in course.atlas["surfaces"]]
+        self.leg = {joint: [course.joint_index[f"{side}_{joint}_joint"] for side in ("left", "right")]
+                    for joint in ("hip_pitch","knee","ankle_pitch","ankle_roll")}
+        self.knees = course.qpos_ids[self.leg["knee"]]
         start = course.data.qpos[:2]
         self.path = np.vstack((start, self.marker))
         if np.any(np.diff(self.path[:, 0]) <= 0):
@@ -33,7 +41,7 @@ class PracticeController:
         q, v = obs["qpos"], obs["qvel"]
         stages = obs["stage"]
         index = np.minimum(stages, len(self.marker) - 1)
-        speed, lookahead, lateral_gain, damping, turn, uphill_offset = genes.T
+        speed, lookahead, lateral_gain, damping, turn, uphill_offset = genes[:, :6].T
         qw, qx, qy, qz = q[:, 3:7].T
         yaw = np.arctan2(2*(qw*qz + qx*qy), 1 - 2*(qy*qy + qz*qz))
         roll = np.arctan2(2*(qw*qx + qy*qz), 1 - 2*(qx*qx + qy*qy))
@@ -55,6 +63,30 @@ class PracticeController:
         else:
             command = np.column_stack((vx*np.cos(yaw) + vy*np.sin(yaw),
                                        np.clip(-vx*np.sin(yaw) + vy*np.cos(yaw), -.32, .32), omega))
+        if self.bank_step:
+            # Match each loaded foot to its own supporting surface. Airborne
+            # feet instead orient towards the face they are about to meet.
+            foot_support = obs["foot_support"]
+            feet = obs["foot_quat"]
+            w, fx, fy, fz = np.moveaxis(feet, 2, 0)
+            foot_roll = np.arctan2(2*(w*fx + fy*fz), 1 - 2*(fx*fx + fy*fy))
+            target_roll = np.broadcast_to(self.roll[index, None], foot_support.shape).copy()
+            # A straddling foot can touch two surfaces. Prefer the intended
+            # stage if that foot is already in contact with it.
+            for bit, angle in self.surface_angles:
+                target_roll = np.where(foot_support & bit, angle, target_roll)
+            on_target = (foot_support & self.stage_mask[index, None]) != 0
+            target_roll = np.where(on_target, self.roll[index, None], target_roll)
+            close = np.abs(self.gate_x[index] - x) < .62
+            banking = (np.abs(target_roll) > 0) & (close[:, None] | (foot_support != 0))
+            offset = np.zeros((len(q), self.course.model.nu))
+            roll_error = (target_roll - foot_roll + math.pi) % math.tau - math.pi
+            offset[:, self.leg["ankle_roll"]] = banking*np.clip(genes[:, 6, None]*roll_error, -.34, .34)
+            lift = banking*(foot_support == 0)*genes[:, 7, None]*np.abs(np.sin(target_roll))
+            offset[:, self.leg["knee"]] = lift
+            offset[:, self.leg["hip_pitch"]] = -.50*lift
+            offset[:, self.leg["ankle_pitch"]] = -.40*lift
+            command = np.column_stack((command, offset))
         for i, prefix in enumerate(self.prefixes):
             if frame < len(prefix):
                 command[i] = prefix[frame]
@@ -76,7 +108,8 @@ class PracticeController:
                        round((y[i]-center_y[i])/.09), round(cross_v/.22),
                        round(along_v/.30), round(relative_yaw/.26))
                 if abs(self.roll[index[i]]) > 0:
-                    key += (round(roll[i]/.16), round((q[i,self.knees[0]]-q[i,self.knees[1]])/.36))
+                    key += (tuple(map(int, obs["foot_support"][i])), round(roll[i]/.16),
+                            round((q[i,self.knees[0]]-q[i,self.knees[1]])/.36))
                 old = self.archive.get(key)
                 if old is None or frame < old[0]:
                     self.archive[key] = (frame, self.tape, i, genes[i].copy())
@@ -84,11 +117,12 @@ class PracticeController:
         return command
 
 
-def proposals(rng, width, archive, hybrid):
-    population = rng.uniform(*BOUNDS.T, size=(width, len(BOUNDS)))
+def proposals(rng, width, archive, hybrid, bank_step=False):
+    bounds = np.vstack((BOUNDS, BANK_BOUNDS)) if bank_step else BOUNDS
+    population = rng.uniform(*bounds.T, size=(width, len(bounds)))
     prefixes = [[] for _ in range(width)]
     if not archive:
-        population[0] = NOMINAL
+        population[0] = np.r_[NOMINAL, .45, .20] if bank_step else NOMINAL
         return population, prefixes
     frontier = max(k[0] for k in archive)
     parents = [v for k, v in archive.items() if k[0] >= max(0, frontier - 1)]
@@ -99,6 +133,6 @@ def proposals(rng, width, archive, hybrid):
         frame, tape, world, genes = parents[rng.integers(len(parents))]
         prefixes[i] = [commands[world] for commands in tape[:frame]]
         if hybrid and rng.random() < .75:
-            delta = rng.normal(0., .16, size=len(genes)) * np.ptp(BOUNDS, axis=1)
-            population[i] = np.clip(genes + delta, *BOUNDS.T)
+            delta = rng.normal(0., .16, size=len(genes)) * np.ptp(bounds, axis=1)
+            population[i] = np.clip(genes + delta, *bounds.T)
     return population, prefixes

@@ -23,6 +23,8 @@ def main():
     parser.add_argument("--gap", type=float, help="Horizontal edge-to-edge gap in metres on the tile course.")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--mode", choices=("straight", "fresh", "hybrid"), default="hybrid")
+    parser.add_argument("--bank-step", action="store_true",
+                        help="Orient each ankle to its support or upcoming tile and flex the swing leg.")
     parser.add_argument("--population", type=int, default=16)
     parser.add_argument("--generations", type=int, default=2)
     parser.add_argument("--frames", type=int, default=1250)
@@ -31,18 +33,21 @@ def main():
     args = parser.parse_args()
     if min(args.population, args.generations, args.frames) < 1:
         parser.error("population, generations and frames must be positive")
+    if args.bank_step and (args.course != "tilted" or args.mode == "straight"):
+        parser.error("--bank-step requires a tilted course with fresh or hybrid proposals")
     course = PracticeCourse(args.course, args.angle, tile_gap=args.gap)
     rng = np.random.default_rng(args.seed)
     archive = {}
     history = []
     best = None
     for generation in range(args.generations):
-        pop, prefixes = proposals(rng, args.population, archive, args.mode == "hybrid")
+        pop, prefixes = proposals(rng, args.population, archive, args.mode == "hybrid", args.bank_step)
         if args.mode == "straight":
             pop[:, 0] = np.linspace(.4, 1., args.population)
         controller = PracticeController(course, prefixes, archive if args.mode != "straight" else None,
-                                        straight=args.mode == "straight")
-        results = run_practice(course, pop, args.frames, controller, device=args.device, source=args.mode)
+                                        straight=args.mode == "straight", bank_step=args.bank_step)
+        results = run_practice(course, pop, args.frames, controller, device=args.device, source=args.mode,
+                               track_foot_quat=args.bank_step)
         trial = results["best"]
         if best is None or quality(trial) > quality(best):
             best = trial
@@ -55,14 +60,15 @@ def main():
         print(f"{args.course} {args.angle} {args.mode} generation {generation+1}: "
               f"{counts.tolist()}, {len(archive)} cells", flush=True)
     replay = replay_practice(course, best, device=args.device, sample_every=2, worlds=args.population)["best"]
-    for field in ("gate_frames", "contact_masks", "finished", "fell", "end_frame"):
+    for field in ("gate_frames", "contact_masks", "foot_contact_masks", "gate_contacts",
+                  "finished", "fell", "end_frame"):
         if best[field] != replay[field]:
             raise ValueError(f"Independent reset replay disagreed on {field}")
     errors = {k: float(np.max(np.abs(np.subtract(replay[k], best[k])))) for k in ("final_qpos","final_qvel")}
     if errors["final_qpos"] > 1e-4 or errors["final_qvel"] > 1e-3:
         raise ValueError(f"Independent reset replay diverged: {errors}")
     report = {"course": args.course, "tilt_degrees": args.angle, "atlas": course.atlas,
-              "backend": f"warp:{args.device}", "source": args.mode, "seed": args.seed,
+              "backend": f"warp:{args.device}", "source": args.mode, "bank_step": args.bank_step, "seed": args.seed,
               "population": args.population, "horizon_frames": args.frames, "control_hz": 50,
               "generations": history, "verified": True, "max_replay_errors": errors, **replay}
     report["sampled_air_transfers"] = transfer_events(course.atlas["surfaces"], replay["contact_masks"],
