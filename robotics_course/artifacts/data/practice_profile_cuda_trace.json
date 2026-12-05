@@ -1,0 +1,24 @@
+{
+  "worlds": 256,
+  "frames": 18,
+  "warmup": 6,
+  "elapsed_s": {
+    "live": 10.244246591999854,
+    "queued": 10.195177060000105
+  },
+  "aggregate_sim_s_per_wall_s": {
+    "live": 8.996269190939962,
+    "queued": 9.039568362336912
+  },
+  "qpos_qvel_max_abs_delta": [
+    0.0,
+    0.0
+  ],
+  "median_isolated_operation_ms": {
+    "collision": 0.20976750010959222,
+    "solve": 72.88274899997305,
+    "forward": 74.4130990000258,
+    "step": 24.69962800000758
+  },
+  "antioch_session": "ses-1K2BGQ6EKVNEJ3EQX3D5BB1BPQ"
+}

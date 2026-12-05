@@ -6,7 +6,6 @@ from pathlib import Path
 from time import perf_counter
 
 import mujoco_warp as mjw
-from mujoco_warp._src.warp_util import EventTracer
 import numpy as np
 import warp as wp
 
@@ -15,26 +14,32 @@ from ..sim import DT
 from .course import PracticeCourse
 
 
-def dynamics_trace(course, data, samples=12):
-    """Time annotated nested engine functions on consecutive 2 ms steps of a loaded pose."""
+def dynamics_trace(course, qpos, qvel, samples=10):
+    """Time isolated public engine operations at the same post-rollout state."""
     model = mjw.put_model(course.model)
     model.opt.deterministic = int(mjw.DeterminismType.ALL)
-    timings = {}
-
-    def record(trace, parent=""):
-        for name, (elapsed, children) in trace.items():
-            path = f"{parent}/{name}" if parent else name
-            timings.setdefault(path, []).append(sum(elapsed))
-            record(children, path)
-
-    with EventTracer() as timer:
+    data = mjw.put_data(course.model, course.data, nworld=len(qpos), nconmax=104, njmax=256)
+    times = {}
+    for fn in (mjw.collision, mjw.solve, mjw.forward, mjw.step):
+        data.qpos.assign(qpos)
+        data.qvel.assign(qvel)
+        mjw.forward(model, data)
         with wp.ScopedCapture() as capture:
-            mjw.step(model, data)
+            fn(model, data)
+        milliseconds = []
         for _ in range(samples):
+            # Each timing begins at the same pose, velocity and loaded contact.
+            data.qpos.assign(qpos)
+            data.qvel.assign(qvel)
+            mjw.forward(model, data)
+            wp.synchronize()
+            start = perf_counter()
             wp.capture_launch(capture.graph)
             wp.synchronize()
-            record(timer.trace())
-    return {path: float(np.median(values)) for path, values in timings.items()}
+            milliseconds.append(1000*(perf_counter()-start))
+        times[fn.__name__] = float(np.median(milliseconds))
+        print("CUDA_STAGE", fn.__name__, times[fn.__name__], flush=True)
+    return times
 
 
 def compare(worlds, frames, warmup):
@@ -72,9 +77,12 @@ def compare(worlds, frames, warmup):
               ((data.qpos, qpos), (data.qvel, qvel))]
     if errors[0] > 1e-4 or errors[1] > 1e-3:
         raise ValueError(f"Queued target replay diverged: {errors}")
-    return {"worlds": worlds, "frames": frames, "warmup": warmup, "elapsed_s": elapsed,
+    report = {"worlds": worlds, "frames": frames, "warmup": warmup, "elapsed_s": elapsed,
             "aggregate_sim_s_per_wall_s": {k: worlds*frames*DT/v for k, v in elapsed.items()},
-            "qpos_qvel_max_abs_delta": errors, "median_engine_scope_ms": dynamics_trace(course, data)}
+            "qpos_qvel_max_abs_delta": errors}
+    print("CUDA_REPLAY", json.dumps(report), flush=True)
+    report["median_isolated_operation_ms"] = dynamics_trace(course, qpos, qvel)
+    return report
 
 
 if __name__ == "__main__":

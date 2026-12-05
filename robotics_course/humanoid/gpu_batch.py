@@ -322,6 +322,9 @@ def build_execution(sim, worlds, hard, *, track_contacts=False, track_feet=False
 
         def launch():
             wp.capture_launch(capture.graph)
+        # CUDA graph nodes hold device pointers. Keep the original launch
+        # operands and the MuJoCo model's mesh owners alive through replay.
+        launch.graph_inputs = (m, kernel, pole_args)
     else:
         launch=control_step
     wp.synchronize()
