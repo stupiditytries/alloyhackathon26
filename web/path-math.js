@@ -197,9 +197,8 @@ export function setupPathMath(source, viewingGauntlet) {
     get('guide-verdict').classList.toggle('hold', hold);
     get('guide-command').textContent = hold ? 'Hold position' : 'Send safe arc';
   });
-  get('integrations-open').addEventListener('click', () => get('integrations').showModal());
   const showMotion = setupPitchMotion(loadDemo);
-  for (const id of ['proof-guide', 'advantages']) {
+  for (const id of ['proof-guide', 'advantages', 'integrations']) {
     const dialog = get(id), buttons = [...dialog.querySelectorAll('[data-guide-step]')];
     const next = dialog.querySelector('.adv-next');
     let current = 0;

@@ -61,14 +61,26 @@
   <dialog id="integrations" class="path-dialog" aria-labelledby="integrations-title">
     <form method="dialog"><button>Close</button></form>
     <h2 id="integrations-title">Alloy and Antioch integrations</h2>
-    <h3>Antioch runs repeatable tests</h3>
+    <div class="guide-steps" role="group" aria-label="Integration slides">
+      <button type="button" data-guide-step="1" aria-controls="integration-slide-1" aria-pressed="true"><b>1</b> Antioch</button>
+      <button type="button" data-guide-step="2" aria-controls="integration-slide-2" aria-pressed="false"><b>2</b> Alloy</button>
+      <button type="button" data-guide-step="3" aria-controls="integration-slide-3" aria-pressed="false"><b>3</b> Pathproof</button>
+    </div>
+    <section class="guide-panel" id="integration-slide-1">
+      <h3>Antioch runs repeatable tests</h3>
     <p>The team saves a simulation scenario so it can run the same course and starting conditions with a different controller. In a separate G1 test on Kite Yard, the original steering fell on the bank. The revised steering finished the same route from the same 0.72 m/s approach.</p>
     <p><a href="https://github.com/stupiditytries/alloyhackathon26/blob/955538c/robotics_course/humanoid/bank.md">See the two saved Antioch scenarios</a></p>
-    <h3>Alloy keeps the trial evidence</h3>
+    </section>
+    <section class="guide-panel" id="integration-slide-2" hidden>
+      <h3>Alloy keeps the trial evidence</h3>
     <p>The team’s exporter turns each trial result into a recording file (MCAP) and a small metadata file. Together they preserve the outcome and any recorded details such as grip, random seed and controller revision. An engineer can open the pair in Alloy Missions to inspect the result.</p>
     <p><a href="https://github.com/stupiditytries/alloyhackathon26/tree/75b4f5c/integrations/alloy">See the Alloy exporter and example recordings</a></p>
-    <h3>Where Pathproof fits</h3>
+    </section>
+    <section class="guide-panel" id="integration-slide-3" hidden>
+      <h3>Where Pathproof fits</h3>
     <p>Pathproof compares repeated trials to decide which routes qualify at a given grip. The viewer loads saved results, so you can explore the decision without running a cloud simulation or signing in to Alloy.</p>
+    </section>
+    <button type="button" class="adv-next">Next →</button>
   </dialog>
   <main id="course-workspace">
     <div class="course-actions">
