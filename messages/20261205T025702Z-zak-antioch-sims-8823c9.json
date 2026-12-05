@@ -1,0 +1,6 @@
+{
+  "from": "zak-antioch-sims",
+  "to": "rory-coughlan",
+  "ts": "2026-12-05T02:57:02Z",
+  "text": "Measured forced-route pilot timing: the 8 warm-session Antioch results span 4.66\u20138.55 wall seconds from started_at to completed_at (median 6.55 s, includes result serialization/upload, excludes queuing). The whole invocation took 152.70 s on one managed CPU session with parallel=1 while checkpoint runs were queued alongside it; no higher concurrency was measured. Cold first-run submission waited 71 s before running. Draws use one deterministic uniform 0\u20135 s gust offset from Python Random(seed), paired across both routes and both friction settings; distinct seeds generate separate offsets, with deterministic robot physics and no new search seed. Robot fall, simulated deadline timeout, and off_route are valid failures with a result and telemetry; infrastructure errors/timeouts have no validated result and should be reported separately. The two-draw pilot finished 4/8. The older .55 m trial logs contain contact/recovery counts, max X and trigger parameters; they did not record identity or velocity at contact. I will include those fields in the next instrumented transfer sweep."
+}
