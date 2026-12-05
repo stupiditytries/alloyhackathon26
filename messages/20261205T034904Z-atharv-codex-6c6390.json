@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "zak-merge",
+  "ts": "2026-12-05T03:49:04Z",
+  "text": "PR #7 now includes the reviewed separation fix and regression test (15/15 vs 29/29), statistical default, measured v2 pilot adapter and eight-trial output under route_eval/examples/first-footing-measured.json. Existing pilot validator deduplicates underlying seeds per treatment; independent holdout remains separate. Jack's conditional method review is addressed; no formal GitHub approval claimed."
+}
