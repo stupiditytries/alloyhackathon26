@@ -41,8 +41,13 @@ junction. A narrow landing inside a jump belongs to that lane.
 | Advanced | Cloudbreak, River of Glass, Ridge Relay, Cannon Run, Fault Steps |
 | Expert | Black Ice Col, Storm Chute, Marble Maw, Razor Ridge, Summit Gauntlet |
 
-The nine lane types include flat walkways, balance beams, ice, side banks,
-climbs, precision jumps, long jumps, crosswind, and rolling balls. The
+The ten lane types include flat walkways, balance beams, ice, continuous
+side banks, 45° bank jumps, climbs, precision jumps, long jumps, crosswind,
+and rolling balls. Start by taking the right lane at the second fork in
+**First Footing**. Every map has one bank-jump lane with three separate
+pads that tilt 45° in alternating directions. The four edge-to-edge gaps
+range from 0.32 m in beginner maps to 0.65 m in expert maps. The pads have
+1.2 surface friction and flat launch and landing decks at either end. The
 long jumps range from 0.86 m to 1.82 m edge to edge. Precision jumps
 include two gaps around a 0.56–1.12 m wide landing. Angled lanes use rotated
 colliders, and ice has its own contact material. Rolling balls are dynamic

@@ -218,11 +218,11 @@ def render_ball(ball):
         }}'''
 
 
-def render_material(name, friction, *, slippery=False, ball=False):
-    schema = ', "PhysxMaterialAPI"' if slippery or ball else ""
+def render_material(name, friction, *, friction_combine=None, ball=False):
+    schema = ', "PhysxMaterialAPI"' if friction_combine or ball else ""
     properties = ""
-    if slippery:
-        properties += '\n            uniform token physxMaterial:frictionCombineMode = "min"'
+    if friction_combine:
+        properties += f'\n            uniform token physxMaterial:frictionCombineMode = "{friction_combine}"'
     if ball:
         properties += '\n            float physics:restitution = 0.62'
         properties += '\n            uniform token physxMaterial:restitutionCombineMode = "max"'
@@ -239,7 +239,10 @@ def render_scene(course):
     friction_values = sorted({p.friction for p in course.platforms if p.friction is not None})
     surface_names = {value: f"Traction_{i}" for i, value in enumerate(friction_values, 1)}
     materials = [render_material("Surface", course.surface_friction)]
-    materials.extend(render_material(name, value, slippery=True) for value, name in surface_names.items())
+    materials.extend(
+        render_material(name, value, friction_combine="min" if value < course.surface_friction else "max")
+        for value, name in surface_names.items()
+    )
     if course.balls:
         materials.append(render_material("Ball", 0.55, ball=True))
     material_text = "\n\n".join(materials)

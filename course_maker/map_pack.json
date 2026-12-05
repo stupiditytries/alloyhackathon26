@@ -3,140 +3,140 @@
     "id": "first_footing",
     "title": "First Footing",
     "difficulty": "beginner",
-    "description": "Find your feet on a wide deck or beam, cross a shallow bank or low ridge, then choose a calm launch or a walk through a crosswind.",
-    "stages": [[7.2, 0.0, "walkway", "balance"], [7.6, 0.7, "bank", "climb"], [8.3, -0.7, "leap", "wind"]]
+    "description": "Find your feet on a wide deck or beam, try three 45° pads or take a low ridge, then choose a long jump or a crosswind.",
+    "stages": [[7.2, 0.0, "walkway", "balance"], [7.6, 0.7, "bank_jump", "climb"], [8.3, -0.7, "leap", "wind"]]
   },
   {
     "id": "frost_fork",
     "title": "Frost Fork",
     "difficulty": "beginner",
-    "description": "Learn to brake on ice, try a short hop onto a narrow landing, and finish on a low ridge or a bank.",
-    "stages": [[7.8, -0.8, "ice", "walkway"], [7.3, -0.5, "balance", "precision"], [8.4, 1.0, "climb", "bank"]]
+    "description": "Learn to brake on ice, try a short hop onto a narrow landing, and finish on a low ridge or three angled jumps.",
+    "stages": [[7.8, -0.8, "ice", "walkway"], [7.3, -0.5, "balance", "precision"], [8.4, 1.0, "climb", "bank_jump"]]
   },
   {
     "id": "pinball_promenade",
     "title": "Pinball Promenade",
     "difficulty": "beginner",
-    "description": "Cross your first rolling balls early or take the wide bypass. The next forks pair ice with a bank and balls with a low climb.",
-    "stages": [[8.7, 0.9, "rollers", "walkway"], [7.6, -0.3, "ice", "bank"], [8.1, -0.6, "climb", "rollers"]]
+    "description": "Cross your first rolling balls early or take the wide bypass. The next forks pair ice with 45° hops and balls with a low climb.",
+    "stages": [[8.7, 0.9, "rollers", "walkway"], [7.6, -0.3, "ice", "bank_jump"], [8.1, -0.6, "climb", "rollers"]]
   },
   {
     "id": "kite_yard",
     "title": "Kite Yard",
     "difficulty": "beginner",
-    "description": "A first crosswind gives way to banks and stepping pads, then to a long jump or a separate gust lane.",
-    "stages": [[7.4, -0.9, "wind", "walkway"], [8.0, 0.2, "bank", "precision"], [8.9, 1.1, "leap", "wind"]]
+    "description": "Open with angled hops or a wide walkway, then test banks and stepping pads before a long jump or crosswind.",
+    "stages": [[7.4, -0.9, "bank_jump", "walkway"], [8.0, 0.2, "bank", "precision"], [8.9, 1.1, "leap", "wind"]]
   },
   {
     "id": "orchard_switch",
     "title": "Orchard Switch",
     "difficulty": "beginner",
-    "description": "Four short forks introduce a low climb, rolling hazards and ice before a choice between two kinds of jumps.",
-    "stages": [[7.8, 0.8, "climb", "walkway"], [8.7, 0.7, "rollers", "balance"], [7.3, -0.7, "wind", "ice"], [8.6, -0.6, "precision", "leap"]]
+    "description": "Four short forks introduce a low climb, rolling hazards, 45° jump pads and ice before a choice between two jump distances.",
+    "stages": [[7.8, 0.8, "climb", "walkway"], [8.7, 0.7, "rollers", "bank_jump"], [7.3, -0.7, "wind", "ice"], [8.6, -0.6, "precision", "leap"]]
   },
   {
     "id": "sleet_switchbacks",
     "title": "Sleet Switchbacks",
     "difficulty": "intermediate",
-    "description": "The exposed side changes at every junction. Compare ice against a bank, narrow hops against gusts, a beam against rollers, and a jump against a ridge.",
-    "stages": [[8.5, -1.2, "ice", "bank"], [7.9, -1.0, "precision", "wind"], [8.8, 0.9, "rollers", "balance"], [9.1, 1.2, "climb", "leap"]]
+    "description": "Compare ice against angled jumps, narrow hops against gusts, a beam against rollers, and a jump against a ridge.",
+    "stages": [[8.5, -1.2, "ice", "bank_jump"], [7.9, -1.0, "precision", "wind"], [8.8, 0.9, "rollers", "balance"], [9.1, 1.2, "climb", "leap"]]
   },
   {
     "id": "bowling_alley",
     "title": "Bowling Alley",
     "difficulty": "intermediate",
     "description": "Repeated rolling crossings give you several chances to learn the timing, with gust, ice, and narrow-jump alternatives.",
-    "stages": [[8.1, 0.0, "wind", "rollers"], [8.7, 1.0, "rollers", "ice"], [7.8, 0.6, "bank", "balance"], [9.0, -1.1, "precision", "rollers"]]
+    "stages": [[8.1, 0.0, "wind", "rollers"], [8.7, 1.0, "rollers", "ice"], [7.8, 0.6, "bank_jump", "balance"], [9.0, -1.1, "precision", "rollers"]]
   },
   {
     "id": "terrace_break",
     "title": "Terrace Break",
     "difficulty": "intermediate",
-    "description": "Two climbing lanes climb above their alternatives. The center funnels through crosswind or balls before the final terraces.",
-    "stages": [[9.0, 1.1, "climb", "leap"], [7.7, 0.9, "wind", "rollers"], [8.3, -0.3, "precision", "bank"], [9.1, -0.9, "ice", "climb"]]
+    "description": "Begin with a climb or 45° hops, then cut through crosswind or balls before reaching the final terraces.",
+    "stages": [[9.0, 1.1, "climb", "bank_jump"], [7.7, 0.9, "wind", "rollers"], [8.3, -0.3, "precision", "bank"], [9.1, -0.9, "ice", "climb"]]
   },
   {
     "id": "needle_and_sail",
     "title": "Needle and Sail",
     "difficulty": "intermediate",
     "description": "Alternate lateral balance and gust timing, then choose between a long airborne crossing and two smaller hops.",
-    "stages": [[7.8, -0.4, "balance", "wind"], [8.3, 1.3, "ice", "rollers"], [8.5, 0.2, "wind", "bank"], [9.4, -1.0, "leap", "precision"]]
+    "stages": [[7.8, -0.4, "balance", "wind"], [8.3, 1.3, "ice", "rollers"], [8.5, 0.2, "wind", "bank_jump"], [9.4, -1.0, "leap", "precision"]]
   },
   {
     "id": "thaw_line",
     "title": "Thaw Line",
     "difficulty": "intermediate",
     "description": "A long opener rewards a straight approach. Repeated ice and angled floors test stopping and steering through the middle and finish.",
-    "stages": [[9.5, -1.1, "leap", "ice"], [7.6, -0.7, "climb", "precision"], [8.6, 0.1, "rollers", "wind"], [7.9, 1.3, "bank", "ice"]]
+    "stages": [[9.5, -1.1, "leap", "ice"], [7.6, -0.7, "climb", "precision"], [8.6, 0.1, "rollers", "wind"], [7.9, 1.3, "bank_jump", "ice"]]
   },
   {
     "id": "cloudbreak",
     "title": "Cloudbreak",
     "difficulty": "advanced",
     "description": "Gust lanes move from side to side across five forks, with a central jump choice and a narrow final traverse.",
-    "stages": [[8.3, 1.2, "wind", "balance"], [8.5, 1.0, "bank", "rollers"], [9.2, -0.4, "leap", "precision"], [8.1, -1.1, "ice", "wind"], [8.8, -0.8, "climb", "balance"]]
+    "stages": [[8.3, 1.2, "wind", "balance"], [8.5, 1.0, "bank_jump", "rollers"], [9.2, -0.4, "leap", "precision"], [8.1, -1.1, "ice", "wind"], [8.8, -0.8, "climb", "balance"]]
   },
   {
     "id": "river_of_glass",
     "title": "River of Glass",
     "difficulty": "advanced",
-    "description": "Three ice lanes follow a curving line. The dry options demand a long jump, ball timing, or small-bank control.",
-    "stages": [[8.9, -1.0, "ice", "leap"], [9.4, -1.3, "precision", "bank"], [8.2, -0.6, "rollers", "ice"], [8.7, 0.9, "climb", "wind"], [8.4, 1.2, "ice", "bank"]]
+    "description": "Three ice lanes follow a curving line. The dry options demand long jumps, angled hops, ball timing, or bank control.",
+    "stages": [[8.9, -1.0, "ice", "leap"], [9.4, -1.3, "precision", "bank_jump"], [8.2, -0.6, "rollers", "ice"], [8.7, 0.9, "climb", "wind"], [8.4, 1.2, "ice", "bank"]]
   },
   {
     "id": "ridge_relay",
     "title": "Ridge Relay",
     "difficulty": "advanced",
-    "description": "Raised ridges break up the course. The shorter-looking alternatives ask for more precision underfoot and a late leap.",
-    "stages": [[8.5, 0.9, "climb", "precision"], [9.0, -1.1, "rollers", "balance"], [7.8, -1.2, "wind", "climb"], [9.3, 0.5, "bank", "ice"], [10.1, 0.8, "leap", "climb"]]
+    "description": "Raised ridges break up the course. Try angled pads late in the course before a final choice between a leap and a climb.",
+    "stages": [[8.5, 0.9, "climb", "precision"], [9.0, -1.1, "rollers", "balance"], [7.8, -1.2, "wind", "climb"], [9.3, 0.5, "bank_jump", "ice"], [10.1, 0.8, "leap", "climb"]]
   },
   {
     "id": "cannon_run",
     "title": "Cannon Run",
     "difficulty": "advanced",
     "description": "Three rolling alleys shift across the decks. Take the bypasses to trade ball timing for a long jump, ice, or crosswind.",
-    "stages": [[9.3, -1.0, "rollers", "leap"], [8.0, 0.3, "bank", "precision"], [8.9, 1.3, "ice", "rollers"], [8.6, 0.8, "rollers", "wind"], [9.1, -1.3, "balance", "climb"]]
+    "stages": [[9.3, -1.0, "rollers", "leap"], [8.0, 0.3, "bank_jump", "precision"], [8.9, 1.3, "ice", "rollers"], [8.6, 0.8, "rollers", "wind"], [9.1, -1.3, "balance", "climb"]]
   },
   {
     "id": "fault_steps",
     "title": "Fault Steps",
     "difficulty": "advanced",
-    "description": "Tight landings, angled rock shelves and repeated gaps force changes of pace. Choose your final jump by landing width or distance.",
-    "stages": [[8.2, 0.7, "precision", "wind"], [9.4, -1.3, "climb", "leap"], [8.6, -0.9, "bank", "rollers"], [8.0, 1.2, "ice", "balance"], [9.8, 1.3, "precision", "leap"]]
+    "description": "Tight landings, angled jump pads and repeated gaps force changes of pace. Choose your final jump by landing width or distance.",
+    "stages": [[8.2, 0.7, "precision", "wind"], [9.4, -1.3, "climb", "leap"], [8.6, -0.9, "bank_jump", "rollers"], [8.0, 1.2, "ice", "balance"], [9.8, 1.3, "precision", "leap"]]
   },
   {
     "id": "black_ice_col",
     "title": "Black Ice Col",
     "difficulty": "expert",
     "description": "Start on low-traction ice or a steep incline. The middle forks require gust control, jump placement and repeatable braking.",
-    "stages": [[8.8, 1.1, "ice", "climb"], [8.2, 1.3, "wind", "precision"], [9.2, 0.6, "rollers", "ice"], [9.7, -1.2, "leap", "bank"], [8.4, -1.3, "precision", "ice"], [9.0, -0.3, "wind", "leap"]]
+    "stages": [[8.8, 1.1, "ice", "climb"], [8.2, 1.3, "wind", "precision"], [9.2, 0.6, "rollers", "ice"], [9.7, -1.2, "leap", "bank_jump"], [8.4, -1.3, "precision", "ice"], [9.0, -0.3, "wind", "leap"]]
   },
   {
     "id": "storm_chute",
     "title": "Storm Chute",
     "difficulty": "expert",
-    "description": "Four exposed crossings surround steep banks and rolling balls. The final decision is a full leap or a narrow deck in crosswind.",
-    "stages": [[8.5, -1.3, "wind", "bank"], [9.4, -1.0, "rollers", "wind"], [9.9, 0.4, "precision", "leap"], [8.7, 1.3, "climb", "ice"], [8.9, 1.1, "wind", "rollers"], [10.3, -1.0, "leap", "wind"]]
+    "description": "Open with angled jump pads or a gust. Later crossings mix wind, gaps and rolling balls before a leap or a narrow crosswind deck.",
+    "stages": [[8.5, -1.3, "wind", "bank_jump"], [9.4, -1.0, "rollers", "wind"], [9.9, 0.4, "precision", "leap"], [8.7, 1.3, "climb", "ice"], [8.9, 1.1, "wind", "rollers"], [10.3, -1.0, "leap", "wind"]]
   },
   {
     "id": "marble_maw",
     "title": "Marble Maw",
     "difficulty": "expert",
-    "description": "Large rollers occupy one side at three forks. Fast recoveries on the bypasses are tested by ice, a bank, and narrow jump pads.",
-    "stages": [[9.3, 1.0, "rollers", "ice"], [8.4, -0.8, "wind", "balance"], [9.8, -1.3, "leap", "climb"], [9.0, 0.3, "bank", "rollers"], [8.8, 1.1, "rollers", "precision"], [10.0, 1.0, "precision", "leap"]]
+    "description": "Large rollers occupy one side at three forks. Fast recoveries on the bypasses are tested by ice, angled hops, and narrow jump pads.",
+    "stages": [[9.3, 1.0, "rollers", "ice"], [8.4, -0.8, "wind", "balance"], [9.8, -1.3, "leap", "climb"], [9.0, 0.3, "bank_jump", "rollers"], [8.8, 1.1, "rollers", "precision"], [10.0, 1.0, "precision", "leap"]]
   },
   {
     "id": "razor_ridge",
     "title": "Razor Ridge",
     "difficulty": "expert",
-    "description": "Early beams are tight enough to reward a committed line. In the second half every fork pairs a jump with a different ground hazard.",
-    "stages": [[8.7, -0.9, "balance", "climb"], [8.9, 1.3, "bank", "balance"], [8.2, 1.1, "ice", "wind"], [10.3, -0.5, "precision", "rollers"], [9.4, -1.3, "bank", "leap"], [9.1, 0.3, "precision", "wind"]]
+    "description": "Early beams and 45° hops reward a committed line. The final three forks pair a jump with a different ground hazard.",
+    "stages": [[8.7, -0.9, "balance", "climb"], [8.9, 1.3, "bank_jump", "balance"], [8.2, 1.1, "ice", "wind"], [10.3, -0.5, "precision", "rollers"], [9.4, -1.3, "bank", "leap"], [9.1, 0.3, "precision", "wind"]]
   },
   {
     "id": "summit_gauntlet",
     "title": "Summit Gauntlet",
     "difficulty": "expert",
     "description": "Seven forks run through every obstacle type, from an icy climb choice to a final decision between two narrow hops and a full leap.",
-    "stages": [[9.1, 1.3, "climb", "ice"], [9.7, 1.1, "leap", "rollers"], [8.6, 0.6, "balance", "wind"], [9.2, -0.7, "bank", "precision"], [9.3, -1.3, "rollers", "ice"], [8.9, -1.2, "wind", "climb"], [10.5, 0.9, "precision", "leap"]]
+    "stages": [[9.1, 1.3, "climb", "ice"], [9.7, 1.1, "leap", "rollers"], [8.6, 0.6, "balance", "wind"], [9.2, -0.7, "bank", "precision"], [9.3, -1.3, "rollers", "ice"], [8.9, -1.2, "bank_jump", "climb"], [10.5, 0.9, "precision", "leap"]]
   }
 ]

@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from .build_course import export_course
-from .build_pack import BUILD_LANE, CATALOG, DIFFICULTIES, build_map, export_pack
+from .build_pack import BANK_JUMP_GAPS, BUILD_LANE, CATALOG, DIFFICULTIES, build_map, export_pack
 from .wind import acceleration_at
 
 
@@ -68,6 +68,23 @@ class MapPackTest(unittest.TestCase):
             acceleration_at([zone], point, at_peak + zone["period_s"]),
         )
         self.assertEqual(acceleration_at([zone], (0.0, 0.0, 0.0), at_peak), (0.0, 0.0, 0.0))
+
+    def test_every_map_has_three_separate_alternating_45_degree_pads(self):
+        for spec in self.specs:
+            with self.subTest(map=spec["id"]):
+                course, metadata = build_map(spec)
+                routes = metadata["route_graph"]["routes"]
+                bank_jump, = [route for route in routes if route["obstacle"] == "bank_jump"]
+                platforms = {platform.id: platform for platform in course.platforms}
+                lane = [platforms[name] for name in bank_jump["platforms"]]
+                first_angle = -45 if bank_jump["choice"] == "right" else 45
+                self.assertEqual([p.roll_degrees for p in lane], [0, first_angle, -first_angle, first_angle, 0])
+                self.assertEqual([p.friction for p in lane[1:-1]], [1.2] * 3)
+                target_gap = BANK_JUMP_GAPS[DIFFICULTIES.index(spec["difficulty"])]
+                for left, right in zip(lane, lane[1:]):
+                    clearance = right.center[0] - left.center[0] - (left.size[0] + right.size[0]) / 2
+                    self.assertAlmostEqual(clearance, target_gap)
+                self.assertEqual(bank_jump["gap_lengths_m"], [target_gap] * 4)
 
     def test_export_and_legacy_metadata(self):
         with tempfile.TemporaryDirectory() as temp:

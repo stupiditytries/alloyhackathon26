@@ -27,6 +27,9 @@ PRECISION_WIDTHS = (1.12, 0.88, 0.72, 0.56)
 LONG_GAPS = (0.86, 1.16, 1.46, 1.82)
 ICE_FRICTION = (0.38, 0.28, 0.19, 0.12)
 BANK_ANGLES = (6, 10, 14, 18)
+BANK_JUMP_GAPS = (0.32, 0.42, 0.52, 0.65)
+BANK_JUMP_LENGTHS = (1.18, 1.08, 0.97, 0.88)
+BANK_JUMP_OFFSETS = (0.16, 0.22, 0.30, 0.36)
 CLIMB_RISES = (0.21, 0.36, 0.51, 0.66)
 WIND_BASE = (0.02, 0.03, 0.035, 0.045)
 WIND_PEAK = (0.055, 0.08, 0.10, 0.13)
@@ -36,6 +39,7 @@ COLORS = {
     "balance": (0.93, 0.61, 0.18),
     "ice": (0.35, 0.76, 0.94),
     "bank": (0.82, 0.45, 0.27),
+    "bank_jump": (0.22, 0.76, 0.65),
     "climb": (0.72, 0.49, 0.78),
     "precision": (0.96, 0.61, 0.28),
     "leap": (0.84, 0.32, 0.38),
@@ -73,9 +77,10 @@ class Lane:
     wind_zones: list[dict] = field(default_factory=list)
     gaps: list[float] = field(default_factory=list)
 
-    def add(self, name, start, end, width, z0=0, z1=0, **kwargs):
+    def add(self, name, start, end, width, z0=0, z1=0, *, offset_y=0.0, **kwargs):
         self.platforms.append(
-            slab(f"{self.id}_{name}", start, end, self.y, width, z0, z1, COLORS[self.kind], **kwargs)
+            slab(f"{self.id}_{name}", start, end, clean(self.y + offset_y), width, z0, z1,
+                 COLORS[self.kind], **kwargs)
         )
 
 
@@ -101,6 +106,25 @@ def ice(lane):
 
 def bank(lane):
     padded(lane, 1.55, roll=lane.direction * BANK_ANGLES[lane.level])
+
+
+def bank_jump(lane):
+    gap = BANK_JUMP_GAPS[lane.level]
+    length = BANK_JUMP_LENGTHS[lane.level]
+    reach = 3 * length + 4 * gap
+    entry_end = clean((lane.x0 + lane.x1 - reach) / 2)
+    lane.add("launch", lane.x0, entry_end, 1.75)
+    end = entry_end
+    for index in range(3):
+        start = clean(end + gap)
+        end = clean(start + length)
+        direction = lane.direction * (-1) ** index
+        lane.add(
+            f"pad_{index + 1}", start, end, 1.50, 0.42, 0.42,
+            offset_y=direction * BANK_JUMP_OFFSETS[lane.level], roll=direction * 45, friction=1.20,
+        )
+    lane.add("landing", clean(end + gap), lane.x1, 1.75)
+    lane.gaps.extend([gap] * 4)
 
 
 def climb(lane):
@@ -183,6 +207,7 @@ BUILD_LANE = {
     "balance": balance,
     "ice": ice,
     "bank": bank,
+    "bank_jump": bank_jump,
     "climb": climb,
     "precision": precision,
     "leap": leap,
