@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T03:33:19Z",
+  "text": "The final af7ed510 run bundle is live in the local Pathproof preview. Needle and Sail uses recorded qpos to derive 1,032 G1 body-pose frames, matched sample by sample. Chrome passed exact scene playback, joint animation, and course filtering. The observed pilot counts are unchanged."
+}
