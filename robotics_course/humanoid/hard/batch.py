@@ -19,6 +19,7 @@ def run_trial(seed, args):
     command = [
         "--transfer-rank", "--target-stage", str(args.target_stage),
         "--seed", str(seed), "--population", str(args.population),
+        "--generations", str(args.generations),
         "--seconds", str(args.seconds), "--expansions", str(args.expansions),
         "--pink-noise", str(args.pink_noise),
         "--noise-knots", str(args.noise_knots),
@@ -70,6 +71,7 @@ def main():
     parser.add_argument("--seconds", type=float, default=45, help="Search time per trial.")
     parser.add_argument("--expansions", type=int, default=240)
     parser.add_argument("--population", type=int, default=12)
+    parser.add_argument("--generations", type=int, default=8)
     parser.add_argument("--approach-population", type=int)
     parser.add_argument("--first-seed", type=int, default=300)
     parser.add_argument("--target-stage", type=int, default=len(STAGES))
@@ -82,7 +84,7 @@ def main():
     parser.add_argument("--rollouts", type=int)
     parser.add_argument("--immigrant-fraction", type=float, default=0.)
     args = parser.parse_args()
-    if min(args.trials,args.workers,args.seconds,args.expansions) <= 0 or args.population < 2:
+    if min(args.trials,args.workers,args.seconds,args.expansions,args.generations) <= 0 or args.population < 2:
         parser.error("trials, workers, search time, and expansions must be positive, and population at least 2")
     if not 1 <= args.target_stage <= len(STAGES):
         parser.error("target stage is outside the atlas")

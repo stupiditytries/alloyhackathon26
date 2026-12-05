@@ -169,6 +169,9 @@ class Directives:
         self.tried = Counter()
         self.met = Counter()
         self.lost = Counter()
+        self.elites = {}
+        self.active_tag = None
+        self.warm_seeds = Counter()
         self.transfer_quality = transfer_quality
         self.pink_noise = pink_noise
         self.coupled_noise = coupled_noise
@@ -189,11 +192,11 @@ class Directives:
             self.noise = shaped / shaped.std(axis=0)
 
     def mutate(self, rng, genes):
-        mutated = tuple(max(0.,min(1.,rng.gauss(value,.25))) for value in genes[:4])
+        mutated = (genes[0],) + tuple(max(0.,min(1.,rng.gauss(value,.25))) for value in genes[1:4])
         mutated += tuple(max(0.,min(1.,self.noise_rng.gauss(value,.25))) for value in genes[4:])
         return mutated
 
-    def seed(self, rng, state):
+    def choose_directive(self, rng, state):
         goal = STAGES[state.stage]
         names = directive_names(goal)
         weights = [(self.met[state.stage,name]+1)/(self.tried[state.stage,name]+2) for name in names]
@@ -204,7 +207,25 @@ class Directives:
             weights = [weight*(1.8 if name=="time_sweeper" else 1)
                        for name,weight in zip(names,weights)]
         # The base probabilities decay on failure, while uniform mixing keeps rare timings alive.
-        i = rng.choices(range(len(names)), [w+.08 for w in weights])[0]
+        return rng.choices(range(len(names)), [w+.08 for w in weights])[0]
+
+    def begin_expansion(self, rng, state):
+        self.active_tag = (state.stage, self.choose_directive(rng, state))
+        self.first_seed = True
+
+    def seed(self, rng, state):
+        goal = STAGES[state.stage]
+        names = directive_names(goal)
+        if self.active_tag is not None and self.active_tag[0] == state.stage:
+            i = self.active_tag[1]
+            tag = (state.stage, names[i])
+            bank = self.elites.get(tag, ())
+            first, self.first_seed = self.first_seed, False
+            if bank and (first or rng.random() < .35):
+                self.warm_seeds[tag] += 1
+                return bank[0][1] if first else self.mutate(rng, rng.choice(bank)[1])
+        else:
+            i = self.choose_directive(rng, state)
         genes = ((i+.5)/len(names), rng.random(), rng.random(), rng.random())
         if goal["surface"] not in BALLS_BY_ID:
             return genes
@@ -212,6 +233,21 @@ class Directives:
         if self.pink_noise:
             dimensions += self.noise_knots*self.noise.shape[1] if self.noise_knots else 1
         return (*genes,*(self.noise_rng.random() for _ in range(dimensions)))
+
+    def remember(self, tag, genes, fitness):
+        # A warm start is an input vector. Physics and controller history still
+        # start from the newly selected archive cell.
+        bank = self.elites.setdefault(tag, [])
+        genes = tuple(genes)
+        for index, (previous, candidate) in enumerate(bank):
+            if candidate == genes:
+                if previous >= fitness:
+                    return
+                bank.pop(index)
+                break
+        bank.append((fitness, genes))
+        bank.sort(reverse=True)
+        del bank[3:]
 
     def rollout(self, sim, cell, genes):
         sim.restore(cell.snapshot)
@@ -415,10 +451,15 @@ class Directives:
                 self.met[tag] += 1
                 if self.transfer_quality and is_ball_transfer(state.stage):
                     score += self.transfer_quality(state)
-                return (True,score),trace,False
-        return (False,best),trace,False
+                fitness = (True, score)
+                self.remember(tag, genes, fitness)
+                return fitness,trace,False
+        fitness = (False, best)
+        self.remember(tag, genes, fitness)
+        return fitness,trace,False
 
     def report(self):
         return [{"stage":STAGES[stage]["id"],"directive":name,"tried":tried,
-                 "met":self.met[stage,name],"lost":self.lost[stage,name]}
+                 "met":self.met[stage,name],"lost":self.lost[stage,name],
+                 "elite_count":len(self.elites.get((stage,name), ())),"warm_seeds":self.warm_seeds[stage,name]}
                 for (stage,name),tried in sorted(self.tried.items())]

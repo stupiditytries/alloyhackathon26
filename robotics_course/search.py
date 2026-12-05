@@ -23,9 +23,11 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
            stage_count, seed_cells=(), frontier_rank=None, max_frames=2400,
            max_seconds=None, select=None, progress=None, initialize=None, population_size=6,
            population_for_state=None, random_only=False, max_attempts=None,
-           immigrant_fraction=0.):
+           immigrant_fraction=0., generations=3, begin_expansion=None):
     if population_size < 2:
         raise ValueError("population must contain at least two candidates")
+    if generations < 1:
+        raise ValueError("generations must be positive")
     rng = random.Random(seed)
     sim.reset()
     initial = Cell(sim.snapshot(), (), sim.read())
@@ -65,10 +67,12 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
         width = population_for_state(cell.state) if population_for_state else population_size
         if width < 2:
             raise ValueError("population must contain at least two candidates")
+        if begin_expansion is not None and not random_only:
+            begin_expansion(rng, cell.state)
         population = ([initialize(rng, cell.state) for _ in range(width)] if initialize else
                       [reference_genes] + [mutation(rng, reference_genes) for _ in range(width-1)])
         improved = False
-        for _ in range(1 if random_only else 3):
+        for _ in range(1 if random_only else generations):
             ranked = []
             for genes in population:
                 if exhausted():

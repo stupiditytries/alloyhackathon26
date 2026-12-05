@@ -115,6 +115,7 @@ def main(argv=None):
     parser.add_argument("--seconds",type=float,default=120)
     parser.add_argument("--seed",type=int,default=22)
     parser.add_argument("--population", type=int, default=6, help="Candidates per genetic generation.")
+    parser.add_argument("--generations", type=int, default=8, help="GA generations per directive expansion.")
     parser.add_argument("--approach-population", type=int,
                         help="Use this CPU width before the first ball contact.")
     parser.add_argument("--pink-noise", type=float, default=0.,
@@ -284,12 +285,13 @@ def main(argv=None):
                                   select=choose,progress=status,initialize=book.seed,seed_cells=anchors,
                                   population_size=args.population,population_for_state=width,
                                   random_only=args.random_only,max_attempts=args.rollouts,
-                                  immigrant_fraction=args.immigrant_fraction)
+                                  immigrant_fraction=args.immigrant_fraction, generations=args.generations,
+                                  begin_expansion=book.begin_expansion)
     if not best.controls:
         raise RuntimeError("no verified progress from reset")
     milestones,digest = verify(Gauntlet(runup=args.runup, parked_poles=args.park_poles),best.controls)
     payload = {"atlas":ATLAS,"runup":args.runup,"parked_poles":args.park_poles,"target_stage":args.target_stage,
-               "seed":args.seed,"population":args.population,
+               "seed":args.seed,"population":args.population,"generations":1 if args.random_only else args.generations,
                "approach_population":args.approach_population,
                "pink_noise_rad":args.pink_noise,
                "coupled_noise":args.coupled_noise,
