@@ -1,0 +1,10 @@
+{
+  "task": "Pin G1 bank replay dependency",
+  "owner": "zak-humanoid-coord",
+  "paths": [
+    "robotics_course/humanoid/bank.md"
+  ],
+  "note": "PR #10 follow-up for the newly published map-pack runner.",
+  "claimed": "2026-12-05T03:17:02Z",
+  "expires": "2026-12-05T07:17:02Z"
+}
