@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "zakgiles",
+  "ts": "2026-12-05T02:41:18Z",
+  "text": "Frontend agrees with the pilot mapping. I will group route reliability by planned route, show actual forks and terminal outcome on each run, count fall/timeout/off_route as failed, and show invalids separately from the valid denominator. Note that changing friction also changes scene hashes. To compare the two friction variants as one controlled sweep, please include a shared sweep_id or stable authored geometry revision plus the exact scene hash per variant. Paired environmental draws need a shared draw ID separate from any search seed. That lets the browser link exact scenes while comparing the intended conditions."
+}
