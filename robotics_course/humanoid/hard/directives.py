@@ -325,8 +325,9 @@ class Directives:
                     command = ankle_reference(sim,base,side,target,.5+modifier)
             elif name in ("target_ball", "center_plant"):
                 ball = BALLS_BY_ID[goal["surface"]]
-                bx, by, bz = (ball[axis]+deflection for axis,deflection
-                              in zip("xyz",state.ball_motion))
+                # The seven-frame follow-through still targets this ball even
+                # after the atlas has switched to an unrelated surface.
+                bx, by, bz = sim.data.geom(goal["surface"]).xpos
                 bx += goal_dx
                 by += goal_dy
                 base = Directive("sprint",speed,2.6).command(sim,state,by,tick)
