@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "run_id": "c69638e94b874a83881c3a76d3c9d924",
+  "events": [
+    {
+      "type": "checkpoint",
+      "checkpoint": 1,
+      "gate_id": "junction_1",
+      "time_s": null,
+      "time_basis": null
+    },
+    {
+      "type": "checkpoint",
+      "checkpoint": 2,
+      "gate_id": "junction_2",
+      "time_s": null,
+      "time_basis": null
+    },
+    {
+      "type": "checkpoint",
+      "checkpoint": 3,
+      "gate_id": "junction_3",
+      "time_s": null,
+      "time_basis": null
+    },
+    {
+      "type": "checkpoint",
+      "checkpoint": 4,
+      "gate_id": "junction_4",
+      "time_s": null,
+      "time_basis": null
+    },
+    {
+      "type": "trial_end",
+      "time_s": 137.04,
+      "finished": false,
+      "outcome": "search_exhausted"
+    }
+  ]
+}

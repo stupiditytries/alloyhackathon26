@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "run_id": "4a036660ae9e470aa091f5fc829793ec",
+  "events": [
+    {
+      "type": "checkpoint",
+      "checkpoint": 1,
+      "gate_id": "junction_1",
+      "time_s": 26.1,
+      "time_basis": "first_10_hz_sample"
+    },
+    {
+      "type": "checkpoint",
+      "checkpoint": 2,
+      "gate_id": "junction_2",
+      "time_s": 63.9,
+      "time_basis": "first_10_hz_sample"
+    },
+    {
+      "type": "checkpoint",
+      "checkpoint": 3,
+      "gate_id": "finish",
+      "time_s": 86.88,
+      "time_basis": "terminal_event"
+    },
+    {
+      "type": "trial_end",
+      "time_s": 86.88,
+      "finished": true,
+      "outcome": "finished"
+    }
+  ]
+}

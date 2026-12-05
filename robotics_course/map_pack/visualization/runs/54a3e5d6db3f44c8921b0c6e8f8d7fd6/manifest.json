@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "runs": [
+    {
+      "run_id": "54a3e5d6db3f44c8921b0c6e8f8d7fd6",
+      "course_id": "razor_ridge",
+      "course_revision": "bc0983127f89ff13c20716c33406ca055ca3ef090600c659cc749ec2928d6989",
+      "map_source_revision": "e1b559efc5cc160825674bca7f24476887f62b32",
+      "source_revision": "97faf88470ee5658802f1a820dca09ecb746196c",
+      "policy_source_revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+      "engine": "MuJoCo 4.1.0 on Antioch",
+      "antioch_revision": "rev-86e68e3fcc7f4621bfd31144c518ccd2a770c714da04fdd18ce1f6c01e166b7e",
+      "antioch_source_bundle": "src-1b45bc149f7aff206c0319cc83e14ef8416941cf7d0c8416751a18bb67208679",
+      "cohort": "baseline",
+      "finished": false,
+      "outcome": "fall",
+      "time_s": 182.2,
+      "seed": null,
+      "conditions": null,
+      "planned_route_ids": [
+        "s01_right_balance",
+        "s02_left_balance",
+        "s03_right_ice",
+        "s04_left_rollers",
+        "s05_right_bank",
+        "s06_left_wind"
+      ],
+      "actual_route_ids": null,
+      "route_ids": null,
+      "source_url": "https://console.antioch.com/scenarios/54a3e5d6db3f44c8921b0c6e8f8d7fd6?org_id=org_HnzN6KJUhcYpReO2",
+      "trajectory": "trajectory.json",
+      "events": "events.json",
+      "scene_metadata": "../../scenes/bc0983127f89ff13c20716c33406ca055ca3ef090600c659cc749ec2928d6989.run.json",
+      "mission_url": null,
+      "video_url": null,
+      "mcap": null,
+      "last_contact_gate": "junction_4"
+    }
+  ]
+}

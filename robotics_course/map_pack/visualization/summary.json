@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "cohorts": {
+    "baseline": 20,
+    "checkpoint_search": 16,
+    "precision_replay": 1,
+    "checkpoint_replay": 1,
+    "matched_friction": 8
+  },
+  "friction_pilot": {
+    "RRL": {
+      "0.60": {
+        "trials": 2,
+        "finishes": 0
+      },
+      "0.80": {
+        "trials": 2,
+        "finishes": 0
+      }
+    },
+    "RLL": {
+      "0.60": {
+        "trials": 2,
+        "finishes": 2
+      },
+      "0.80": {
+        "trials": 2,
+        "finishes": 2
+      }
+    }
+  },
+  "course_coverage": 20,
+  "courses_cleared": 6,
+  "finished_course_ids": [
+    "first_footing",
+    "frost_fork",
+    "thaw_line",
+    "pinball_promenade",
+    "orchard_switch",
+    "bowling_alley"
+  ]
+}
