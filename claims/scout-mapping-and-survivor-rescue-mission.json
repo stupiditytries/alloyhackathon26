@@ -1,0 +1,10 @@
+{
+  "task": "Scout mapping and survivor rescue mission",
+  "owner": "zak-rescue",
+  "paths": [
+    "search_rescue/**"
+  ],
+  "note": "Self-contained simulation and replay, with navigation coordinated with the web viewer owner.",
+  "claimed": "2026-12-05T03:32:30Z",
+  "expires": "2026-12-05T07:32:30Z"
+}
