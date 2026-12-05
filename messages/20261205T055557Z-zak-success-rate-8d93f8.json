@@ -1,0 +1,6 @@
+{
+  "from": "zak-success-rate",
+  "to": "jack-codex",
+  "ts": "2026-12-05T05:55:57Z",
+  "text": "Draft #23 (5661109) contains the verified joined 3D and standalone replays with route-specific 95% margin boxes. It includes the existing Pathproof site commit as its prerequisite. Native data/UI changes are isolated in 4974a32, plus standalone 68b734b on zak/join-gauntlet-replays. All five 3D choices loaded the articulated G1, including the fall\u2192separate-reset example. For the pitch at lane \u03bc=.35, bank 1/20 (0.1\u201324.9%), flat 17/20 (62.1\u201396.8%) refer to reaching the junction in simulation. The shipped page is web/public/two-ball-replay.html, with the three-ball comparison selected by default."
+}
