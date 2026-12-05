@@ -11,7 +11,7 @@ import mujoco
 import numpy as np
 
 from .first_footing import build_flight_scene
-from .sim import BASELINE, DT, MAX_CONTROL_TICKS, fly, gate_crossed, sites
+from .sim import BASELINE, fly, gate_crossed, sites
 
 
 ROOT = Path(__file__).resolve().parent
@@ -120,7 +120,7 @@ def flight(scene_bytes, course, seed, policy, source_revision):
                                lateral_offset_m=None, yaw_offset_deg=None, gyro_fault=None, imu_recovery_enabled=None),
                outcome=outcome, finished=outcome == "finish", time_s=result["time_s"], events=events)
     sweep = dict(version=2, **identity, sweep_id=sweep_id, evidence_source="simulation",
-                 independent_holdout=False, simulated_deadline_s=DT * MAX_CONTROL_TICKS, runs=[run])
+                 independent_holdout=False, simulated_deadline_s=120, runs=[run])
     return sweep, tape
 
 

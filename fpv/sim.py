@@ -11,7 +11,6 @@ TRACKS = ("ground_floor", "stairwell", "parking", "interior", "first_footing", "
 BASELINE = (1.55, 1.9)
 FRAME_WIDTH, FRAME_HEIGHT = 320, 240
 DT = .05
-MAX_CONTROL_TICKS = 2400
 
 
 def load_model(track):
@@ -104,7 +103,7 @@ def fly(model, policy=BASELINE, seed=0, frame=None, *, on_sample=None):
     current = 0
     peak_z = data.qpos[2]
     outcome = "timeout"
-    for _ in range(MAX_CONTROL_TICKS):
+    for _ in range(2400):
         waypoint_id = waypoints[current].id
         error = data.site_xpos[waypoint_id] - data.qpos[:3]
         desired = gain * error
