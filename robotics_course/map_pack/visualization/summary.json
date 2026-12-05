@@ -5,6 +5,9 @@
     "checkpoint_search": 16,
     "precision_replay": 1,
     "checkpoint_replay": 1,
+    "precision_transfer": 5,
+    "native_precision": 1,
+    "bank_comparison": 2,
     "matched_friction": 8
   },
   "friction_pilot": {
@@ -30,12 +33,17 @@
     }
   },
   "course_coverage": 20,
-  "courses_cleared": 6,
+  "courses_cleared": 11,
   "finished_course_ids": [
     "first_footing",
     "frost_fork",
+    "sleet_switchbacks",
+    "cloudbreak",
+    "terrace_break",
     "thaw_line",
+    "kite_yard",
     "pinball_promenade",
+    "needle_and_sail",
     "orchard_switch",
     "bowling_alley"
   ]

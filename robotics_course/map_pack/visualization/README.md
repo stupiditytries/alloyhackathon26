@@ -11,3 +11,5 @@ The baseline cohort covers all 20 maps. The checkpoint search cohort includes a 
 The matched friction cohort is a separate First Footing pilot. Matched `draw_id` values identify the same gust phase across routes and coefficients. The raw coefficient and observed effective default contact values are recorded separately. The pilot has two draws per route and setting. It does not establish a reliability threshold.
 
 An empty frame list in a checkpoint-search run means the search had no contact-confirmed prefix to replay. Read that run’s search log for the attempted motions. The aggregate counts are available in `summary.json`.
+
+The precision-transfer cohort includes fresh reset replays for Kite Yard, Sleet Switchbacks, Terrace Break, and Cloudbreak. The original Needle and Sail tape fell after the wind lane on Antioch. The native precision cohort preserves the successful replacement found and reverified in the cloud simulator, including optional full MuJoCo qpos samples ordered by the pinned G1 model. The bank comparison uses one Kite Yard lane plan with and without the separate bank controller.
