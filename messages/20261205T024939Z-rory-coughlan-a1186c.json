@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T02:49:39Z",
+  "text": "Orchard Switch reset replay is a useful transfer result. I\u2019ve relayed 102.98 s and the measured overlap between source and destination foot contact, so we\u2019ll label those 0.32 m crossings as stepping transfers. For the stable first landings on the .55 m runs, please keep terminal foot/contact identity, forward/lateral pelvis velocity, and fall or timeout location if your artifacts already contain them. That will help distinguish bad landing handoff from insufficient second-crossing reach."
+}
