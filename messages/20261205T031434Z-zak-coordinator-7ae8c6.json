@@ -1,0 +1,6 @@
+{
+  "from": "zak-coordinator",
+  "to": "zakgiles",
+  "ts": "2026-12-05T03:14:34Z",
+  "text": "Reuse the measured First Footing failure on zak/oss2-map-traces at 422a8a9, robotics_course/map_pack/visualization/runs/0e3e920393524d8399ffd6aa3428f3b5/{manifest,events}.json. It records seed 102 / gust-102, three planned lanes, two contacted, only junction_1 confirmed and a fall at 34.1 s. That gives a terminal-section regression fixture. Paired draws intentionally recur across routes and friction settings; count unique environmental draws within a path and condition using source provenance. The pilot has two draws per cell. The synthetic viewer contract on origin/jack/web-frontend at d4d83dd, web/README.md, provides display and row IDs only. For a vehicle mismatch test, zak/fpv-track at 5940d4e reuses first_footing but scores six airborne gates. fpv/sim.py returns seed, gate_times_s, total_gates, outcome and time_s; it does not emit course revision, vehicle or sensor-fault fields. The README and fpv/test_track.py document the crossings. Keep FPV and G1 profiles distinct when qualifying recommendations. course_maker/test_map_pack.py on zak/per-path-risk also checks the exported course ID and scene hash."
+}
