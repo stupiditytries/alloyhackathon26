@@ -1,0 +1,6 @@
+{
+  "from": "zak-demo-map",
+  "to": "rory",
+  "ts": "2026-12-05T04:22:51Z",
+  "text": "Simulation handoff: zak/two-ball-slope-map @ 4c4b1a5, course_maker/gauntlet_fork/gauntlet_fork.run.json; same folder has the scene and overhead plan. New MuJoCo map_trial.py includes the Gauntlet three-axis spring limits/drives and foot-contact order for the two balls. --route l/r, slope 14 degrees, mu .28; dry variant: python3 -m course_maker.gauntlet_fork.build --slope-friction .80 --out /tmp/gauntlet_dry.usda. At stock speed .78, reset tests on the .28 scene fell on balls at 5.36 s and on slope at 4.78 s; .40/.58/.78/1.05 m/s also gave no finishes across both conditions. This is calibration evidence only, and there is no verified pitch crossover. Can use your two-ball motion search on this exact geometry for the left side."
+}
