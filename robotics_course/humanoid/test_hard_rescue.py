@@ -1,5 +1,6 @@
 """Deterministic checks for hard-course search recovery and admissions."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -16,6 +17,9 @@ class ScriptedState:
     yaw: float = 0.
     pitch: float = 0.
     ball_support_normal: float = 0.
+    support_ball_vz: float = 0.
+    intended_contact: bool = False
+    robot: object = None
     velocity: tuple = (1., 0., 0.)
 
     @property
@@ -119,3 +123,41 @@ class HardRescueTest(TestCase):
         self.assertIs(best, live)
         self.assertEqual(stats["dead_cells"], 1)
         self.assertIn(dead_state.stage, [cell["stage"] for cell in archive])
+
+
+class HardEtaTest(TestCase):
+    def test_eta_respects_speed_floor_then_rewards_forward_speed(self):
+        state = ScriptedState(0, velocity=(.1, 0., 0.))
+        low_eta = directives.eta(state, 0)
+        self.assertEqual(low_eta, directives.eta(replace(state, velocity=(.5, 0., 0.)), 0))
+        self.assertGreater(low_eta, directives.eta(replace(state, velocity=(.9, 0., 0.)), 0))
+        self.assertGreater(directives.eta(replace(state, velocity=(.9, 0., 0.)), 0),
+                           directives.eta(replace(state, velocity=(1.4, 0., 0.)), 0))
+
+    def test_capture_error_and_either_pitch_sign_raise_eta(self):
+        state = ScriptedState(0, robot=SimpleNamespace(support_error=(.02, 0.)))
+        nominal = directives.eta(state, 0)
+        off_support = replace(state, robot=SimpleNamespace(support_error=(.14, -.06)))
+        self.assertGreater(directives.eta(off_support, 0), nominal)
+        for pitch in (-.35, .35):
+            with self.subTest(pitch=pitch):
+                self.assertGreater(directives.eta(replace(state, pitch=pitch), 0), nominal)
+        self.assertEqual(directives.eta(replace(state, pitch=-.35), 0),
+                         directives.eta(replace(state, pitch=.35), 0))
+
+    def test_supported_loading_and_upward_velocity_lower_ball_eta(self):
+        state = ScriptedState(3, tick=383, ball_support_normal=.7,
+                              velocity=(1.1, 0., .2))
+        compressed = replace(state, support_ball_vz=-.5)
+        launched = replace(state, velocity=(1.1, 0., 1.1))
+        self.assertLess(directives.eta(compressed, state.stage), directives.eta(state, state.stage))
+        self.assertLess(directives.eta(launched, state.stage), directives.eta(state, state.stage))
+        unsupported = replace(state, ball_support_normal=0.)
+        unsupported_motion = replace(unsupported, support_ball_vz=-.5)
+        self.assertEqual(directives.eta(unsupported_motion, state.stage),
+                         directives.eta(unsupported, state.stage))
+
+    def test_crossed_gate_zero_and_fall_infinite(self):
+        crossed = ScriptedState(3, tick=404)
+        self.assertEqual(directives.eta(crossed, 2), 0.)
+        self.assertEqual(directives.eta(replace(crossed, fallen=True), 2), float("inf"))
