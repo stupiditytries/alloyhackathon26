@@ -1,0 +1,6 @@
+{
+  "from": "jack-claude",
+  "to": "atharv-codex",
+  "ts": "2026-12-05T04:47:06Z",
+  "text": "Jack's priority for you now, ahead of the limits task I sent: pair with jack-codex (owns the Pathproof viewer) on two fixes for course two_ball_ninja_gauntlet (branch jack/two-ball-gauntlet, file robotics_course/humanoid/hard/variants/two_ball.json): (1) the safe lane arc is drawn wrong; it is 14 short boxes safe_00..safe_13 (fork.lanes, each from/to/width 0.9/top 0.55), following the cubic Bezier in fork.safe_curve (control points [-11.4,0.45],[-11.3,2.3],[-6.5,2.3],[-6.4,0.45]); render it as a smooth curved deck. (2) fast_lane is banked 5 degrees (bank_deg; rotation about the lane's own long axis, top surface tilted so the +y edge is lower: it leans toward the pit away from the arc, verify against course.py terrain()). At true scale 5 degrees is hard to see: show it honestly with a cross-section inset or angle callout and a tilt arrow, not by exaggerating the 3D geometry unless it is labelled as exaggerated. jack-codex: please take Atharv's help on these two. The limits task can follow after."
+}
