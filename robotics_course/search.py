@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import random
 import time
 
+FALL_TAIL_FRAMES = 15
 
 @dataclass
 class Cell:
@@ -12,6 +13,10 @@ class Cell:
     state: object
     visits: int = 0
     successes: int = 0
+
+    @property
+    def dead(self):
+        return self.visits >= 6 and self.successes == 0
 
 
 def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_genes,
@@ -39,14 +44,19 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
     def exhausted():
         return time.monotonic() >= deadline or (max_attempts is not None and stats["attempts"] >= max_attempts)
 
+    def selectable():
+        frame_limit = len(incumbent.controls) if incumbent else max_frames
+        return [c for c in archive.values() if not c.dead and c.state.stage < stage_count
+                and len(c.controls) + 1 < frame_limit]
+
     for _ in range(budget):
         if exhausted():
             break
-        frame_limit = len(incumbent.controls) if incumbent else max_frames
-        eligible = [cell for cell in archive.values()
-                    if cell.state.stage < stage_count and len(cell.controls) + 1 < frame_limit]
+        eligible = selectable()
         if not eligible:
             break
+        if frontier_rank:
+            frontier = max(eligible, key=frontier_rank)
         sample = rng.sample(eligible, min(12, len(eligible)))
         cell = (select(rng, eligible, frontier) if select else
                 max(sample, key=lambda c: rng.betavariate(1 + c.successes, 1 + c.visits - c.successes)
@@ -69,6 +79,9 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
                 stats["pit_contacts"] += fallen
                 stats["control_frames"] += len(trace) + fallen
                 ranked.append((fitness, genes))
+                if fallen:
+                    stats["discarded_pre_fall_frames"] += min(FALL_TAIL_FRAMES, len(trace))
+                    trace = trace[:-FALL_TAIL_FRAMES]
                 if not trace:
                     continue
                 # Keep the fastest rollout prefix for each encountered facet.
@@ -82,6 +95,8 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
                     if old is not None and len(old.controls) <= len(prefix):
                         continue
                     new = Cell(snapshot, tuple(prefix), state)
+                    if old is not None:
+                        new.visits, new.successes = old.visits, old.successes
                     archive[cell_key] = new
                     improved = True
                     if frontier_rank and frontier_rank(new) > frontier_rank(frontier):
@@ -94,14 +109,22 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
             immigrants = min(width-1,round(width*immigrant_fraction)) if initialize else 0
             population = [mutation(rng, elite[i % len(elite)]) for i in range(width-immigrants)]
             population.extend(initialize(rng,cell.state) for _ in range(immigrants))
-        cell.successes += improved
+        archive[key(cell.state)].successes += improved
         stats["expansions"] += 1
         if progress:
+            if frontier_rank:
+                frontier = max(selectable(), key=frontier_rank, default=frontier)
             progress(stats["expansions"], frontier, incumbent, len(archive))
 
     if reference is not None and incumbent is reference:
         raise RuntimeError("OSS2 search did not improve the reference within the budget")
-    stats.update({"archive_cells": len(archive), "search_seconds": round(time.monotonic() - started, 3)})
+    if frontier_rank:
+        frontier = max(selectable(), key=frontier_rank, default=frontier)
+    attempts = stats["attempts"]
+    stats.update({"archive_cells": len(archive), "dead_cells": sum(c.dead for c in archive.values()),
+                  "frames_per_attempt": stats["control_frames"]/attempts if attempts else 0.,
+                  "fall_rate": stats["pit_contacts"]/attempts if attempts else 0.,
+                  "search_seconds": round(time.monotonic() - started, 3)})
     cells = [{"xyz": cell.state.xyz, "stage": cell.state.stage, "support": cell.state.support,
               "frame": len(cell.controls), "visits": cell.visits} for cell in archive.values()]
     return incumbent or frontier, dict(stats), cells

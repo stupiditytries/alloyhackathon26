@@ -232,7 +232,11 @@ class Directives:
                 amplitudes = np.column_stack(
                     [np.interp(np.arange(horizon),knot_frames,channel) for channel in knots.T]
                 )
-        for tick in range(horizon):
+        # Give even a last-frame crossing seven more controls to prove it
+        # survives. The settled final platform already has a dwell check.
+        for tick in range(horizon + 7):
+            if tick >= horizon and crossed_at is None:
+                break
             y = goal["target_y"]+goal_dy
             if name == "edge_line":
                 y += (genes[2]-.5)*.24
@@ -348,9 +352,10 @@ class Directives:
                 command = directive.command(sim,state,y,tick,stop_x=9.12 if name=="brake" else None)
             if noisy_ball:
                 offsets = np.zeros(sim.model.nu) if len(command) == 3 else np.array(command[3:])
-                noise = self.noise[tick]
+                noise_tick = min(tick, horizon-1)
+                noise = self.noise[noise_tick]
                 if self.noise_knots:
-                    noise = noise*(amplitudes[tick]/self.pink_noise)
+                    noise = noise*(amplitudes[noise_tick]/self.pink_noise)
                 perturbation = noise[:6]
                 if self.coupled_noise:
                     support = (.55,-.84,.74)
@@ -367,10 +372,8 @@ class Directives:
             state = sim.step(command)
             current = eta(state,stage)
             if not math.isfinite(current):
-                if crossed_at is not None:
-                    return (True,score-2.),trace,True
                 self.lost[tag] += 1
-                return (False,best-.20),trace,True
+                return (False,best-.20 if crossed_at is None else score-2.),trace,True
             score += .99**tick*(remaining-current)
             improvement = score
             if score_transfer and state.stage == stage:
@@ -380,11 +383,10 @@ class Directives:
             trace.append((command,sim.snapshot(),state))
             if state.stage > stage:
                 if crossed_at is None:
-                    self.met[tag] += 1
                     crossed_at = tick
-                if (name in TAKEOFF_DIRECTIVES and state.stage == stage+1
-                        and state.stage < len(STAGES) and tick-crossed_at < 7):
+                if state.stage < len(STAGES) and tick-crossed_at < 7:
                     continue
+                self.met[tag] += 1
                 if self.transfer_quality and is_ball_transfer(state.stage):
                     score += self.transfer_quality(state)
                 return (True,score),trace,False

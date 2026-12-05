@@ -50,6 +50,11 @@ def transfer_quality(state):
 
 
 def select(rng, cells, frontier, score=rank, diverse_handoffs=False):
+    cells = [cell for cell in cells if not cell.dead]
+    if not cells:
+        raise ValueError("cannot expand an archive without live cells")
+    if frontier.dead:
+        frontier = max(cells, key=score)
     stage = frontier.state.stage
     if diverse_handoffs and 0 < stage < len(STAGES) and rng.random() < .42:
         handoffs = {}
