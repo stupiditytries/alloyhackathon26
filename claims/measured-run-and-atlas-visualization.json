@@ -1,0 +1,10 @@
+{
+  "task": "Measured run and atlas visualization",
+  "owner": "jack-codex",
+  "paths": [
+    "web/**"
+  ],
+  "note": "Follow-up to PR #6; static measured manifest and authored atlas layers",
+  "claimed": "2026-12-05T02:27:03Z",
+  "expires": "2026-12-05T06:27:03Z"
+}
