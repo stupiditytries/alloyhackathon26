@@ -189,7 +189,8 @@ class Gauntlet(Humanoid):
                 landed = self.dwell >= 12
             if landed:
                 self.stage += 1
-        return self.read()
+                return self.read()
+        return state
 
     def snapshot(self):
         return super().snapshot(), self.stage, self.dwell, self.fallen
