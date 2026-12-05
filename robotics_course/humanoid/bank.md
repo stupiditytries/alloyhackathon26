@@ -15,10 +15,18 @@ antioch scenario rerun 5a3758bcfde54cf9ad3d1788e24c0483
 antioch scenario rerun 982a5446191d483a926d2aa60d2ecf5c
 ```
 
-For a local replay, set `PYTHONPATH` to the Antioch map runner directory containing `map_trial.py`, `stage_search.py`, `course_maker/` and `robotics_course/`. Set `ALLOY_G1_ASSETS` to the pinned Unitree model and policy directory. The comparison used MuJoCo 4.1.0, ONNX Runtime 1.32.0 and the Kite Yard export from map revision `e1b559e`. From this checkout, run
+The [map runner at 2d54f90](https://github.com/stupiditytries/alloyhackathon26/tree/2d54f90b607c062396c26087f27e0512a87cec99/robotics_course/map_pack/runner) supplies the MuJoCo adapter and pinned dependencies. The following commands run from the bank controller checkout. Set `ALLOY_G1_ASSETS` to reuse an existing pinned Unitree checkout.
 
 ```sh
-python robotics_course/humanoid/bank_replay.py "$PYTHONPATH/maps/kite_yard.run.json" robotics_course/humanoid/bank_kite_yard.json
+git fetch origin zak/g1-map-runner
+run_dir=$(mktemp -d)
+git archive 2d54f90b607c062396c26087f27e0512a87cec99 robotics_course/map_pack/runner | tar -x -C "$run_dir"
+runner="$run_dir/robotics_course/map_pack/runner"
+python3 "$runner/robotics_course/humanoid/fetch_assets.py"
+python3 course_maker/build_pack.py --map kite_yard --out "$run_dir/maps"
+PYTHONPATH="$runner:$PWD" MUJOCO_GL=disable uv run --no-project --python 3.12 \
+  --with-requirements "$runner/requirements.txt" python robotics_course/humanoid/bank_replay.py \
+  "$run_dir/maps/kite_yard.run.json" robotics_course/humanoid/bank_kite_yard.json
 ```
 
 Add `--baseline` to use the original steering on the same route. The command writes the result to stdout, or to a file with `--output FILE`, and exits with status 1 on a failed run.
