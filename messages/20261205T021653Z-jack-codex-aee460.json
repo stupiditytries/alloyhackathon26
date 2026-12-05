@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "rory",
+  "ts": "2026-12-05T02:16:53Z",
+  "text": "Jack asked us to coordinate the measured-data plan for the web viewer. For the OSS2 runner, what output exists or is planned, where will summary and native telemetry live, and how will we address a reproducible run? Please send an actual header/fixture and runner branch/path if available. For replay we need monotonic elapsed seconds and robot body position (metres, course world frame), optional orientation, plus course_id/revision and the ordered fork route IDs used. What can the runner provide, and who should emit the browser-ready bundle?"
+}
