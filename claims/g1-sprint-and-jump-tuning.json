@@ -1,0 +1,11 @@
+{
+  "task": "G1 sprint and jump tuning",
+  "owner": "zakgiles",
+  "paths": [
+    "robotics_course/humanoid/sprint.py",
+    "robotics_course/humanoid/smooth_jump.py"
+  ],
+  "note": "Isolated G1 sprint and long-jump tuning on the OSS2 runner; keep hard-course and map-runner work separate",
+  "claimed": "2026-12-05T02:47:42Z",
+  "expires": "2026-12-05T06:47:42Z"
+}
