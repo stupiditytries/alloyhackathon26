@@ -1,0 +1,10 @@
+{
+  "task": "First Footing and Orchard Switch articulated reset replays",
+  "owner": "zak-video",
+  "paths": [
+    "robotics_course/artifacts/videos/first_footing_g1.mp4,robotics_course/artifacts/videos/orchard_switch_g1.mp4"
+  ],
+  "note": "Rory request; isolated renderer and exact-map replay artifacts",
+  "claimed": "2026-12-05T03:23:40Z",
+  "expires": "2026-12-05T07:23:40Z"
+}
