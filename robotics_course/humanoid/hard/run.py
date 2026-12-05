@@ -123,6 +123,8 @@ def main(argv=None):
     parser.add_argument("--seconds",type=float,default=120)
     parser.add_argument("--seed",type=int,default=22)
     parser.add_argument("--population", type=int, default=6, help="Candidates per genetic generation.")
+    parser.add_argument("--approach-population", type=int,
+                        help="Use this CPU width before the first ball contact.")
     parser.add_argument("--pink-noise", type=float, default=0.,
                         help="Optional RMS radian scale for temporally correlated leg-target exploration.")
     parser.add_argument("--coupled-noise", action="store_true",
@@ -184,7 +186,7 @@ def main(argv=None):
         parser.error("target stage is outside the atlas")
     if args.expansions < 1 or args.seconds <= 0:
         parser.error("expansions and seconds must be positive")
-    if args.population < 2:
+    if args.population < 2 or (args.approach_population is not None and args.approach_population < 2):
         parser.error("population must contain at least two candidates")
     if not math.isfinite(args.pink_noise) or args.pink_noise < 0.:
         parser.error("pink-noise scale must be finite and nonnegative")
@@ -245,16 +247,22 @@ def main(argv=None):
     def choose(rng,cells,frontier):
         return select(rng,cells,frontier,score,args.diverse_handoffs and stalled >= 6)
 
+    def width(state):
+        if args.approach_population is not None and not is_ball_transfer(state.stage):
+            return args.approach_population
+        return args.population
+
     best, stats, archive = search(sim,None,args.seed,args.expansions,key=facet,rollout=book.rollout,
                                   mutation=book.mutate,reference_genes=None,stage_count=args.target_stage,
                                   frontier_rank=score,max_frames=1250,max_seconds=args.seconds,
                                   select=choose,progress=status,initialize=book.seed,seed_cells=anchors,
-                                  population_size=args.population)
+                                  population_size=args.population,population_for_state=width)
     if not best.controls:
         raise RuntimeError("no verified progress from reset")
     milestones,digest = verify(Gauntlet(runup=args.runup, parked_poles=args.park_poles),best.controls)
     payload = {"atlas":ATLAS,"runup":args.runup,"parked_poles":args.park_poles,"target_stage":args.target_stage,
                "seed":args.seed,"population":args.population,
+               "approach_population":args.approach_population,
                "pink_noise_rad":args.pink_noise,
                "coupled_noise":args.coupled_noise,
                "noise_knots":args.noise_knots,

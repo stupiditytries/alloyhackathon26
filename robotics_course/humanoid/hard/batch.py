@@ -26,6 +26,8 @@ def run_trial(seed, args):
     ]
     if args.diverse_handoffs:
         command.append("--diverse-handoffs")
+    if args.approach_population is not None:
+        command.extend(("--approach-population",str(args.approach_population)))
     if args.coupled_noise:
         command.append("--coupled-noise")
     start = time.time()
@@ -61,6 +63,7 @@ def main():
     parser.add_argument("--seconds", type=float, default=45, help="Search time per trial.")
     parser.add_argument("--expansions", type=int, default=240)
     parser.add_argument("--population", type=int, default=12)
+    parser.add_argument("--approach-population", type=int)
     parser.add_argument("--first-seed", type=int, default=300)
     parser.add_argument("--target-stage", type=int, default=len(STAGES))
     parser.add_argument("--diverse-handoffs", action="store_true")

@@ -244,3 +244,9 @@ Combine `--pink-noise .055 --coupled-noise --noise-knots 4` for the
 stance/swing channel each have four interpolated gain knots over the
 first 0.48 seconds. The noise genes have an independent random stream
 from the four directive genes. Saved tapes retain the exact controls.
+
+For CPU trials with a limited wall budget, `--approach-population 12
+--population 64` preserves smaller generations through the beam and
+first ball approach, then widens search in regions reached from a ball.
+The clock is checked between rollouts, so a partial final generation
+can still contribute verified archive states.

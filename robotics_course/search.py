@@ -16,7 +16,8 @@ class Cell:
 
 def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_genes,
            stage_count, seed_cells=(), frontier_rank=None, max_frames=2400,
-           max_seconds=None, select=None, progress=None, initialize=None, population_size=6):
+           max_seconds=None, select=None, progress=None, initialize=None, population_size=6,
+           population_for_state=None):
     if population_size < 2:
         raise ValueError("population must contain at least two candidates")
     rng = random.Random(seed)
@@ -32,9 +33,10 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
     frontier = max(archive.values(), key=frontier_rank) if frontier_rank else initial
     stats = Counter()
     started = time.monotonic()
+    deadline = started+max_seconds if max_seconds is not None else float("inf")
 
     for _ in range(budget):
-        if max_seconds is not None and time.monotonic()-started >= max_seconds:
+        if time.monotonic() >= deadline:
             break
         frame_limit = len(incumbent.controls) if incumbent else max_frames
         eligible = [cell for cell in archive.values()
@@ -46,12 +48,17 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
                 max(sample, key=lambda c: rng.betavariate(1 + c.successes, 1 + c.visits - c.successes)
                     + 0.22 * c.state.stage))
         cell.visits += 1
-        population = ([initialize(rng, cell.state) for _ in range(population_size)] if initialize else
-                      [reference_genes] + [mutation(rng, reference_genes) for _ in range(population_size-1)])
+        width = population_for_state(cell.state) if population_for_state else population_size
+        if width < 2:
+            raise ValueError("population must contain at least two candidates")
+        population = ([initialize(rng, cell.state) for _ in range(width)] if initialize else
+                      [reference_genes] + [mutation(rng, reference_genes) for _ in range(width-1)])
         improved = False
         for _ in range(3):
             ranked = []
             for genes in population:
+                if time.monotonic() >= deadline:
+                    break
                 fitness, trace, fallen = rollout(sim, cell, genes)
                 stats["attempts"] += 1
                 stats["directive_goals"] += fitness[0]
@@ -77,8 +84,10 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
                         frontier = new
                     if state.stage == stage_count and (incumbent is None or len(prefix) < len(incumbent.controls)):
                         incumbent = new
+            if len(ranked) < len(population):
+                break
             elite = [genes for _, genes in sorted(ranked, reverse=True)[:2]]
-            population = [mutation(rng, elite[i % len(elite)]) for i in range(population_size)]
+            population = [mutation(rng, elite[i % len(elite)]) for i in range(width)]
         cell.successes += improved
         stats["expansions"] += 1
         if progress:
