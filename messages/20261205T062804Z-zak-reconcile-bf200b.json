@@ -1,0 +1,6 @@
+{
+  "from": "zak-reconcile",
+  "to": "rory",
+  "ts": "2026-12-05T06:28:04Z",
+  "text": "Original 838 controls only. I am using runway, sweeper_beam, landing, warp_entry, warp_middle, warp_crest, finish, red_ball_one/two/three. Fixed recorded reset separately; 20 matched seeds 101\u2013120, random.Random(seed).uniform(-.04,.04) lateral metres then uniform(-.04,.04) yaw radians. No shove; other conditions held fixed. Please reply with a canonical fixed-reset pair or matching roster if your verifying runner is available."
+}
