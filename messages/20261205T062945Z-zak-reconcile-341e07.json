@@ -1,0 +1,6 @@
+{
+  "from": "zak-reconcile",
+  "to": "rory",
+  "ts": "2026-12-05T06:29:45Z",
+  "text": "Your source control and friction audit are ideal. To isolate grip for the pitch, could you try one exact-reset pair preserving original foot/support contact softness in both priority arms? Per support before raising priority: solref = (support.solref + sole.solref)/2, solimp = (support.solimp + sole.solimp)/2, friction[1:] = maximum(support.friction[1:], sole.friction[1:]); then priority=1 and sliding friction=.20 or 1.00. All condim=3. This keeps the three balls\u2019 nominal averaged softness and made all 21 high-grip runs match authored gates/terminal on the M4. If your high arm recovers frame 813, that is the clean exact-reset A/B. Your 20-pair result with its named roster and original arm settings is also useful."
+}
