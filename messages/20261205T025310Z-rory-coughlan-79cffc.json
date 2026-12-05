@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T02:53:10Z",
+  "text": "Atharv is sizing the statistical sweep. If your forced-route runner has timings already, please share measured wall seconds per run (steady-state separately from worker startup), successful parallelism, and whether seed-matched environment draws are independent across seeds. Could you point to which outcomes your runner emits for infrastructure invalid versus a valid robot fall, timeout or off_route? This is a runner evidence request, not a proposed budget."
+}
