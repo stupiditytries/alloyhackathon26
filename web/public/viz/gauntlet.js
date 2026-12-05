@@ -1,3 +1,4 @@
+import {compareFork} from './comparison.js';
 const colors = {fast:'#98563d', safe:'#315975'};
 const svgNS = 'http://www.w3.org/2000/svg';
 function shape(parent,tag,attrs={},label) {
@@ -104,7 +105,7 @@ function decision(root,d){
   }
   grip.addEventListener('input',update);margin.addEventListener('input',update);update();
 }
-export async function mountGauntletViz(host,{dataURL=new URL('./three-ball.json',import.meta.url),views=['rates','falls','balls','scatter','decision']}={}){
+export async function mountGauntletViz(host,{dataURL=new URL('./three-ball.json',import.meta.url),views=['comparison','rates','falls','balls','scatter','decision']}={}){
   const response=await fetch(dataURL);if(!response.ok)throw new Error('Trial data unavailable: '+response.status);
   const d=await response.json();
   const root=host.shadowRoot||host.attachShadow({mode:'open'});
@@ -117,6 +118,7 @@ export async function mountGauntletViz(host,{dataURL=new URL('./three-ball.json'
   main.append(title,meta,legend);
   const grid=document.createElement('div');grid.className='grid';main.append(grid);
   const render={rates,falls,balls,scatter,decision};
-  for(const key of views)render[key](grid,d);
-  return ()=>root.replaceChildren();
+  const stop=views.includes('comparison') && d.example ? compareFork(grid,d) : ()=>{};
+  for(const key of views)if(key!=='comparison')render[key](grid,d);
+  return ()=>{stop();root.replaceChildren();};
 }

@@ -16,3 +16,5 @@ From the repo root, regenerate with PYTHONPATH pointing to a checkout containing
     PYTHONPATH=/path/to/route-eval-checkout python3 web/public/viz/build_data.py ghosts.json web/public/viz/two-ball.json --revision SOURCE_COMMIT
 
 The rate plot shows observed proportions and pointwise 2.5/97.5 percentiles over 1,000 matched-seed bootstrap samples. Resampling the same seed across all levels retains dependence. At 20/20 or 0/20 this empirical bootstrap collapses; it does not prove certainty. The decision panel uses the 95th percentile of logistic target crossings with the same seed resamples, counting unsupported fits as infinite. It suppresses extrapolated crossings. This is exploratory screening in simulation; an independent confirmation cohort is required for a rating. Keep data for different courses in separate files.
+
+The standalone default opens with the measured fork comparison at friction 0.35. Include `comparison` in a custom views list to mount it. The counts use all 20 paired seeds. Playback follows recorded pelvis samples for one contrasting example (seed 102), synchronized on elapsed simulation time.

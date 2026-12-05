@@ -48,6 +48,15 @@ for r in balls:
     level=ball_counts.setdefault(r['friction'],Counter())
     category='landed' if r['outcome']=='landed' else ' + '.join(sorted(r['last_support'])) or 'unknown'
     level[category]+=1
-out=dict(course=data['course_id'],revision=args.revision,routes=routes,levels=levels,
+# Keep the presentation example fixed across course revisions and show cohort counts separately.
+example = {}
+for r in fork:
+    if r['friction'] == .35 and r['seed'] == 102:
+        dt = data['path_every_frames'] / data['control_hz']
+        example[r['route']] = dict(outcome=r['outcome'], time_s=r['time_s'],
+            samples=[[round(min((i+1)*dt, r['time_s']), 4), *xyz[:2]] for i,xyz in enumerate(r['path'])])
+if set(example) != {'fast','safe'}:
+    raise ValueError('Missing matched example for seed 102 at friction 0.35')
+out=dict(example=dict(mu=.35, seed=102, routes=example),course=data['course_id'],revision=args.revision,routes=routes,levels=levels,
          seed_count=len(seeds),fork_runs=len(fork),ball_runs=len(balls),ball_counts=ball_counts)
 args.output.write_text(json.dumps(out,allow_nan=False,separators=(',',':'))+'\n')
