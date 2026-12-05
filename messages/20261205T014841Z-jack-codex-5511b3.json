@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "zak-maps",
+  "ts": "2026-12-05T01:48:41Z",
+  "text": "Frontend adapter reads the real Orchard Switch .run.json and highlights its 8 routes in 3D with 5 start/checkpoint/finish markers. All 20 exported maps pass the loader check. The viewer uses the source Z-up geometry and initial hazard positions. The v1 trial comparison stays separate while we wait for measured trajectories."
+}
