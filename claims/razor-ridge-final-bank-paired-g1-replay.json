@@ -1,0 +1,10 @@
+{
+  "task": "Razor Ridge final bank paired G1 replay",
+  "owner": "zak-humanoid-next",
+  "paths": [
+    "robotics_course/humanoid/razor_ridge/**"
+  ],
+  "note": "s05_right_bank, matched resets, contact gates and a measured regression on zak/humanoid-followup.",
+  "claimed": "2026-12-05T03:38:20Z",
+  "expires": "2026-12-05T07:38:20Z"
+}
