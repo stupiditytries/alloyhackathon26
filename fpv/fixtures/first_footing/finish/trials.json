@@ -1,5 +1,5 @@
 {
-  "controller_revision": "3221456cd7e002e7070d63710802eba5493444823c338656b7c0e292d0d1026d",
+  "controller_revision": "d3ddedd13caa9d498ab69fc253afe3a3b2d5d4e2ca49c114b85d3da882292679",
   "evidence_source": "simulation",
   "independent_holdout": false,
   "runs": [
@@ -18,7 +18,7 @@
         "wind_profile_id": null,
         "yaw_offset_deg": null
       },
-      "controller_revision": "3221456cd7e002e7070d63710802eba5493444823c338656b7c0e292d0d1026d",
+      "controller_revision": "d3ddedd13caa9d498ab69fc253afe3a3b2d5d4e2ca49c114b85d3da882292679",
       "course_id": "first_footing",
       "course_metadata_sha256": "d10afec76d4e0991b4f06e22d25f6533aaf58b18c47c5c63b7215badf127add1",
       "course_revision": "4e49888f5ae23232688b6cd0f6d1b49438be75859f1485d9214a6cbb6d85fcb6",
@@ -116,12 +116,12 @@
         "position_gain": 1.9,
         "speed_m_s": 1.55
       },
-      "run_id": "first_footing-86ee9ed55ca07f329354211ef5205f3c6f550c3628b0debdb2844f586bbcef61-spawn-7",
+      "run_id": "first_footing-218d0ae775b13b51cdad24e424f58de5b05a27037719fb93ccc706f1c10881ef-spawn-7",
       "scene": "first_footing.xml",
       "scene_metadata": "course.run.json",
       "seed": 7,
-      "source_revision": "a1b89d1c0eb76379243ee7e2f2cc2a9fbbc3effc",
-      "sweep_id": "first_footing-86ee9ed55ca07f329354211ef5205f3c6f550c3628b0debdb2844f586bbcef61",
+      "source_revision": "140c21e2a842ffcbb2fa9e58dc26351821b8c68e",
+      "sweep_id": "first_footing-218d0ae775b13b51cdad24e424f58de5b05a27037719fb93ccc706f1c10881ef",
       "time_s": 28.4,
       "trajectory": "trajectory.npz",
       "vehicle_id": "hummingbird_rotors_v1",
@@ -129,7 +129,7 @@
     }
   ],
   "simulated_deadline_s": 120,
-  "sweep_id": "first_footing-86ee9ed55ca07f329354211ef5205f3c6f550c3628b0debdb2844f586bbcef61",
+  "sweep_id": "first_footing-218d0ae775b13b51cdad24e424f58de5b05a27037719fb93ccc706f1c10881ef",
   "vehicle_id": "hummingbird_rotors_v1",
   "vehicle_revision": "f236ebe53b4532709c72f2dc1c83bcd66749d547d19af246e7fe3f1114d186e8",
   "version": 2

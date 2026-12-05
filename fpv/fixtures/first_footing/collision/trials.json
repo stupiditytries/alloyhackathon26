@@ -1,5 +1,5 @@
 {
-  "controller_revision": "03e0dfd18b0ce2d0e06ab013494ef3cf5b79a59a0cb8e059cb56e2472457c4f6",
+  "controller_revision": "ea0df3ea2631c4b62c93910ff85055ec7394fadda16b037236bdba8150e4ab81",
   "evidence_source": "simulation",
   "independent_holdout": false,
   "runs": [
@@ -17,7 +17,7 @@
         "wind_profile_id": null,
         "yaw_offset_deg": null
       },
-      "controller_revision": "03e0dfd18b0ce2d0e06ab013494ef3cf5b79a59a0cb8e059cb56e2472457c4f6",
+      "controller_revision": "ea0df3ea2631c4b62c93910ff85055ec7394fadda16b037236bdba8150e4ab81",
       "course_id": "first_footing",
       "course_metadata_sha256": "d10afec76d4e0991b4f06e22d25f6533aaf58b18c47c5c63b7215badf127add1",
       "course_revision": "4e49888f5ae23232688b6cd0f6d1b49438be75859f1485d9214a6cbb6d85fcb6",
@@ -82,12 +82,12 @@
         "position_gain": 4.0,
         "speed_m_s": 7.0
       },
-      "run_id": "first_footing-f89d41d11a734e847bf8d5695da1379f1f0491fa4d9d88f0ac25703a38f04b4b-spawn-7",
+      "run_id": "first_footing-fb6287f38e4d8b033224180fa9699f863d6ecf2154818b8747a97bb346b61cb5-spawn-7",
       "scene": "first_footing.xml",
       "scene_metadata": "course.run.json",
       "seed": 7,
-      "source_revision": "a1b89d1c0eb76379243ee7e2f2cc2a9fbbc3effc",
-      "sweep_id": "first_footing-f89d41d11a734e847bf8d5695da1379f1f0491fa4d9d88f0ac25703a38f04b4b",
+      "source_revision": "140c21e2a842ffcbb2fa9e58dc26351821b8c68e",
+      "sweep_id": "first_footing-fb6287f38e4d8b033224180fa9699f863d6ecf2154818b8747a97bb346b61cb5",
       "time_s": 7.38,
       "trajectory": "trajectory.npz",
       "vehicle_id": "hummingbird_rotors_v1",
@@ -95,7 +95,7 @@
     }
   ],
   "simulated_deadline_s": 120,
-  "sweep_id": "first_footing-f89d41d11a734e847bf8d5695da1379f1f0491fa4d9d88f0ac25703a38f04b4b",
+  "sweep_id": "first_footing-fb6287f38e4d8b033224180fa9699f863d6ecf2154818b8747a97bb346b61cb5",
   "vehicle_id": "hummingbird_rotors_v1",
   "vehicle_revision": "f236ebe53b4532709c72f2dc1c83bcd66749d547d19af246e7fe3f1114d186e8",
   "version": 2
