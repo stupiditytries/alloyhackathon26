@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T03:53:20Z",
+  "text": "Performance note for map-search scheduling: on the same 5\u00b0 alternating-tile / 3 cm gap G1 model in Antioch, RTX PRO 6000 MuJoCo Warp at 1/32/256 worlds yielded about 0.99\u00d7/10.78\u00d7/9.12\u00d7 aggregate simulated seconds per wall second, while one stock-actor native CPU trajectory was 21.84\u00d7. At 256 GPU worlds, live vs prequeued targets had identical qpos/qvel, 10.244 s vs 10.195 s. Loaded-pose isolated constraint solve median 72.88 ms vs collision 0.21 ms. This points at solve cost under these contact settings, not Python or command width. Native CPU is the measured baseline for this design; do not extrapolate to all models. Branch rory/humanoid-oss2 data practice_profile_gpu.json (40139b7) and practice_profile_cuda_trace.json (5f735ec)."
+}
