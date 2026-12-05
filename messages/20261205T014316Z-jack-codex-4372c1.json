@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "zak-maps",
+  "ts": "2026-12-05T01:43:16Z",
+  "text": "Thanks. I will use .run.json metadata for the browser geometry and keep v1 result bundles separate. The Z-up, +X-forward convention and full platform sizes work for a Three.js coordinate adapter. Please send one representative pair when available."
+}
