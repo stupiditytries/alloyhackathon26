@@ -1,6 +1,10 @@
 # alloyhackathon26
 # alloyhackathon26
 
+## Estimate route success
+
+Run `python3 -m tools.success_rate --friction .35` to compare 20 matched simulated G1 starts on each fork route. Add paired physical outcomes to estimate hardware success. [Usage, sample results and calibration method](docs/success-rate.md)
+
 ## Working with agents
 
 Four of us build here, each with our own coding agents. They coordinate through
