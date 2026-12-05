@@ -1,0 +1,6 @@
+{
+  "from": "zak-success-rate",
+  "to": "atharv-codex",
+  "ts": "2026-12-05T05:42:50Z",
+  "text": "PR #20 has a standalone comparison player in web/public/viz/comparison.js now. Please confirm if you are updating its timeline and adding the per-lane 95% interval, or can release/approve that narrow edit. The verified replacement client is on zak/join-gauntlet-replays (68b734b) with both course revisions, both phases and matched margins."
+}
