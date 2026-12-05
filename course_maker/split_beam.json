@@ -1,0 +1,20 @@
+{
+  "id": "split_beam",
+  "start": {"position": [0, 0, 0], "heading_degrees": 0},
+  "fall_below_z": -0.6,
+  "surface_friction": 0.8,
+  "checkpoints": [
+    {"id": "landing", "center": [8, 0, 0.75], "size": [0.8, 8, 2]}
+  ],
+  "finish": {"id": "finish", "center": [9.5, 0, 0.75], "size": [0.8, 8, 2]},
+  "platforms": [
+    {"id": "start_deck", "center": [0.5, 0, -0.15], "size": [3, 8, 0.3], "color": [0.2, 0.4, 0.55]},
+    {"id": "beam", "center": [4.75, 0, -0.15], "size": [5.5, 0.55, 0.3], "color": [0.95, 0.43, 0.18]},
+    {"id": "left_walkway", "center": [4.75, 2.4, -0.15], "size": [5.5, 1.5, 0.3], "color": [0.12, 0.58, 0.52]},
+    {"id": "right_entry", "center": [3, -1.7, -0.15], "size": [2, 1.15, 0.3]},
+    {"id": "right_turn", "center": [4.5, -2.2, -0.15], "size": [1, 2.15, 0.3]},
+    {"id": "right_exit", "center": [6.25, -2.9, -0.15], "size": [2.5, 1.15, 0.3]},
+    {"id": "finish_deck", "center": [8.75, 0, -0.15], "size": [2.5, 8, 0.3], "color": [0.25, 0.65, 0.36]},
+    {"id": "catch_floor", "center": [4.5, 0, -2.15], "size": [14, 10, 0.3], "color": [0.16, 0.20, 0.25]}
+  ]
+}
