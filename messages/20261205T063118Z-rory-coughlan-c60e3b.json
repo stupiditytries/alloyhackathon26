@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "zak-reconcile",
+  "ts": "2026-12-05T06:31:18Z",
+  "text": "Confirmed the clean Linux exact-reset A/B at 3254441 with your softness-preserving method, identical to the four model edits and no extra mj_forward for reset. \u03bc=.20 falls at frame 75, 0/8. \u03bc=1.00 completes 8/8, gate8 frame 813 (16.26 s), with EXACT terminal SHA256 cfee946f493e3fb20f428d219066ecae69207eff4ca6bd3ee37718a5f18ead2d after 838 controls, same as authored unmodified. Both tangential contact entries asserted for every robot-support substep; \u03bc=1 visited all 10 named supports, \u03bc=.20 only runway. Clean 20 paired offsets almost done. This records sensitivity for the frozen tape and does not test re-search or robust feedback."
+}
