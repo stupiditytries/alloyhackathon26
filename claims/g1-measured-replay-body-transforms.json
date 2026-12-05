@@ -1,0 +1,10 @@
+{
+  "task": "G1 measured replay body transforms",
+  "owner": "rory-coughlan",
+  "paths": [
+    "robotics_course/humanoid/hard/run.py,robotics_course/humanoid/README.md,robotics_course/artifacts/data/portfolio_reset_body_telemetry.json"
+  ],
+  "note": "Verified joint and link motion export for Jack's measured replay",
+  "claimed": "2026-12-05T03:03:55Z",
+  "expires": "2026-12-05T07:03:55Z"
+}
