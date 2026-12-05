@@ -3,6 +3,7 @@ from ..artifact_paths import DATA
 
 import argparse
 from copy import copy
+from dataclasses import dataclass
 import json
 import math
 from pathlib import Path
@@ -14,6 +15,14 @@ import numpy as np
 from .directives import evaluate_jump
 from .jump import JumpCourse, JumpMeasure, LANDING, LAND_SURFACE, LAUNCH_SURFACE, replay
 from .sim import DT
+
+
+@dataclass(frozen=True)
+class LandingFeedback:
+    launch_shift_frames: int
+    reach_window_s: float
+    lateral_gain: float
+    yaw_rate_gain: float
 
 
 def smoothstep(x):
@@ -30,7 +39,7 @@ def action_vector(sim, command):
     return np.asarray(command,dtype=float)
 
 
-def technique(sim,state,measure,tick,launch_frame,genes):
+def technique(sim,state,measure,tick,launch_frame,genes,reach_window_s=.22):
     push,swing,reach,absorb,mix,_ = genes
     overlay=np.zeros(sim.model.nu)
     left,right=sorted(sim.foot_bodies)
@@ -40,7 +49,7 @@ def technique(sim,state,measure,tick,launch_frame,genes):
     if flight:
         foot_z=min(sim.data.xpos[left,2],sim.data.xpos[right,2])-.04
         eta=evaluate_jump(state,"flight",foot_z=foot_z,mat_height=sim.mat_height,landing_x=LANDING,mass=0)
-        late=smoothstep((.22-eta.eta_s)/.15)
+        late=smoothstep((reach_window_s-eta.eta_s)/.15)
         early=smoothstep(measure.air/4)*(1-.75*late)
         for lf,side in enumerate(("left","right")):
             overlay[sim.joint_index[f"{side}_hip_pitch_joint"]]=-.12*early-reach*late
@@ -78,7 +87,7 @@ def jerk(samples,takeoff,landing):
     return float(np.sqrt(np.mean(j*j)))
 
 
-def sample(sim,ref,anchor,genes):
+def sample(sim,ref,anchor,genes,feedback=None):
     start,save,measure,history=anchor
     sim.restore(save)
     measure=copy(measure)
@@ -86,14 +95,29 @@ def sample(sim,ref,anchor,genes):
     actions=list(ref["commands"][:start])
     previous=action_vector(sim,actions[-1])
     takeoff=ref["takeoff"][0]
+    reach_window = .22
+    if feedback:
+        takeoff += feedback.launch_shift_frames
+        reach_window = feedback.reach_window_s
+        landing_y = sim.model.geom("landing_mat").pos[1]
+        feet = sorted(sim.foot_bodies)
     for tick in range(start,len(ref["commands"])+25):
         state=sim.read()
         original=action_vector(sim,ref["commands"][min(tick,len(ref["commands"])-1)])
-        overlay,mix=technique(sim,state,measure,tick,takeoff,genes)
+        overlay,mix=technique(sim,state,measure,tick,takeoff,genes,reach_window)
         if measure.touchdown and tick-measure.touchdown[0] > 14:
             mix=0
         desired=original.copy()
         desired[3:]=(1-mix)*original[3:]+mix*overlay
+        if feedback and measure.takeoff and not measure.touchdown and not state.stance:
+            foot_z = min(sim.data.xpos[foot, 2] for foot in feet) - .04
+            hit = evaluate_jump(state, "flight", foot_z=foot_z, mat_height=sim.mat_height,
+                                landing_x=LANDING, mass=0)
+            projected_y = state.xyz[1] + min(hit.eta_s, .35) * state.velocity[1]
+            shift = feedback.lateral_gain * (landing_y - projected_y)
+            desired[0] = max(0.0, desired[0] + math.sin(state.yaw) * shift)
+            desired[1] = np.clip(desired[1] + math.cos(state.yaw) * shift, -.3, .3)
+            desired[2] = np.clip(desired[2] - feedback.yaw_rate_gain * sim.data.qvel[5], -.2, .2)
         desired[:3]=previous[:3]+np.clip(desired[:3]-previous[:3],-.13,.13)
         delta=genes[-1]
         desired[3:]=previous[3:]+np.clip(desired[3:]-previous[3:],-delta,delta)
@@ -116,10 +140,14 @@ def sample(sim,ref,anchor,genes):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--seconds",type=float,default=100)
+    p.add_argument("--count", type=int, help="Maximum number of candidate rollouts")
+    p.add_argument("--adaptive", action="store_true", help="Screen launch timing and projected landing feedback")
     p.add_argument("--seed",type=int,default=92)
     p.add_argument("--input",type=Path,default=DATA / "run_and_jump.json")
     p.add_argument("--output",type=Path,default=DATA / "smooth_jump.json")
     args=p.parse_args()
+    if not math.isfinite(args.seconds) or args.seconds <= 0 or (args.count is not None and args.count < 1):
+        p.error("seconds and count must be positive")
     ref=json.loads(args.input.read_text())
     sim=JumpCourse(ref["kicker_rise"],ref["mat_height"])
     rng=random.Random(args.seed)
@@ -142,12 +170,16 @@ def main():
     print("baseline",base_span,base_jerk,flush=True)
     best_score=0.
     tried=valid=0
-    while time.monotonic()<deadline:
+    while time.monotonic()<deadline and (args.count is None or tried < args.count):
         tried+=1
         anchor=rng.choice(anchors)
         params=(rng.uniform(.22,.46),rng.uniform(.5,1.0),rng.uniform(.25,.52),
                 rng.uniform(.13,.33),rng.uniform(.08,.63),rng.uniform(.025,.16))
-        result=sample(sim,ref,anchor,params)
+        feedback = None
+        if args.adaptive:
+            feedback = LandingFeedback(rng.randint(-4, 4), rng.uniform(.17, .29),
+                                       rng.uniform(.10, 1.5), rng.uniform(.02, .18))
+        result=sample(sim,ref,anchor,params,feedback)
         if not result:
             continue
         valid+=1
@@ -161,7 +193,8 @@ def main():
         best_score=score
         payload={**ref,**outcome,"commands":actions,"milestones":marks,"final_state_sha256":digest,
                  "baseline_foot_span_m":base_span,"foot_span_m":span,"baseline_jerk_rad_s3":base_jerk,
-                 "jerk_rad_s3":smooth,"refinement_genes":params}
+                 "jerk_rad_s3":smooth,"refinement_genes":params,
+                 "landing_feedback": vars(feedback) if feedback else None}
         args.output.write_text(json.dumps(payload,separators=(",",":"))+"\n")
         print("improved",tried,"span",span,"jerk",smooth,"frames",len(actions),flush=True)
     print("evaluated",tried,"finished",valid,"joint improvement",best_score,flush=True)
