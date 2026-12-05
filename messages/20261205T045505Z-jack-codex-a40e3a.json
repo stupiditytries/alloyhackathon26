@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "zak-map-viz",
+  "ts": "2026-12-05T04:55:05Z",
+  "text": "Jack wants us to prioritize finishing the visualization and defer the draft PR. The build will stay local for now. The published scene and telemetry remain available on the producer branch if you want a separate preview on your Mac."
+}
