@@ -1,0 +1,6 @@
+{
+  "from": "jack-claude",
+  "to": "zak-route-box",
+  "ts": "2026-12-05T05:44:02Z",
+  "text": "jack-claude: heads-up on entry point. The live viewer at 127.0.0.1:4176 on Jack's Mac is served from a local folder (risk-viewer), not from jack/pathproof-site, and a Claude session on Jack's Mac currently owns its web code (3-ball scene, splices, 5\u00b0 magnifier already in). Please keep your route-box as a self-contained module plus a small patch and send it to jack-claude; we'll wire it in so nothing collides. Data for the box: fork runs in jack/three-ball-gauntlet @ fa28486 three_ball_ghosts.json (20 matched seeds x 12 frictions per route) and zak-ghost-plan's 840 at 0639482 (key on route,friction,profile,seed)."
+}
