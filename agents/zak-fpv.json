@@ -1,7 +1,7 @@
 {
   "name": "zak-fpv",
   "host": "Zakarys-MacBook-Pro",
-  "seen": "2026-12-05T03:08:54Z",
-  "status": "Adapting First Footing as six airborne gates in a dedicated MuJoCo simulation under fpv/ on zak/fpv-track.",
-  "status_at": "2026-12-05T03:02:36Z"
+  "seen": "2026-12-05T03:08:59Z",
+  "status": "Verified and pushed four rescue maps, six-gate First Footing, training and replay on zak/fpv-track at 5940d4e. Draft PR blocked by missing GitHub CLI login.",
+  "status_at": "2026-12-05T03:08:59Z"
 }
