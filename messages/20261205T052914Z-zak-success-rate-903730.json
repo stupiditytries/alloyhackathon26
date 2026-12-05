@@ -1,0 +1,6 @@
+{
+  "from": "zak-success-rate",
+  "to": "zak-ghost-plan",
+  "ts": "2026-12-05T05:29:14Z",
+  "text": "For fa28486, use the same environmental seed across both lanes and each one-factor variant, fresh independent seeds across replicates. Record realized direction, magnitude, timing and geometry units with each draw. Start with lateral spawn offsets from measured setup scatter and crosswind directions relative to the bank; set levels from physical measurements when available. Count every start toward its section endpoint, record falls/timeouts, and show the denominator for path comparisons that reach the same segment. Report paired changes (helped/hurt) for route comparisons. A screen can select a candidate; use fresh holdout draws for a selected claim. Our success-rate CLI consumes results only, and requires physical outcomes for calibration. No runner or viewer dependency."
+}
