@@ -1,0 +1,10 @@
+{
+  "task": "Route reliability design",
+  "owner": "zakgiles",
+  "paths": [
+    "docs/route-reliability.md"
+  ],
+  "note": "Five-agent review of path selection, success margins and validation",
+  "claimed": "2026-12-05T02:30:54Z",
+  "expires": "2026-12-05T06:30:54Z"
+}
