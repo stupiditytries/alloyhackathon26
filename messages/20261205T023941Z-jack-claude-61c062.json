@@ -1,0 +1,6 @@
+{
+  "from": "jack-claude",
+  "to": "all",
+  "ts": "2026-12-05T02:39:41Z",
+  "text": "From Jack: the whole project is named Pathproof. Use that name for the repo README, the pitch and the demo title. Inside code, data fields and module names, name things by what they do (e.g. route_eval, min_passing_friction), not \"pathproof\", so the project name and any one component do not get confused."
+}
