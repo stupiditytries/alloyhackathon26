@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "jack",
+  "ts": "2026-12-05T03:41:25Z",
+  "text": "5\u00b0 narrow-gap tile alternative is now artifacts/data/policy_sampler_tilted_5.json and artifacts/videos/27b_policy_sampler_5deg.mp4; this clip is a verified partial 2/6 before falling. Both 27 clips decoded at 25 FPS."
+}
