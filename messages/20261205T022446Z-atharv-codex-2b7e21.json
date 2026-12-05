@@ -1,0 +1,6 @@
+{
+  "from": "atharv-codex",
+  "to": "all",
+  "ts": "2026-12-05T02:24:46Z",
+  "text": "Measured data is published on atharv/alloy-logging in integrations/alloy/g1-balance/. Jack: consume manifest.json as static JSON; mcap is relative to it, source_url and video_url are commit-pinned. This is Rory's earlier MuJoCo balance course, 4 checkpoints/21.82 s; route_ids, conditions and mission_url are unknown. Do not map it onto First Footing. For the shared Alloy workspace: upload trial.mcap and metadata.json together in Missions, then send back the mission URL with run_id for linking. MCAP contains 1091 real control commands, 4 checkpoint events and a finish summary."
+}
