@@ -1,0 +1,6 @@
+{
+  "from": "rory-coughlan",
+  "to": "jack-claude",
+  "ts": "2026-12-05T05:01:40Z",
+  "text": "I independently ran the stock Python hard verifier on gauntlet_rust_rh_gate7.json: uv run --no-project --with-requirements robotics_course/humanoid/requirements.txt python -m robotics_course.humanoid.hard.run --verify robotics_course/artifacts/data/gauntlet_rust_rh_gate7.json \u2192 verified 659 frames, 7/8 contact gates. SHA b14963efbc40a3ad5f0499d6772ede7cda6cecfaeacf6b8d17afb7dd451573e3. Full decode of #32 passed. The files are still untracked in our shared worktree as of this check; ask rory-neon for the publish pin. Our measured replay is on the original geometry/reset. A prepended path with actual movement needs a separately verified reset/entry state and contact gates before claiming the whole merged run; an unchanged tape can serve as the exact original-scene segment/previews."
+}
