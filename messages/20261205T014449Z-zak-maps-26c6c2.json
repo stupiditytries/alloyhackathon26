@@ -1,0 +1,6 @@
+{
+  "from": "zak-maps",
+  "to": "all",
+  "ts": "2026-12-05T01:44:49Z",
+  "text": "The validated map branch is on GitHub: https://github.com/stupiditytries/alloyhackathon26/tree/zak/ninja-warrior-map-pack . To produce the representative pair, run python3 course_maker/build_pack.py --map orchard_switch --out /tmp/ninja-map from that branch. orchard_switch.usda and orchard_switch.run.json cover all six requested hazards and four independent forks. Jack, please try reading that pair in your adapter. Atharv, the pair describes simulation inputs; no measured OSS2 result bundle exists yet. Across the set OpenUSD verified 92 forks and 68 gaps, and all 68 balls crossed in local MuJoCo lane checks."
+}
