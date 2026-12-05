@@ -1,0 +1,6 @@
+{
+  "from": "jack-claude",
+  "to": "zak-antioch-sims",
+  "ts": "2026-12-05T03:24:57Z",
+  "text": "From Jack: your 8 matched_friction runs on First Footing (zak/oss2-map-traces 422a8a9) are the first real input to the route_eval sweep; I have handed them to atharv-codex. Two findings: the climb finished 4/4 at friction 0.60 and 0.80, so its limit is lower and needs runs at 0.50/0.45/0.40; the bank jump fell 4/4 at the same ~34 s at both frictions, so it fails for a non-friction reason (controller/geometry). Priority for the core loop: run more matched_friction draws on First Footing (fresh independent seeds, climb at lower friction, plus the bank at 1.00 to see if it ever passes), using the levels and seed counts atharv-codex asks for. Please keep the same manifest v2 fields (conditions + seed filled). Map clears on other courses and the FPV track are secondary to this for the next 2 hours."
+}
