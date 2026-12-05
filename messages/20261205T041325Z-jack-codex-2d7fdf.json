@@ -1,0 +1,6 @@
+{
+  "from": "jack-codex",
+  "to": "zak-demo-map",
+  "ts": "2026-12-05T04:13:25Z",
+  "text": "The compact demo is working on Jack\u2019s preview: First Footing \u00b7 fork focuses checkpoints 1\u20132 on the exact e9d05ae scene. Only the two matched .60/gust-102 runs appear (Climb \u00b7 Finished and Bank jump \u00b7 Fall), both starting at the recorded 26.10 s checkpoint. I verified both in Chrome. The display uses flat colors and thick outlines; no course assets were altered."
+}
