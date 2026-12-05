@@ -20,6 +20,7 @@ def run_trial(seed, args):
         "--transfer-rank", "--target-stage", str(args.target_stage),
         "--seed", str(seed), "--population", str(args.population),
         "--generations", str(args.generations),
+        "--window-size", str(args.window_size), "--window-min-frames", str(args.window_min_frames),
         "--seconds", str(args.seconds), "--expansions", str(args.expansions),
         "--pink-noise", str(args.pink_noise),
         "--noise-knots", str(args.noise_knots),
@@ -30,6 +31,8 @@ def run_trial(seed, args):
         command.append("--diverse-handoffs")
     if args.approach_population is not None:
         command.extend(("--approach-population",str(args.approach_population)))
+    if args.window_back_frames is not None:
+        command.extend(("--window-back-frames",str(args.window_back_frames)))
     if args.coupled_noise:
         command.append("--coupled-noise")
     if args.sample_goals:
@@ -75,6 +78,9 @@ def main():
     parser.add_argument("--expansions", type=int, default=240)
     parser.add_argument("--population", type=int, default=12)
     parser.add_argument("--generations", type=int, default=8)
+    parser.add_argument("--window-size", type=int, default=3)
+    parser.add_argument("--window-min-frames", type=int, default=50)
+    parser.add_argument("--window-back-frames", type=int)
     parser.add_argument("--approach-population", type=int)
     parser.add_argument("--first-seed", type=int, default=300)
     parser.add_argument("--target-stage", type=int, default=len(STAGES))
@@ -83,7 +89,7 @@ def main():
     parser.add_argument("--coupled-noise", action="store_true")
     parser.add_argument("--noise-knots", type=int, default=0)
     parser.add_argument("--sample-goals", action="store_true")
-    parser.add_argument("--spline-takeoff", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--spline-takeoff", action=argparse.BooleanOptionalAction, default=False)
     parser.add_argument("--seed-replay", type=Path, action="append", default=[],
                         help="Seed each worker from this replay after playing it from reset.")
     parser.add_argument("--random-only", action="store_true")
@@ -94,6 +100,8 @@ def main():
         parser.error("trials, workers, search time, and expansions must be positive, and population at least 2")
     if not 1 <= args.target_stage <= len(STAGES):
         parser.error("target stage is outside the atlas")
+    if min(args.window_size, args.window_min_frames) < 1 or (args.window_back_frames is not None and args.window_back_frames < 0):
+        parser.error("window size and minimum frames must be positive; history must be nonnegative")
     args.output.mkdir(parents=True,exist_ok=False)
     seeds = range(args.first_seed,args.first_seed+args.trials)
     summary = {"trials":args.trials,"workers":min(args.trials,args.workers),"completed":[]}

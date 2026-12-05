@@ -201,13 +201,14 @@ class Directives:
         return mutated
 
     def choose_directive(self, rng, state):
-        goal = STAGES[state.stage]
+        stage = state if isinstance(state, int) else state.stage
+        goal = STAGES[stage]
         names = directive_names(goal)
-        weights = [(self.met[state.stage,name]+1)/(self.tried[state.stage,name]+2) for name in names]
+        weights = [(self.met[stage,name]+1)/(self.tried[stage,name]+2) for name in names]
         if goal["surface"] in BALLS_BY_ID:
             weights = [weight*(1.55 if name=="parkour_transfer" else 1)
                        for name,weight in zip(names,weights)]
-        if state.stage==1:
+        if stage==1:
             weights = [weight*(1.8 if name=="time_sweeper" else 1)
                        for name,weight in zip(names,weights)]
         # The base probabilities decay on failure, while uniform mixing keeps rare timings alive.
@@ -218,18 +219,20 @@ class Directives:
         self.first_seed = True
 
     def seed(self, rng, state):
-        goal = STAGES[state.stage]
-        names = directive_names(goal)
         if self.active_tag is not None and self.active_tag[0] == state.stage:
             i = self.active_tag[1]
-            tag = (state.stage, names[i])
-            bank = self.elites.get(tag, ())
             first, self.first_seed = self.first_seed, False
-            if bank and (first or rng.random() < .35):
-                self.warm_seeds[tag] += 1
-                return bank[0][1] if first else self.mutate(rng, rng.choice(bank)[1])
-        else:
-            i = self.choose_directive(rng, state)
+            return self.seed_for(rng, state.stage, i, first=first)
+        return self.seed_for(rng, state.stage, self.choose_directive(rng, state), use_bank=False)
+
+    def seed_for(self, rng, stage, i, first=False, *, use_bank=True):
+        goal = STAGES[stage]
+        names = directive_names(goal)
+        tag = (stage, names[i])
+        bank = self.elites.get(tag, ()) if use_bank else ()
+        if bank and (first or rng.random() < .35):
+            self.warm_seeds[tag] += 1
+            return bank[0][1] if first else self.mutate(rng, rng.choice(bank)[1])
         genes = ((i+.5)/len(names), rng.random(), rng.random(), rng.random())
         if goal["surface"] not in BALLS_BY_ID:
             return genes
@@ -253,8 +256,10 @@ class Directives:
         bank.sort(reverse=True)
         del bank[3:]
 
-    def rollout(self, sim, cell, genes):
-        sim.restore(cell.snapshot)
+    def rollout(self, sim, cell, genes, *, stop_at_gate=False, min_frames=0,
+                max_steps=None, restore=True, record=True):
+        if restore:
+            sim.restore(cell.snapshot)
         state = cell.state
         stage = state.stage
         goal = STAGES[stage]
@@ -270,12 +275,16 @@ class Directives:
         if name == "rebound":
             directive = Directive("ball_bound", speed, 2.0, overlay=modifier)
         tag = (stage,name)
-        self.tried[tag] += 1
+        if record:
+            self.tried[tag] += 1
         trace, score, best = [], 0.0, 0.0
         remaining = eta(state,stage)
         score_transfer = self.transfer_quality if is_ball_transfer(stage) else None
         initial_transfer = score_transfer(state) if score_transfer else 0.
         horizon = 80 if name != "time_sweeper" else 96
+        if max_steps is not None:
+            horizon = max_steps
+        horizon = max(horizon, min_frames)
         airborne=0
         crossed_at = None
         loading_frames = 0
@@ -303,7 +312,7 @@ class Directives:
                 )
         # Give even a last-frame crossing seven more controls to prove it
         # survives. The settled final platform already has a dwell check.
-        for tick in range(horizon + 7):
+        for tick in range(horizon if stop_at_gate or max_steps is not None else horizon + 7):
             if tick >= horizon and crossed_at is None:
                 break
             y = goal["target_y"]+goal_dy
@@ -431,7 +440,7 @@ class Directives:
             if noisy_ball:
                 offsets = np.zeros(sim.model.nu) if len(command) == 3 else np.array(command[3:])
                 noise_tick = min(tick, horizon-1)
-                noise = self.noise[noise_tick]
+                noise = self.noise[noise_tick % len(self.noise)]
                 if self.noise_knots:
                     noise = noise*(amplitudes[noise_tick]/self.pink_noise)
                 perturbation = noise[:6]
@@ -450,7 +459,8 @@ class Directives:
             state = sim.step(command)
             current = eta(state,stage)
             if not math.isfinite(current):
-                self.lost[tag] += 1
+                if record:
+                    self.lost[tag] += 1
                 return (False,best-.20 if crossed_at is None else score-2.),trace,True
             score += .99**tick*(remaining-current)
             improvement = score
@@ -462,16 +472,19 @@ class Directives:
             if state.stage > stage:
                 if crossed_at is None:
                     crossed_at = tick
-                if state.stage < len(STAGES) and tick-crossed_at < 7:
+                if (state.stage < len(STAGES) and
+                    (tick+1 < min_frames or (not stop_at_gate and tick-crossed_at < 7))):
                     continue
-                self.met[tag] += 1
                 if self.transfer_quality and is_ball_transfer(state.stage):
                     score += self.transfer_quality(state)
                 fitness = (True, score)
-                self.remember(tag, genes, fitness)
+                if record:
+                    self.met[tag] += 1
+                    self.remember(tag, genes, fitness)
                 return fitness,trace,False
         fitness = (False, best)
-        self.remember(tag, genes, fitness)
+        if record:
+            self.remember(tag, genes, fitness)
         return fitness,trace,False
 
     def report(self):

@@ -14,6 +14,8 @@ from .directives import Directives, eta, launch_quality
 from ..directives import Directive
 from ..fetch_assets import REPOSITORIES
 from .facets import facet, obstacle_lenses
+from .window import RollingDirectives
+from .window_anchor import WindowAnchors
 
 
 def rank(cell):
@@ -116,6 +118,12 @@ def main(argv=None):
     parser.add_argument("--seed",type=int,default=22)
     parser.add_argument("--population", type=int, default=6, help="Candidates per genetic generation.")
     parser.add_argument("--generations", type=int, default=8, help="GA generations per directive expansion.")
+    parser.add_argument("--window-size", type=int, default=3,
+                        help="Number of successive objectives optimized jointly. Use 1 for the fixed-gate baseline.")
+    parser.add_argument("--window-min-frames", type=int, default=50,
+                        help="Minimum live control frames to qualify a rolling window at 50 Hz.")
+    parser.add_argument("--window-back-frames", type=int,
+                        help="Minimum history to revisit when advancing the window; defaults to --window-min-frames.")
     parser.add_argument("--approach-population", type=int,
                         help="Use this CPU width before the first ball contact.")
     parser.add_argument("--pink-noise", type=float, default=0.,
@@ -126,7 +134,7 @@ def main(argv=None):
                         help="Amplitude knots per noise channel over the first 0.48 seconds.")
     parser.add_argument("--sample-goals", action="store_true",
                         help="Evolve ball approach and foot-placement targets within each obstacle.")
-    parser.add_argument("--spline-takeoff", action=argparse.BooleanOptionalAction, default=True,
+    parser.add_argument("--spline-takeoff", action=argparse.BooleanOptionalAction, default=False,
                         help="Use a contact-triggered five-knot leg and arm reference on ball jumps.")
     parser.add_argument("--random-only", action="store_true",
                         help="Sample directives once per expansion without breeding elites.")
@@ -209,6 +217,10 @@ def main(argv=None):
         return
     if not 1<=args.target_stage<=len(STAGES):
         parser.error("target stage is outside the atlas")
+    if args.window_size < 1 or args.window_min_frames < 1:
+        parser.error("window size and minimum control frames must be positive")
+    if args.window_back_frames is not None and args.window_back_frames < 0:
+        parser.error("window back frames must be nonnegative")
     if args.expansions < 1 or args.seconds <= 0:
         parser.error("expansions and seconds must be positive")
     if args.rollouts is not None and args.rollouts < 1:
@@ -274,22 +286,36 @@ def main(argv=None):
                 anchors.append(Cell(sim.snapshot(),tuple(controls),state))
             if state.stage:
                 break
+    planner = book
+    rewindow = None
+    if args.window_size > 1:
+        planner = RollingDirectives(book, args.window_size, args.window_min_frames, args.target_stage)
+        back_frames = args.window_min_frames if args.window_back_frames is None else args.window_back_frames
+        rewindow = WindowAnchors(back_frames)
+
     def choose(rng,cells,frontier):
-        return select(rng,cells,frontier,score,args.diverse_handoffs and stalled >= 6)
+        def forward():
+            return select(rng, cells, frontier, score, args.diverse_handoffs and stalled >= 6)
+        return rewindow.select(cells, frontier, forward) if rewindow else forward()
+
+    def initialize(rng, state):
+        if rewindow and args.random_only:
+            planner.begin_expansion(rng, state)
+        return planner.seed(rng, state)
 
     def width(state):
         if args.approach_population is not None and not is_ball_transfer(state.stage):
             return args.approach_population
         return args.population
 
-    best, stats, archive = search(sim,None,args.seed,args.expansions,key=facet,rollout=book.rollout,
-                                  mutation=book.mutate,reference_genes=None,stage_count=args.target_stage,
+    best, stats, archive = search(sim,None,args.seed,args.expansions,key=facet,rollout=planner.rollout,
+                                  mutation=planner.mutate,reference_genes=None,stage_count=args.target_stage,
                                   frontier_rank=score,max_frames=1250,max_seconds=args.seconds,
-                                  select=choose,progress=status,initialize=book.seed,seed_cells=anchors,
+                                  select=choose,progress=status,initialize=initialize,seed_cells=anchors,
                                   population_size=args.population,population_for_state=width,
                                   random_only=args.random_only,max_attempts=args.rollouts,
                                   immigrant_fraction=args.immigrant_fraction, generations=args.generations,
-                                  begin_expansion=book.begin_expansion)
+                                  begin_expansion=planner.begin_expansion,qualified_goal_tail=rewindow is not None)
     if not best.controls:
         raise RuntimeError("no verified progress from reset")
     milestones,digest = verify(Gauntlet(runup=args.runup, parked_poles=args.park_poles),best.controls)
@@ -308,6 +334,8 @@ def main(argv=None):
                "target_reached":best.state.stage>=args.target_stage,"stage":best.state.stage,"finish":best.state.stage==len(STAGES),
                "final_xyz":best.state.xyz,"milestones":milestones,"frames":len(best.controls),
                "stat":stats,"directives":book.report(),"final_state_sha256":digest,"commands":best.controls}
+    if rewindow:
+        payload["window"] = {**planner.report(), "back_frames":back_frames, "anchors":rewindow.report()}
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(payload,separators=(",",":"))+"\n")
     print(json.dumps({k:v for k,v in payload.items() if k not in {"atlas","commands"}},indent=2))

@@ -23,7 +23,7 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
            stage_count, seed_cells=(), frontier_rank=None, max_frames=2400,
            max_seconds=None, select=None, progress=None, initialize=None, population_size=6,
            population_for_state=None, random_only=False, max_attempts=None,
-           immigrant_fraction=0., generations=3, begin_expansion=None):
+           immigrant_fraction=0., generations=3, begin_expansion=None, qualified_goal_tail=False):
     if population_size < 2:
         raise ValueError("population must contain at least two candidates")
     if generations < 1:
@@ -88,6 +88,13 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
                     trace = trace[:-FALL_TAIL_FRAMES]
                 if not trace:
                     continue
+                if qualified_goal_tail and fitness[0] and not fallen:
+                    _, end_snapshot, end_state = trace[-1]
+                    end_frame = len(cell.controls) + len(trace)
+                    if (end_state.stage >= stage_count and end_frame <= max_frames and
+                            (incumbent is None or end_frame < len(incumbent.controls))):
+                        controls = (*cell.controls, *(step[0] for step in trace))
+                        incumbent = Cell(end_snapshot, controls, end_state)
                 # Keep the fastest rollout prefix for each encountered facet.
                 prefix = list(cell.controls)
                 for action, snapshot, state in trace:
@@ -105,7 +112,7 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
                     improved = True
                     if frontier_rank and frontier_rank(new) > frontier_rank(frontier):
                         frontier = new
-                    if state.stage == stage_count and (incumbent is None or len(prefix) < len(incumbent.controls)):
+                    if not qualified_goal_tail and state.stage == stage_count and (incumbent is None or len(prefix) < len(incumbent.controls)):
                         incumbent = new
             if random_only or len(ranked) < len(population):
                 break
@@ -123,7 +130,10 @@ def search(sim, reference, seed, budget, *, key, rollout, mutation, reference_ge
     if reference is not None and incumbent is reference:
         raise RuntimeError("OSS2 search did not improve the reference within the budget")
     if frontier_rank:
-        frontier = max(selectable(), key=frontier_rank, default=frontier)
+        # An expired archive can contain a crossing whose continuation failed.
+        # Only the validated incumbent may represent a completed window.
+        fallback = initial if qualified_goal_tail else frontier
+        frontier = max(selectable(), key=frontier_rank, default=fallback)
     attempts = stats["attempts"]
     stats.update({"archive_cells": len(archive), "dead_cells": sum(c.dead for c in archive.values()),
                   "frames_per_attempt": stats["control_frames"]/attempts if attempts else 0.,
