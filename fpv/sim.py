@@ -7,7 +7,7 @@ import numpy as np
 from .dynamics import Hummingbird
 
 MAPS = Path(__file__).with_name("maps")
-TRACKS = ("ground_floor", "stairwell", "parking", "interior", "first_footing")
+TRACKS = ("ground_floor", "stairwell", "parking", "interior", "first_footing", "switchback")
 BASELINE = (1.55, 1.9)
 FRAME_WIDTH, FRAME_HEIGHT = 320, 240
 DT = .05
@@ -26,11 +26,15 @@ def sites(model, prefix):
     return [model.site(index) for index in range(model.nsite) if model.site(index).name.startswith(prefix)]
 
 
-def gate_crossed(before, after, center):
-    if not before[0] < center[0] <= after[0]:
+def gate_crossed(before, after, center, axes=None):
+    """Interpolate the forward crossing in the gate's local frame (+X normal)."""
+    entry, exit_point = before - center, after - center
+    if axes is not None:
+        entry, exit_point = axes.T @ entry, axes.T @ exit_point
+    if not entry[0] < 0 <= exit_point[0]:
         return False
-    fraction = (center[0] - before[0]) / (after[0] - before[0])
-    offset = before + fraction * (after - before) - center
+    fraction = -entry[0] / (exit_point[0] - entry[0])
+    offset = entry + fraction * (exit_point - entry)
     return abs(offset[1]) <= .56 and abs(offset[2]) <= .54
 
 
@@ -60,7 +64,7 @@ def observe(model, data, camera, body, markers, found):
                                   error_m=round(float(np.linalg.norm(estimate - data.site_xpos[marker.id])), 4))
 
 
-def command(model, data, body, desired_velocity):
+def command(model, data, body, desired_velocity, heading=(1., 0.)):
     rotation = data.xmat[body].reshape(3, 3)
     mass = model.body_mass[body]
     acceleration = np.clip(4.5 * (desired_velocity - data.qvel[:3]), -4, 4)
@@ -69,7 +73,7 @@ def command(model, data, body, desired_velocity):
     body_up = rotation[:, 2]
     collective = mass * np.dot(acceleration, body_up)
     angular_accel = 155. * (rotation.T @ np.cross(body_up, desired_up))
-    angular_accel[2] = -65. * rotation[1, 0]
+    angular_accel[2] = 65. * (rotation[0, 0] * heading[1] - rotation[1, 0] * heading[0])
     torque = model.body_inertia[body] * (angular_accel - 19. * data.qvel[3:6])
     return np.r_[collective, torque]
 
@@ -97,10 +101,12 @@ def fly(model, policy=BASELINE, seed=0, frame=None):
     peak_z = data.qpos[2]
     outcome = "timeout"
     for _ in range(2400):
-        error = waypoints[current].pos - data.qpos[:3]
+        waypoint_id = waypoints[current].id
+        error = data.site_xpos[waypoint_id] - data.qpos[:3]
         desired = gain * error
         desired *= min(1., speed / max(np.linalg.norm(desired), 1e-8))
-        motor_speeds = vehicle.target_speeds(command(model, data, body, desired))
+        heading = data.site_xmat[waypoint_id].reshape(3, 3)[:2, 0]
+        motor_speeds = vehicle.target_speeds(command(model, data, body, desired, heading))
         before = data.qpos[:3].copy()
         collision = False
         for _ in range(round(DT / model.opt.timestep)):
@@ -113,14 +119,17 @@ def fly(model, policy=BASELINE, seed=0, frame=None):
         if collision or data.ncon:
             outcome = "collision"
             break
-        if len(gate_events) < len(gates) and gate_crossed(before, data.qpos[:3], gates[len(gate_events)].pos):
-            gate_events.append(round(data.time, 2))
+        if len(gate_events) < len(gates):
+            gate_id = gates[len(gate_events)].id
+            if gate_crossed(before, data.qpos[:3], data.site_xpos[gate_id],
+                            data.site_xmat[gate_id].reshape(3, 3)):
+                gate_events.append(round(data.time, 2))
         previous_count = len(found)
         observe(model, data, camera, body, markers, found)
         if frame and (len(found) > previous_count or (not markers and gate_events)):
             capture(model, data, frame)
             frame = None
-        if np.linalg.norm(waypoints[current].pos - data.qpos[:3]) < .14:
+        if np.linalg.norm(data.site_xpos[waypoint_id] - data.qpos[:3]) < .14:
             current += 1
             if current == len(waypoints):
                 outcome = "finish"

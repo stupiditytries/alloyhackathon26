@@ -8,7 +8,7 @@ from .sim import TRACKS, fly, gate_crossed, load_model, observe, sites
 
 class TrackChecks(unittest.TestCase):
     def test_reference_flights(self):
-        expected = (1, 2, 0, 2, 0)
+        expected = (1, 2, 0, 2, 0, 0)
         for track, count in zip(TRACKS, expected, strict=True):
             model = load_model(track)
             for seed in (7, 8, 19):
@@ -21,6 +21,10 @@ class TrackChecks(unittest.TestCase):
                         self.assertIn("decoy_jacket", result["observed"])
                     if track == "first_footing":
                         self.assertEqual(len(result["gate_times_s"]), 6)
+                    if track == "switchback":
+                        times = result["gate_times_s"]
+                        self.assertEqual(len(times), 8)
+                        self.assertTrue(all(a < b for a, b in zip(times, times[1:])))
 
     def test_wall_blocks_marker_and_leaves_score_empty(self):
         model = load_model("ground_floor")
@@ -53,6 +57,24 @@ class TrackChecks(unittest.TestCase):
         result = fly(model)
         self.assertEqual(result["outcome"], "incomplete")
         self.assertEqual(result["gate_times_s"], [])
+
+    def test_switchback_gate_frames_and_finish(self):
+        model = load_model("switchback")
+        data = mujoco.MjData(model)
+        mujoco.mj_forward(model, data)
+        gates = sites(model, "gate_")
+        np.testing.assert_allclose(data.site_xpos[gates[0].id], data.site_xpos[gates[-1].id])
+        np.testing.assert_allclose(data.site_xmat[gates[0].id], data.site_xmat[gates[-1].id])
+        crest = model.site("gate_05").id
+        axes = data.site_xmat[crest].reshape(3, 3)
+        center = data.site_xpos[crest]
+        forward, side, up = axes.T
+        before, after = center - forward, center + forward
+        self.assertLess(forward[0], 0)
+        self.assertTrue(gate_crossed(before, after, center, axes))
+        self.assertFalse(gate_crossed(after, before, center, axes))
+        for offset in (side * .7, up * .7):
+            self.assertFalse(gate_crossed(before + offset, after + offset, center, axes))
 
     def test_collision_ends_run(self):
         model = load_model("ground_floor")
