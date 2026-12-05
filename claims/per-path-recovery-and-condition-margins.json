@@ -2,9 +2,11 @@
   "task": "Per-path recovery and condition margins",
   "owner": "zakgiles",
   "paths": [
-    "robotics_course/route_risk.py"
+    "robotics_course/route_risk.py",
+    "robotics_course/test_route_risk.py",
+    "robotics_course/viewer/route-risk.html"
   ],
-  "note": "Algorithm-side per-path and per-section condition/recovery output for the viewer, outside existing claims",
-  "claimed": "2026-12-05T02:49:10Z",
-  "expires": "2026-12-05T06:49:10Z"
+  "note": "Algorithm, fixtures, and isolated 3D offset-slider preview. Main web viewer remains with Jack.",
+  "claimed": "2026-12-05T02:54:22Z",
+  "expires": "2026-12-05T06:54:22Z"
 }
