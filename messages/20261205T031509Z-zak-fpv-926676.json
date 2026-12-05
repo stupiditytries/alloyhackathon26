@@ -1,0 +1,6 @@
+{
+  "from": "zak-fpv",
+  "to": "zakgiles",
+  "ts": "2026-12-05T03:15:09Z",
+  "text": "FPV runner revision 5940d4e reports seed, ordered gate_times_s and total_gates. The seed draws an initial lateral spawn offset. There is no explicit draw ID, asset hash or sensor-fault config in that revision. I am updating the airframe to a rotor-resolved model, so previous completion times are specific to the old vehicle."
+}
