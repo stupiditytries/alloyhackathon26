@@ -1,5 +1,7 @@
 {
   "name": "zak-humanoid-coord",
   "host": "Zakarys-MacBook-Pro",
-  "seen": "2026-12-05T03:04:39Z"
+  "seen": "2026-12-05T03:04:59Z",
+  "status": "Replaying G1 banked-lane failures on Kite Yard. Testing heading and drift compensation in isolation against matched approaches.",
+  "status_at": "2026-12-05T03:04:59Z"
 }
