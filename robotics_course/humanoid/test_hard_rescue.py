@@ -1,5 +1,6 @@
 """Deterministic checks for hard-course search recovery and admissions."""
 from dataclasses import dataclass, replace
+import random
 from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
@@ -161,3 +162,85 @@ class HardEtaTest(TestCase):
         crossed = ScriptedState(3, tick=404)
         self.assertEqual(directives.eta(crossed, 2), 0.)
         self.assertEqual(directives.eta(replace(crossed, fallen=True), 2), float("inf"))
+
+
+class HardDirectiveBankTest(TestCase):
+    def test_expansion_keeps_one_directive_through_mutation_and_immigration(self):
+        book = directives.Directives()
+        attempted = []
+
+        def rollout(_sim, _cell, genes):
+            attempted.append(genes)
+            return (False, genes[1]), [], False
+
+        with patch.object(book, "choose_directive", side_effect=(1, 0)) as choose:
+            _, stats, _ = search(
+                ScriptedSim([]), None, 4, 2,
+                key=lambda state: state.stage,
+                rollout=rollout,
+                mutation=book.mutate,
+                reference_genes=None,
+                stage_count=8,
+                initialize=book.seed,
+                begin_expansion=book.begin_expansion,
+                population_size=3,
+                generations=2,
+                immigrant_fraction=.34,
+                max_attempts=11,
+            )
+
+        self.assertEqual(choose.call_count, 2)
+        self.assertEqual(stats["attempts"], 11)
+        self.assertEqual({genes[0] for genes in attempted[:6]}, {.75})
+        self.assertEqual({genes[0] for genes in attempted[6:]}, {.25})
+
+    def test_top_three_warm_start_is_unique_and_scoped_to_stage_and_directive(self):
+        book = directives.Directives()
+        rng = random.Random(7)
+        tag = (0, "line_up")
+        rows = [(.75, v, .2, .5) for v in (.1, .2, .3, .4, .5)]
+        for i, row in enumerate(rows):
+            book.remember(tag, row, (i == 0, float(i)))
+        book.remember(tag, rows[2], (True, 2.))
+        book.remember(tag, rows[2], (False, 100.))
+
+        self.assertEqual([genes for _, genes in book.elites[tag]], [rows[2], rows[0], rows[4]])
+        with patch.object(book, "choose_directive", return_value=1):
+            book.begin_expansion(rng, ScriptedState(0))
+            self.assertEqual(book.seed(rng, ScriptedState(0)), rows[2])
+            standby = ScriptedState(1)
+            book.begin_expansion(rng, standby)
+            self.assertNotEqual(book.seed(rng, standby), rows[2])
+        with patch.object(book, "choose_directive", return_value=0):
+            book.begin_expansion(rng, ScriptedState(0))
+            self.assertEqual(book.seed(rng, ScriptedState(0))[0], .25)
+        self.assertEqual(book.warm_seeds[tag], 1)
+        fresh = directives.Directives()
+        self.assertFalse(fresh.elites)
+        self.assertFalse(fresh.warm_seeds)
+
+    def test_random_only_runs_one_generation_without_starting_a_batch(self):
+        attempted = []
+        book = directives.Directives()
+
+        def rollout(_sim, _cell, genes):
+            attempted.append(genes)
+            return (False, 0.), [], False
+
+        with patch.object(book, "begin_expansion") as start:
+            _, stats, _ = search(
+                ScriptedSim([]), None, 0, 1,
+                key=lambda state: state.stage,
+                rollout=rollout,
+                mutation=book.mutate,
+                reference_genes=None,
+                stage_count=8,
+                initialize=book.seed,
+                begin_expansion=start,
+                population_size=4,
+                generations=8,
+                random_only=True,
+            )
+        start.assert_not_called()
+        self.assertEqual(stats["attempts"], 4)
+        self.assertEqual(len(attempted), 4)
