@@ -435,15 +435,38 @@ def cmd_inbox(a):
         print(render_msgs(unread(path, mark=True)))
 
 
+MAX_BACKOFF = 120  # seconds between checks while the remote keeps failing
+
+
+def remote_head():
+    """The bus branch's commit on the remote: one light request, no download."""
+    p = git("ls-remote", REMOTE, f"refs/heads/{BRANCH}", check=False)
+    if p.returncode != 0:
+        raise BusError(f"can't reach remote '{REMOTE}': {p.stderr.strip()}")
+    return p.stdout.split()[0] if p.stdout.strip() else ""
+
+
 def cmd_watch(a):
-    """Print each new message as it arrives. --once: exit after the first batch."""
+    """Print each new message as it arrives. --once: exit after the first batch.
+
+    Each check only asks the remote for the bus branch's commit, and fetches only
+    when it changed. On errors (offline, throttled) the wait doubles up to
+    MAX_BACKOFF, then returns to --interval once a check succeeds.
+    """
     start = time.time()
+    last = None
+    delay = a.interval
     while True:
+        msgs = []
         try:
-            msgs = unread(refresh(), mark=True)
+            head = remote_head()
+            if head != last:
+                msgs = unread(refresh(offline_ok=False), mark=True)
+                last = head
+            delay = a.interval
         except BusError as e:
-            print(f"(agentbus watch: {e}; retrying)", file=sys.stderr)
-            msgs = []
+            delay = min(max(delay, a.interval) * 2, MAX_BACKOFF)
+            print(f"(agentbus watch: {e}; next try in {delay:.0f}s)", file=sys.stderr, flush=True)
         finally:
             unlock()
         if msgs:
@@ -454,7 +477,7 @@ def cmd_watch(a):
             if a.once:
                 print("(no new messages)", flush=True)
             return 0
-        time.sleep(a.interval)
+        time.sleep(delay)
 
 
 def staged_files():
@@ -546,7 +569,7 @@ def main(argv=None):
     i.set_defaults(fn=cmd_inbox)
     w = sp.add_parser("watch", help="print new messages as they arrive")
     w.add_argument("--once", action="store_true", help="exit after the first new message(s)")
-    w.add_argument("--interval", type=float, default=20, help="seconds between checks")
+    w.add_argument("--interval", type=float, default=10, help="seconds between checks (default 10)")
     w.add_argument("--timeout", type=float, default=0, help="stop after this many seconds (0 = never)")
     w.set_defaults(fn=cmd_watch)
     k = sp.add_parser("check")
