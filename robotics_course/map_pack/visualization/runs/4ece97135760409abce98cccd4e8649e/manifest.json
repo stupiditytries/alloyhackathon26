@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "runs": [
+    {
+      "run_id": "4ece97135760409abce98cccd4e8649e",
+      "course_id": "orchard_switch",
+      "course_revision": "7473d4a4c355f1ecb61ceafe14078b3c816dfd051a34e92101444d3c3f032c8f",
+      "map_source_revision": "e1b559efc5cc160825674bca7f24476887f62b32",
+      "source_revision": "97faf88470ee5658802f1a820dca09ecb746196c",
+      "policy_source_revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+      "engine": "MuJoCo 4.1.0 on Antioch",
+      "antioch_revision": "rev-86e68e3fcc7f4621bfd31144c518ccd2a770c714da04fdd18ce1f6c01e166b7e",
+      "antioch_source_bundle": "src-89c42aeb73c394cf0f362f740a8169b4587df055ec51b2945151ff613704c14c",
+      "cohort": "checkpoint_search",
+      "finished": false,
+      "outcome": "search_exhausted",
+      "time_s": 85.42,
+      "seed": null,
+      "conditions": null,
+      "planned_route_ids": [
+        "s01_left_walkway",
+        "s02_right_rollers",
+        "s03_right_wind"
+      ],
+      "actual_route_ids": null,
+      "route_ids": null,
+      "source_url": "https://console.antioch.com/scenarios/4ece97135760409abce98cccd4e8649e?org_id=org_HnzN6KJUhcYpReO2",
+      "trajectory": "trajectory.json",
+      "events": "events.json",
+      "scene_metadata": "../../scenes/7473d4a4c355f1ecb61ceafe14078b3c816dfd051a34e92101444d3c3f032c8f.run.json",
+      "mission_url": null,
+      "video_url": null,
+      "mcap": null,
+      "last_contact_gate": "junction_3",
+      "search": "search.json"
+    }
+  ]
+}

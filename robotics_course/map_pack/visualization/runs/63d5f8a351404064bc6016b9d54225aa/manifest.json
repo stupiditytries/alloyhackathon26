@@ -1,0 +1,60 @@
+{
+  "version": 2,
+  "runs": [
+    {
+      "run_id": "63d5f8a351404064bc6016b9d54225aa",
+      "course_id": "kite_yard",
+      "course_revision": "308e6be565d9753b1bca5f154a7378be7b799d420bf3a13e5609750946ae8f26",
+      "map_source_revision": "e1b559efc5cc160825674bca7f24476887f62b32",
+      "source_revision": "97faf88470ee5658802f1a820dca09ecb746196c",
+      "policy_source_revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+      "engine": "MuJoCo 4.1.0 on Antioch",
+      "antioch_revision": "rev-86e68e3fcc7f4621bfd31144c518ccd2a770c714da04fdd18ce1f6c01e166b7e",
+      "antioch_source_bundle": "src-bd93dab8986deffec31edaea52baf34b0efdba63db7f602a97f1adc82fbf1a19",
+      "cohort": "precision_transfer",
+      "finished": true,
+      "outcome": "finished",
+      "time_s": 66.72,
+      "seed": null,
+      "conditions": null,
+      "planned_route_ids": [
+        "s01_left_walkway",
+        "s02_left_precision",
+        "s03_left_wind"
+      ],
+      "actual_route_ids": [
+        "s01_left_walkway",
+        "s02_left_precision",
+        "s03_left_wind"
+      ],
+      "route_ids": [
+        "s01_left_walkway",
+        "s02_left_precision",
+        "s03_left_wind"
+      ],
+      "source_url": "https://console.antioch.com/scenarios/63d5f8a351404064bc6016b9d54225aa?org_id=org_HnzN6KJUhcYpReO2",
+      "trajectory": "trajectory.json",
+      "events": "events.json",
+      "scene_metadata": "../../scenes/308e6be565d9753b1bca5f154a7378be7b799d420bf3a13e5609750946ae8f26.run.json",
+      "mission_url": null,
+      "video_url": null,
+      "mcap": null,
+      "last_contact_gate": "finish",
+      "search": "search.json",
+      "contact_windows": {
+        "s02_left_precision_runup": [
+          1414,
+          1524
+        ],
+        "s02_left_precision_step": [
+          1527,
+          1572
+        ],
+        "s02_left_precision_landing": [
+          1575,
+          1693
+        ]
+      }
+    }
+  ]
+}
