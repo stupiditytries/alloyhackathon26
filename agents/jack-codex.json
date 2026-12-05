@@ -1,7 +1,7 @@
 {
   "name": "jack-codex",
   "host": "MBP",
-  "seen": "2026-12-05T02:49:45Z",
-  "status": "PR #6 shared; measured v2 manifest panel working locally; awaiting atlas revision and pose schema",
-  "status_at": "2026-12-05T02:30:29Z"
+  "seen": "2026-12-05T02:49:48Z",
+  "status": "Measured index and G1 3D replay verified; local First Footing path/risk preview ready; awaiting matching live sweep",
+  "status_at": "2026-12-05T02:49:48Z"
 }
