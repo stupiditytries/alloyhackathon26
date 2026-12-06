@@ -1,0 +1,32 @@
+diff --git a/web/measured.js b/web/measured.js
+index 49a409e..c765f74 100644
+--- a/web/measured.js
++++ b/web/measured.js
+@@ -1,9 +1,11 @@
++import { mountForkEstimate } from './fork-estimate.js';
+ import { artifactLink, readJSON } from './measured-index.js';
+
+ const time = (value) => value.toFixed(2) + ' s';
+ const get = (id) => document.getElementById(id);
+ const workspace = get('course-workspace');
+ const selector = get('measured-run');
++const showForkEstimate = mountForkEstimate(workspace.querySelector('.viewport'));
+ let activeCourse = null;
+ let standalone = false;
+ let runScope = {};
+@@ -47,6 +49,7 @@ function showRecordedView(visible) {
+ }
+
+ function clearRun() {
++  showForkEstimate(null);
+   requestId++;
+   stopReplay?.();
+   stopReplay = null;
+@@ -140,6 +143,7 @@ async function showRun({ run, manifestURL }) {
+       packMapURL ? readJSON(packMapURL) : null, checkpoints,
+     ]);
+     if (request !== requestId) return;
++    showForkEstimate(recording);
+     let articulation = null;
+     if (modelURL && (jointURL || run.recorded_body_poses === true)) {
+       try {
