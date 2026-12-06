@@ -30,14 +30,14 @@ class BankCrossing:
         return cls(x - length / 2, x + length / 2, route["exit"][1],
                    width * math.cos(roll) / 2, roll)
 
-    def command(self, nominal, x, y, yaw, lateral_velocity):
+    def command(self, nominal, x, y, yaw, lateral_velocity, *, lateral_offset=0.0):
         # Allow the policy to turn uphill before the first foot hits the slope.
         # The width check prevents applying the command on the adjacent lane.
         if not (self.start_x - 0.25 < x < self.end_x + 0.10
                 and abs(y - self.center_y) <= self.half_width):
             return nominal
         forward = 0.85
-        lateral = clamp(2.0 * (self.center_y - y) - 0.55 * lateral_velocity
+        lateral = clamp(2.0 * (self.center_y + lateral_offset - y) - 0.55 * lateral_velocity
                         + 3.0 * self.roll, 0.55)
         heading = clamp(0.8 * math.atan2(lateral, forward), 1.1)
         cosine, sine = math.cos(yaw), math.sin(yaw)

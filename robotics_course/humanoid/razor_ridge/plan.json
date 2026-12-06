@@ -1,0 +1,95 @@
+{
+  "map_id": "razor_ridge",
+  "scene_sha256": "bc0983127f89ff13c20716c33406ca055ca3ef090600c659cc749ec2928d6989",
+  "metadata_sha256": "766e2e0cf37a869fa9e6ade58a5eee3f71b3c58ebae3c2ab97c17cc180af6c51",
+  "model_sha256": "423e28bd718b19f7a65cda539b6f794ddbb268b4b9bdbd85f4bd982b30729617",
+  "policy_sha256": "610c27e463a8f666aa50a06346678c00b4df3859f10b54bcc1f817c28251406f",
+  "bank_route_id": "s05_right_bank",
+  "stages": [
+    {
+      "route_id": "s01_right_balance",
+      "controls": {
+        "speed": 0.55
+      }
+    },
+    {
+      "route_id": "s02_left_balance",
+      "controls": {
+        "speed": 0.55
+      }
+    },
+    {
+      "route_id": "s03_right_ice",
+      "controls": {
+        "speed": 0.55
+      }
+    },
+    {
+      "route_id": "s04_left_rollers",
+      "controls": {
+        "speed": 0.55
+      }
+    },
+    {
+      "route_id": "s05_right_bank",
+      "controls": {
+        "speed": 0.55
+      }
+    },
+    {
+      "route_id": "s06_left_wind",
+      "controls": {
+        "speed": 0.55
+      }
+    }
+  ],
+  "waypoints": {
+    "baseline": [],
+    "candidate": [
+      [
+        54.05,
+        0.0
+      ],
+      [
+        54.8,
+        0.5
+      ],
+      [
+        55.3,
+        0.25
+      ],
+      [
+        56.3,
+        -0.25
+      ],
+      [
+        57.3,
+        -0.65
+      ],
+      [
+        58.3,
+        -0.65
+      ],
+      [
+        59.3,
+        0.5
+      ],
+      [
+        60.3,
+        -0.65
+      ],
+      [
+        60.9,
+        -0.65
+      ],
+      [
+        61.5,
+        -0.65
+      ],
+      [
+        64.5,
+        0.0
+      ]
+    ]
+  }
+}

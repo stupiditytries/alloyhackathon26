@@ -1,0 +1,210 @@
+{
+  "baseline": {
+    "reset_state_sha256": "440364c4593a39b46f3aa7b5d7dbb720be40d0d5b979433619af54882ffffa69",
+    "stages": [
+      {
+        "route_id": "s01_right_balance",
+        "outcome": "passed",
+        "frame": 1516,
+        "gate": "junction_1",
+        "first_last_foot_contact_frames": {
+          "s01_right_balance_entry": [
+            550,
+            667
+          ],
+          "s01_right_balance_crossing": [
+            653,
+            1285
+          ],
+          "s01_right_balance_exit": [
+            1256,
+            1373
+          ]
+        }
+      },
+      {
+        "route_id": "s02_left_balance",
+        "outcome": "passed",
+        "frame": 3343,
+        "gate": "junction_2",
+        "first_last_foot_contact_frames": {
+          "s02_left_balance_entry": [
+            2349,
+            2480
+          ],
+          "s02_left_balance_crossing": [
+            2452,
+            3098
+          ],
+          "s02_left_balance_exit": [
+            3084,
+            3202
+          ]
+        }
+      },
+      {
+        "route_id": "s03_right_ice",
+        "outcome": "passed",
+        "frame": 4876,
+        "gate": "junction_3",
+        "first_last_foot_contact_frames": {
+          "s03_right_ice_entry": [
+            3955,
+            4072
+          ],
+          "s03_right_ice_crossing": [
+            4058,
+            4633
+          ],
+          "s03_right_ice_exit": [
+            4619,
+            4737
+          ]
+        }
+      },
+      {
+        "route_id": "s04_left_rollers",
+        "outcome": "passed",
+        "frame": 6852,
+        "gate": "junction_4",
+        "first_last_foot_contact_frames": {
+          "s04_left_rollers_alley": [
+            5739,
+            6709
+          ]
+        }
+      },
+      {
+        "route_id": "s05_right_bank",
+        "outcome": "fall",
+        "frame": 7934,
+        "gate": null,
+        "first_last_foot_contact_frames": {
+          "s05_right_bank_entry": [
+            7767,
+            7891
+          ],
+          "s05_right_bank_crossing": [
+            7875,
+            7931
+          ]
+        }
+      }
+    ],
+    "bank_approach_state_sha256": "1c918ca768b21396225ff4066707f1a971ddf8a546875ded6cb6b618ab9f798b",
+    "outcome": "fall",
+    "frames": 7934,
+    "elapsed_s": 158.68,
+    "final_pelvis_m": [
+      55.92993321349185,
+      -2.000710018570615,
+      0.43416880289848087
+    ],
+    "max_pelvis_x_in_bank_foot_contact_m": 55.80023215721714,
+    "terminal_state_sha256": "26397437699b241b2e526f58a66324ad45cdc3a39fc812db1387b00959d10a0c"
+  },
+  "candidate": {
+    "reset_state_sha256": "440364c4593a39b46f3aa7b5d7dbb720be40d0d5b979433619af54882ffffa69",
+    "stages": [
+      {
+        "route_id": "s01_right_balance",
+        "outcome": "passed",
+        "frame": 1516,
+        "gate": "junction_1",
+        "first_last_foot_contact_frames": {
+          "s01_right_balance_entry": [
+            550,
+            667
+          ],
+          "s01_right_balance_crossing": [
+            653,
+            1285
+          ],
+          "s01_right_balance_exit": [
+            1256,
+            1373
+          ]
+        }
+      },
+      {
+        "route_id": "s02_left_balance",
+        "outcome": "passed",
+        "frame": 3343,
+        "gate": "junction_2",
+        "first_last_foot_contact_frames": {
+          "s02_left_balance_entry": [
+            2349,
+            2480
+          ],
+          "s02_left_balance_crossing": [
+            2452,
+            3098
+          ],
+          "s02_left_balance_exit": [
+            3084,
+            3202
+          ]
+        }
+      },
+      {
+        "route_id": "s03_right_ice",
+        "outcome": "passed",
+        "frame": 4876,
+        "gate": "junction_3",
+        "first_last_foot_contact_frames": {
+          "s03_right_ice_entry": [
+            3955,
+            4072
+          ],
+          "s03_right_ice_crossing": [
+            4058,
+            4633
+          ],
+          "s03_right_ice_exit": [
+            4619,
+            4737
+          ]
+        }
+      },
+      {
+        "route_id": "s04_left_rollers",
+        "outcome": "passed",
+        "frame": 6852,
+        "gate": "junction_4",
+        "first_last_foot_contact_frames": {
+          "s04_left_rollers_alley": [
+            5739,
+            6709
+          ]
+        }
+      },
+      {
+        "route_id": "s05_right_bank",
+        "outcome": "fall",
+        "frame": 8102,
+        "gate": null,
+        "first_last_foot_contact_frames": {
+          "s05_right_bank_entry": [
+            7767,
+            7890
+          ],
+          "s05_right_bank_crossing": [
+            7875,
+            8099
+          ]
+        }
+      }
+    ],
+    "bank_approach_state_sha256": "1c918ca768b21396225ff4066707f1a971ddf8a546875ded6cb6b618ab9f798b",
+    "outcome": "fall",
+    "frames": 8102,
+    "elapsed_s": 162.04,
+    "final_pelvis_m": [
+      61.667555023953746,
+      -1.2856892152973525,
+      0.4953927015707587
+    ],
+    "max_pelvis_x_in_bank_foot_contact_m": 61.522274422596375,
+    "terminal_state_sha256": "c073f2a834de03f9710cbc9078eb90fe1b710cdb8b078729dbc80534d0cc5950"
+  }
+}
