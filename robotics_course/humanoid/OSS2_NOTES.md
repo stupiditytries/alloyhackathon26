@@ -1,47 +1,5 @@
 # OSS2 and the G1 course
 
-The pinned SM64 checkout has 37 atlas JSON files. Together their definitions
-contain 471 Stage nodes. The recurring structure is a coarse Stage key with
-small local refinements for state that changes what can happen next. For
-example, Rainbow Ride and Tick Tock Clock use timing and moving geometry,
-the race atlases keep interaction progress, and the BLJ atlases separate
-momentum and alignment before entering a trick. The full-route atlases layer
-these decisions with filters on level, area, stars, keys, and other milestones.
-
-## How the SM64 implementation searches
-
-1. A worker samples an archive cell. The archive tracks visits and novelty
-   separately for stages, milestone lanes, and cells. It restores a saved
-   ancestor and replays inputs when the chosen node has no checkpoint of its own.
-2. The registry generates directives for the restored state. It filters by
-   existence, eligibility, and finite start ETA, then applies learned
-   success rates and static atlas weights. Some steering directives can
-   select a closer compatible cell. Momentum-chain directives preserve their
-   current setup instead of using that shortcut.
-3. A GA branches from the cell and plays short inputs. Each objective can
-   seed steering, replace selected controller fields with a deterministic
-   overlay, and supply its own horizon and ETA. Fitness rewards discounted
-   ETA decreases. `Done` advances the objective. `Lost` ends the rollout.
-4. The archive merges retained rollout states under their facet keys.
-   An earlier arrival can replace the current cell for a compatible key.
-   The search credits novelty and stage advancement, and can propagate a
-   faster path by replaying an existing descendant's inputs.
-5. The solved regime tightens an incumbent route. The distinct *visit
-   portfolio* holds alternative verified trajectories with different timing,
-   RNG, or arrival conditions, then selects which pieces can actually stitch.
-   An apparently fast segment has limited value if its exit breaks the next
-   segment. The full route still has to replay from reset.
-
-The interfaces and implementation are in [Objective and ETA](../../sm64-AI-binds/objective-rrt-v2/core/src/lib.rs),
-[directive selection](../../sm64-AI-binds/objective-rrt-v2/oss2/src/ga.rs),
-[GA rollout and breeding](../../sm64-AI-binds/objective-rrt-v2/search/src/ga.rs),
-[archive](../../sm64-AI-binds/objective-rrt-v2/oss2/src/archive.rs),
-[worker scheduling and propagation](../../sm64-AI-binds/objective-rrt-v2/oss2/src/search.rs),
-[atlas definitions](../../sm64-AI-binds/objective-rrt-v2/oss2/atlases),
-[facet implementations](../../sm64-AI-binds/objective-rrt-v2/scattershot/src/objectives),
-[directive implementations](../../sm64-AI-binds/objective-rrt-v2/objectives/src),
-and [portfolio stitching](../../sm64-AI-binds/objective-rrt-v2/tools/gpu_matrix/dp_stitcher.py).
-
 ## Robotics implementation
 
 - The [hard atlas](hard/atlas.json) orders physical contact gates. It defines
@@ -62,8 +20,7 @@ and [portfolio stitching](../../sm64-AI-binds/objective-rrt-v2/tools/gpu_matrix/
   directive variants by discounted ETA improvement, and keeps first-or-faster
   prefixes. Full MuJoCo integration state and ONNX observation history are
   captured. [Balance-route branching](maneuvers.py) probes running overlays from
-  archived single-support states and verifies any finishing result. The G1
-  port does not perform the original engine's state-hash DP stitching.
+  archived single-support states and verifies any finishing result.
 
 ## Simulator comparison
 
@@ -189,8 +146,7 @@ similar arrival. These results point to the approach onto ball two
 as the place to change the lateral impulse.
 [Earlier second-ball replay](../artifacts/data/lateral_takeoff_refined.json)
 
-The hard-course archive now uses region-scoped obstacle lenses like the
-SM64 PhaseLens. Nearby sweepers contribute wrapped drive phase, angle,
+The hard-course archive now uses region-scoped obstacle lenses. Nearby sweepers contribute wrapped drive phase, angle,
 and angular speed. Each nearby sprung ball contributes deflection and
 vertical velocity under its own identity, including in overlapping
 regions. On the 432-frame second-ball replay this added 15 distinct

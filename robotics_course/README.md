@@ -5,10 +5,9 @@ hopper crosses alternating offset platforms and lands on a raised finish pad
 below the terminal speed threshold. Every checkpoint requires physical contact.
 Contact with the floor invalidates a branch.
 
-The Python robotics port of OSS2 uses first-or-faster facet cells, sampled
+The Python OSS2 search uses first-or-faster facet cells, sampled
 archive expansion, and a directive genetic expansion scored by discounted ETA
-decrease. The pinned SM64 Rust executable requires game-specific simulator,
-action, checkpoint, and objective types. This demo runs the robotics port.
+decrease.
 The course, contact objectives, and facet widths live in [atlas.json](atlas.json).
 The three actuator directives are run-up, vault, and settle.
 

@@ -1,9 +1,4 @@
-"""Robotics port of OSS2's first-or-faster archive and directive ETA expansion.
-
-The reference implementations are oss2/src/archive.rs and search/src/ga.rs
-in the pinned sm64-AI-binds submodule. This runner uses MuJoCo snapshots
-and actuator inputs in place of SM64 savestates and controller inputs.
-"""
+"""Search MuJoCo snapshots using a first-or-faster archive and directive ETA expansion."""
 from artifact_paths import DATA
 
 from collections import Counter
